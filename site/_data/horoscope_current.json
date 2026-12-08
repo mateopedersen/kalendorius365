@@ -1,11 +1,11 @@
 {
-  "local_date": "2026-12-07",
-  "display_date_lt": "2026 m. gruodžio 7 d.",
-  "generated_at_utc": "2026-12-07T02:55:50Z",
-  "fetched_at_utc": "2026-12-07T02:55:50Z",
-  "prepared_at_vilnius": "2026-12-07T04:55:50+02:00",
-  "prepared_at_display_lt": "2026 m. gruodžio 7 d., 04:55 Lietuvos laiku",
-  "source_publication_date": "2026-12-07",
+  "local_date": "2026-12-08",
+  "display_date_lt": "2026 m. gruodžio 8 d.",
+  "generated_at_utc": "2026-12-08T03:12:56Z",
+  "fetched_at_utc": "2026-12-08T03:12:56Z",
+  "prepared_at_vilnius": "2026-12-08T05:12:56+02:00",
+  "prepared_at_display_lt": "2026 m. gruodžio 8 d., 05:12 Lietuvos laiku",
+  "source_publication_date": "2026-12-08",
   "source_timezone": "Europe/Vilnius",
   "source_provider_id": "astroway-public-calculations-original-lithuanian",
   "source_url": "https://api.astroway.info/v1/public/horoscope/daily",
@@ -27,103 +27,103 @@
   "original_text_or_licensed_translation": "original-lithuanian-copy-from-calculation-data",
   "editorial_review_status": "automated-rule-based-two-pass-review; native-human-proofread-not-performed",
   "content_status": "published",
-  "content_checksum": "f810b2826f7035d88430fb9c4a1307213d86d9e4e5d7453ad745435d1d2454a8",
+  "content_checksum": "86df2f20f30e781db07f667186b6cb5452049a58465a7a5e14127e435fbae30e",
   "source_provenance": [
     {
       "sign_key": "avinas",
       "source_sign": "aries",
-      "response_sha256": "ae9eae4c4409c0111f71152d8b12853958309201d75ec0075796ad6d1ab3392c",
+      "response_sha256": "5ebd853ddedaa02fecc681b5769cd854a6f2ace2cb7e407a2d28acb1759e6db7",
       "solar_house": 9,
-      "lunar_house": 8,
-      "dominant_aspect_type": "Trine"
+      "lunar_house": 9,
+      "dominant_aspect_type": "Opposition"
     },
     {
       "sign_key": "jautis",
       "source_sign": "taurus",
-      "response_sha256": "c3b6a90b8ab5886411db64cbae66f2a0c88532d22d9f1e54ad5e3eca458ac2d2",
+      "response_sha256": "0ef5fbddceb79a792cc9a23e728d22c1f41729d1e3602fc7d224f647c65823ee",
       "solar_house": 8,
-      "lunar_house": 7,
-      "dominant_aspect_type": "Trine"
+      "lunar_house": 8,
+      "dominant_aspect_type": "Opposition"
     },
     {
       "sign_key": "dvyniai",
       "source_sign": "gemini",
-      "response_sha256": "68e540314cb596288b959727d3d367d4331a9f442c8246f8e1b6454a2be24642",
+      "response_sha256": "462b83165496aa8113edf470bdfa4289750909220aa359cd77f17da8d4182e93",
       "solar_house": 7,
-      "lunar_house": 6,
-      "dominant_aspect_type": "Trine"
+      "lunar_house": 7,
+      "dominant_aspect_type": "Opposition"
     },
     {
       "sign_key": "vezys",
       "source_sign": "cancer",
-      "response_sha256": "1a0459a9a8a2e86e642230c8c07704e87b5c36c359e711651fa82fdf0abdcf87",
+      "response_sha256": "a6acbcea3d9ca77c0c69afce41b3f414c96bdbaa5e92ba9ed6c7057fa72ffaa0",
       "solar_house": 6,
-      "lunar_house": 5,
-      "dominant_aspect_type": "Trine"
+      "lunar_house": 6,
+      "dominant_aspect_type": "Opposition"
     },
     {
       "sign_key": "liutas",
       "source_sign": "leo",
-      "response_sha256": "e414333f0140f5eeba7b067ceb943a4ada132ceb53174a49557be0515d11c5ae",
+      "response_sha256": "66ae3479765c1b875f69dd4572a13ac2fe534243a726dca887a2559eb4007f90",
       "solar_house": 5,
-      "lunar_house": 4,
-      "dominant_aspect_type": "Trine"
+      "lunar_house": 5,
+      "dominant_aspect_type": "Opposition"
     },
     {
       "sign_key": "mergele",
       "source_sign": "virgo",
-      "response_sha256": "1d19b54158f9bdebc3531f0f8e355608e5175ca21a558e765b3d2ceb57037459",
+      "response_sha256": "831855f600c3f325401e5221657587478259497af4911aef05c113660785bf72",
       "solar_house": 4,
-      "lunar_house": 3,
-      "dominant_aspect_type": "Trine"
+      "lunar_house": 4,
+      "dominant_aspect_type": "Opposition"
     },
     {
       "sign_key": "svarstykles",
       "source_sign": "libra",
-      "response_sha256": "e3e65ad166871607fe357a26fd9b003bfb4b005237deecf83216dd39ba0cfa4e",
+      "response_sha256": "069c7443230fc34491caa61e48b97319dd7000f14daba50270a8162da87c4b1a",
       "solar_house": 3,
-      "lunar_house": 2,
-      "dominant_aspect_type": "Trine"
+      "lunar_house": 3,
+      "dominant_aspect_type": "Opposition"
     },
     {
       "sign_key": "skorpionas",
       "source_sign": "scorpio",
-      "response_sha256": "8066fad5941f0c4e0aa16f7b787bc7373c3cf1bb6dd3068d488243bbac112b8a",
+      "response_sha256": "1fcbde311ba24771cec162024dcffdd4ea8f2eadd025f79ff629344b2ba55263",
       "solar_house": 2,
-      "lunar_house": 1,
-      "dominant_aspect_type": "Trine"
+      "lunar_house": 2,
+      "dominant_aspect_type": "Opposition"
     },
     {
       "sign_key": "saulys",
       "source_sign": "sagittarius",
-      "response_sha256": "13e1629cb0f11615fd5ab343f6379110b1cee4f3f5a059771b4fe17040a0661f",
+      "response_sha256": "dc0a231649032a9e3b57867565263d349ddef5a05db4eaf1af422397def76d80",
       "solar_house": 1,
-      "lunar_house": 12,
-      "dominant_aspect_type": "Trine"
+      "lunar_house": 1,
+      "dominant_aspect_type": "Opposition"
     },
     {
       "sign_key": "oziaragis",
       "source_sign": "capricorn",
-      "response_sha256": "a988dbaab4fd004710df94a1871476e60fd67b79c307f29bf3cf6f55688faabc",
+      "response_sha256": "d1d814d52241fe128ee625e63ce0c000f27869543e6051c8696aca46791a5dda",
       "solar_house": 12,
-      "lunar_house": 11,
-      "dominant_aspect_type": "Trine"
+      "lunar_house": 12,
+      "dominant_aspect_type": "Opposition"
     },
     {
       "sign_key": "vandenis",
       "source_sign": "aquarius",
-      "response_sha256": "2dbaa50c4e30c16014026c3bb29e1b56a20b3abcfdcec93721c06c38406d869b",
+      "response_sha256": "c3c2b1f1b6bfc6b0a6284fbfe48690b03a000fe0250bdb7721bf466c577c1651",
       "solar_house": 11,
-      "lunar_house": 10,
-      "dominant_aspect_type": "Trine"
+      "lunar_house": 11,
+      "dominant_aspect_type": "Opposition"
     },
     {
       "sign_key": "zuvys",
       "source_sign": "pisces",
-      "response_sha256": "be1ebc64fd1269a18c056e2077482c0e59241fde945cb4373436646a5b5310c8",
+      "response_sha256": "401e3c5b0c8b654580e9dffa81491dbc02b6b8cda1c24461b560eda36694ee57",
       "solar_house": 10,
-      "lunar_house": 9,
-      "dominant_aspect_type": "Trine"
+      "lunar_house": 10,
+      "dominant_aspect_type": "Opposition"
     }
   ],
   "automation": {
@@ -147,7 +147,7 @@
     "deterministic_gate": "passed",
     "independent_content_gate": "passed",
     "native_human_proofread": false,
-    "content_hash": "f810b2826f7035d88430fb9c4a1307213d86d9e4e5d7453ad745435d1d2454a8",
+    "content_hash": "86df2f20f30e781db07f667186b6cb5452049a58465a7a5e14127e435fbae30e",
     "qa_passes": [
       "12/12 source sign/date/calculation/attribution validation",
       "12/12 Lithuanian length/structure/safety/distinctness validation"
@@ -156,147 +156,147 @@
   "forecasts": [
     {
       "sign_key": "avinas",
-      "editorial_heading": "Aiškiai aptark bendrą atsakomybę",
-      "lead": "Avino dienos tema – pasitikėjimas, bendri įsipareigojimai ir pokyčiai.",
-      "overview": "Šiandienos tema – mokymasis ir naujos idėjos. Pasirink klausimą, į kurį norėtum atsakyti, ir paieškok patikimos informacijos. Palygink bent du paaiškinimus, jei jie vienas kitam prieštarauja. Gali pakeisti nuomonę, kai sužinai daugiau; nebūtina iš karto turėti galutinį atsakymą. Papildoma astrologinė Mėnulio tema – pasitikėjimas ir atsakomybės pasidalijimas. Astrologinėje simbolikoje trigonas nusako lengviau derančias temas; jų naudą vis tiek lemia konkretūs, apgalvoti veiksmai. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Neptūno aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
-      "relationships": "Jei su artimu žmogumi dalijatės atsakomybe ar jautria tema, iš anksto susitarkite, ką galima aptarti ir kokios ribos svarbios abiem. Nespėliok apie nutylėjimų priežastis. Tiesus klausimas, užduotas be kaltinimo, leidžia pokalbiui tapti saugesniam.",
-      "work": "Mokymuisi ar projektui pasirink vieną temą, kuri dabar būtų praktiškai naudinga. Užsibrėžk nedidelį tikslą: perskaityti, palyginti ar išbandyti vieną dalyką. Įsitikink, kad informacijos šaltinis patikimas, prieš paversdamas jos teiginius savo sprendimų pagrindu. Išnaudok sklandžiai einantį darbą vienam etapui užbaigti.",
-      "reflection": "Kokį pokytį gali pradėti nepažeisdamas savo galimybių ir kitų žmonių ribų? Kartais geriausia pradžia yra ne drąsus šuolis, o aiškiai įvardytas klausimas. Ką būtų naudinga pasakyti paprasčiau?",
-      "tip": "Paklausk, kas atliks sutartą darbą ir iki kada jį reikia užbaigti.",
+      "editorial_heading": "Prieš darydamas išvadą patikrink šaltinį",
+      "lead": "Avino dienos tema – mokymasis, idėjos ir platesnis požiūris.",
+      "overview": "Šiandienos tema – mokymasis ir naujos idėjos. Pasirink klausimą, į kurį norėtum atsakyti, ir paieškok patikimos informacijos. Palygink bent du paaiškinimus, jei jie vienas kitam prieštarauja. Gali pakeisti nuomonę, kai sužinai daugiau; nebūtina iš karto turėti galutinį atsakymą. Papildoma astrologinė Mėnulio tema – mokymasis ir patikimų šaltinių paieška. Astrologinėje simbolikoje opozicija primena dviem poreikiams skirti vietos; pusiausvyra prasideda nuo abiejų pusių išklausymo. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Urano aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
+      "relationships": "Pokalbyje paklausk, kokia patirtis padėjo kitam žmogui susidaryti nuomonę. Tada paaiškink, kaip tą patį klausimą matai pats. Skirtingi požiūriai neturi virsti ginču dėl to, kuris iš jūsų protingesnis ar geriau išmano temą.",
+      "work": "Mokymuisi ar projektui pasirink vieną temą, kuri dabar būtų praktiškai naudinga. Užsibrėžk nedidelį tikslą: perskaityti, palyginti ar išbandyti vieną dalyką. Įsitikink, kad informacijos šaltinis patikimas, prieš paversdamas jos teiginius savo sprendimų pagrindu. Jei tenka derinti skirtingus poreikius, rask laiko abiem.",
+      "reflection": "Kokią nuomonę laikai savaime suprantama, nors seniai jos netikrinai? Atvirumas naujam įrodymui stiprina, o ne silpnina gebėjimą spręsti. Ką būtų naudinga pasakyti paprasčiau?",
+      "tip": "Išsirink vieną patikimą šaltinį ir užrašyk vieną naują klausimą.",
       "source_solar_house": "9",
-      "source_moon_house": "8"
+      "source_moon_house": "9"
     },
     {
       "sign_key": "jautis",
-      "editorial_heading": "Prieš susitardamas išklausyk kitą",
-      "lead": "Jaučio dienos tema – partnerystė, susitarimai ir abipusės ribos.",
-      "overview": "Šiandienos tema – pasitikėjimas ir bendri įsipareigojimai. Jei susitarimas neaiškus, pasitikslink, kas už ką atsako. Atskirti faktus nuo nuogąstavimų padės konkretūs klausimai. Neskubėk atskleisti asmeninių dalykų vien todėl, kad jautiesi spaudžiamas kalbėti; gali pats pasirinkti pokalbio laiką. Papildoma astrologinė Mėnulio tema – abipusis susitarimas ir pagarba kito pasirinkimui. Astrologinėje simbolikoje trigonas nusako lengviau derančias temas; jų naudą vis tiek lemia konkretūs, apgalvoti veiksmai. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Neptūno aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
-      "relationships": "Prieš atsakydamas savais žodžiais apibendrink, ką išgirdai. Paklausk, ar teisingai supratai. Išklausyti nereiškia su viskuo sutikti: gali ramiai pasakyti savo nuomonę ir ribas. Jei tema jautri, susitarkite, kada prie jos grįšite.",
-      "work": "Bendrame projekte peržiūrėk, kas už ką atsako, kokia informacija prieinama ir kada reikia atnaujinti susitarimą. Jei kyla neaiškumas, užrašyk jį ir kreipkis į tinkamą atsakingą žmogų. Nedaryk išvadų apie kitų ketinimus be patikrinamų faktų. Išnaudok sklandžiai einantį darbą vienam etapui užbaigti.",
-      "reflection": "Kurioje situacijoje ieškai vien pritarimo, o kur reikia tikro pokalbio? Atskirti šiuos dalykus gali padėti pasirinkti tinkamą klausimą ir tinkamą laiką. Ką būtų naudinga pasakyti paprasčiau?",
-      "tip": "Prieš atsakydamas į svarbų prašymą, savais žodžiais pakartok jo esmę.",
+      "editorial_heading": "Aiškiai aptark bendrą atsakomybę",
+      "lead": "Jaučio dienos tema – pasitikėjimas, bendri įsipareigojimai ir pokyčiai.",
+      "overview": "Šiandienos tema – pasitikėjimas ir bendri įsipareigojimai. Jei susitarimas neaiškus, pasitikslink, kas už ką atsako. Atskirti faktus nuo nuogąstavimų padės konkretūs klausimai. Neskubėk atskleisti asmeninių dalykų vien todėl, kad jautiesi spaudžiamas kalbėti; gali pats pasirinkti pokalbio laiką. Papildoma astrologinė Mėnulio tema – pasitikėjimas ir atsakomybės pasidalijimas. Astrologinėje simbolikoje opozicija primena dviem poreikiams skirti vietos; pusiausvyra prasideda nuo abiejų pusių išklausymo. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Urano aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
+      "relationships": "Jei su artimu žmogumi dalijatės atsakomybe ar jautria tema, iš anksto susitarkite, ką galima aptarti ir kokios ribos svarbios abiem. Nespėliok apie nutylėjimų priežastis. Tiesus klausimas, užduotas be kaltinimo, leidžia pokalbiui tapti saugesniam.",
+      "work": "Bendrame projekte peržiūrėk, kas už ką atsako, kokia informacija prieinama ir kada reikia atnaujinti susitarimą. Jei kyla neaiškumas, užrašyk jį ir kreipkis į tinkamą atsakingą žmogų. Nedaryk išvadų apie kitų ketinimus be patikrinamų faktų. Jei tenka derinti skirtingus poreikius, rask laiko abiem.",
+      "reflection": "Kokį pokytį gali pradėti nepažeisdamas savo galimybių ir kitų žmonių ribų? Kartais geriausia pradžia yra ne drąsus šuolis, o aiškiai įvardytas klausimas. Ką būtų naudinga pasakyti paprasčiau?",
+      "tip": "Paklausk, kas atliks sutartą darbą ir iki kada jį reikia užbaigti.",
       "source_solar_house": "8",
-      "source_moon_house": "7"
+      "source_moon_house": "8"
     },
     {
       "sign_key": "dvyniai",
-      "editorial_heading": "Dienotvarkėje palik laiko pertraukoms",
-      "lead": "Dvynių dienos tema – dienos tvarka, įpročiai ir užduočių ritmas.",
-      "overview": "Šiandienos tema – bendradarbiavimas. Prieš priimdami bendrą sprendimą išsiaiškinkite, kas kiekvienam svarbiausia. Nesutik vien tam, kad greičiau baigtųsi pokalbis. Geriau paprašyti laiko pagalvoti ir vėliau aiškiai pasakyti, ką gali pasiūlyti. Susitarimas turi būti suprantamas abiem pusėms. Papildoma astrologinė Mėnulio tema – kasdienės užduotys ir jų užbaigimas. Astrologinėje simbolikoje trigonas nusako lengviau derančias temas; jų naudą vis tiek lemia konkretūs, apgalvoti veiksmai. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Neptūno aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
-      "relationships": "Bendruose reikaluose aiškiai pasidalykite kasdienėmis pareigomis. Jei susitarimas nebeveikia, aptarkite, kuri jo dalis per sunki ar neaiški, užuot tyliai prisiėmę dar daugiau. Konkretus prašymas kitam žmogui suteikia daugiau galimybių padėti.",
-      "work": "Bendrame darbe įvardykite atsakomybę, terminą ir tai, kokio rezultato tikitės vieni iš kitų. Pasitikrink, ar visi supranta susitarimą vienodai. Toks aiškumas padeda išvengti situacijos, kai žmonės sąžiningai stengiasi, bet siekia skirtingų tikslų. Išnaudok sklandžiai einantį darbą vienam etapui užbaigti.",
-      "reflection": "Kuri darbo dalis iš tiesų svarbi, o kuri kartojasi vien iš inercijos? Galbūt verta pakeisti seką, paprašyti patikslinimo ar atsisakyti vieno perteklinio žingsnio. Ką būtų naudinga pasakyti paprasčiau?",
-      "tip": "Pasirink tris būtinas užduotis ir vieną sąmoningai palik kitai dienai.",
+      "editorial_heading": "Prieš susitardamas išklausyk kitą",
+      "lead": "Dvynių dienos tema – partnerystė, susitarimai ir abipusės ribos.",
+      "overview": "Šiandienos tema – bendradarbiavimas. Prieš priimdami bendrą sprendimą išsiaiškinkite, kas kiekvienam svarbiausia. Nesutik vien tam, kad greičiau baigtųsi pokalbis. Geriau paprašyti laiko pagalvoti ir vėliau aiškiai pasakyti, ką gali pasiūlyti. Susitarimas turi būti suprantamas abiem pusėms. Papildoma astrologinė Mėnulio tema – abipusis susitarimas ir pagarba kito pasirinkimui. Astrologinėje simbolikoje opozicija primena dviem poreikiams skirti vietos; pusiausvyra prasideda nuo abiejų pusių išklausymo. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Urano aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
+      "relationships": "Prieš atsakydamas savais žodžiais apibendrink, ką išgirdai. Paklausk, ar teisingai supratai. Išklausyti nereiškia su viskuo sutikti: gali ramiai pasakyti savo nuomonę ir ribas. Jei tema jautri, susitarkite, kada prie jos grįšite.",
+      "work": "Bendrame darbe įvardykite atsakomybę, terminą ir tai, kokio rezultato tikitės vieni iš kitų. Pasitikrink, ar visi supranta susitarimą vienodai. Toks aiškumas padeda išvengti situacijos, kai žmonės sąžiningai stengiasi, bet siekia skirtingų tikslų. Jei tenka derinti skirtingus poreikius, rask laiko abiem.",
+      "reflection": "Kurioje situacijoje ieškai vien pritarimo, o kur reikia tikro pokalbio? Atskirti šiuos dalykus gali padėti pasirinkti tinkamą klausimą ir tinkamą laiką. Ką būtų naudinga pasakyti paprasčiau?",
+      "tip": "Prieš atsakydamas į svarbų prašymą, savais žodžiais pakartok jo esmę.",
       "source_solar_house": "7",
-      "source_moon_house": "6"
+      "source_moon_house": "7"
     },
     {
       "sign_key": "vezys",
-      "editorial_heading": "Išbandyk idėją nesiekdamas tobulo rezultato",
-      "lead": "Vėžio dienos tema – kūryba, džiaugsmas ir laisva iniciatyva.",
-      "overview": "Šiandienos tema – kasdieniai darbai ir įpročiai. Išsirink svarbiausias užduotis ir nuspręsk, kada darbą baigsi. Palik laiko pietums, pertraukai ir nenumatytiems reikalams. Planas turėtų padėti orientuotis dienoje, o ne tapti dar vienu darbu, kurį nuolat reikia taisyti. Papildoma astrologinė Mėnulio tema – mėgstama veikla ir kūrybinis bandymas. Astrologinėje simbolikoje trigonas nusako lengviau derančias temas; jų naudą vis tiek lemia konkretūs, apgalvoti veiksmai. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Neptūno aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
-      "relationships": "Pasiūlyk artimam žmogui veiklą, kuri patiktų jums abiem, ir paklausk, ką jis norėtų nuveikti. Nebūtina visko suplanuoti iš anksto. Bendrai praleistas laikas bus malonesnis, jei abu galėsite laisvai pasakyti, kas jums tinka, o kas ne.",
-      "work": "Panašias užduotis atlik paeiliui: pavyzdžiui, vienu metu atsakyk į laiškus, kitu – tvarkyk dokumentus. Prieš pradėdamas nuspręsk, kokio rezultato reikia. Baigęs darbą pažymėk jį atliktu, kad nereikėtų vėl prie jo grįžti vien iš įpročio. Išnaudok sklandžiai einantį darbą vienam etapui užbaigti.",
-      "reflection": "Kokią veiklą rinktumeisi, jei šiandien nereikėtų jos rodyti ar vertinti? Atsakymas gali priminti, kas tave domina dėl pačios patirties, o ne dėl aplodismentų. Ką būtų naudinga pasakyti paprasčiau?",
-      "tip": "Skirk trumpą laiką vienai kūrybinei idėjai, nevertindamas galutinio rezultato.",
+      "editorial_heading": "Dienotvarkėje palik laiko pertraukoms",
+      "lead": "Vėžio dienos tema – dienos tvarka, įpročiai ir užduočių ritmas.",
+      "overview": "Šiandienos tema – kasdieniai darbai ir įpročiai. Išsirink svarbiausias užduotis ir nuspręsk, kada darbą baigsi. Palik laiko pietums, pertraukai ir nenumatytiems reikalams. Planas turėtų padėti orientuotis dienoje, o ne tapti dar vienu darbu, kurį nuolat reikia taisyti. Papildoma astrologinė Mėnulio tema – kasdienės užduotys ir jų užbaigimas. Astrologinėje simbolikoje opozicija primena dviem poreikiams skirti vietos; pusiausvyra prasideda nuo abiejų pusių išklausymo. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Urano aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
+      "relationships": "Bendruose reikaluose aiškiai pasidalykite kasdienėmis pareigomis. Jei susitarimas nebeveikia, aptarkite, kuri jo dalis per sunki ar neaiški, užuot tyliai prisiėmę dar daugiau. Konkretus prašymas kitam žmogui suteikia daugiau galimybių padėti.",
+      "work": "Panašias užduotis atlik paeiliui: pavyzdžiui, vienu metu atsakyk į laiškus, kitu – tvarkyk dokumentus. Prieš pradėdamas nuspręsk, kokio rezultato reikia. Baigęs darbą pažymėk jį atliktu, kad nereikėtų vėl prie jo grįžti vien iš įpročio. Jei tenka derinti skirtingus poreikius, rask laiko abiem.",
+      "reflection": "Kuri darbo dalis iš tiesų svarbi, o kuri kartojasi vien iš inercijos? Galbūt verta pakeisti seką, paprašyti patikslinimo ar atsisakyti vieno perteklinio žingsnio. Ką būtų naudinga pasakyti paprasčiau?",
+      "tip": "Pasirink tris būtinas užduotis ir vieną sąmoningai palik kitai dienai.",
       "source_solar_house": "6",
-      "source_moon_house": "5"
+      "source_moon_house": "6"
     },
     {
       "sign_key": "liutas",
-      "editorial_heading": "Pasirūpink vieta, kurioje gali ramiai pabūti",
-      "lead": "Liūto dienos tema – namų aplinka, artumas ir vidinė atrama.",
-      "overview": "Šiandienos tema – kūryba ir mėgstama veikla. Išbandyk idėją, kuri tau įdomi, net jei dar nežinai, ką su ja darysi toliau. Tai gali būti piešinys, tekstas ar naujas įprasto darbo būdas. Ne kiekvienas bandymas turi virsti dideliu projektu. Papildoma astrologinė Mėnulio tema – namai, artumas ir ramus laikas sau. Astrologinėje simbolikoje trigonas nusako lengviau derančias temas; jų naudą vis tiek lemia konkretūs, apgalvoti veiksmai. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Neptūno aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
-      "relationships": "Pasidomėk, kokios pagalbos reikia artimam žmogui, ir pasakyk, ką iš tikrųjų gali padaryti. Jei pačiam reikia pabūti vienam, paaiškink tai ramiai. Kitam nereikės spėlioti tavo nuotaikos, o tau bus lengviau išvengti neišsakytų lūkesčių.",
-      "work": "Darbo užduotyje pabandyk vieną naują būdą pateikti idėją, išdėstyti informaciją ar pradėti projektą. Laikyk eksperimentą nedidelį: aiškiai nuspręsk, ką tikrinsi, ir kada įvertinsi rezultatą. Taip kūryba papildo atsakomybę, o ne ją pakeičia. Išnaudok sklandžiai einantį darbą vienam etapui užbaigti.",
-      "reflection": "Kokia maža rutina tau suteikia pastovumo, o kokia tapo papildoma našta? Galima išlaikyti tai, kas ramina, ir pakeisti vieną įprotį, kuris nebeatitinka dabartinių poreikių. Ką būtų naudinga pasakyti paprasčiau?",
-      "tip": "Skirk dešimt minučių vienai erdvei ar rutinai, kuri padeda nusiraminti.",
+      "editorial_heading": "Išbandyk idėją nesiekdamas tobulo rezultato",
+      "lead": "Liūto dienos tema – kūryba, džiaugsmas ir laisva iniciatyva.",
+      "overview": "Šiandienos tema – kūryba ir mėgstama veikla. Išbandyk idėją, kuri tau įdomi, net jei dar nežinai, ką su ja darysi toliau. Tai gali būti piešinys, tekstas ar naujas įprasto darbo būdas. Ne kiekvienas bandymas turi virsti dideliu projektu. Papildoma astrologinė Mėnulio tema – mėgstama veikla ir kūrybinis bandymas. Astrologinėje simbolikoje opozicija primena dviem poreikiams skirti vietos; pusiausvyra prasideda nuo abiejų pusių išklausymo. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Urano aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
+      "relationships": "Pasiūlyk artimam žmogui veiklą, kuri patiktų jums abiem, ir paklausk, ką jis norėtų nuveikti. Nebūtina visko suplanuoti iš anksto. Bendrai praleistas laikas bus malonesnis, jei abu galėsite laisvai pasakyti, kas jums tinka, o kas ne.",
+      "work": "Darbo užduotyje pabandyk vieną naują būdą pateikti idėją, išdėstyti informaciją ar pradėti projektą. Laikyk eksperimentą nedidelį: aiškiai nuspręsk, ką tikrinsi, ir kada įvertinsi rezultatą. Taip kūryba papildo atsakomybę, o ne ją pakeičia. Jei tenka derinti skirtingus poreikius, rask laiko abiem.",
+      "reflection": "Kokią veiklą rinktumeisi, jei šiandien nereikėtų jos rodyti ar vertinti? Atsakymas gali priminti, kas tave domina dėl pačios patirties, o ne dėl aplodismentų. Ką būtų naudinga pasakyti paprasčiau?",
+      "tip": "Skirk trumpą laiką vienai kūrybinei idėjai, nevertindamas galutinio rezultato.",
       "source_solar_house": "5",
-      "source_moon_house": "4"
+      "source_moon_house": "5"
     },
     {
       "sign_key": "mergele",
-      "editorial_heading": "Užduok vieną aiškų klausimą",
-      "lead": "Mergelės dienos tema – pokalbiai, informacija ir artima aplinka.",
-      "overview": "Šiandienos tema – namai ir įprasta dienotvarkė. Pagalvok, kas tavo aplinkoje padeda pailsėti, o kas nuolat erzina ar blaško. Nebūtina sutvarkyti visų namų. Pakanka vieno aiškaus darbo: atlaisvinti stalą, sutvarkyti dokumentus ar susitarti dėl ramaus laiko sau. Papildoma astrologinė Mėnulio tema – pokalbis ir informacijos tikrinimas. Astrologinėje simbolikoje trigonas nusako lengviau derančias temas; jų naudą vis tiek lemia konkretūs, apgalvoti veiksmai. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Neptūno aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
-      "relationships": "Artimam žmogui skirk dėmesį ne vien atsakydamas, bet ir pasitikrindamas, ar teisingai jį supratai. Jei pokalbis jautrus, rinkis aiškius, paprastus žodžius. Vienas konkretus klausimas dažnai atveria daugiau nei ilgas spėjimų sąrašas.",
-      "work": "Praktiniuose reikaluose pradėk nuo aplinkos, kuri trukdo susikaupti: sutvarkyk vieną paviršių, dokumentą ar atidėtą smulkmeną. Aiški darbo vieta nėra tikslas savaime; ji turi padėti atlikti tai, kas svarbu, ir neužimti visos dienos. Išnaudok sklandžiai einantį darbą vienam etapui užbaigti.",
-      "reflection": "Ką nori pasakyti kitam žmogui? Prieš siųsdamas žinutę perskaityk ją dar kartą. Ar joje aišku, ko klausi arba prašai? Pašalink sakinius, kurie kartoja tą pačią mintį ar nukreipia dėmesį nuo esmės. Ką būtų naudinga pasakyti paprasčiau?",
-      "tip": "Svarbiausią klausimą suformuluok vienu sakiniu ir užduok tiesiai.",
+      "editorial_heading": "Pasirūpink vieta, kurioje gali ramiai pabūti",
+      "lead": "Mergelės dienos tema – namų aplinka, artumas ir vidinė atrama.",
+      "overview": "Šiandienos tema – namai ir įprasta dienotvarkė. Pagalvok, kas tavo aplinkoje padeda pailsėti, o kas nuolat erzina ar blaško. Nebūtina sutvarkyti visų namų. Pakanka vieno aiškaus darbo: atlaisvinti stalą, sutvarkyti dokumentus ar susitarti dėl ramaus laiko sau. Papildoma astrologinė Mėnulio tema – namai, artumas ir ramus laikas sau. Astrologinėje simbolikoje opozicija primena dviem poreikiams skirti vietos; pusiausvyra prasideda nuo abiejų pusių išklausymo. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Urano aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
+      "relationships": "Pasidomėk, kokios pagalbos reikia artimam žmogui, ir pasakyk, ką iš tikrųjų gali padaryti. Jei pačiam reikia pabūti vienam, paaiškink tai ramiai. Kitam nereikės spėlioti tavo nuotaikos, o tau bus lengviau išvengti neišsakytų lūkesčių.",
+      "work": "Praktiniuose reikaluose pradėk nuo aplinkos, kuri trukdo susikaupti: sutvarkyk vieną paviršių, dokumentą ar atidėtą smulkmeną. Aiški darbo vieta nėra tikslas savaime; ji turi padėti atlikti tai, kas svarbu, ir neužimti visos dienos. Jei tenka derinti skirtingus poreikius, rask laiko abiem.",
+      "reflection": "Kokia maža rutina tau suteikia pastovumo, o kokia tapo papildoma našta? Galima išlaikyti tai, kas ramina, ir pakeisti vieną įprotį, kuris nebeatitinka dabartinių poreikių. Ką būtų naudinga pasakyti paprasčiau?",
+      "tip": "Skirk dešimt minučių vienai erdvei ar rutinai, kuri padeda nusiraminti.",
       "source_solar_house": "4",
-      "source_moon_house": "3"
+      "source_moon_house": "4"
     },
     {
       "sign_key": "svarstykles",
-      "editorial_heading": "Prieš įsipareigodamas įvertink savo laiką",
-      "lead": "Svarstyklių dienos tema – vertybės, laikas ir turimi ištekliai.",
-      "overview": "Šiandienos tema – bendravimas ir informacijos tikrinimas. Prieš atsakydamas į žinutę atskirk tai, ką žinai, nuo to, ką tik numanai. Jei ko nors nesupratai, paprašyk patikslinti. Trumpas pokalbis gali būti naudingesnis už ilgą susirašinėjimą, kuriame kiekvienas kalba apie skirtingus dalykus. Papildoma astrologinė Mėnulio tema – pastovūs įpročiai ir saikingi įsipareigojimai. Astrologinėje simbolikoje trigonas nusako lengviau derančias temas; jų naudą vis tiek lemia konkretūs, apgalvoti veiksmai. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Neptūno aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
-      "relationships": "Santykiuose patikimumą dažnai parodo maži, įvykdomi susitarimai. Jei kažko negali pažadėti, pasakyk tai laiku ir pasiūlyk realią alternatyvą. Toks atvirumas sumažina spėliojimą ir leidžia abiem pusėms aiškiau suprasti, kokios pagalbos galima tikėtis.",
-      "work": "Darbe ar moksluose suskaidyk didesnę užduotį į kelis aiškius veiksmus. Užrašyk, kokios informacijos dar trūksta ir kas gali ją patvirtinti. Taip pokalbiai virsta naudingu darbu, o skirtingos užduotys mažiau konkuruoja dėl tavo dėmesio. Išnaudok sklandžiai einantį darbą vienam etapui užbaigti.",
-      "reflection": "Kuris įprotis padeda laikytis dienotvarkės, o kuris tik atima laiko? Nereikia iš karto visko keisti. Išsirink vieną pasikartojantį darbą ir pagalvok, ar jį galėtum atlikti paprasčiau. Ką būtų naudinga pasakyti paprasčiau?",
-      "tip": "Išsirink vieną įsipareigojimą, kurį gali sumažinti arba aiškiau apibrėžti.",
+      "editorial_heading": "Užduok vieną aiškų klausimą",
+      "lead": "Svarstyklių dienos tema – pokalbiai, informacija ir artima aplinka.",
+      "overview": "Šiandienos tema – bendravimas ir informacijos tikrinimas. Prieš atsakydamas į žinutę atskirk tai, ką žinai, nuo to, ką tik numanai. Jei ko nors nesupratai, paprašyk patikslinti. Trumpas pokalbis gali būti naudingesnis už ilgą susirašinėjimą, kuriame kiekvienas kalba apie skirtingus dalykus. Papildoma astrologinė Mėnulio tema – pokalbis ir informacijos tikrinimas. Astrologinėje simbolikoje opozicija primena dviem poreikiams skirti vietos; pusiausvyra prasideda nuo abiejų pusių išklausymo. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Urano aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
+      "relationships": "Artimam žmogui skirk dėmesį ne vien atsakydamas, bet ir pasitikrindamas, ar teisingai jį supratai. Jei pokalbis jautrus, rinkis aiškius, paprastus žodžius. Vienas konkretus klausimas dažnai atveria daugiau nei ilgas spėjimų sąrašas.",
+      "work": "Darbe ar moksluose suskaidyk didesnę užduotį į kelis aiškius veiksmus. Užrašyk, kokios informacijos dar trūksta ir kas gali ją patvirtinti. Taip pokalbiai virsta naudingu darbu, o skirtingos užduotys mažiau konkuruoja dėl tavo dėmesio. Jei tenka derinti skirtingus poreikius, rask laiko abiem.",
+      "reflection": "Ką nori pasakyti kitam žmogui? Prieš siųsdamas žinutę perskaityk ją dar kartą. Ar joje aišku, ko klausi arba prašai? Pašalink sakinius, kurie kartoja tą pačią mintį ar nukreipia dėmesį nuo esmės. Ką būtų naudinga pasakyti paprasčiau?",
+      "tip": "Svarbiausią klausimą suformuluok vienu sakiniu ir užduok tiesiai.",
       "source_solar_house": "3",
-      "source_moon_house": "2"
+      "source_moon_house": "3"
     },
     {
       "sign_key": "skorpionas",
-      "editorial_heading": "Pradėk nuo vieno savo pasirinkimo",
-      "lead": "Skorpiono dienos tema – asmeninė kryptis ir saviraiška.",
-      "overview": "Šiandien verta peržiūrėti, kam skiri laiką ir pastangas. Prieš sutikdamas padėti ar imtis dar vieno darbo, pasižiūrėk į savo dienotvarkę. Ar joje telpa ir poilsis? Ši tema nesusijusi su finansine prognoze: ji siūlo atidžiau rinktis kasdienius įsipareigojimus. Papildoma astrologinė Mėnulio tema – naujas sumanymas ir asmeninis pasirinkimas. Astrologinėje simbolikoje trigonas nusako lengviau derančias temas; jų naudą vis tiek lemia konkretūs, apgalvoti veiksmai. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Neptūno aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
-      "relationships": "Pasakyk, ko tau reikia, ir išklausyk atsakymą. Jei nuomonės skiriasi, pasiaiškinkite, kas kiekvienam svarbu. Pokalbis bus naudingesnis, jei mėginsite suprasti vienas kitą, užuot ieškoję, kuris teisus. Galite nesutikti ir vis tiek kalbėtis pagarbiai.",
-      "work": "Prieš imdamasis naujo darbo, įvertink, kiek jis pareikalaus laiko ir kokį jau pradėtą dalyką gali tekti atidėti. Susirašyk būtiniausias priemones ar informaciją, kurios trūksta. Tvarka čia skirta padėti rinktis, o ne sukurti dar vieną ilgą kontrolinį sąrašą. Išnaudok sklandžiai einantį darbą vienam etapui užbaigti.",
-      "reflection": "Paklausk savęs, kuris sprendimas iš tiesų tavo, o kurį priimi vien dėl kitų lūkesčių. Simbolinė astrologija nepateikia garantijų; ši tema gali būti tik patogus atspirties taškas ramesniam apsisprendimui. Ką būtų naudinga pasakyti paprasčiau?",
-      "tip": "Užrašyk vieną šiandienos prioritetą ir jam skirtą pirmą veiksmą.",
+      "editorial_heading": "Prieš įsipareigodamas įvertink savo laiką",
+      "lead": "Skorpiono dienos tema – vertybės, laikas ir turimi ištekliai.",
+      "overview": "Šiandien verta peržiūrėti, kam skiri laiką ir pastangas. Prieš sutikdamas padėti ar imtis dar vieno darbo, pasižiūrėk į savo dienotvarkę. Ar joje telpa ir poilsis? Ši tema nesusijusi su finansine prognoze: ji siūlo atidžiau rinktis kasdienius įsipareigojimus. Papildoma astrologinė Mėnulio tema – pastovūs įpročiai ir saikingi įsipareigojimai. Astrologinėje simbolikoje opozicija primena dviem poreikiams skirti vietos; pusiausvyra prasideda nuo abiejų pusių išklausymo. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Urano aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
+      "relationships": "Santykiuose patikimumą dažnai parodo maži, įvykdomi susitarimai. Jei kažko negali pažadėti, pasakyk tai laiku ir pasiūlyk realią alternatyvą. Toks atvirumas sumažina spėliojimą ir leidžia abiem pusėms aiškiau suprasti, kokios pagalbos galima tikėtis.",
+      "work": "Prieš imdamasis naujo darbo, įvertink, kiek jis pareikalaus laiko ir kokį jau pradėtą dalyką gali tekti atidėti. Susirašyk būtiniausias priemones ar informaciją, kurios trūksta. Tvarka čia skirta padėti rinktis, o ne sukurti dar vieną ilgą kontrolinį sąrašą. Jei tenka derinti skirtingus poreikius, rask laiko abiem.",
+      "reflection": "Kuris įprotis padeda laikytis dienotvarkės, o kuris tik atima laiko? Nereikia iš karto visko keisti. Išsirink vieną pasikartojantį darbą ir pagalvok, ar jį galėtum atlikti paprasčiau. Ką būtų naudinga pasakyti paprasčiau?",
+      "tip": "Išsirink vieną įsipareigojimą, kurį gali sumažinti arba aiškiau apibrėžti.",
       "source_solar_house": "2",
-      "source_moon_house": "1"
+      "source_moon_house": "2"
     },
     {
       "sign_key": "saulys",
-      "editorial_heading": "Padaryk pauzę ir susidėliok mintis",
-      "lead": "Šaulio dienos tema – poilsis, užbaigimas ir ramesnis apmąstymas.",
-      "overview": "Šiandienos tema – savarankiškas pasirinkimas. Pagalvok, kurio darbo nori imtis pats, o kurį pradedi vien todėl, kad taip tikisi kiti. Nebūtina visko atlikti vienam. Aiškiai pasakyk, ko sieki ir kokios pagalbos tau reikia, kad galėtum pradėti. Papildoma astrologinė Mėnulio tema – poilsis ir nebaigtų reikalų peržiūra. Astrologinėje simbolikoje trigonas nusako lengviau derančias temas; jų naudą vis tiek lemia konkretūs, apgalvoti veiksmai. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Neptūno aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
-      "relationships": "Jei negali iš karto atsakyti į svarbų klausimą, pasakyk, kad nori pagalvoti, ir pasiūlyk, kada pratęsite pokalbį. Aiškus paaiškinimas padės kitam žmogui suprasti tavo tylą. Nereikia skubėti pažadėti to, dėl ko dar nesi apsisprendęs.",
-      "work": "Pasirink vieną darbą, kurį gali pradėti savo iniciatyva. Nuspręsk, kokio rezultato šiandien pakaks, ir pradėk nuo nedidelės užduoties. Prieš imdamasis naujų reikalų pasitikrink, ar užbaigei tai, ką jau buvai suplanavęs. Išnaudok sklandžiai einantį darbą vienam etapui užbaigti.",
-      "reflection": "Kokį rūpestį bandai išspręsti vien galvodamas, nors jam reikėtų informacijos ar pokalbio? Atskirti šiuos atvejus gali būti pirmas žingsnis į paprastesnį planą. Ką būtų naudinga pasakyti paprasčiau?",
-      "tip": "Po pertraukos pasižymėk, nuo ko pradėsi kitą darbą.",
+      "editorial_heading": "Pradėk nuo vieno savo pasirinkimo",
+      "lead": "Šaulio dienos tema – asmeninė kryptis ir saviraiška.",
+      "overview": "Šiandienos tema – savarankiškas pasirinkimas. Pagalvok, kurio darbo nori imtis pats, o kurį pradedi vien todėl, kad taip tikisi kiti. Nebūtina visko atlikti vienam. Aiškiai pasakyk, ko sieki ir kokios pagalbos tau reikia, kad galėtum pradėti. Papildoma astrologinė Mėnulio tema – naujas sumanymas ir asmeninis pasirinkimas. Astrologinėje simbolikoje opozicija primena dviem poreikiams skirti vietos; pusiausvyra prasideda nuo abiejų pusių išklausymo. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Urano aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
+      "relationships": "Pasakyk, ko tau reikia, ir išklausyk atsakymą. Jei nuomonės skiriasi, pasiaiškinkite, kas kiekvienam svarbu. Pokalbis bus naudingesnis, jei mėginsite suprasti vienas kitą, užuot ieškoję, kuris teisus. Galite nesutikti ir vis tiek kalbėtis pagarbiai.",
+      "work": "Pasirink vieną darbą, kurį gali pradėti savo iniciatyva. Nuspręsk, kokio rezultato šiandien pakaks, ir pradėk nuo nedidelės užduoties. Prieš imdamasis naujų reikalų pasitikrink, ar užbaigei tai, ką jau buvai suplanavęs. Jei tenka derinti skirtingus poreikius, rask laiko abiem.",
+      "reflection": "Paklausk savęs, kuris sprendimas iš tiesų tavo, o kurį priimi vien dėl kitų lūkesčių. Simbolinė astrologija nepateikia garantijų; ši tema gali būti tik patogus atspirties taškas ramesniam apsisprendimui. Ką būtų naudinga pasakyti paprasčiau?",
+      "tip": "Užrašyk vieną šiandienos prioritetą ir jam skirtą pirmą veiksmą.",
       "source_solar_house": "1",
-      "source_moon_house": "12"
+      "source_moon_house": "1"
     },
     {
       "sign_key": "oziaragis",
-      "editorial_heading": "Pasiūlyk vieną bendrą veiklą",
-      "lead": "Ožiaragio dienos tema – draugystė, bendruomenė ir ateities planai.",
-      "overview": "Šiandienos tema – poilsis ir nebaigti reikalai. Pasirink vieną smulkmeną, kurią gali užbaigti, o tada skirk laiko pertraukai. Jei koks nors klausimas vis grįžta į mintis, užrašyk, kokios informacijos tau trūksta. Ne kiekvieną rūpestį galima išspręsti ilgiau apie jį galvojant. Papildoma astrologinė Mėnulio tema – bendras sumanymas ir galimybė prisidėti. Astrologinėje simbolikoje trigonas nusako lengviau derančias temas; jų naudą vis tiek lemia konkretūs, apgalvoti veiksmai. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Neptūno aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
-      "relationships": "Parašyk draugui, su kuriuo seniai norėjai pasikalbėti. Gali tiesiog paklausti, kaip jam sekasi, ir skirti laiko atsakymui. Būdamas grupėje pakviesk pasisakyti ir tuos, kurie paprastai klausosi, tačiau nespausk jų kalbėti, jei jie to nenori.",
-      "work": "Užbaik vieną atidėtą smulkmeną, kuri nuolat blaško dėmesį, ir iš anksto nustatyk, kada darbą baigsi. Jei užduotis neaiški, užrašyk konkretų klausimą kitam darbo laikui. Taip poilsio tarpas netaps bandymu viską išspręsti vien mintyse. Išnaudok sklandžiai einantį darbą vienam etapui užbaigti.",
-      "reflection": "Kokioje bendruomenėje nori dalyvauti ne vien kaip stebėtojas? Pagalvok, koks indėlis tau būtų prasmingas ir realus, net jei jis nedidelis. Ką būtų naudinga pasakyti paprasčiau?",
-      "tip": "Pasiūlyk vieną aiškų bendrą veiksmą, kuriam nereikia didelio pasiruošimo.",
+      "editorial_heading": "Padaryk pauzę ir susidėliok mintis",
+      "lead": "Ožiaragio dienos tema – poilsis, užbaigimas ir ramesnis apmąstymas.",
+      "overview": "Šiandienos tema – poilsis ir nebaigti reikalai. Pasirink vieną smulkmeną, kurią gali užbaigti, o tada skirk laiko pertraukai. Jei koks nors klausimas vis grįžta į mintis, užrašyk, kokios informacijos tau trūksta. Ne kiekvieną rūpestį galima išspręsti ilgiau apie jį galvojant. Papildoma astrologinė Mėnulio tema – poilsis ir nebaigtų reikalų peržiūra. Astrologinėje simbolikoje opozicija primena dviem poreikiams skirti vietos; pusiausvyra prasideda nuo abiejų pusių išklausymo. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Urano aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
+      "relationships": "Jei negali iš karto atsakyti į svarbų klausimą, pasakyk, kad nori pagalvoti, ir pasiūlyk, kada pratęsite pokalbį. Aiškus paaiškinimas padės kitam žmogui suprasti tavo tylą. Nereikia skubėti pažadėti to, dėl ko dar nesi apsisprendęs.",
+      "work": "Užbaik vieną atidėtą smulkmeną, kuri nuolat blaško dėmesį, ir iš anksto nustatyk, kada darbą baigsi. Jei užduotis neaiški, užrašyk konkretų klausimą kitam darbo laikui. Taip poilsio tarpas netaps bandymu viską išspręsti vien mintyse. Jei tenka derinti skirtingus poreikius, rask laiko abiem.",
+      "reflection": "Kokį rūpestį bandai išspręsti vien galvodamas, nors jam reikėtų informacijos ar pokalbio? Atskirti šiuos atvejus gali būti pirmas žingsnis į paprastesnį planą. Ką būtų naudinga pasakyti paprasčiau?",
+      "tip": "Po pertraukos pasižymėk, nuo ko pradėsi kitą darbą.",
       "source_solar_house": "12",
-      "source_moon_house": "11"
+      "source_moon_house": "12"
     },
     {
       "sign_key": "vandenis",
-      "editorial_heading": "Didelį tikslą suskaidyk į aiškius darbus",
-      "lead": "Vandenio dienos tema – atsakomybė, ilgalaikiai tikslai ir matomas darbas.",
-      "overview": "Šiandienos tema – draugai ir bendri sumanymai. Išsirink vieną idėją, kurią norėtum aptarti su kitais. Paklausk, kas iš tiesų norėtų prisidėti ir kiek laiko galėtų tam skirti. Pradėti bus paprasčiau, jei susitarsite dėl nedidelio darbo, o ne iš karto suplanuosite visą projektą. Papildoma astrologinė Mėnulio tema – artimiausias didesnio plano darbas. Astrologinėje simbolikoje trigonas nusako lengviau derančias temas; jų naudą vis tiek lemia konkretūs, apgalvoti veiksmai. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Neptūno aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
-      "relationships": "Jei tavo įsipareigojimai veikia ir kitus, iš anksto pasakyk apie laiką, kurio tau reikia, ir ką jie gali planuoti. Patikimumą kuria ne vien sėkmė, bet ir laiku pateikta aiški informacija. Prašymas pasidalyti atsakomybe nėra silpnumas.",
-      "work": "Komandos veikloje aiškiai apibrėžkite bendrą rezultatą ir dalykus, kuriuos kiekvienas gali nuspręsti savarankiškai. Jei planas platus, pradėkite nuo mažo bandymo. Taip patikrinsite, ar idėja naudinga, ir nesukursite perteklinių įsipareigojimų. Išnaudok sklandžiai einantį darbą vienam etapui užbaigti.",
-      "reflection": "Kokį tikslą sieki dėl savęs, o kokį vien tam, kad jis atrodytų įspūdingai? Atsakymas gali padėti pasirinkti tvaresnį tempą ir aiškesnį kriterijų. Ką būtų naudinga pasakyti paprasčiau?",
-      "tip": "Užrašyk vieną artimiausią patikrinamą žingsnį savo didesniame plane.",
+      "editorial_heading": "Pasiūlyk vieną bendrą veiklą",
+      "lead": "Vandenio dienos tema – draugystė, bendruomenė ir ateities planai.",
+      "overview": "Šiandienos tema – draugai ir bendri sumanymai. Išsirink vieną idėją, kurią norėtum aptarti su kitais. Paklausk, kas iš tiesų norėtų prisidėti ir kiek laiko galėtų tam skirti. Pradėti bus paprasčiau, jei susitarsite dėl nedidelio darbo, o ne iš karto suplanuosite visą projektą. Papildoma astrologinė Mėnulio tema – bendras sumanymas ir galimybė prisidėti. Astrologinėje simbolikoje opozicija primena dviem poreikiams skirti vietos; pusiausvyra prasideda nuo abiejų pusių išklausymo. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Urano aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
+      "relationships": "Parašyk draugui, su kuriuo seniai norėjai pasikalbėti. Gali tiesiog paklausti, kaip jam sekasi, ir skirti laiko atsakymui. Būdamas grupėje pakviesk pasisakyti ir tuos, kurie paprastai klausosi, tačiau nespausk jų kalbėti, jei jie to nenori.",
+      "work": "Komandos veikloje aiškiai apibrėžkite bendrą rezultatą ir dalykus, kuriuos kiekvienas gali nuspręsti savarankiškai. Jei planas platus, pradėkite nuo mažo bandymo. Taip patikrinsite, ar idėja naudinga, ir nesukursite perteklinių įsipareigojimų. Jei tenka derinti skirtingus poreikius, rask laiko abiem.",
+      "reflection": "Kokioje bendruomenėje nori dalyvauti ne vien kaip stebėtojas? Pagalvok, koks indėlis tau būtų prasmingas ir realus, net jei jis nedidelis. Ką būtų naudinga pasakyti paprasčiau?",
+      "tip": "Pasiūlyk vieną aiškų bendrą veiksmą, kuriam nereikia didelio pasiruošimo.",
       "source_solar_house": "11",
-      "source_moon_house": "10"
+      "source_moon_house": "11"
     },
     {
       "sign_key": "zuvys",
-      "editorial_heading": "Prieš darydamas išvadą patikrink šaltinį",
-      "lead": "Žuvų dienos tema – mokymasis, idėjos ir platesnis požiūris.",
-      "overview": "Šiandienos tema – atsakomybė ir ilgesnio laikotarpio planai. Išsirink vieną tikslą ir pasižymėk, ką dėl jo gali padaryti artimiausiu metu. Nuspręsk, kaip suprasi, kad šį etapą baigei. Jei reikia kitų žmonių pagalbos, kreipkis į juos prieš prisiimdamas naują terminą. Papildoma astrologinė Mėnulio tema – mokymasis ir patikimų šaltinių paieška. Astrologinėje simbolikoje trigonas nusako lengviau derančias temas; jų naudą vis tiek lemia konkretūs, apgalvoti veiksmai. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Neptūno aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
-      "relationships": "Pokalbyje paklausk, kokia patirtis padėjo kitam žmogui susidaryti nuomonę. Tada paaiškink, kaip tą patį klausimą matai pats. Skirtingi požiūriai neturi virsti ginču dėl to, kuris iš jūsų protingesnis ar geriau išmano temą.",
-      "work": "Atskirk užduotis, kurios padeda pasiekti rezultatą, nuo tų, kurios tik užima laiką. Vieną darbo etapą aprašyk taip, kad galėtum aiškiai patikrinti, ar jis baigtas. Jei trūksta informacijos, pasitikslink ją prieš pažadėdamas konkrečią užbaigimo datą. Išnaudok sklandžiai einantį darbą vienam etapui užbaigti.",
-      "reflection": "Kokią nuomonę laikai savaime suprantama, nors seniai jos netikrinai? Atvirumas naujam įrodymui stiprina, o ne silpnina gebėjimą spręsti. Ką būtų naudinga pasakyti paprasčiau?",
-      "tip": "Išsirink vieną patikimą šaltinį ir užrašyk vieną naują klausimą.",
+      "editorial_heading": "Didelį tikslą suskaidyk į aiškius darbus",
+      "lead": "Žuvų dienos tema – atsakomybė, ilgalaikiai tikslai ir matomas darbas.",
+      "overview": "Šiandienos tema – atsakomybė ir ilgesnio laikotarpio planai. Išsirink vieną tikslą ir pasižymėk, ką dėl jo gali padaryti artimiausiu metu. Nuspręsk, kaip suprasi, kad šį etapą baigei. Jei reikia kitų žmonių pagalbos, kreipkis į juos prieš prisiimdamas naują terminą. Papildoma astrologinė Mėnulio tema – artimiausias didesnio plano darbas. Astrologinėje simbolikoje opozicija primena dviem poreikiams skirti vietos; pusiausvyra prasideda nuo abiejų pusių išklausymo. Šios dienos skaičiavimuose nurodytas Merkurijaus ir Urano aspektas; jo nuokrypis nuo tikslaus kampo – 0,1°.",
+      "relationships": "Jei tavo įsipareigojimai veikia ir kitus, iš anksto pasakyk apie laiką, kurio tau reikia, ir ką jie gali planuoti. Patikimumą kuria ne vien sėkmė, bet ir laiku pateikta aiški informacija. Prašymas pasidalyti atsakomybe nėra silpnumas.",
+      "work": "Atskirk užduotis, kurios padeda pasiekti rezultatą, nuo tų, kurios tik užima laiką. Vieną darbo etapą aprašyk taip, kad galėtum aiškiai patikrinti, ar jis baigtas. Jei trūksta informacijos, pasitikslink ją prieš pažadėdamas konkrečią užbaigimo datą. Jei tenka derinti skirtingus poreikius, rask laiko abiem.",
+      "reflection": "Kokį tikslą sieki dėl savęs, o kokį vien tam, kad jis atrodytų įspūdingai? Atsakymas gali padėti pasirinkti tvaresnį tempą ir aiškesnį kriterijų. Ką būtų naudinga pasakyti paprasčiau?",
+      "tip": "Užrašyk vieną artimiausią patikrinamą žingsnį savo didesniame plane.",
       "source_solar_house": "10",
-      "source_moon_house": "9"
+      "source_moon_house": "10"
     }
   ]
 }
