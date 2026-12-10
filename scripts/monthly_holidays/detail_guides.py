@@ -16,6 +16,9 @@ CATEGORIES = {
 # Verified against the original file's author field. Some other guide credits
 # identify an archive or an uploader, so a credit alone does not prove authorship.
 REVIEWED_CREATORS = {
+    'https://commons.wikimedia.org/wiki/File:Lithuanian_multipart_song_(sutartin%C4%97)_about_king_Sudaitis_written_down_by_Mykolas_Mie%C5%BEinis,_ca_1849.webp': {'@type': 'Person', 'name': 'Mykolas Miežinis'},
+    'https://commons.wikimedia.org/wiki/File:%C5%A0v._Mergel%C4%97s_Marijos_Lietuvos_laisv%C4%97s_koply%C4%8Dia.JPG': {'@type': 'Person', 'name': 'Vilensija'},
+    'https://commons.wikimedia.org/wiki/File:Boy_fishing,_Nida_harbour,_Nida,_Lithuania.jpg': {'@type': 'Person', 'name': 'Karel Frydrýšek'},
     'https://commons.wikimedia.org/wiki/File:Ula_river.jpg': {'@type': 'Person', 'name': 'Wojsyl'},
 }
 VISIT_LINKS = {
