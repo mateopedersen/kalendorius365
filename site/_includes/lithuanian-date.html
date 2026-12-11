@@ -6,7 +6,7 @@
   <header class="local-date-hero{% unless entry.image %} local-date-hero--text{% endunless %}">
     <div class="local-date-hero__copy">
       <a class="local-date-hero__back" href="{% if is_festival %}/renginiai/{% else %}/atmintinos-dienos/{% endif %}">{% if is_festival %}Renginiai Lietuvoje{% else %}Atmintinos dienos{% endif %}</a>
-      <h1>{{ entry.title }}</h1><p>{{ entry.summary }}</p>
+      <h1>{% if is_festival %}{{ page.title }}{% else %}{{ entry.title }}{% endif %}</h1><p>{{ entry.summary }}</p>
       <dl class="local-date-hero__facts">
         <div><dt>Kada?</dt><dd>{% if entry.start %}<time datetime="{{ entry.start }}">{{ entry.date }}</time>{% else %}{{ entry.date }}{% endif %}</dd></div>
         {% if is_festival %}<div><dt>Kur?</dt><dd>{{ entry.location }}</dd></div>{% endif %}

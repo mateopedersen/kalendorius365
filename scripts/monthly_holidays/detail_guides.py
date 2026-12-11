@@ -1,5 +1,5 @@
 """Render recurring days as canonical, source-linked guides reusable in every year."""
-from datetime import timedelta
+from datetime import date, timedelta
 from html import escape as esc
 import csv
 import hashlib
@@ -8,6 +8,7 @@ import json
 from holiday_catalog import EVENTS, MONTHS, REGISTRY, ROOT, WD, YEARS, date_text, occurrence, path, rule_text
 
 ORIGIN = 'https://kalendorius365.lt'
+EDITION_CUTOFF = date(2026, 12, 11)
 CATEGORIES = {
     'legally_commemorative': 'Atmintina diena',
     'traditional_cultural': 'Tradicija',
@@ -112,11 +113,19 @@ def render_details(records, engines, links, fold_ics, ics_escape):
         event = EVENTS[record['event']]
         title = record['title']
         destinations = [item for item in links[event['id']] if item[1] != route(slug)]
-        first = occurrence(event, YEARS[0], engines[YEARS[0]])
         guide_years = tuple(year for year in (2026, *YEARS) if year >= event.get('first_year', year))
         dates = [occurrence(event, year, engines[year]) for year in guide_years]
+        current_dates = [day for day in dates if day > EDITION_CUTOFF]
+        first = current_dates[0]
+        archive_dates = [day for day in dates if day <= EDITION_CUTOFF]
+        display_dates = current_dates + archive_dates
         photo = photos.get(slug)
-        year_navigation = ''.join(anchor(f'#metai-{day.year}', str(day.year), 'hg-year') for day in dates)
+        year_navigation = ''.join(
+            anchor(f'#metai-{day.year}', f'{day.year} (archyvas)' if day <= EDITION_CUTOFF else str(day.year), 'hg-year')
+            for day in display_dates
+        )
+        edition_title = f'{title} {first.year}–{current_dates[-1].year}'
+        edition_description = f'Artimiausia data: {date_text(first)}. {record["summary"]}'
         shared_dates = ''
         if destinations:
             related = ''.join(f'<li>{anchor(href, label)}</li>' for label, href in destinations)
@@ -130,7 +139,7 @@ def render_details(records, engines, links, fold_ics, ics_escape):
         status = ('Atmintina diena savaime nesuteikia papildomos nedarbo dienos.' if event.get('law_point')
                   else 'Ši data nėra atskira šventinė nedarbo diena pagal Darbo kodeksą.')
         category = CATEGORIES[event['category']]
-        year_panels, calendar_occurrences = year_window(dates, record, event, fold_ics, ics_escape)
+        year_panels, calendar_occurrences = year_window(display_dates, record, event, fold_ics, ics_escape)
         commemorative = event['category'] == 'legally_commemorative'
         reading_class = ' commemoration-reading' if commemorative else ''
         history_id = ' id="istorija"' if commemorative else ''
@@ -150,7 +159,7 @@ def render_details(records, engines, links, fold_ics, ics_escape):
         html = f'''<article class="hg{' commemoration-guide' if commemorative else ''}" data-holiday-research data-default-year="{first.year}">
 <header class="hg-hero{' hg-hero--photo' if photo else ''}">
   <div class="hg-intro"><span class="hg-category">{category}</span>
-    <h1>{escape(title)}</h1><p>{escape(record['summary'])}</p>
+    <h1>{escape(edition_title)}</h1><p>{escape(record['summary'])}</p>
     <div class="hg-quick-date"><span>Kada minima?</span><strong data-hg-selected>{escape(date_text(first))}</strong></div>
     <p class="hg-date-rule">{escape(rule_text(event))}</p>
     <div class="hg-actions">{anchor('#datos', 'Visų metų datos', 'hg-btn')}{visit_link}</div>
@@ -158,7 +167,7 @@ def render_details(records, engines, links, fold_ics, ics_escape):
   {image_markup(photo, slug)}
 </header>
 {overview}<section class="hg-schedule" id="datos" aria-labelledby="hg-date-title">
-  <div class="hg-schedule__head"><div><h2 id="hg-date-title">Datos {guide_years[0]}–{guide_years[-1]} metais</h2></div>
+  <div class="hg-schedule__head"><div><h2 id="hg-date-title">Šios dienos datos</h2></div>
   <nav class="hg-years" aria-label="Pasirinkite metus">{year_navigation}</nav></div>
   {year_panels}
 </section>
@@ -172,13 +181,13 @@ def render_details(records, engines, links, fold_ics, ics_escape):
 <nav class="hg-related" aria-label="Susiję kalendoriai">{anchor(path(first.month, first.year), f"{MONTHS[first.month - 1][2].capitalize()} datos")}{anchor('/sventes/', 'Lietuvos švenčių kalendorius')}{anchor('/renginiai/', 'Lietuvos renginiai ir festivaliai')}</nav>
 </article>'''
         schema = {
-            '@context': 'https://schema.org', '@type': 'Article', 'headline': title, 'url': ORIGIN + route(slug),
-            'description': record['summary'], 'inLanguage': 'lt-LT', 'mainEntityOfPage': ORIGIN + route(slug),
+            '@context': 'https://schema.org', '@type': 'Article', 'headline': edition_title, 'url': ORIGIN + route(slug),
+            'description': edition_description, 'inLanguage': 'lt-LT', 'mainEntityOfPage': ORIGIN + route(slug),
             'publisher': {'@type': 'Organization', 'name': 'Kalendorius365', 'url': ORIGIN},
             'citation': [record['source'], *[REGISTRY['sources'][key]['url'] for key in event['sources']]],
         }
-        data = {'title': f'{title} {guide_years[0]}–{guide_years[-1]}', 'breadcrumb_label': title,
-                'description': record['summary'], 'holiday_research': True,
+        data = {'title': edition_title, 'breadcrumb_label': title,
+                'description': edition_description, 'holiday_research': True,
                 'event_calendar_occurrences': calendar_occurrences, 'event_calendar_default_year': first.year}
         if photo:
             src = ORIGIN + photo['src']

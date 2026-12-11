@@ -90,9 +90,19 @@ groups.each do |collection, folder|
       abort "Missing image: #{slug}" unless File.file?(File.join(root, 'site', image.fetch('src').delete_prefix('/')))
       credits << image.merge('id' => slug, 'caption' => image.fetch('alt'), 'page' => "/#{folder}/#{slug}/")
     end
+    title = entry.fetch('title')
+    description = entry.fetch('summary')
+    if collection == 'festivals'
+      season_year = entry.fetch('year')
+      final_year = entry['end']&.slice(0, 4)&.to_i
+      season = final_year && final_year > season_year ? "#{season_year}–#{final_year}" : season_year
+      title = "#{title} #{season}"
+      date_note = entry.fetch('date')
+      description = "#{date_note.delete_suffix('.')}. #{description}"
+    end
     front_matter = {
-      'title' => "#{entry.fetch('title')}. Kada ir kur?",
-      'description' => entry.fetch('summary'),
+      'title' => title,
+      'description' => description,
       'local_date_type' => collection,
       'local_date_slug' => slug,
       'preserve_source' => true,

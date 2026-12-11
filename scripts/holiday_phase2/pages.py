@@ -10,7 +10,7 @@ ARTICLES=[dict(a,**NEW['overrides'].get(a['id'],{})) for a in OLD['articles']+OL
 SOURCES=NEW['sources'];MONTHS=json.loads((ROOT/'data/calendar.json').read_text())['months'];YEARS={y['year']:y for y in json.loads((ROOT/'site/assets/data/years.json').read_text())};WD=['pirmadienis','antradienis','trečiadienis','ketvirtadienis','penktadienis','šeštadienis','sekmadienis']
 HOLIDAY_YEARS=json.loads((ROOT/'data/holiday-years.json').read_text())
 DETAIL_YEARS=[2026, *HOLIDAY_YEARS]
-YEAR_RANGE=f'{DETAIL_YEARS[0]}–{DETAIL_YEARS[-1]}'
+EDITION_CUTOFF=date(2026,12,11)
 missing_years=[year for year in DETAIL_YEARS if year not in YEARS]
 if missing_years:
  calendar_data=subprocess.check_output([
@@ -107,9 +107,13 @@ def brief(s):
  return s.strip()
 def render(a):
  a=dict(a)
- ds=occurrences(a,HOLIDAY_YEARS[0])
+ archive=all(day<=EDITION_CUTOFF for day in occurrences(a,DETAIL_YEARS[0]))
+ primary_year=HOLIDAY_YEARS[0] if archive else DETAIL_YEARS[0]
+ available=([*HOLIDAY_YEARS,DETAIL_YEARS[0]] if archive else DETAIL_YEARS)
+ year_range=f'{primary_year}–{DETAIL_YEARS[-1]}'
+ ds=occurrences(a,primary_year)
  answer=' ir '.join(f'{readable(d)} ({WD[d.weekday()]})' for d in ds)
- a['meta_description']=f'{a["title"]} {HOLIDAY_YEARS[0]} metais: kada? {answer}. Palyginkite {YEAR_RANGE} m. datas, savaitės dienas ir dienos statusą Lietuvoje.'
+ a['meta_description']=f'{a["title"]} {primary_year} metais: kada? {answer}. Palyginkite {year_range} m. datas, savaitės dienas ir dienos statusą Lietuvoje.'
  legal=bool(a.get('holiday_ids'));status=('Taip, paprastai nedirbama' if legal else 'Papildomos nedarbo dienos nėra')
  # Flag day shares January 1 with a statutory holiday, but is not itself a DK entry.
  if a['id']=='lithuanian-flag-day':status='Sutampa su Naujųjų metų švente'
@@ -117,8 +121,8 @@ def render(a):
  otherids=[s for s in a['sources'] if s not in ['law','memoriam-law','labour-code','labour-code-future','labour-code-2027','e-tar-versions','flag-law']]
  panels=[]
  calendar_occurrences=[]
- year_options=''.join(f'<a href="#metai-{y}" data-hd-select="{y}">{y}</a>' for y in DETAIL_YEARS)
- for y in DETAIL_YEARS:
+ year_options=''.join(f'<a href="#metai-{y}" data-hd-select="{y}">{str(y)+" (archyvas)" if archive and y==DETAIL_YEARS[0] else y}</a>' for y in available)
+ for y in available:
   dates=occurrences(a,y);icsurl=ics(a,y,dates);d=dates[0];label=' ir '.join(readable(x) for x in dates)
   personal=a['id'] in {item['id'] for item in OLD['articles']+OLD['commemorations']}
   end_exclusive=(dates[-1]+timedelta(days=1)).isoformat()
@@ -153,21 +157,21 @@ def render(a):
  history_text=a['history'] if commemorative and not preserved else brief(a['history'])
  reading=f'''<div class="hd-reading{reading_class}"><section class="hd-meaning"{history_id}><div class="hd-section-heading"><h2>{history_heading}</h2><img src="/assets/visuals/holiday-phase2/{a['slug']}.svg" width="120" height="96" alt="" aria-hidden="true" loading="lazy"></div><p>{E(a['what'])}</p>{cite(legalids)}<p>{E(history_text)}</p>{cite(otherids)}{preserved}</section><section class="hd-plan"{observance_id}><p class="eyebrow">Prieš planuojant</p><h2>{observance_heading}</h2><p>{E(a['practical'])}</p>{cite(legalids) if any(w in a['practical'].lower() for w in ['nedarbo','dk ','įstatym','grafik','neperkeliama']) else ''}<a href="/sventes/2027/{MONTHS[ds[0].month-1][0]}/">2027 m. {E(MONTHS[ds[0].month-1][2])} švenčių gidas {icon('arrow')}</a></section></div>'''
  overview=f'{navigation}\n{reading}\n' if commemorative else ''
- result=f'''<article class="hd2{' commemoration-guide' if commemorative else ''}" data-hd-detail="{a['slug']}" data-default-year="{HOLIDAY_YEARS[0]}" style="--hd-accent:{E(a.get('accent','#09674d'))};--hd-tint:{E(a.get('tint','#eff6f2'))}">
-<header class="hd-hero"><div class="hd-hero-copy"><p class="eyebrow">Lietuvos šventės ir minėjimai</p><span class="hd-category">{E(a['category'])}</span><h1>{E(a['title'])}</h1><p class="hd-intro">{E(a['summary'])}</p><p class="hd-hero-date">{icon('calendar')}<span data-hd-selected-date>{E(' ir '.join(readable(d) for d in ds))}</span></p><p class="hd-status"><strong>Ar nedarbo diena?</strong> {E(status)}.</p><a class="hd-jump" href="#datos">Datos ir kalendorius {icon('arrow')}</a></div>{media(a)}</header>
+ result=f'''<article class="hd2{' commemoration-guide' if commemorative else ''}" data-hd-detail="{a['slug']}" data-default-year="{primary_year}" style="--hd-accent:{E(a.get('accent','#09674d'))};--hd-tint:{E(a.get('tint','#eff6f2'))}">
+<header class="hd-hero"><div class="hd-hero-copy"><p class="eyebrow">Lietuvos šventės ir minėjimai</p><span class="hd-category">{E(a['category'])}</span><h1>{E(a['title'])} {primary_year}</h1><p class="hd-intro">{E(a['summary'])}</p><p class="hd-hero-date">{icon('calendar')}<span data-hd-selected-date>{E(' ir '.join(readable(d) for d in ds))}</span></p><p class="hd-status"><strong>Ar nedarbo diena?</strong> {E(status)}.</p><a class="hd-jump" href="#datos">Datos ir kalendorius {icon('arrow')}</a></div>{media(a)}</header>
 <section class="hd-facts" aria-label="Svarbiausia apie dieną"><div><span class="hd-fact-label">Kada minima?</span><strong>{E(ruletext(a,ds))}</strong></div><div><span class="hd-fact-label">Ar nedarbo diena?</span><strong>{E(status)}</strong></div><div><span class="hd-fact-label">Patikrinta</span><strong><time datetime="2026-10-17">2026-10-17</time></strong><a href="#saltiniai">Šaltiniai ir rengimo principai</a></div></section>
-{overview}<section class="hd-tool" id="datos" aria-labelledby="hd-tool-title"><div class="hd-section-heading"><div><p class="eyebrow">Planuokite tiksliai</p><h2 id="hd-tool-title">{E(a['title'])}: kada {YEAR_RANGE} metais?</h2></div><nav class="hd-years" aria-label="Datos pagal metus">{year_options}</nav></div>{''.join(panels)}<p class="hd-live visually-hidden" role="status" aria-live="polite"></p><button class="hd-secondary hd-print" type="button" data-print>Spausdinti puslapį</button></section>
+{overview}<section class="hd-tool" id="datos" aria-labelledby="hd-tool-title"><div class="hd-section-heading"><div><p class="eyebrow">Planuokite tiksliai</p><h2 id="hd-tool-title">{E(a['title'])}: kada {year_range} metais?</h2></div><nav class="hd-years" aria-label="Datos pagal metus">{year_options}</nav></div>{''.join(panels)}<p class="hd-live visually-hidden" role="status" aria-live="polite"></p><button class="hd-secondary hd-print" type="button" data-print>Spausdinti puslapį</button></section>
 {{% include event-calendar-links.html occurrences=page.event_calendar_occurrences event_title=page.breadcrumb_label default_year=page.event_calendar_default_year %}}
 {reading if not commemorative else ''}
 {('<section class="hd-faqs"><h2>Trumpi atsakymai</h2>'+faq+'</section>') if faq else ''}
 <section class="hd-sources" id="saltiniai"><h2>Šaltiniai ir rengimo principai</h2><p>Šį gidą parengė Kalendorius365. Datos apskaičiuotos pagal svetainės kalendorių, dienos statusas sutikrintas su nurodytais teisės aktais, o istorinis kontekstas – su muziejų ir kitų institucijų šaltiniais. Konkrečių renginių programas ir vėlesnius teisės aktų pakeitimus tikrinkite pirminiuose šaltiniuose.</p><ul>{''.join(f'<li><a href="{E(SOURCES[s]["url"])}">{E(SOURCES[s]["title"])}</a> <span>{E(SOURCES[s].get("publisher",""))}</span></li>' for s in dict.fromkeys(a['sources']))}</ul><p class="hd-help">Turinys ir kalba peržiūrėti pasitelkiant dirbtinį intelektą. Šaltinių ir vaizdo licencijos patikra: <time datetime="2026-10-17">2026-10-17</time>. Nuotraukos kilmė bei naudojimo sąlygos nurodytos prie vaizdo.</p></section>
 <nav class="hd-related" aria-label="Susijusios dienos"><h2>Pažinkite susijusias datas</h2><div>{''.join(related)}</div></nav></article>'''
  m=NEW['media'][a['id']]
- schema={'@context':'https://schema.org','@type':'Article','headline':a['title'],'description':a['meta_description'],'inLanguage':'lt-LT','mainEntityOfPage':'https://kalendorius365.lt'+route(a),'dateModified':'2026-10-17','author':{'@type':'Organization','name':'Kalendorius365','url':'https://kalendorius365.lt/'},'publisher':{'@type':'Organization','name':'Kalendorius365','url':'https://kalendorius365.lt/'},'image':image_object(m)}
+ schema={'@context':'https://schema.org','@type':'Article','headline':f'{a["title"]} {primary_year}','description':a['meta_description'],'inLanguage':'lt-LT','mainEntityOfPage':'https://kalendorius365.lt'+route(a),'dateModified':EDITION_CUTOFF.isoformat(),'author':{'@type':'Organization','name':'Kalendorius365','url':'https://kalendorius365.lt/'},'publisher':{'@type':'Organization','name':'Kalendorius365','url':'https://kalendorius365.lt/'},'image':image_object(m)}
  result+='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</','<\\/')+'</script>'
  short_titles={'feb16':'Vasario 16-oji – data, reikšmė ir kalendorius','mar11':'Kovo 11-oji – data, reikšmė ir kalendorius','statehood':'Liepos 6-oji – Valstybės ir Tautiškos giesmės diena','assumption':'Žolinė – rugpjūčio 15-oji ir šventės reikšmė','all-souls':'Vėlinės – lapkričio 2-oji, datos ir tradicijos','freedom-defenders':'Laisvės gynėjų diena – Sausio 13-oji'}
- front={'title':a['title']+' '+YEAR_RANGE,'description':a['meta_description'],'holiday_phase2':True,'breadcrumb_label':a['title'],
-        'event_calendar_occurrences':calendar_occurrences,'event_calendar_default_year':HOLIDAY_YEARS[0],'og_image':m.get('og_image',m['src']),'og_image_alt':m['caption'],'og_image_type':m.get('og_type','image/webp'),'og_image_width':m.get('og_width',m['width']),'og_image_height':m.get('og_height',m['height'])}
+ front={'title':a['title']+' '+year_range,'description':a['meta_description'],'holiday_phase2':True,'breadcrumb_label':a['title'],
+        'event_calendar_occurrences':calendar_occurrences,'event_calendar_default_year':primary_year,'og_image':m.get('og_image',m['src']),'og_image_alt':m['caption'],'og_image_type':m.get('og_type','image/webp'),'og_image_width':m.get('og_width',m['width']),'og_image_height':m.get('og_height',m['height'])}
  p=ROOT/'site'/route(a).lstrip('/')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text('---\n'+'\n'.join(k+': '+json.dumps(v,ensure_ascii=False) for k,v in front.items())+'\n---\n'+result)
 def hubs():
  render_hub(ROOT, ARTICLES, NEW['media'], OLD['sources'], MONTHS, HOLIDAY_YEARS, occurrences, readable)

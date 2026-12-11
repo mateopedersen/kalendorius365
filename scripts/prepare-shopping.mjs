@@ -14,9 +14,9 @@ for (const [i, page] of c.pages.entries()) {
   const metadata = {
     title: page.title, description: page.description, preserve_source: true, shopping_guide: true,
     shopping_css: c.css, shopping_script: c.script, og_image: c.asset + page.slug + '-og.png',
-    og_image_alt: page.name + ' 2026: ' + c.labels.heroLine.toLocaleLowerCase(c.locale),
-    og_image_width: 1200, og_image_height: 630, event_calendar_occurrences, event_calendar_title: page.name,
+    og_image_alt: page.name + ': ' + c.labels.heroLine.toLocaleLowerCase(c.locale),
+    og_image_width: 1200, og_image_height: 630, event_calendar_occurrences, event_calendar_title: page.name, event_calendar_default_year: c.editionYear,
   };
-  const calendarPanel = '{% include event-calendar-links.html occurrences=page.event_calendar_occurrences event_title=page.event_calendar_title %}';
+  const calendarPanel = '{% include event-calendar-links.html occurrences=page.event_calendar_occurrences event_title=page.event_calendar_title default_year=page.event_calendar_default_year %}';
   await fs.writeFile(target, '---\n' + Object.entries(metadata).map(([key,value]) => key + ': ' + JSON.stringify(value)).join('\n') + '\n---\n' + render(c, page, { calendarPanel }));
 }
