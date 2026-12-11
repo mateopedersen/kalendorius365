@@ -243,38 +243,43 @@
     "heating"
   ],
   "payments": {
-    "period": "2026 m. lapkritis",
-    "source": "november",
+    "period": "2026 m. gruodis",
+    "source": "december",
     "items": [
       [
         "Vaiko priežiūros išmoka",
-        "16 d.",
-        "Pranešime numatyta mėnesio mokėjimo diena."
+        "15 ir 28 d.",
+        "Gruodžio 15 d. mokama už lapkritį, o gruodžio 28 d. planuojama mokėti už gruodį."
       ],
       [
         "Nedarbo išmoka",
-        "20 d.",
-        "Per mėnesį mokama už ankstesnį mėnesį."
+        "21 d.",
+        "Laikas gali skirtis pakeitus mokėjimo sąskaitą."
       ],
       [
         "Vaiko išlaikymo išmoka",
-        "24 d.",
-        "Tai atskira „Sodros“ išmoka."
+        "23 d.",
+        "Atskira išmoka; jos data skiriasi nuo vaiko priežiūros išmokos."
       ],
       [
         "Išankstinė senatvės pensija",
-        "20 d.",
-        "Socialinio draudimo senatvės pensijos dienos skiriasi."
+        "21 d.",
+        "Įprastinės senatvės pensijos mokamos kitu grafiku."
       ],
       [
         "Pensijų anuitetas",
-        "26 d.",
-        "Data skirta anuitetui iš pensijų kaupimo."
+        "23 d.",
+        "Data skirta iš pensijų kaupimo mokamam anuitetui."
+      ],
+      [
+        "Socialinio draudimo pensija į sąskaitą",
+        "9–16 d.",
+        "Tiksli diena priklauso nuo banko, regiono ir pensijos skyrimo datos."
       ],
       [
         "Socialinio draudimo pensija į namus arba paštu",
-        "10–26 d.",
-        "Pervedimų į bankus lentelę žiūrėkite „Sodros“ pranešime."
+        "Nuo 10 d.",
+        "Atsiėmimo ir pristatymo laiką per šventes pasitikrinkite „Sodros“ skelbime."
       ]
     ]
   },
@@ -486,6 +491,14 @@
     "childcareSpis": [
       "SADM: vaiko priežiūros išmoka neturint teisės į „Sodros“ išmoką",
       "https://socmin.lrv.lt/lt/veiklos-sritys/socialine-parama-kas-man-priklauso/auginu-vaika-naujas/ismokos/ismoka-vaiko-prieziurai-nuo-2026-m-birzelio-1-d/"
+    ],
+    "december": [
+      "„Sodros“ 2026 m. gruodžio išmokų kalendorius",
+      "https://sodra.lt/naujienos/sodros-kalendorius-13"
+    ],
+    "pension2027": [
+      "„Sodros“ paaiškinimas apie 2027 m. pensijų indeksavimą",
+      "https://sodra.lt/naujienos/kitamet-pensijos-dides-tikslias-sumas-gavejai-suzinos-sausi"
     ]
   },
   "pages": {
@@ -509,7 +522,7 @@
       "sources": [
         "family",
         "support",
-        "november",
+        "december",
         "calendar",
         "spis",
         "sodra",
@@ -567,9 +580,9 @@
     },
     "pension": {
       "route": "/pensijos/",
-      "title": "Kada išeisiu į pensiją Lietuvoje?",
+      "title": "Senatvės pensija Lietuvoje 2027: amžius, stažas ir mokėjimas",
       "label": "Pensijos amžius ir mokėjimas",
-      "intro": "Pagal gimimo datą raskite pensinio amžiaus dieną ir pasirengimo prašymui laikotarpį. Sužinokite, kaip patikrinti stažą ir mokėjimo datą.",
+      "intro": "Sužinokite, kada sulauksite pensinio amžiaus, kokio stažo reikia 2027 m. ir kada „Sodra“ skelbia išmokų datas.",
       "group": "Senatvės pensija",
       "art": "civic-pension",
       "facts": [
@@ -588,7 +601,8 @@
         "early",
         "retireAge",
         "retireAmount",
-        "november",
+        "pension2027",
+        "december",
         "calendar",
         "sodra",
         "disability"
@@ -650,6 +664,20 @@
           "source": "early",
           "label": "Skaityti išankstinės pensijos sąlygas"
         }
+      ],
+      "edition2027": [
+        [
+          "35 m.",
+          "Būtinasis stažas išeinant į pensiją 2027 m."
+        ],
+        [
+          "357,68 €",
+          "Bazinės pensijos dydis nuo sausio"
+        ],
+        [
+          "9,03 €",
+          "Vieno pensijų apskaitos vieneto vertė nuo sausio"
+        ]
       ]
     },
     "tax": {
@@ -910,7 +938,7 @@
         "childcareCalc",
         "family",
         "changes",
-        "november",
+        "december",
         "sodra",
         "childcareSpis"
       ],
@@ -991,7 +1019,7 @@
         "mother",
         "father",
         "childcare",
-        "november",
+        "december",
         "sodra"
       ],
       "steps": [
@@ -1136,7 +1164,7 @@
       "sources": [
         "job",
         "uzt",
-        "november",
+        "december",
         "sodra",
         "uztHelp"
       ],
@@ -1216,7 +1244,7 @@
       "sources": [
         "sick",
         "care",
-        "november",
+        "december",
         "sodra"
       ],
       "steps": [

@@ -1,3 +1,15 @@
+{% if page.civic == 'pension' %}
+<section class="civic-section" aria-labelledby="pension-edition-title">
+  <h2 id="pension-edition-title">Kas keičiasi 2027 metais?</h2>
+  <ul class="civic-payments">
+  {% for fact in civic.pages.pension.edition2027 %}
+    <li><span class="civic-payment-day">{{ fact[0] | escape }}</span><p>{{ fact[1] | escape }}</p></li>
+  {% endfor %}
+  </ul>
+  <p>Pensijos perskaičiuojamos automatiškai. Sausio pradžioje individualią sumą galite patikrinti „Sodros“ paskyroje. Nuo sausio socialinio draudimo pensijos priemoka mokama už einamąjį mėnesį. Konkrečią mokėjimo dieną tikrinkite atitinkamo mėnesio „Sodros“ kalendoriuje.</p>
+  <p><a href="{{ civic.sources.pension2027[1] }}">„Sodros“ 2027 m. indeksavimo pavyzdžiai</a></p>
+</section>
+{% endif %}
 {% assign payments = civic.payments %}
 {% assign official = civic.sources[payments.source] %}
 <section class="civic-section" id="mokejimai" aria-labelledby="civic-payment-title">
