@@ -1,1 +1,1 @@
-import{mountDisplayBanner as t}from"/assets/releases/7ffaaf3f1e6627e05b53/advertising/display-runtime.js";const e=document.getElementById("advertising-config");let n;try{n=JSON.parse(e?.textContent||"null")}catch{}n&&t(n);
+import{mountDisplayBanner as t}from"/assets/releases/2549cf1e184c27e754b3/advertising/display-runtime.js";const e=document.getElementById("advertising-config");let n;try{n=JSON.parse(e?.textContent||"null")}catch{}n&&t(n);
