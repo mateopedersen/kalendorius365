@@ -235,7 +235,7 @@ def prepare():
   section=route.split('/')[1]
   if (img==DEFAULT or section=='apie-mus') and section in ART_BY_SECTION:
    p['artwork']=f"/assets/visuals/shell/{ART_BY_SECTION[section]}.svg"
-  if not re.fullmatch(r'/20(?:27|28|29|30)/(?:[a-z]+/)?',route) and not (section=='horoskopai' and route.strip('/').split('/')[-1] in SIGN_SLUGS):
+  if not metadata(path,'shopping_guide',False) and not re.fullmatch(r'/20(?:27|28|29|30)/(?:[a-z]+/)?',route) and not (section=='horoskopai' and route.strip('/').split('/')[-1] in SIGN_SLUGS):
    og_card(p,refreshed=True)
    if p['artwork']==img and p['imageAlt']!=title:
     p['imageAlt']=f"{title} · {p['imageAlt']}"

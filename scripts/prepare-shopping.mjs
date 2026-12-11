@@ -11,9 +11,12 @@ for (const [i, page] of c.pages.entries()) {
     const year = 2026 + index, start = dates(year)[page.kind];
     return { start, end_exclusive: nextDay(start), ics: c.asset + page.slug + '-' + year + '.ics' };
   });
+  const cover = page.slug + '-og.png';
+  const editionCover = page.slug + '-' + c.editionYear + '-og.png';
+  await fs.copyFile(path.join(root, 'site', c.asset, cover), path.join(root, 'site', c.asset, editionCover));
   const metadata = {
     title: page.title, description: page.description, preserve_source: true, shopping_guide: true,
-    shopping_css: c.css, shopping_script: c.script, og_image: c.asset + page.slug + '-og.png',
+    shopping_css: c.css, shopping_script: c.script, og_image: c.asset + editionCover,
     og_image_alt: page.name + ': ' + c.labels.heroLine.toLocaleLowerCase(c.locale),
     og_image_width: 1200, og_image_height: 630, event_calendar_occurrences, event_calendar_title: page.name, event_calendar_default_year: c.editionYear,
   };
