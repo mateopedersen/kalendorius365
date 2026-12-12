@@ -3,9 +3,20 @@ if (horoscopeUpdates.length) {
   const currentDay = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Vilnius", year: "numeric", month: "2-digit", day: "2-digit",
   });
+  const editionCopy = [...document.querySelectorAll(
+    "main h1, [data-horoscope-intro], head title"
+  )].map(node => [node, node.textContent]);
   const refreshEditionStatus = () => {
     const parts = Object.fromEntries(currentDay.formatToParts(new Date()).map(({ type, value }) => [type, value]));
     const currentDate = `${parts.year}-${parts.month}-${parts.day}`;
+    const date = horoscopeUpdates[0].dateTime;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      for (const [node, original] of editionCopy) {
+        const copy = date === currentDate ? original :
+          original.replace(/ šiandien/iu, node.matches("p") ? "" : " (" + date + ")");
+        if (copy !== node.textContent) node.textContent = copy;
+      }
+    }
     for (const edition of horoscopeUpdates) {
       const label = edition.parentElement.querySelector("[data-horoscope-edition-status]");
       if (!label) continue;

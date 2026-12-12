@@ -962,6 +962,16 @@ function tick() {
     clockDateElement.textContent = cal.formatDate(currentDate);
     clockDateElement.dateTime = currentDate;
     clockWeekdayElement.textContent = clockWeekdayFormatter.format(now);
+    const heading = $("[data-home-today]");
+    const holiday = $("[data-home-holiday]");
+    if (heading && holiday) {
+      const time = el("time", clockDateElement.textContent + " · " + clockWeekdayElement.textContent);
+      time.dateTime = currentDate;
+      heading.replaceChildren(time);
+      const facts = cal.homeFacts(currentDate, data);
+      holiday.textContent = facts.holiday;
+      holiday.dataset.nextHoliday = facts.when;
+    }
     const cityName = WEATHER_CITY_BY_ID.get(cityId)?.name || "Vilnius";
     clockElement.setAttribute("aria-label", `Dabartinis ${cityName} laikas`);
   }

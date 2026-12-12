@@ -679,6 +679,7 @@ body.homepage-app .dashboard-main {
   background: radial-gradient(ellipse at 4% 4%, #fffefa, #f1f6ed 84%);
   border-radius: 20px 20px 0 0;
 }
+.home-link-short { display: none; }
 .home-heading__copy { grid-area: copy; display: grid; align-content: center; min-width: 0; gap: 10px; }
 .homepage-app .dashboard-main > .home-heading h1 {
   display: block;
@@ -871,6 +872,39 @@ body.homepage-app .dashboard-main {
   .home-heading__shortcuts .home-heading__arrow { display: none; }
   .home-heading__shortcuts .shell-art { width: 25px; height: 25px; }
   .home-heading__shortcuts strong { font-size: .85rem; }
+}
+/* Keep the actions and weather accessible without a full stack above the calendar. */
+@media screen and (max-width: 760px) {
+  .dashboard-main .home-heading { margin-bottom: 10px; border-radius: 16px; }
+  .home-heading__hero {
+    grid-template-areas: "copy copy" "weather shortcuts";
+    grid-template-columns: minmax(0,1fr) minmax(0,2.16fr);
+    gap: 8px 6px;
+    padding: 11px;
+    border-radius: inherit;
+  }
+  .home-heading__copy { gap: 6px; }
+  .home-heading .home-heading__intro { color: #224b3e; font-size: .925rem; line-height: 1.32; font-weight: 650; }
+  .home-heading .home-heading__weather,
+  .home-heading .home-heading__shortcuts .home-tool-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 54px;
+    gap: 2px;
+    text-align: center;
+    padding: 5px 2px;
+    border-radius: 10px;
+  }
+  .home-heading .home-heading__weather-copy { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .home-heading__shortcuts { gap: 6px; }
+  .home-heading__weather-copy > .shell-art, .home-heading__shortcuts .shell-art { width: 24px; height: 24px; }
+  .home-heading .home-heading__shortcuts strong,.home-heading__weather-title { font-size: .875rem; line-height: 1.24; }
+  .home-heading__weather-detail,.home-heading__weather-action,.home-heading__weather-title > span,
+  .home-heading__shortcuts :is(small,.home-heading__arrow,.home-link-long) { display: none; }
+  .home-link-short { display: inline; }
+  .home-heading__weather::before { background: linear-gradient(0deg,#0a2834f5,#15344180); }
 }
 
 

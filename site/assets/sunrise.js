@@ -209,7 +209,9 @@ function setupSun() {
         if (date === today()) url.searchParams.delete("data");
         else url.searchParams.set("data", date);
         if (url.href !== location.href) {
-          if (change === "city") history.pushState(history.state, "", url);
+          // A city has its own observation guide, weather links, share metadata
+          // and a full year of solar intervals. Load them as one document.
+          if (change === "city") location.assign(url.href);
           else history.replaceState(history.state, "", url);
         }
       }

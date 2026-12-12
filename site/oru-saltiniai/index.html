@@ -68,6 +68,10 @@ schema_type: WebPage
   <section id="vietoves-sviesa-ir-vanduo" class="panel weather-sources__data">
     <h2>Dienos šviesos skaičiavimas ir vandens stotys</h2>
     <p>Saulėtekio ir saulėlydžio laikus apskaičiuojame vietovės prognozės koordinatėms. Rodome keturias konkrečias kalendorines datas Lietuvos laiku, taigi žiemos ir vasaros valandos atsižvelgia į skirtingą laiko poslinkį. Saulėtekis skaičiuojamas atviram horizontui, kai geometrinis Saulės centras yra maždaug 0,83° žemiau horizonto. Debesys, medžiai, pastatai ir reljefas keičia matomumą. <a href="https://aa.usno.navy.mil/faq/RST_defs">JAV karinio jūrų laivyno observatorijos apibrėžimas</a>.</p>
+    <h3>Kuriuo metu šviesu abiejose vietovėse?</h3>
+    <p>Pasirinktos išvykos dieną abiem taškams atskirai apskaičiuojame Saulės laikus. Bendrą laiką skaičiuojame nuo vėlesnio saulėtekio iki ankstesnio saulėlydžio. Paliekame tik visas minutes Lietuvos laiku. Jei vienoje vietoje Saulė leidžiasi 18.05, o kitoje 18.13, grįžimo laiką lyginame su 18.05. Atstumas tarp vietovių matuojamas tiesia linija. Kelionės keliu trukmę įveskite patys, įskaitant sustojimus ir kelią atgal.</p>
+    <p>Kritulių duomenis išvykstant pateikiame tik tada, kai prognozė apima atitinkamą valandą pradinėje vietovėje. Jei įrašo nėra, iš šviesos trukmės negalima spręsti, ar bus sausa. Debesuotumą ir kritulius atvykimo vietoje tikrinkite jos valandinėje prognozėje.</p>
+    <h3>Kaip parenkama vandens stotis?</h3>
     <p>Artimiausią vandens matavimo stotį parenkame pagal <a href="https://api.meteo.lt/v1/hydro-stations">LHMT stočių koordinates</a>. Nuorodą į stotį rodome, kai ji yra ne toliau kaip apie 20 km tiesia linija nuo prognozės taško. Artimiausia stotis gali priklausyti kitam vandens telkiniui nei tas, prie kurio vykstate. Atvertame <a href="https://www.meteo.lt/dabar/vandens-telkiniai/">LHMT vandens duomenų puslapyje</a> rinkitės konkretų telkinį ir patikrinkite matavimo laiką.</p>
   </section>
   <section id="stociu-klimato-normos" class="panel weather-sources__data">

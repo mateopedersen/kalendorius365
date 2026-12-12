@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kalendorius365//LT//LT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:lt-kino-pavasaris-visit-2027-03-05@kalendorius365.lt
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Kino pavasaris
+DESCRIPTION:Pagal žiūrovams skirtą „Kino pavasario“ informaciją fes
+ tivalis vyks kovo 5–17 d. Tas pačias datas skelbia „Go Vilnius“.
+URL:https://kalendorius365.lt/renginiai/kino-pavasaris/
+TRANSP:TRANSPARENT
+LOCATION:Vilniaus kino teatrai ir Lietuvos nacionalinis dramos teatras
+END:VEVENT
+END:VCALENDAR

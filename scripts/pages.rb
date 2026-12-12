@@ -471,7 +471,7 @@ module Pages
    day_label.call(day)
   end
   shortened = short_days.empty? ? 'Šio mėnesio modelyje prieššventinių darbo dienų trumpinimų nėra.' :
-   "Šiame grafike viena valanda trumpinama šiomis datomis: #{short_days.join(', ')}."
+   "Šiame grafike viena valanda trumpinama šiomis datomis: #{short_days.join(', ')}"
   <<~HTML
     <section class="panel content-guide screen-calendar-plan" aria-labelledby="screen-month-plan">
       <h2 id="screen-month-plan">#{year} m. #{month_name} darbo ir poilsio dienos</h2>
@@ -569,7 +569,10 @@ module Pages
    comparison_totals[schedule]=[total_days,total_hours]
    comparison=comparison.sub(%r{<article data-work-compare="#{schedule}">.*?</article>}m) { |block|block.sub('<strong data-work-days>—',"<strong data-work-days>#{total_days}").sub('<strong data-work-hours>—',"<strong data-work-hours>#{total_hours}") }
   end
-  comparison=comparison.sub('Skaičiai įkeliami iš mėnesio lentelių.',"Šešių ir penkių dienų savaitės modelių skirtumas: darbo dienų – #{comparison_totals[6][0]-comparison_totals[5][0]}, valandų – #{comparison_totals[6][1]-comparison_totals[5][1]}.")
+  more_days = comparison_totals[6][0] - comparison_totals[5][0]
+  delta = comparison_totals[6][1] - comparison_totals[5][1]
+  time_difference = delta.zero? ? "tiek pat valandų" : "#{delta.abs} val. #{delta.positive? ? 'daugiau' : 'mažiau'}"
+  comparison=comparison.sub('Skaičiai įkeliami iš mėnesio lentelių.',"Dirbant šešias dienas per savaitę per metus susidaro #{more_days} darbo d. daugiau ir #{time_difference} nei dirbant penkias dienas.")
   html=calendar_period_intro("#{y} metų darbo dienų kalendorius","#{y} m. pagal 5 dienų savaitę numatyta #{comparison_totals[5][0]} darbo d. ir #{comparison_totals[5][1]} val., pagal 6 dienų savaitę – #{comparison_totals[6][0]} darbo d. ir #{comparison_totals[6][1]} val.",yearlinks('darbo-dienos/', current: y),"shell/year-#{y}")+comparison+'<div class="toolbar-group"><label>Darbo savaitė<select id="work-schedule"><option value="5">5 dienos · 40 valandų</option><option value="6">6 dienos · 40 valandų</option></select></label><button id="work-csv">Atsisiųsti CSV suvestinę</button><button data-print>Spausdinti lentelę</button></div>'+tables+'<h2>Skaičiavimo metodika</h2><p>Penkių dienų savaitė: pirmadienis–penktadienis, 8 valandos per dieną. Šešių dienų pavyzdys: pirmadienis–penktadienis po 7 valandas, šeštadienis 5 valandas (40 valandų per savaitę). Šventinės dienos iš darbo dienų atimamos. Savaitgalio šventės neperkeliamos.</p><p>Pagal Darbo kodekso 112 straipsnio 6 dalį, švenčių dienos išvakarėse numatyta darbo diena trumpinama viena valanda, išskyrus pagal sutrumpintą darbo laiko normą dirbančius darbuotojus. Nuo 2026-11-01 šios dalies redakcija taip pat nustato, kad darbo užmokestis paliekamas; kai atlygis priklauso nuo darbo normų, už trumpintą valandą mokamas vidutinis darbo užmokestis, o kai dėl darbo organizavimo ypatumų ar nepertraukiamos veiklos trumpinti neįmanoma – kaip už viršvalandinį darbą. Skaičiuoklė pateikia tik 5 arba 6 dienų standartinio grafiko aritmetinį įvertį ir neapskaičiuoja šių individualių darbo užmokesčio išimčių, atostogų, suminės apskaitos ar pamaininio darbo. Tai bendro pobūdžio planavimo įrankis, o ne individuali darbo teisės konsultacija.</p>'+source+"<p><a href=\"/datos-skaiciuokle/\">Apskaičiuoti pasirinktą laikotarpį</a> · <a href=\"/#{y}/\">#{y} metų kalendorius</a></p>"
   page("darbo-dienos/#{y}","#{y} metų darbo dienų kalendorius","#{y} metų darbo dienų, valandų, švenčių ir prieššventinių trumpinimų suvestinė. Palyginkite 5 ir 6 dienų savaitę, atverkite mėnesius ir patikrinkite pasirinktos datos statusą.",html,true)
  end

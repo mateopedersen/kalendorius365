@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { addMonths, heating, payroll, pensionDates, socialSupport, unemployment, vatTotal } from '../site/assets/shell/civic.js';
+import { addMonths, birthGrant, rulesFor, heating, payroll, pensionDates, socialSupport, unemployment, vatTotal } from '../site/assets/shell/civic.js';
 
 const { rules } = JSON.parse(readFileSync(new URL('../site/_data/civic.json', import.meta.url), 'utf8'));
 
@@ -66,4 +66,45 @@ test('unemployment phases use the official example and both second-half limits',
   assert.deepEqual(unemployment(1500, rules.job), [847.95, 697.95, 547.95]);
   assert.deepEqual(unemployment(0, rules.job), [370, 370, 370]);
   assert.deepEqual(unemployment(10000, rules.job), [1618.51, 1618.51, 1618.51]);
+});
+
+test('the payment month determines the base and the award year sets the unemployment cap', () => {
+  const old = rulesFor(rules, '2026');
+  const carry = rulesFor(rules, 'carry');
+  const next = rulesFor(rules, '2027');
+  assert.deepEqual(old.job, rules.job);
+  assert.deepEqual(unemployment(1500, next.job), [861.75, 711.75, 561.75]);
+  assert.deepEqual(unemployment(0, carry.job), [390, 390, 390]);
+  assert.deepEqual(unemployment(10000, carry.job), [1618.51, 1618.51, 1618.51]);
+  assert.deepEqual(unemployment(10000, next.job), [1765.51, 1765.51, 1765.51]);
+  assert.equal(rulesFor(rules, '2026').job.fixed, 172.95);
+  assert.throws(() => rulesFor(rules, '2028'));
+});
+
+test('child and housing amounts at the two base changes', () => {
+  const old = rulesFor(rules, '2026');
+  const next = rulesFor(rules, '2027');
+  assert.deepEqual(old.child, rules.child);
+  assert.equal(birthGrant('2026-05-31', rules), 814);
+  assert.equal(birthGrant('2026-06-01', rules), 1036);
+  assert.equal(birthGrant('2026-12-31', rules), 1036);
+  assert.equal(birthGrant('2027-01-01', rules), 1092);
+  assert.equal(next.child.base, 136.5);
+  assert.equal(next.child.supplement, 80.34);
+  assert.equal(next.child.nanny, 405.6);
+  assert.equal(heating({members:1,income:810,cost:80},next.support).compensation,72.5);
+  assert.equal(socialSupport({members:1,income:200,duration:0},next.support).benefit,143);
+  assert.equal(socialSupport({members:1,income:269.5,duration:0},next.support).withinLimit,false);
+  assert.equal(socialSupport({members:3,income:600,duration:0},next.support).benefit,180.7);
+});
+
+test('salary editions keep the published year and upcoming scenario distinct', () => {
+  const old = rulesFor(rules, '2026').tax;
+  const next = rulesFor(rules, '2027').tax;
+  assert.deepEqual(old, rules.tax);
+  assert.equal(next.bracket1,90797.4);
+  assert.equal(next.bracket2,151329);
+  const example = {gross:1800,annual:false,npd:true,pension:false,contract:'permanent'};
+  assert.equal(payroll(example, old).net,1174.99);
+  assert.equal(payroll(example, next).net,1184.01);
 });

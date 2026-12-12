@@ -17,14 +17,15 @@ def escape_ics(value)
   value.gsub(/[\\,;]/) { |char| "\\#{char}" }.gsub(/\r?\n/, '\\n')
 end
 
-def write_event(root, folder, entry, start_date, last_date)
+def write_event(root, folder, entry, start_date, last_date, visit: false)
   slug = entry.fetch('slug')
-  uid = "lt-#{slug}-#{start_date}@kalendorius365.lt"
+  key = visit ? "#{slug}-visit-#{start_date}" : "#{slug}-#{start_date}"
+  uid = "lt-#{key}@kalendorius365.lt"
   end_date = last_date + 1
   lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kalendorius365//LT//LT',
     'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', "UID:#{uid}",
-    'DTSTAMP:20261120T120000Z', "DTSTART;VALUE=DATE:#{start_date.strftime('%Y%m%d')}",
+    folder == 'renginiai' ? 'DTSTAMP:20261212T000000Z' : 'DTSTAMP:20261120T120000Z', "DTSTART;VALUE=DATE:#{start_date.strftime('%Y%m%d')}",
     "DTEND;VALUE=DATE:#{end_date.strftime('%Y%m%d')}", "SUMMARY:#{escape_ics(entry.fetch('title'))}",
     "DESCRIPTION:#{escape_ics(entry.fetch('summary'))}",
     "URL:https://kalendorius365.lt/#{folder}/#{slug}/", 'TRANSP:TRANSPARENT'
@@ -39,7 +40,7 @@ def write_event(root, folder, entry, start_date, last_date)
     end
     parts
   end
-  destination = "assets/local-date-ics/#{slug}-#{start_date}.ics"
+  destination = "assets/local-date-ics/#{key}.ics"
   path = File.join(root, 'site', destination)
   FileUtils.mkdir_p(File.dirname(path))
   File.binwrite(path, folded.join("\r\n") + "\r\n")
@@ -82,7 +83,17 @@ groups.each do |collection, folder|
       start_date = Date.iso8601(entry.fetch('start'))
       end_date = Date.iso8601(entry.fetch('end'))
       abort "Invalid event span: #{slug}" unless start_date <= end_date && start_date.year == entry.fetch('year')
-      dates[slug] = [write_event(root, folder, entry, start_date, end_date)]
+      span = write_event(root, folder, entry, start_date, end_date)
+      if start_date < end_date
+        span['visits'] = (start_date..end_date).map do |day|
+          write_event(root, folder, entry, day, day, visit: true)
+        end
+      end
+      dates[slug] = [span]
+    elsif (opening = entry['opening'])
+      day = Date.iso8601(opening.fetch('start'))
+      abort "Invalid opening year: #{slug}" unless day.year == entry.fetch('year')
+      dates[slug] = [write_event(root, folder, entry.merge(opening), day, day)]
     end
 
     image = entry['image']
@@ -97,8 +108,7 @@ groups.each do |collection, folder|
       final_year = entry['end']&.slice(0, 4)&.to_i
       season = final_year && final_year > season_year ? "#{season_year}–#{final_year}" : season_year
       title = "#{title} #{season}"
-      date_note = entry.fetch('date')
-      description = "#{date_note.delete_suffix('.')}. #{description}"
+      description = entry.fetch('meta')
     end
     front_matter = {
       'title' => title,

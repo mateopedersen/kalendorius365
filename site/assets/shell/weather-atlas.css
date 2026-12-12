@@ -1061,3 +1061,56 @@
   .wx-neighborhood figure { grid-template-columns: minmax(96px,124px) minmax(0,1fr); align-items: center; justify-items: start; }
   .wx-neighborhood figcaption { text-align: left; }
 }
+
+/* The travel illustration and the numeric result describe the same local clock. */
+.wx-trip,.wx-overview{min-width:0;scroll-margin-top:96px}
+.wx-trip :where(strong,label,span,a),.wx-overview :where(a,strong){overflow-wrap:anywhere}
+.wx-trip .wx-trip-route,.wx-trip-times{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.wx-trip-route>span:last-child{color:var(--wx-muted);font-size:.91rem}
+.wx-trip-controls{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(175px,1fr) minmax(118px,.76fr) minmax(149px,.9fr);align-items:end;gap:12px}
+.wx-trip-controls label{display:grid;gap:6px;min-width:0;font-weight:700;font-size:.93rem}
+.wx-trip-controls :is(select,input){display:block;box-sizing:border-box;min-width:0;width:100%;max-width:100%;min-height:46px;padding:7px 10px;border:1px solid #9abaae;border-radius:8px;background-color:white;color:var(--wx-ink);font-size:1rem;line-height:1.35;font-weight:600}
+.wx-trip-controls input::-webkit-date-and-time-value{text-align:start;min-width:0}
+.wx-trip-controls label:focus-within{color:var(--wx-leaf)}
+.wx-trip-controls :is(select,input):focus-visible,.wx-overview a:focus-visible{outline:3px solid var(--wx-leaf);outline-offset:3px}
+.wx-trip-result{display:grid;gap:20px;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);padding:clamp(14px,2vw,24px);border:1px solid #bbd4c5;border-radius:12px;background:linear-gradient(105deg,#f0f7ef,#fffefa)}
+.wx-trip-result[data-fits="false"]{border-color:#e3cb99;background:#fff8e7}
+.wx-trip-span{display:grid;gap:5px;font-weight:650;min-width:0}
+.wx-trip-span strong{font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.18;letter-spacing:-.025em;color:#144b3c;font-variant-numeric:tabular-nums}
+.wx-trip-scale{display:flex;justify-content:space-between;font-size:.78rem}
+.wx-trip-span svg{display:block;width:100%;height:18px;border-radius:6px;margin-top:6px}
+.wx-trip-result[data-fits="false"] [data-trip-plan]{fill:#993823}
+.wx-trip-times,.wx-trip-legend,.wx-trip-scale{color:var(--wx-muted);font-variant-numeric:tabular-nums}
+.wx-trip-times{font-size:.94rem;gap:6px 18px}
+.wx-trip-times>span>span{color:var(--wx-ink);white-space:nowrap;font-weight:700}
+.wx-trip-times a{margin-inline-start:auto;padding-block:6px;min-height:38px;display:flex;align-items:center;line-height:1.32;color:var(--wx-leaf);font-weight:700;text-underline-offset:.2em}
+.wx-trip-legend{font-size:.82rem;font-weight:400;line-height:1.42}
+.wx-trip-summary{display:grid;align-content:center;gap:5px;font-variant-numeric:tabular-nums}
+.wx-trip-summary>strong{line-height:1.4}
+.wx-trip-error,.wx-trip-result[data-fits="false"] [data-trip=result]{color:#87351c}
+.wx-trip-summary [data-trip=result]{font-weight:750}
+.wx-trip-summary [data-trip=rain]:empty{display:none}
+.wx-trip-summary [data-trip=rain]:not(:empty){font-size:.9rem;padding-top:9px;border-top:1px solid var(--wx-line)}
+.wx-overview nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,177px),1fr));gap:10px}
+.wx-overview nav a{display:grid;gap:2px;padding:12px 14px;align-content:center;min-height:58px;border:1px solid #c8dbce;border-radius:9px;background:#f6faf4;color:var(--wx-leaf);text-decoration:none}
+.wx-overview nav a:hover{background:#edf6ed;border-color:var(--wx-leaf)}
+.wx-overview nav a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.wx-overview nav span{font-size:.89rem;color:var(--wx-muted)}
+.wx-all .wx-section[id]{scroll-margin-top:96px}
+@media(max-width:1000px){
+  .wx-trip-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px){
+  .wx-trip-result{grid-template-columns:minmax(0,1fr);gap:14px}
+  .wx-trip-times a{margin-inline-start:0}
+}
+@media(max-width:510px){
+  .wx-trip-controls{gap:9px}
+  .wx-trip-controls label:nth-child(-n+2){grid-column:1/-1}
+  .wx-trip-controls :is(input,select){padding:8px}
+  .wx-trip-times{display:grid;gap:4px}
+  .wx-overview nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wx-overview nav a{padding:10px;font-size:.93rem}
+}
+@media(max-width:359px){.wx-trip-controls,.wx-overview nav{grid-template-columns:minmax(0,1fr)}}
+@media print{.wx-trip-controls{display:none}}

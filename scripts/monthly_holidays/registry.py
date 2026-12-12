@@ -24,7 +24,7 @@ SOURCES={
  'earth':{'title':'Tarptautinė Motinos Žemės diena','url':'https://am.lrv.lt/lt/naujienos/motinos-zemes-diena/','publisher':'Aplinkos ministerija'},
  'environment':{'title':'Pasaulinė aplinkos apsaugos diena','url':'https://vstt.lrv.lt/lt/naujienos/aplinkosaugos-diena-zaliuju-ideju-festivalis/','publisher':'Valstybinė saugomų teritorijų tarnyba'},
  'child':{'title':'Vaiko diena – trečiasis gegužės penktadienis','url':'https://vaikoteises.lrv.lt/lt/naujienos/nuo-siu-metu-vaiko-diena-svesime-treciaji-geguzes-penktadieni/','publisher':'Valstybės vaiko teisių apsaugos ir įvaikinimo tarnyba'},
- 'straw':{'title':'Šiaudinių sodų tradicija Lietuvoje','url':'https://www.lnkc.lt/go.php/lit/Siaudiniu-sodu-tradicija-itraukta-i-unesco-nematerialaus-kulturos-paveldo-sarasa/140385','publisher':'Lietuvos nacionalinis kultūros centras'},
+ 'straw':{'title':'Šiaudinių sodų tradicija Lietuvoje','url':'https://savadas.lnkc.lt/lt/vertybes/vertybiu-sarasas/siaudiniu-sodu-tradicija/','publisher':'Lietuvos nacionalinis kultūros centras'},
  'eggs':{'title':'Lietuvos muziejaus margučių raštai','url':'https://lnm.lt/eksponatai/margutis/','publisher':'Lietuvos nacionalinis muziejus'},
  'tower':{'title':'Gedimino pilies bokštas','url':'https://lnm.lt/muziejai/gedimino-pilies-bokstas/','publisher':'Lietuvos nacionalinis muziejus'}
 }

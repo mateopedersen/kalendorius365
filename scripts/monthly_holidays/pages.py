@@ -104,19 +104,30 @@ def write_ics(m,events,year):
         d=date.fromisoformat(e['date']);lines+=['BEGIN:VEVENT',f'UID:{year}-{e["id"]}@kalendorius365.lt','DTSTAMP:20261017T100000Z','DTSTART;VALUE=DATE:'+d.strftime('%Y%m%d'),'DTEND;VALUE=DATE:'+(d+timedelta(days=1)).strftime('%Y%m%d'),'SUMMARY:'+ics_escape(e['title']),'DESCRIPTION:'+ics_escape(CATS[e['category']][1].rstrip('.')+'. '+e['summary']),'URL:https://kalendorius365.lt'+url(m, year)+'#ivykis-'+e['id'],'TRANSP:TRANSPARENT','END:VEVENT']
     lines.append('END:VCALENDAR');p=ROOT/f'site/assets/holiday-guides-ics/{year}-{MONTHS[m-1][0]}.ics';p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(('\r\n'.join(fold_ics(s) for s in lines)+'\r\n').encode())
 
-def month_example(year, month, day_groups, statutory):
-    selected_date = max(day_groups, key=lambda day: len(day_groups[day]))
-    selected = day_groups[selected_date]
-    weekday_statutory = [day for day in statutory if date.fromisoformat(day).weekday() < 5]
+def month_example(year, month, day_groups, statutory, summary):
+    # Prefer a date where a visitor has to distinguish a commemoration
+    # from a day off. Month totals are computed by the workday engine.
+    picked = max(day_groups, key=lambda d: (len(day_groups[d]), d in statutory, d in summary['shortened']))
+    selected = day_groups[picked]
+    day = date.fromisoformat(picked)
     links = ' · '.join(link('#ivykis-' + e['id'], E(e['title'])) for e in selected)
-    availability = (f'Šventinių datų šiame mėnesyje yra {len(statutory)}. Iš jų {len(weekday_statutory)} patenka į darbo savaitę nuo pirmadienio iki penktadienio.'
-                    if statutory else 'Šį mėnesį Darbo kodekso šventinių dienų nėra, tačiau gide yra atmintinų ar kitų minėtinų datų.')
-    prompt = ('Kiekviena proga turi savo paaiškinimą, nors mėnesio tinklelyje jos telpa į vieną langelį.'
-              if len(selected) > 1 else 'Atverkite dienos paaiškinimą ir pažiūrėkite, kuriai kategorijai ji priskirta.')
-    return f'''<section class="mh-faq" id="menesio-pavyzdys"><h2>Kaip skaityti {year} m. {MONTHS[month-1][2]} datas</h2>
-<p>{availability} Planuodami darbo grafiką palyginkite su {link(f'/darbo-dienos/{year}/', f'{year} m. darbo dienų lentele')}.</p>
-<p>{E(readable(selected_date).capitalize())} yra {WD[date.fromisoformat(selected_date).weekday()]}. Šios dienos įrašų skaičius gide yra {len(selected)}. {prompt}</p>
-<p>{links}</p></section>'''
+    time = f'{readable(picked).capitalize()} ({WD[day.weekday()]})'
+    if picked in statutory:
+        answer = f'{time} yra šventinė diena pagal Darbo kodeksą.'
+        answer += ' Kelios progos tą pačią dieną skaičiuojamos kaip viena laisva diena.' if len(selected)>1 else ''
+    elif day.weekday() >= 5:
+        answer = f'{time} patenka į savaitgalį. Šis minėjimas nesuteikia papildomos laisvos dienos pirmadienį.'
+    elif picked in summary['shortened']:
+        answer = f'{time} yra šventės išvakarės. Pagal įprastą aštuonių valandų grafiką tą dieną dirbama septynias valandas.'
+    else:
+        answer = f'{time} pagal šį grafiką yra įprasta darbo diena, net jei dalyvausite minėjime.'
+    dates = ', '.join(readable(d) for d in summary['shortened'])
+    detail = (' Trumpesnės darbo dienos' if len(summary['shortened']) > 1 else ' Trumpesnė darbo diena') + f' šiame grafike: {dates}' if dates else ''
+    hours = f'Pagal penkių dienų savaitę po aštuonias valandas {year} m. {MONTHS[month-1][2]} mėnesiui tenka {summary["days"]} darbo d. ({summary["hours"]} val.).'
+    return f'''<section class="mh-faq" id="menesio-pavyzdys"><h2>Kiek laiko dirbama {year} m. {MONTHS[month-1][2]} mėnesį?</h2>
+<p>{hours}{detail} {link(f'/darbo-dienos/{year}/', 'Palyginti penkių ir šešių dienų darbo savaites')}</p>
+<p>{E(answer)}</p><p>{links}</p></section>'''
+
 
 def render_year(year, engine, links, festivals):
     entries = sorted(events_in_year(year, engine, links), key=lambda e: (e['date'], not e['statutory_nonworking'], e['id']))
@@ -177,7 +188,7 @@ def render_year(year, engine, links, festivals):
         festival_legend = '<span><i class="mh-mark mh-mark--festival" aria-hidden="true"></i>Renginys</span>' if happening else ''
         festival_section = ''
         if happening:
-            cards = ''.join(f'<article class="mh-spotlight mh-festival-card" id="renginys-{E(item["slug"])}" tabindex="-1"><p class="mh-spot-date">{E(item["date"])}</p><h3>{link("/renginiai/"+item["slug"]+"/", E(item["title"])+icon("arrow"), "mh-event-title")}</h3><p>{E(item["city"])}. {E(item["summary"])}</p></article>' for item in happening)
+            cards = ''.join(f'<article class="mh-spotlight mh-festival-card" id="renginys-{E(item["slug"])}" tabindex="-1"><p class="mh-spot-date">{E(item["date"])}</p><h3>{link("/renginiai/"+item["slug"]+"/", E(item["title"])+icon("arrow"), "mh-event-title")}</h3><p>{E(item["city"].rstrip("."))}. {E(item["summary"])}</p></article>' for item in happening)
             festival_section = f'<section class="mh-focus"><h2>Paskelbti {gen} renginiai</h2><div class="mh-focus-grid">{cards}</div><p>{link("/renginiai/", "Visas renginių kalendorius")}</p></section>'
         informal = ''
         if m in (3, 10):
@@ -194,7 +205,7 @@ def render_year(year, engine, links, festivals):
             print_label = 'Atverti spausdinamą mėnesio kalendorių'
             print_note = 'Atitinkamo mėnesio kalendorių galite atsispausdinti iš naršyklės.'
         season_link = link(*SEASONAL_GUIDES[m]) if m in SEASONAL_GUIDES else ''
-        example = month_example(year, m, by, holidays)
+        example = month_example(year, m, by, holidays, engine["work5"][m-1])
         html=f'''<article class="mh mh--{slug}" data-month-guide data-month="{m}" data-year="{year}">
 <header class="mh-hero"><div class="mh-hero__copy"><p class="eyebrow">{year} · {E(theme)}</p><h1>{E(title)}</h1><p class="mh-intro">{E(intro)}</p><p class="mh-intro">{E(month_answer)}</p><div class="mh-hero-actions">{link(f'/{year}/{slug}/',icon('download')+'Spausdinamas mėnesio kalendorius','button')}{link('#mh-calendar','Rasti datą '+icon('arrow'),'mh-text-link')}</div>{year_nav(year, m)}</div><figure class="mh-art"><img src="{media['src']}" width="1200" height="800" loading="eager" decoding="async" fetchpriority="high" alt="{E(media['alt'])}"><figcaption>{E(media['title'])}. Originali stilizuota iliustracija.</figcaption></figure></header>
 {metrics}
@@ -283,6 +294,9 @@ def run():
     records = list(guides())
     links = guide_links(records)
     festivals = json.loads((ROOT / 'site/_data/lithuanian_dates.json').read_text())['festivals']
+    # The known opening is one visit, not a guessed season or closing date.
+    festivals = [dict(item, **item['opening'], end=item['opening']['start'])
+                 if item.get('opening') else item for item in festivals]
     for year in YEARS:
         render_year(year, engines[year], links, festivals)
     render_details(records, engines, links, fold_ics, ics_escape)

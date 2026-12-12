@@ -160,7 +160,9 @@ if ($("#work-schedule")) {
     if (delta && totals["5"] && totals["6"]) {
       const difference = totals["6"].hours - totals["5"].hours;
       const hours = cal.countNoun(Math.abs(difference), "darbo valanda", "darbo valandos", "darbo valandų");
-      delta.textContent = `Šešių dienų pavyzdyje yra ${cal.countNoun(totals["6"].days - totals["5"].days, "darbo diena", "darbo dienos", "darbo dienų")} daugiau, o įvertintų valandų ${hours} ${difference > 0 ? "daugiau" : difference < 0 ? "mažiau" : "tiek pat"} nei penkių dienų pavyzdyje.`;
+      const extraDays = totals["6"].days - totals["5"].days;
+      const time = difference ? `${hours} ${difference>0 ? "daugiau" : "mažiau"}` : "tiek pat valandų";
+      delta.textContent = `Dirbant šešias dienas per savaitę per metus susidaro ${cal.countNoun(extraDays,"darbo diena","darbo dienos","darbo dienų")} daugiau ir ${time} nei dirbant penkias dienas.`;
     }
   }
   $("#work-schedule").onchange = (e) => {

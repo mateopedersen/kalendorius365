@@ -43,8 +43,8 @@
     },
     {
       "path": "/assets/discovery.css",
-      "source_bytes": 17342,
-      "generated_bytes": 16455
+      "source_bytes": 18552,
+      "generated_bytes": 17657
     },
     {
       "path": "/assets/holiday-phase2.css",
@@ -88,8 +88,8 @@
     },
     {
       "path": "/assets/namedays.css",
-      "source_bytes": 14531,
-      "generated_bytes": 13805
+      "source_bytes": 15218,
+      "generated_bytes": 14487
     },
     {
       "path": "/assets/planner-studio.css",
@@ -123,8 +123,8 @@
     },
     {
       "path": "/assets/shell/civic.css",
-      "source_bytes": 12528,
-      "generated_bytes": 11949
+      "source_bytes": 12866,
+      "generated_bytes": 12311
     },
     {
       "path": "/assets/shell/education-calendar.css",
@@ -148,8 +148,8 @@
     },
     {
       "path": "/assets/shell/holiday-research.css",
-      "source_bytes": 5706,
-      "generated_bytes": 5434
+      "source_bytes": 5828,
+      "generated_bytes": 5550
     },
     {
       "path": "/assets/shell/lesson-templates.css",
@@ -158,8 +158,8 @@
     },
     {
       "path": "/assets/shell/occasion-calendar.css",
-      "source_bytes": 4816,
-      "generated_bytes": 4628
+      "source_bytes": 5061,
+      "generated_bytes": 4866
     },
     {
       "path": "/assets/shell/occasion-reading.css",
@@ -172,9 +172,14 @@
       "generated_bytes": 13658
     },
     {
+      "path": "/assets/shell/purpose.css",
+      "source_bytes": 6523,
+      "generated_bytes": 6430
+    },
+    {
       "path": "/assets/shell/school-planner.css",
-      "source_bytes": 18260,
-      "generated_bytes": 17403
+      "source_bytes": 18315,
+      "generated_bytes": 17479
     },
     {
       "path": "/assets/shell/shopping-appearance.css",
@@ -183,8 +188,8 @@
     },
     {
       "path": "/assets/shell/site-shell.css",
-      "source_bytes": 137528,
-      "generated_bytes": 131347
+      "source_bytes": 138989,
+      "generated_bytes": 132668
     },
     {
       "path": "/assets/shell/sunrise.css",
@@ -198,8 +203,8 @@
     },
     {
       "path": "/assets/shell/weather-atlas.css",
-      "source_bytes": 58994,
-      "generated_bytes": 56052
+      "source_bytes": 63077,
+      "generated_bytes": 60044
     },
     {
       "path": "/assets/shell/weekend-guide.css",

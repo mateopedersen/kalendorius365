@@ -31,7 +31,7 @@ module Jekyll
     HOLIDAY_REFERENCES = {
       'lietuvos-istojimo-i-europos-sajunga-diena' => ['https://european-union.europa.eu/principles-countries-history/eu-countries/lithuania_lt', 'Lietuva Europos Sąjungoje (ES šalies profilis)'],
       'lietuvos-istojimo-i-nato-diena' => ['https://www.nato.int/en/news-and-events/articles/news/2004/03/29/seven-new-members-join-nato', 'NATO pranešimas apie Lietuvos įstojimą'],
-      'lietuvos-istojimo-i-jungtines-tautas-diena' => ['https://digitallibrary.un.org/record/282468', 'JT Saugumo Tarybos rezoliucija dėl Lietuvos (1991 m.)'],
+      'lietuvos-istojimo-i-jungtines-tautas-diena' => ['https://digitallibrary.un.org/record/282565?ln=en', 'JT Generalinės Asamblėjos rezoliucija dėl Lietuvos priėmimo (1991 m. rugsėjo 17 d.)'],
       'pasauline-sveikatos-diena' => ['https://www.who.int/campaigns/world-health-day', 'Pasaulinė sveikatos diena (PSO)'],
       'pasauline-intelektines-nuosavybes-diena' => ['https://www.wipo.int/en/web/ipday', 'Pasaulinė intelektinės nuosavybės diena (WIPO)']
     }.freeze

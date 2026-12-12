@@ -301,6 +301,7 @@
 }
 .school-studio .school-table th, .school-studio .school-table td { padding: .38rem .27rem; }
 .school-studio .school-table th {
+  white-space:normal;overflow-wrap:anywhere;hyphens:auto;
   background: #eef3eb;
   color: #29463c;
   font-size: .73rem;
@@ -446,7 +447,7 @@
   .school-backup { grid-template-columns: minmax(0, 1fr); }
   .school-backup__actions { justify-content: start; }
 }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   #main .school-studio .school-table { display: block; }
   #main .school-studio .school-table thead {
     position: absolute;

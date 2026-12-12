@@ -61,6 +61,8 @@ Dir.chdir(ROOT) do
  system('python3','scripts/blog/enrich_pages.py',exception:true)
  system('python3','scripts/sharing/prepare.py',exception:true)
  system('python3','scripts/blog/enrich_catalogue.py',exception:true)
+ system('python3','scripts/monthly_holidays/commemoration_index.py',exception:true)
+ system('python3','scripts/decision_plans.py',exception:true)
  system('python3','scripts/css_route_split.py',exception:true)
  Tempfile.create(['kalendorius-build-policy','.yml']) do |config|
   config.write(JSON.generate({'release'=>release}));config.flush
@@ -173,6 +175,10 @@ Dir.chdir(ROOT) do
   search_urls=JSON.parse(File.read('public/assets/data/search.json'))
    .reject { |entry| entry['action'] }.map { |entry| "https://kalendorius365.lt#{entry.fetch('url')}" }
   canonical_urls=sitemap.fetch(:canonical_urls)
+  plans=JSON.parse(File.read('site/_data/decisions.json')).keys.map { |url| URI.join(Kalendorius::Sitemap::BASE_URL,url).to_s }
+  absent=canonical_urls-plans
+  stray=plans-canonical_urls
+  abort "Check topic coverage. No guide: #{absent.join(', ')}. Outside sitemap: #{stray.join(', ')}." if absent.any? || stray.any?
   missing=canonical_urls-search_urls
   extra=search_urls-canonical_urls
   abort "Search and sitemap differ. Missing from search: #{missing.join(', ')}. Missing from sitemap: #{extra.join(', ')}." if missing.any? || extra.any?

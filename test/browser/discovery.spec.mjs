@@ -3,8 +3,14 @@ import fs from 'node:fs/promises';
 const downloadText=async(page,action)=>{const [file]=await Promise.all([page.waitForEvent('download'),action()]);expect(await file.failure()).toBeNull();return (await fs.readFile(await file.path())).toString('utf8');};
 
 test('commemoration filter finds Lithuanian text, reports empty results and restores all cards',async({page})=>{
- await page.goto('/atmintinos-dienos/');const cards=page.locator('[data-commemoration]:visible');const count=await cards.count();expect(count).toBeGreaterThan(10);
+ await page.clock.setFixedTime(new Date('2027-03-01T12:00:00Z'));
+ await page.goto('/atmintinos-dienos/');const cards=page.locator('[data-commemoration]:visible');const count=await cards.count();expect(count).toBe(122);
  await page.locator('#commemoration-search').fill('mokytoju');await expect(cards).toHaveCount(1);await expect(cards).toContainText('mokytojų');
+ await page.locator('#commemoration-search').fill('vaiko');
+ await expect(cards).toHaveCount(2);
+ await page.locator('#commemoration-search').fill('krepsinio');
+ await expect(cards).toHaveCount(1);
+ await expect(cards.locator('time')).toHaveAttribute('datetime','2027-04-23');
  await page.locator('#commemoration-search').fill('qa_no_such_day');await expect(cards).toHaveCount(0);await expect(page.locator('#commemoration-status')).toContainText('dienų nerasta');await expect(page.locator('#commemoration-export')).toBeDisabled();
  await page.locator('#commemoration-clear').click();await expect(cards).toHaveCount(count);await expect(page.locator('#commemoration-search')).toBeFocused();
 });
@@ -23,9 +29,9 @@ test('long-weekend year controls and month destinations open the intended calend
 });
 
 test('commemoration year, category and ICS export preserve the floating date and filtered records',async({page})=>{
- await page.goto('/atmintinos-dienos/');await page.locator('#commemoration-year').selectOption('2028');await page.locator('#commemoration-search').fill('vaiko');const cards=page.locator('[data-commemoration]:visible');await expect(cards).toHaveCount(1);await expect(cards.locator('time')).toHaveAttribute('datetime','2028-05-19');
+ await page.goto('/atmintinos-dienos/');await page.locator('#commemoration-year').selectOption('2028');await page.locator('#commemoration-month').selectOption('05');await page.locator('#commemoration-search').fill('vaiko');const cards=page.locator('[data-commemoration]:visible');await expect(cards).toHaveCount(1);await expect(cards.locator('time')).toHaveAttribute('datetime','2028-05-19');
  const ics=await downloadText(page,()=>page.locator('#commemoration-export').click());expect(ics).toContain('DTSTART;VALUE=DATE:20280519');expect(ics).toContain('DTEND;VALUE=DATE:20280520');expect((ics.match(/BEGIN:VEVENT/g)||[])).toHaveLength(1);expect(ics).toContain('SUMMARY:Vaiko diena');
- await page.locator('#commemoration-category').selectOption('history');await expect(cards).toHaveCount(0);await expect(page.locator('#commemoration-export')).toBeDisabled();await page.locator('#commemoration-clear').click();await expect(cards).toHaveCount(12);await expect(page.locator('#commemoration-year')).toHaveValue('2028');
+ await page.locator('#commemoration-category').selectOption('history');await expect(cards).toHaveCount(0);await expect(page.locator('#commemoration-export')).toBeDisabled();await page.locator('#commemoration-clear').click();await expect(cards).toHaveCount(122);await expect(page.locator('#commemoration-year')).toHaveValue('2028');
 });
 
 test('daylight city selection, presets, comparison chart and CSV export use the chosen real date',async({page})=>{
@@ -46,7 +52,7 @@ test('weekend budgets, copied plans and the 2029 cross-year break use the select
 test('saved commemorations survive reload and their next-date countdown preserves the separate calendar note',async({page})=>{
  await page.clock.setFixedTime(new Date('2028-05-18T12:00:00Z'));
  await page.goto('/?data=2028-02-29');await expect(page.locator('.dashboard')).toHaveAttribute('aria-busy','false');await page.locator('#daily-note').fill('Atskiras laikinas įrašas');await page.locator('#save-note').click();
- await page.goto('/atmintinos-dienos/');await page.locator('#commemoration-year').selectOption('2028');await page.locator('#commemoration-search').fill('vaiko');
+ await page.goto('/atmintinos-dienos/');await page.locator('#commemoration-year').selectOption('2028');await page.locator('#commemoration-month').selectOption('05');await page.locator('#commemoration-search').fill('vaiko');
  const card=page.locator('[data-commemoration]:visible');await expect(card).toHaveCount(1);await expect(page.locator('#commemoration-next-count')).toHaveText('1');await expect(page.locator('#commemoration-next-title')).toContainText('Vaiko');
  await card.locator('.commemoration-favorite').click();await expect(card.locator('.commemoration-favorite')).toHaveAttribute('aria-pressed','true');await page.locator('#commemoration-favorites-only').check();await expect(card).toHaveCount(1);
  await page.reload();const saved=page.locator('.commemoration-favorite[aria-pressed=true]');await expect(saved).toHaveCount(1);await page.locator('#commemoration-favorites-only').check();await expect(card).toHaveCount(1);await card.locator('.commemoration-favorite').click();await expect(card).toHaveCount(0);await expect(page.locator('#commemoration-export')).toBeDisabled();

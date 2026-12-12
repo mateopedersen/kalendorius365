@@ -57,7 +57,21 @@ def reading_notes(records):
     return notes
 
 
-def year_window(dates, record, event, fold_ics, ics_escape):
+def schedule_note(day, engine):
+    """Describe this exact occurrence, including coincident public holidays."""
+    stamp = day.isoformat()
+    feast = [h['name'] for h in engine['holidays'] if h['date'] == stamp]
+    if feast:
+        return f"Šventinė diena pagal Darbo kodeksą. Tą pačią dieną minima: {' ir '.join(feast)}."
+    if day.weekday() > 4:
+        return "Savaitgalis. Dirbantiems nuo pirmadienio iki penktadienio tai poilsio diena."
+    work = engine['work5'][day.month-1]
+    if stamp in work['shortened']:
+        return "Šventės išvakarės. Pagal įprastą penkių dienų grafiką dirbama viena valanda trumpiau."
+    return "Darbo diena pagal įprastą penkių dienų savaitę."
+
+
+def year_window(dates, record, event, fold_ics, ics_escape, engines):
     rows, calendar_occurrences = [], []
     for day in dates:
         year = day.year
@@ -81,6 +95,7 @@ def year_window(dates, record, event, fold_ics, ics_escape):
   <div class="hg-date-tile" aria-hidden="true"><span>{MONTHS[day.month - 1][2]}</span><b>{day.day:02d}</b></div>
   <div><h3><time datetime="{day}">{escape(date_text(day))}</time></h3><p>{WD[day.weekday()].capitalize()}</p></div>
   {anchor(calendar_href, calendar_label, 'hg-btn hg-btn--outline')}
+<p class="hg-work-day">{escape(schedule_note(day, engines[year]))}</p>
 </div>
 {anchor('#prideti-i-kalendoriu', 'Pridėti į kalendorių', 'hg-btn hg-btn--outline')}
 </section>''')
@@ -117,6 +132,9 @@ def render_details(records, engines, links, fold_ics, ics_escape):
         dates = [occurrence(event, year, engines[year]) for year in guide_years]
         current_dates = [day for day in dates if day > EDITION_CUTOFF]
         first = current_dates[0]
+        # A guide may still start in December of the outgoing year. Only
+        # refer to published work/month routes, and label their real year.
+        link_day = next(day for day in current_dates if day.year in YEARS)
         archive_dates = [day for day in dates if day <= EDITION_CUTOFF]
         display_dates = current_dates + archive_dates
         photo = photos.get(slug)
@@ -125,7 +143,7 @@ def render_details(records, engines, links, fold_ics, ics_escape):
             for day in display_dates
         )
         edition_title = f'{title} {first.year}–{current_dates[-1].year}'
-        edition_description = f'Artimiausia data: {date_text(first)}. {record["summary"]}'
+        edition_description = f'Artimiausia data: {date_text(first)} {record["summary"]}'
         shared_dates = ''
         if destinations:
             related = ''.join(f'<li>{anchor(href, label)}</li>' for label, href in destinations)
@@ -139,7 +157,7 @@ def render_details(records, engines, links, fold_ics, ics_escape):
         status = ('Atmintina diena savaime nesuteikia papildomos nedarbo dienos.' if event.get('law_point')
                   else 'Ši data nėra atskira šventinė nedarbo diena pagal Darbo kodeksą.')
         category = CATEGORIES[event['category']]
-        year_panels, calendar_occurrences = year_window(display_dates, record, event, fold_ics, ics_escape)
+        year_panels, calendar_occurrences = year_window(display_dates, record, event, fold_ics, ics_escape, engines)
         commemorative = event['category'] == 'legally_commemorative'
         reading_class = ' commemoration-reading' if commemorative else ''
         history_id = ' id="istorija"' if commemorative else ''
@@ -175,10 +193,10 @@ def render_details(records, engines, links, fold_ics, ics_escape):
 {reading if not commemorative else ''}
 {shared_dates}
 <section class="hg-info"{' id="saltiniai"' if commemorative else ''} aria-label="Dienos statusas ir naudoti šaltiniai">
-  <div><h2>Ar tai nedarbo diena?</h2><p>{status} Jei tą pačią dieną minimos kelios progos, skaičiuodami darbo laiką datą įtraukite vieną kartą. Darbo ir švenčių dienas palyginkite {anchor(f"/darbo-dienos/{first.year}/", f"{first.year} m. darbo dienų kalendoriuje")}.</p></div>
+  <div><h2>Ar tai nedarbo diena?</h2><p>{status} Pasirinkę metus, prie datos matysite, ar ji sutampa su švente pagal Darbo kodeksą. Pamainomis dirbantys žmonės savo poilsio dienas ras darbdavio grafike. Palyginkite valandas {anchor(f"/darbo-dienos/{link_day.year}/", f"{link_day.year} m. darbo dienų kalendoriuje")}.</p></div>
   <div><h2>Šaltiniai</h2><ul>{source_list}</ul></div>
 </section>
-<nav class="hg-related" aria-label="Susiję kalendoriai">{anchor(path(first.month, first.year), f"{MONTHS[first.month - 1][2].capitalize()} datos")}{anchor('/sventes/', 'Lietuvos švenčių kalendorius')}{anchor('/renginiai/', 'Lietuvos renginiai ir festivaliai')}</nav>
+<nav class="hg-related" aria-label="Susiję kalendoriai">{anchor(path(link_day.month, link_day.year), f"{link_day.year} m. {MONTHS[link_day.month - 1][2]} datos")}{anchor('/sventes/', 'Lietuvos švenčių kalendorius')}{anchor('/renginiai/', 'Lietuvos renginiai ir festivaliai')}</nav>
 </article>'''
         schema = {
             '@context': 'https://schema.org', '@type': 'Article', 'headline': edition_title, 'url': ORIGIN + route(slug),

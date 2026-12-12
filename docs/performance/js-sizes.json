@@ -18,8 +18,8 @@
     },
     {
       "path": "/assets/app.js",
-      "source_bytes": 40423,
-      "generated_bytes": 25676
+      "source_bytes": 40870,
+      "generated_bytes": 25910
     },
     {
       "path": "/assets/ascendant-calculator.js",
@@ -103,13 +103,13 @@
     },
     {
       "path": "/assets/calendar.js",
-      "source_bytes": 11057,
-      "generated_bytes": 6896
+      "source_bytes": 11608,
+      "generated_bytes": 7156
     },
     {
       "path": "/assets/common.js",
-      "source_bytes": 16511,
-      "generated_bytes": 9682
+      "source_bytes": 17022,
+      "generated_bytes": 9965
     },
     {
       "path": "/assets/contact.js",
@@ -135,6 +135,11 @@
       "path": "/assets/data/daylight-outlook.js",
       "source_bytes": 4509,
       "generated_bytes": 3202
+    },
+    {
+      "path": "/assets/data/local-outlook.js",
+      "source_bytes": 4882,
+      "generated_bytes": 3231
     },
     {
       "path": "/assets/data/weather-backgrounds.js",
@@ -168,8 +173,8 @@
     },
     {
       "path": "/assets/discovery.js",
-      "source_bytes": 31656,
-      "generated_bytes": 19806
+      "source_bytes": 33490,
+      "generated_bytes": 20857
     },
     {
       "path": "/assets/holiday-editorial.js",
@@ -228,13 +233,13 @@
     },
     {
       "path": "/assets/namedays-engine.js",
-      "source_bytes": 4285,
-      "generated_bytes": 3310
+      "source_bytes": 4628,
+      "generated_bytes": 3433
     },
     {
       "path": "/assets/namedays.js",
-      "source_bytes": 16422,
-      "generated_bytes": 12576
+      "source_bytes": 18171,
+      "generated_bytes": 13528
     },
     {
       "path": "/assets/notice.js",
@@ -333,8 +338,8 @@
     },
     {
       "path": "/assets/shell/civic.js",
-      "source_bytes": 19270,
-      "generated_bytes": 12908
+      "source_bytes": 21574,
+      "generated_bytes": 14329
     },
     {
       "path": "/assets/shell/date-guides.js",
@@ -378,8 +383,8 @@
     },
     {
       "path": "/assets/shell/occasion-calendar.js",
-      "source_bytes": 5271,
-      "generated_bytes": 3617
+      "source_bytes": 5520,
+      "generated_bytes": 3808
     },
     {
       "path": "/assets/shell/personal-planner.js",
@@ -390,6 +395,16 @@
       "path": "/assets/shell/planner-reminders.js",
       "source_bytes": 1577,
       "generated_bytes": 1160
+    },
+    {
+      "path": "/assets/shell/purpose-core.js",
+      "source_bytes": 6766,
+      "generated_bytes": 4635
+    },
+    {
+      "path": "/assets/shell/purpose.js",
+      "source_bytes": 4227,
+      "generated_bytes": 3197
     },
     {
       "path": "/assets/shell/site-shell.js",
@@ -403,8 +418,8 @@
     },
     {
       "path": "/assets/shell/weather-atlas.js",
-      "source_bytes": 52377,
-      "generated_bytes": 31853
+      "source_bytes": 55260,
+      "generated_bytes": 33652
     },
     {
       "path": "/assets/shopping/guide-d245d9bcf38b.js",
@@ -428,8 +443,8 @@
     },
     {
       "path": "/assets/sunrise.js",
-      "source_bytes": 20852,
-      "generated_bytes": 13530
+      "source_bytes": 20993,
+      "generated_bytes": 13516
     },
     {
       "path": "/assets/tool-directory-core.js",
@@ -443,8 +458,8 @@
     },
     {
       "path": "/assets/tools.js",
-      "source_bytes": 41655,
-      "generated_bytes": 26723
+      "source_bytes": 41723,
+      "generated_bytes": 26746
     },
     {
       "path": "/assets/weather-search.js",

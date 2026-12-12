@@ -8,6 +8,29 @@ const MAX_REMINDERS = 50;
 const cent = value => Math.round((value + Number.EPSILON * Math.max(1, Math.abs(value))) * 100) / 100;
 const money = value => euro.format(cent(value));
 
+// The rate for a payment month can change in January. The unemployment cap
+// follows the year when jobseeker status was granted, including a carry-over.
+export function rulesFor(rules, edition) {
+  const year = edition === 'carry' ? '2027' : edition;
+  const period = rules.periods[year];
+  if (!period || !['2026', '2027'].includes(year)) throw new RangeError('Netinkamas laikotarpis');
+  const { bsi, vrp, minimumWage, vdu } = period;
+  const limitBase = edition === 'carry' ? rules.periods['2026'].vdu : vdu;
+  return {
+    ...rules, year, edition, bsi,
+    child: { ...rules.child, base: cent(bsi * 1.75), supplement: cent(bsi * 1.03), nanny: cent(bsi * 5.2) },
+    support: { ...rules.support, vrp },
+    tax: { ...rules.tax, minimumWage, bracket1: cent(vdu * 36), bracket2: cent(vdu * 60) },
+    job: { ...rules.job, fixed: cent(minimumWage * 0.15), min: bsi * 5, max: cent(limitBase * 0.7) },
+  };
+}
+
+export function birthGrant(day, rules) {
+  parse(day);
+  const bsi = rulesFor(rules, day.slice(0, 4)).bsi;
+  return cent(bsi * (day < rules.child.birthChange ? 11 : 14));
+}
+
 export function addMonths(date, months) {
   parse(date);
   const [year, month, day] = date.split('-').map(Number);
@@ -96,7 +119,12 @@ const calculate = {
       ? 'Kai viršijamos VSD lubos, darbdavio dalį tikrinkite „Sodroje“.'
       : annual ? 'Metinis modelis su progresiniu GPM. Faktinis mėnesio išskaitymas gali skirtis.'
         : 'Mėnesio GPM modelis taiko 20 %. Metiniam perskaičiavimui pasirinkite metinį režimą.';
-    return result(annual ? 'Metinis atlyginimas į rankas' : 'Mėnesio atlyginimas į rankas', money(pay.net), rows, note);
+    if (annual) rows.push(['Vidutiniškai per mėnesį į rankas', money(pay.net / 12)]);
+    if (rules.year === '2027') {
+      rows.push(['MMA', money(rules.tax.minimumWage)], ['VDU prielaida', money(rules.periods['2027'].vdu)]);
+    }
+    const scenario = rules.year === '2027' ? ' Modeliuojama pagal nurodytas prielaidas, be papildomo metinio NPD už vaikus.' : '';
+    return result(annual ? 'Metinis atlyginimas į rankas' : 'Mėnesio atlyginimas į rankas', money(pay.net), rows, note + scenario);
   },
   vat(get, rules) {
     const rate = Number(get('rate').value);
@@ -136,13 +164,14 @@ const calculate = {
     const base = children * rules.child.base;
     const extra = eligible * rules.child.supplement;
     return result('Mėnesio suma', money(base + extra), [['Bazinės išmokos', money(base)],
-      ['Papildomos išmokos', money(extra)]]);
+      ['Papildomos išmokos', money(extra)], ['BSI', money(rules.bsi)]]);
   },
   birth(get, rules) {
     const birth = get('birth').value;
-    return result('Vienkartinė suma', money(birth < rules.child.birthChange ? rules.child.birthBefore : rules.child.birthFromJune),
+    return result('Vienkartinė suma', money(birthGrant(birth, rules)),
       [['Prašymo orientyras po 12 mėn.', formatDate(addMonths(birth, 12))]],
-      'Paraiškos aplinkybes ir galutinį terminą tikrinkite savivaldybėje.');
+      (birth > today() ? 'Tai būsimos gimimo datos pavyzdys. ' : '') +
+      'Prašymo aplinkybes ir galutinį terminą tikrinkite savivaldybėje.');
   },
   childcare(get, rules) {
     const amount = get('income').valueAsNumber;
@@ -156,15 +185,18 @@ const calculate = {
       money(get('income').valueAsNumber * rules.insurance.parent));
   },
   nanny(get, rules) {
-    return result('Įvertis už visą mėnesį', money(get('children').valueAsNumber * rules.child.nanny));
+    return result('Įvertis už visą mėnesį', money(get('children').valueAsNumber * rules.child.nanny),
+      [['Už vieną vaiką', money(rules.child.nanny)], ['BSI', money(rules.bsi)]]);
   },
   job(get, rules) {
     if (get('insurance').valueAsNumber < 12) return result('Standartinis stažas', 'Trūksta draudimo stažo', [],
       'Įprastai reikia 12 mėnesių per 24. Specialius atvejus ir užsienyje įgytą stažą patikrinkite „Sodroje“.');
     const [first, second, third] = unemployment(get('income').valueAsNumber, rules.job);
-    return result('Per pirmą–trečią pilną mokėjimo mėnesį', money(first), [['4–6 mėnuo', money(second)],
-      ['7–9 mėnuo', money(third)], ['Pastovi dalis prieš ribų taikymą', money(rules.job.fixed)]],
-      'Tai 2026 m. II pusės pavyzdys. Patikrinkite savo paskyrimo datą ir sprendimą.');
+    return result('1–3 mėn. už visą mėnesį', money(first), [['4–6 mėnuo', money(second)],
+      ['7–9 mėnuo', money(third)], ['Pastovi dalis', money(rules.job.fixed)],
+      ['Mažiausia išmoka', money(rules.job.min)], ['Didžiausia išmoka', money(rules.job.max)]],
+      rules.edition === '2027' ? 'Viršutinė riba apskaičiuota pagal VDU prielaidą. Tikrinkite „Sodros“ sprendimą.'
+        : 'Viršutinė riba pagal 2026 m. statuso datą. Etapą skaičiuokite nuo išmokos pradžios.');
   },
   sick(get, rules) {
     const { illness, illnessGpm, illnessPsd } = rules.insurance;
@@ -215,7 +247,8 @@ function connectCalculator(form, rules) {
   const calendar = query('[data-pension-download]');
   let reminder = '';
   if (key === 'pension') get('birth').max = today();
-  if (key === 'birth' && today() < get('birth').max) get('birth').max = today();
+  const edition = get('edition');
+  if (edition && today().slice(0, 4) === '2027') edition.value = '2027';
   function render(estimate) {
     query('[data-result-label]').textContent = estimate.label;
     query('[data-result-value]').textContent = estimate.value;
@@ -236,6 +269,8 @@ function connectCalculator(form, rules) {
   function update() {
     if (key === 'pay') {
       const annual = get('period').value === 'year';
+      form.querySelector('[data-gross-caption]').textContent =
+        annual ? 'Visų metų bruto suma, €' : 'Bruto atlyginimas per mėnesį, €';
       form.querySelector('[data-npd-choice]').hidden = annual;
       get('npd').disabled = annual;
     }
@@ -249,7 +284,15 @@ function connectCalculator(form, rules) {
       form.querySelector('[data-social-duration]').hidden = shared;
       get('duration').disabled = shared;
     }
-    if (form.checkValidity()) render(calculate[key](get, rules));
+    if (form.checkValidity()) {
+      const current = edition ? rulesFor(rules, edition.value) : rules;
+      const estimate = calculate[key](get, current);
+      if (edition) {
+        const label = current.edition === 'carry' ? 'Statusas nuo 2026 m., išmoka už 2027 m.' : current.year + ' m.';
+        estimate.note = [label, estimate.note].filter(Boolean).join(' ');
+      }
+      render(estimate);
+    }
     else render(result('Rezultatas', 'Įveskite tinkamus duomenis'));
   }
   form.addEventListener('submit', event => {

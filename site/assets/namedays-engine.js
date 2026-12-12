@@ -27,12 +27,17 @@ export function sanitizeFavoriteNames(values, index, limit = 200) {
   const valid = new Set(index.map(item => item.name));
   return [...new Set(values.filter(name => typeof name === 'string' && valid.has(name)))].slice(0, limit);
 }
-export function favoriteNameDayEvents(index, favorites, records, year = 2028) {
+export function favoriteNameDayEvents(index, favorites, records, from = today(), excluded = new Map()) {
+  // Previously all series started in 2028, skipping earlier name days. Each
+  // date has its own next occurrence. February 29 never becomes March 1.
+  const start = Number.isInteger(from) ? `${from}-01-01` : from;
+  parse(start);
   const selected = new Set(favorites);
-  return index.filter(item => selected.has(item.name)).flatMap(item => item.dates.map(key => {
-    const record = records.get(key), date = validOccurrence(key, year);
-    return record && date ? nameDayEvent(record, date, item.name, true) : null;
-  }).filter(Boolean));
+  return index.filter(item => selected.has(item.name)).flatMap(item => item.dates.flatMap(key => {
+    if (excluded.get(item.name)?.has(key)) return [];
+    const record = records.get(key), date = nextOccurrence(key, start);
+    return record && date ? [nameDayEvent(record, date, item.name, true)] : [];
+  })).sort((a,b)=>a.start.localeCompare(b.start));
 }
 export function searchNames(index, { query = '', letter = '', month = '' } = {}) {
   const q = query.trim().normalize('NFC').toLocaleLowerCase('lt').slice(0,80);

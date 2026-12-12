@@ -1,0 +1,75 @@
+{% if decision %}
+<section class="lt-plan{% if decision.dataset %} lt-plan--tool{% endif %}" id="praktinis-planas" data-purpose="{{ decision.kind }}" aria-labelledby="lt-plan-title"{% if decision.dataset %} data-plan="{{ decision.dataset | escape }}"{% endif %}>
+  <div class="lt-plan__copy">
+    <p class="lt-plan__kicker">{{ decision.kicker | escape }}</p>
+    <h2 id="lt-plan-title">{{ decision.title | escape }}</h2>
+    <p>{{ decision.intro | escape }}</p>
+{% if decision.explanation %}<p class="lt-plan__method">{{ decision.explanation | escape }}</p>{% endif %}
+{% if decision.dataset %}
+{% if decision.steps %}<ul class="lt-plan__tips">{% for step in decision.steps %}<li>{{ step | escape }}</li>{% endfor %}</ul>{% endif %}
+{% endif %}
+  </div>
+{% if decision.steps and decision.dataset == nil %}
+  <ol class="lt-plan__steps">
+{% for step in decision.steps %}<li>{{ step | escape }}</li>{% endfor %}
+  </ol>
+{% endif %}
+{% if decision.dataset %}
+  <div class="lt-plan__work">
+    <form class="lt-plan__controls" data-plan-controls hidden>
+{% if decision.kind == 'series' %}
+      <fieldset><legend>{{ decision.control | escape }}</legend>
+        <div class="lt-plan__week">
+{% assign short_days = 'Pr,An,Tr,Kt,Pn,Št,Sk' | split: ',' %}
+{% for option in decision.options %}<label><input type="radio" name="weekday" value="{{ option[0] }}" {% if decision.choice == option[0] %}checked{% endif %}><span aria-hidden="true">{{ short_days[forloop.index0] }}</span><span class="lt-plan__hidden">{{ option[1] }}</span></label>{% endfor %}
+        </div>
+      </fieldset>
+      <label>Susitikimo pavadinimas<input type="text" name="summary" value="Susitikimas" maxlength="90" autocomplete="off"></label>
+{% elsif decision.kind == 'capacity' %}
+      <label>Laikotarpio pradžia<input type="date" name="start" required value="{{ decision.start }}" min="{{ decision.start }}" max="{{ decision.end }}"></label>
+      <label>Laikotarpio pabaiga<input type="date" name="end" required value="{{ decision.end }}" min="{{ decision.start }}" max="{{ decision.end }}"></label>
+{% elsif decision.kind == 'windows' %}
+      <label>Darbo dienų per savaitę<select name="schedule"><option>5</option><option>6</option></select></label>
+      <label>Bent kiek laisvų dienų iš eilės?<select name="minimum">
+{% for n in (1..5) %}<option{% if n == decision.choice %} selected{% endif %}>{{ n }}</option>{% endfor %}
+      </select></label>
+{% elsif decision.kind == 'cycles' %}
+      <label>Pradinė savaitė<input type="number" min="1" max="{{ decision.last }}" name="first" required value="{{ decision.first }}"></label>
+      <label>Kas kiek savaičių?<input type="number" min="1" max="{{ decision.last }}" name="every" required value="2"></label>
+      <label>Savaitės diena<select name="weekday">{% for option in decision.options %}<option value="{{ option[0] }}" {% if decision.choice == option[0] %}selected{% endif %}>{{ option[1] }}</option>{% endfor %}</select></label>
+{% elsif decision.kind == 'ingress' %}
+      <label>{{ decision.control | escape }} (1900–2030)<input type="number" inputmode="numeric" name="year" min="1900" max="2030" step="1" required value="{{ decision.choice }}"></label>
+      <label>Laiko juosta<select name="zone"><option value="local">Lietuva</option><option value="utc">UTC</option></select></label>
+{% elsif decision.kind == 'rest' %}
+      <label>{{ decision.control | escape }}<input type="date" name="start" required value="{{ decision.start }}" min="{{ decision.start }}" max="{{ decision.end }}"></label>
+{% elsif decision.kind == 'sun' %}
+      <label>{{ decision.control | escape }}<input name="start" type="time" required step="60" value="{{ decision.start }}"></label>
+      <label>Trukmė minutėmis<input name="length" type="number" required value="{{ decision.length }}" min="1" max="1440" step="1" inputmode="numeric"></label>
+{% elsif decision.kind == 'moon' %}
+      <label>{{ decision.control | escape }}<select name="minimum">{% for option in decision.options %}<option value="{{ option[0] }}" {% if decision.choice == option[0] %}selected{% endif %}>{{ option[1] }}</option>{% endfor %}</select></label>
+      <label>Rodyti<select name="view">
+        <option value="top">{% if decision.month_view %}Iki trijų aukščiausių padėčių{% else %}Po vieną vakarą per mėnesį{% endif %}</option>
+        <option value="all">Visus tinkamus vakarus pagal datą</option>
+      </select></label>
+{% endif %}
+      <button type="reset">Atkurti pavyzdį</button>
+    </form>
+    <p role="status" data-plan-answer>{{ decision.result | escape }}</p>
+    <div class="lt-plan__scroll" role="region" tabindex="0" aria-labelledby="lt-plan-title">
+      <table>
+        <thead><tr>{% for head in decision.table.headers %}<th scope="col">{{ head | escape }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for row in decision.table.rows %}<tr>{% for item in row %}{% if forloop.first %}<th scope="row">{{ item | escape }}</th>{% else %}<td>{{ item | escape }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <div class="lt-plan__save" hidden>
+{% if decision.kind == 'series' %}<button type="button" data-plan-ics>Atsisiųsti visos dienos įrašus (ICS)</button>{% endif %}
+      <button type="button" data-plan-csv>Atsisiųsti sąrašą (CSV)</button>
+    </div>
+  </div>
+{% endif %}
+  <div class="lt-plan__refs">
+{% if decision.monthly %}<h3>Spausdinamas lapas šio mėnesio užrašams</h3>{% endif %}
+{% for ref in decision.references %}<a href="{{ ref.href | escape }}"{% if ref.external %} class="lt-plan__ref-out"{% endif %}>{% if decision.monthly and forloop.index == 2 %}Rinktis&nbsp;<span>{{ ref.label | escape }}</span>{% else %}{{ ref.label | escape }}{% endif %}</a>{% endfor %}
+  </div>
+</section>
+{% endif %}

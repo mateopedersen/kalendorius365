@@ -4,6 +4,15 @@
     <form class="civic-panel civic-form" data-calc="{{ include.calc }}" autocomplete="off">
       <fieldset disabled>
         <legend>{{ include.legend }}</legend>
+{% if include.calc == 'pay' or include.calc == 'child' or include.calc == 'nanny' or include.calc == 'job' or include.calc == 'social' or include.calc == 'heat' %}
+          <label>{% case include.calc %}{% when 'pay' %}Pajamų metai{% when 'heat' %}Šildymo laikotarpis{% when 'job' %}Bedarbio statusas ir išmokos laikotarpis{% else %}Laikotarpis, už kurį skaičiuojama{% endcase %}
+            <select name="edition">
+              <option value="2026">{% if include.calc == 'job' %}Abu 2026 m. II pusėje{% else %}2026 m.{% endif %}</option>
+{% if include.calc == 'job' %}<option value="carry">Statusas 2026 m., išmoka 2027 m.</option>{% endif %}
+              <option value="2027">{% if include.calc == 'job' %}Abu 2027 m. (modelis){% elsif include.calc == 'pay' %}2027 m. (modelis){% else %}2027 m.{% endif %}</option>
+            </select>
+          </label>
+{% endif %}
         {{ include.fields }}
         <button type="submit" class="civic-button civic-button--green">Apskaičiuoti</button>
       </fieldset>
@@ -16,13 +25,13 @@
         <dl class="civic-result__details" data-result-rows></dl>
         <p class="civic-result__note" data-result-note></p>
       </div>
-      {% if include.calc == 'pension' %}<button type="button" class="civic-button civic-button--plain" data-pension-download hidden>Atsisiųsti priminimą (ICS)</button>{% endif %}
+{% if include.calc == 'pension' %}<button type="button" class="civic-button civic-button--plain" data-pension-download hidden>Atsisiųsti priminimą (ICS)</button>{% endif %}
       <div class="civic-actions civic-result__portals">
-        {% if include.calc == 'vat' %}
-          {% include civic/portal-links.html links=guide.vatActions theme='plain' show_hints=true %}
-        {% else %}
-          {% include civic/portal-links.html links=guide.actions theme='plain' %}
-        {% endif %}
+{% if include.calc == 'vat' %}
+{% include civic/portal-links.html links=guide.vatActions theme='plain' show_hints=true %}
+{% else %}
+{% include civic/portal-links.html links=guide.actions theme='plain' %}
+{% endif %}
       </div>
     </div>
   </div>

@@ -117,6 +117,11 @@
 {% if page.local_date_type or page.holiday_phase2 or page.holiday_research or page.monthly_holidays or page.shopping_guide %}
 <link rel="stylesheet" href="/assets/shell/occasion-reading.css?v={{ site.css_version }}">
 {% endif %}
+{% assign decision = site.data.decisions[share_route] %}
+{% if decision %}
+<link rel="stylesheet" href="/assets/shell/purpose.css?v={{ site.css_version }}">
+{% if decision.dataset %}{% capture initial_modules %}{{ initial_modules }}<script type="module" async src="/assets/shell/purpose.js?v={{ site.script_version }}"></script>{% endcapture %}{% endif %}
+{% endif %}
 </head>
 <body id="page-top"{% if page.seasons %} class="seasons-app"{% elsif page.workdays %} class="tool-workdays"{% elsif page.app %} class="homepage-app"{% elsif page.horoscope %} class="horoscope-app"{% elsif page.monthly_holidays %} class="monthly-holidays-app"{% elsif page.holiday_phase2 or page.holiday_phase2_hub %} class="holiday-details-app"{% endif %}>
 <a class="skip" href="#main">Pereiti prie turinio</a>
@@ -136,6 +141,7 @@
   <a href="/renginiai/">Renginių ir festivalių kalendorius <span aria-hidden="true">›</span></a>
 </section>
 {% endif %}
+{% unless page.weather_atlas or page.local_date_type %}{% include decision.html %}{% endunless %}
 {% if page.blog_slug %}{% include sharing.html %}{% endif %}
 {% if page.related_reading %}{% include related-reading.html %}{% endif %}
 </main>

@@ -155,7 +155,7 @@ module DaysOffPages
     bridge_text = if bridge_date
       start = bridge_date.monday? ? bridge_date - 2 : bridge_date - 1
       finish = start + 3
-      "<p>Jei galite pasiimti vieną atostogų dieną #{days_off_date(bridge_date).delete_suffix(' d.')} dieną, #{days_off_range([start, finish])} susidarys bent keturios laisvos dienos iš eilės.</p>"
+      "<p>Jei susitarsite dėl atostogų #{days_off_date(bridge_date)}, #{days_off_range([start, finish])} susidarys bent keturios laisvos dienos iš eilės.</p>"
     else
       ''
     end
@@ -164,7 +164,7 @@ module DaysOffPages
       <div class="days-off-extras">
         <section class="days-off-section" aria-labelledby="days-off-plan-title">
           <h2 id="days-off-plan-title">Kaip planuoti laisvas dienas #{year} m.?</h2>
-          <p>Velykos bus #{days_off_date(easter)}, antroji Velykų diena – #{days_off_date(easter + 1)}. Kūčių ir Kalėdų šventinės dienos – #{winter}. Ilgiausias metų laisvų dienų laikotarpis trunka #{longest.size} d. (#{days_off_range(longest)}).</p>
+          <p>Velykos bus #{days_off_date(easter)}, antroji Velykų diena – #{days_off_date(easter + 1)} Kūčių ir Kalėdų šventinės dienos – #{winter} Ilgiausias metų laisvų dienų laikotarpis trunka #{longest.size} d. (#{days_off_range(longest)}).</p>
           #{bridge_text}
           <nav class="days-off-related" aria-label="Susiję #{year} m. kalendoriai">
             <a class="days-off-link" href="/darbo-dienos/#{year}/">Darbo dienos ir valandos <span aria-hidden="true">↗</span></a>
@@ -173,8 +173,8 @@ module DaysOffPages
         </section>
         <section class="days-off-section" aria-labelledby="days-off-faq-title">
           <h2 id="days-off-faq-title">Dažniausi klausimai</h2>
-          <details><summary>Kiek laisvų dienų yra #{year} metais?</summary><p>Dirbant pirmadienį–penktadienį yra #{total} laisvos dienos. Į šį skaičių įeina savaitgaliai ir #{weekdays} šventinės dienos, tenkančios darbo savaitei.</p></details>
-          <details><summary>Ar savaitgalį sutapusi šventė perkeliama?</summary><p>Pagal bendrąją taisyklę savaitgalį sutapusi šventė į pirmadienį automatiškai neperkeliama. Skaičiuodami laisvas dienas tą pačią datą įtraukiame vieną kartą.</p></details>
+          <details><summary>Kiek laisvų dienų yra #{year} metais?</summary><p>Laisvų dienų skaičius dirbant nuo pirmadienio iki penktadienio yra #{total}. Savaitgaliams tenka #{total-weekdays}, o šventėms kitomis savaitės dienomis tenka #{weekdays}.</p></details>
+          <details><summary>Ar su savaitgaliu sutapusi šventė perkeliama?</summary><p>Pagal bendrąją taisyklę savaitgalį sutapusi šventė į pirmadienį automatiškai neperkeliama. Skaičiuodami laisvas dienas tą pačią datą įtraukiame vieną kartą.</p></details>
           <details><summary>Ar visiems galioja tos pačios poilsio dienos?</summary><p>Kalendorius sudarytas pagal penkių dienų darbo savaitę. Dirbant pamainomis arba šešias dienas per savaitę, poilsio dienos gali skirtis. Savo grafiką galite palyginti su <a href="/darbo-dienos/#{year}/">darbo dienų suvestine</a>.</p></details>
         </section>
       </div>

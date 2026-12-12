@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kalendorius365//LT//LT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:lt-pazaislio-muzikos-festivalis-2027-05-29@kalendorius365.lt
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+SUMMARY:Pažaislio muzikos festivalio pradžios koncertas (19.30 val.)
+DESCRIPTION:Pažaislio muzikos festivalio pradžios koncertas paskelbtas 20
+ 27 m. gegužės 29 d. 19.30 val. Pažaislio vienuolyne. Vasaros programa p
+ ildoma.
+URL:https://kalendorius365.lt/renginiai/pazaislio-muzikos-festivalis/
+TRANSP:TRANSPARENT
+LOCATION:Pažaislio vienuolynas\, Kaunas
+END:VEVENT
+END:VCALENDAR

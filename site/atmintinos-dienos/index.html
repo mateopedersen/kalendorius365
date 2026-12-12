@@ -1,30 +1,31 @@
 ---
 discovery: true
 title: "Lietuvos atmintinų dienų gidas"
-description: "Raskite Lietuvos istorijos ir kultūros dienas pagal datą ar temą. Filtruokite gidą ir perkelkite pasirinktas datas į savo kalendorių."
+description: "Lietuvos atmintinos dienos 2027–2030 m. Pasirinkite mėnesį, raskite kintančias datas ir išsisaugokite norimus minėjimus kalendoriuje."
 tool: false
 ---
+{% assign commemorations = site.data.commemoration_index %}
 <header class="discovery-heading discovery-heading--editorial">
   <img src="/assets/visuals/discovery-holidays.svg?v={{ site.visual_version }}" width="300" height="210" alt="" aria-hidden="true">
   <div>
     <p class="eyebrow">ISTORIJA · KULTŪRA · DATOS</p>
     <div class="page-heading"><div>
       <h1>Lietuvos atmintinų dienų gidas</h1>
-      <p class="page-intro">Raskite svarbias šalies istorijos ir kultūros datas. Pasirinkite metus, filtruokite temas ir atsisiųskite jums aktualių dienų kalendorių.</p>
+      <p class="page-intro">Pasirinkite metus, mėnesį ar temą. Atverkite minėjimo aprašymą, žvaigždute pažymėkite svarbias progas ir pasirinkite „Tik išsaugotos“, jei norite atsisiųsti tik jas.</p>
     </div></div>
   </div>
 </header>
 
 <div class="discovery-stat-grid" aria-label="Apie gidą">
-  <div class="discovery-stat"><strong>12</strong><span>atrinktų dienų</span></div>
-  <div class="discovery-stat"><strong>8</strong><span>metų mėnesiai</span></div>
-  <div class="discovery-stat"><strong>1</strong><span>kasmet kintanti data</span></div>
+  <div class="discovery-stat"><strong>{{ commemorations.total }}</strong><span>minėjimų aprašymai</span></div>
+  <div class="discovery-stat"><strong>12</strong><span>mėnesių</span></div>
+  <div class="discovery-stat"><strong>{{ commemorations.movable }}</strong><span>kintamų datų</span></div>
 </div>
 
 <section class="panel commemoration-explainer">
   <div class="discovery-panel-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 8h28v33H10zM16 4v8m16-8v8M10 17h28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M17 24h5v5h-5zm9 0h5v5h-5zm-9 9h5v5h-5z" fill="currentColor"/></svg></div>
   <div><h2>Ką reiškia „atmintina diena“?</h2>
-    <p>Šiame puslapyje atrinktos dienos, skirtos Lietuvos istorijai, žmonėms ir bendruomenėms prisiminti. Atmintinos dienos statusas pats savaime nesuteikia laisvos dienos nuo darbo.</p>
+    <p>Gidas remiasi nuo 2027 m. sausio 1 d. taikoma įstatymo redakcija. Kai tai pačiai dienai tenka kelios progos, kiekvieną galima išsaugoti atskirai. Atmintinos dienos statusas pats savaime nesuteikia laisvos dienos nuo darbo.</p>
     <a href="/sventes/">Nedarbo švenčių dienas tikrinkite švenčių kalendoriuje →</a>
   </div>
 </section>
@@ -42,19 +43,23 @@ tool: false
   <div class="discovery-filter-grid">
     <label>Metai
       <select id="commemoration-year">
-        {% for year in site.data.calendar_years %}<option>{{ year }}</option>{% endfor %}
+{% for year in site.data.calendar_years %}<option>{{ year }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Mėnuo
+      <select id="commemoration-month">
+        <option value="all">Visi mėnesiai</option>
+{% for m in commemorations.months %}<option value="{{ m.key }}">{{ m.name }}</option>{% endfor %}
       </select>
     </label>
     <label>Tema
       <select id="commemoration-category">
         <option value="all">Visos temos</option>
-        <option value="history">Istorija ir valstybė</option>
-        <option value="culture">Miestai ir kultūra</option>
-        <option value="community">Žmonės ir bendruomenės</option>
+{% for group in commemorations.groups %}<option value="{{ group[0] }}">{{ group[1] }}</option>{% endfor %}
       </select>
     </label>
     <label class="commemoration-search-label">Pavadinimas arba raktažodis
-      <input type="search" id="commemoration-search" placeholder="Pvz., laisvė, mokykla, Vilnius" aria-controls="commemoration-list">
+      <input type="search" id="commemoration-search" placeholder="Pvz., krepšinio, šeimos, mokytojų" aria-controls="commemoration-list">
     </label>
   </div>
   <div class="discovery-actions">
@@ -64,44 +69,25 @@ tool: false
   </div>
 </section>
 
-<div class="commemoration-key" aria-label="Temų spalvų legenda">
-  <span><i class="commemoration-dot commemoration-dot--history"></i>Istorija ir valstybė</span>
-  <span><i class="commemoration-dot commemoration-dot--culture"></i>Miestai ir kultūra</span>
-  <span><i class="commemoration-dot commemoration-dot--community"></i>Žmonės ir bendruomenės</span>
-</div>
-
 <div id="commemoration-list" class="commemoration-timeline">
-  <section data-commemoration-month class="commemoration-month"><h2><span>01</span> Sausis</h2><div class="resource-grid">
-    <article class="panel commemoration-card" data-commemoration data-category="history" data-month-day="01-01"><p class="muted">Atmintina diena · <time data-event-date datetime="2027-01-01">2027 m. sausio 1 d.</time></p><h3><a href="/sventes/lietuvos-veliavos-diena/">Lietuvos vėliavos diena</a></h3><p>Sausio 1-oji turi du atskirai apibrėžtus statusus: Naujųjų metų šventę ir Lietuvos vėliavos dieną.</p><span class="commemoration-tag">Valstybė</span></article>
-    <article class="panel commemoration-card" data-commemoration data-category="history" data-month-day="01-13"><p class="muted">Atmintina diena · <time data-event-date datetime="2027-01-13">2027 m. sausio 13 d.</time></p><h3><a href="/sventes/sausio-13-oji/">Laisvės gynėjų diena</a></h3><p>Prisiminkime 1991 m. sausio įvykius ir žmones, gynusius Lietuvos laisvę.</p><span class="commemoration-tag">Istorija</span></article>
-    <article class="panel commemoration-card" data-commemoration data-category="culture" data-month-day="01-25"><p class="muted">Atmintina diena · <time data-event-date datetime="2027-01-25">2027 m. sausio 25 d.</time></p><h3><a href="/sventes/vilniaus-gimtadienis/">Vilniaus gimtadienis</a></h3><p>Sausio 25-oji siejama su pirmuoju Vilniaus paminėjimu 1323 m. Gedimino laiške.</p><span class="commemoration-tag">Miestai</span></article>
-  </div></section>
-  <section data-commemoration-month class="commemoration-month"><h2><span>03</span> Kovas</h2><div class="resource-grid">
-    <article class="panel commemoration-card" data-commemoration data-category="community" data-month-day="03-08"><p class="muted">Atmintina diena · <time data-event-date datetime="2027-03-08">2027 m. kovo 8 d.</time></p><h3><a href="/sventes/tarptautine-moters-diena/">Tarptautinė moterų solidarumo diena</a></h3><p>Diena, skirta moterų solidarumui, teisėms ir lygybei atminti.</p><span class="commemoration-tag">Bendruomenė</span></article>
-    <article class="panel commemoration-card" data-commemoration data-category="history" data-month-day="03-09"><p class="muted">Atmintina diena · <time data-event-date datetime="2027-03-09">2027 m. kovo 9 d.</time></p><h3><a href="/sventes/lietuvos-vardo-diena/">Lietuvos vardo diena</a></h3><p>Kovo 9-oji siejama su 1009 m. Kvedlinburgo analų įrašu, kuriame paminėtas Lietuvos vardas.</p><span class="commemoration-tag">Istorija</span></article>
-  </div></section>
-  <section data-commemoration-month class="commemoration-month"><h2><span>05</span> Gegužė</h2><div class="resource-grid">
-    <article class="panel commemoration-card" data-commemoration data-category="community" data-floating="third-friday-may"><p class="muted">Kasmet kintanti data · <time data-event-date datetime="2027-05-21">2027 m. gegužės 21 d.</time></p><h3><a href="/sventes/vaiko-diena/">Vaiko diena</a></h3><p>Lietuvoje minima trečiąjį gegužės penktadienį. Pasirinkti metai automatiškai parodo tikslią datą.</p><span class="commemoration-tag">Bendruomenė</span></article>
-  </div></section>
-  <section data-commemoration-month class="commemoration-month"><h2><span>06</span> Birželis</h2><div class="resource-grid">
-    <article class="panel commemoration-card" data-commemoration data-category="history" data-month-day="06-14"><p class="muted">Atmintina diena · <time data-event-date datetime="2027-06-14">2027 m. birželio 14 d.</time></p><h3><a href="/sventes/gedulo-ir-vilties-diena/">Gedulo ir vilties diena</a></h3><p>Birželio 14-oji skirta sovietinių trėmimų aukoms ir jų artimiesiems prisiminti.</p><span class="commemoration-tag">Istorija</span></article>
-  </div></section>
-  <section data-commemoration-month class="commemoration-month"><h2><span>08</span> Rugpjūtis</h2><div class="resource-grid">
-    <article class="panel commemoration-card" data-commemoration data-category="history" data-month-day="08-23"><p class="muted">Atmintina diena · <time data-event-date datetime="2027-08-23">2027 m. rugpjūčio 23 d.</time></p><h3><a href="/sventes/baltijos-kelio-diena/">Baltijos kelio diena</a></h3><p>Rugpjūčio 23-ioji primena 1989 m. taikią žmonių grandinę per Lietuvą, Latviją ir Estiją.</p><span class="commemoration-tag">Istorija</span></article>
-  </div></section>
-  <section data-commemoration-month class="commemoration-month"><h2><span>09</span> Rugsėjis</h2><div class="resource-grid">
-    <article class="panel commemoration-card" data-commemoration data-category="culture" data-month-day="09-01"><p class="muted">Atmintina diena · <time data-event-date datetime="2027-09-01">2027 m. rugsėjo 1 d.</time></p><h3><a href="/sventes/mokslo-ir-ziniu-diena/">Mokslo ir žinių diena</a></h3><p>Rugsėjo 1-oji žymi mokslo metų pradžią; konkrečią mokyklos programą skelbia pati mokykla.</p><span class="commemoration-tag">Švietimas</span></article>
-  </div></section>
-  <section data-commemoration-month class="commemoration-month"><h2><span>10</span> Spalis</h2><div class="resource-grid">
-    <article class="panel commemoration-card" data-commemoration data-category="culture" data-month-day="10-05"><p class="muted">Atmintina diena · <time data-event-date datetime="2027-10-05">2027 m. spalio 5 d.</time></p><h3><a href="/sventes/tarptautine-mokytoju-diena/">Tarptautinė mokytojų diena</a></h3><p>Dėmesys mokytojų darbui, švietimui ir mokymuisi visą gyvenimą.</p><span class="commemoration-tag">Švietimas</span></article>
-    <article class="panel commemoration-card" data-commemoration data-category="history" data-month-day="10-25"><p class="muted">Atmintina diena · <time data-event-date datetime="2027-10-25">2027 m. spalio 25 d.</time></p><h3><a href="/sventes/konstitucijos-diena/">Konstitucijos diena</a></h3><p>Spalio 25-ąją minima 1992 m. referendumu priimta Lietuvos Respublikos Konstitucija.</p><span class="commemoration-tag">Valstybė</span></article>
-  </div></section>
-  <section data-commemoration-month class="commemoration-month"><h2><span>11</span> Lapkritis</h2><div class="resource-grid">
-    <article class="panel commemoration-card" data-commemoration data-category="history" data-month-day="11-23"><p class="muted">Atmintina diena · <time data-event-date datetime="2027-11-23">2027 m. lapkričio 23 d.</time></p><h3><a href="/sventes/lietuvos-kariuomenes-diena/">Lietuvos kariuomenės diena</a></h3><p>Lapkričio 23-ioji žymi Lietuvos kariuomenės organizavimo pradžią 1918 m.</p><span class="commemoration-tag">Valstybė</span></article>
-  </div></section>
+{% for month in commemorations.months %}
+  <section data-commemoration-month class="commemoration-month" id="menuo-{{ month.key }}">
+    <h2><span>{{ month.key }}</span> {{ month.name }}</h2>
+    <div class="resource-grid">
+{% for item in month.items %}
+      <article class="panel commemoration-card" data-commemoration data-category="{{ item.category }}" data-dates="{{ item.dates | jsonify | escape }}" data-law-point="{{ item.point }}">
+        <p class="muted"><time data-event-date datetime="{{ item.dates['2027'] }}">{{ item.day | escape }}</time></p>
+        <h3><a href="{{ item.href }}">{{ item.title | escape }}</a></h3>
+        <p>{{ item.copy | escape }}</p>
+        <span class="commemoration-tag">{{ item.label | escape }}</span>
+      </article>
+{% endfor %}
+    </div>
+  </section>
+{% endfor %}
 </div>
 
-<aside class="source-note">Tai atrinktas gidas, ne visas įstatymo nustatytų atmintinų dienų sąrašas. Visą įstatyme nurodytą sąrašą rasite <a href="https://www.e-tar.lt/portal/lt/legalAct/TAR.D570962773F8/asr">Lietuvos Respublikos atmintinų dienų įstatyme</a>. Atmintina diena savaime nėra nedarbo diena; šventinių dienų statusą žr. <a href="/sventes/">švenčių kalendoriuje</a>.</aside>
+<aside class="source-note"><a href="https://www.e-tar.lt/rs/actualedition/TAR.D570962773F8/DBmyTHccvv/">Lietuvos Respublikos atmintinų dienų įstatymo 1 straipsnis</a> apima 103 sąrašo punktus. Viename punkte gali būti keli minėjimai, todėl atskirai pasirenkamų temų yra daugiau. Vėlesnių metų datos apskaičiuotos pagal tas pačias taisykles. Teisės aktai gali keistis.</aside>
 
 <!-- K365_EDITORIAL_V2_START -->
 <section class="content-guide" data-editorial-review="20261103-v2"><h2>Vienos datos statuso patikrinimas</h2>

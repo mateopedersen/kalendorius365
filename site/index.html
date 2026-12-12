@@ -31,9 +31,9 @@ homepage_tool_shortcuts:
 <header class="home-heading">
   <div class="home-heading__hero">
     <div class="home-heading__copy">
-      <p class="home-heading__edition">2027–2030 m. kalendoriai</p>
+      <p class="home-heading__edition" data-home-today>2027–2030 m. kalendoriai</p>
       <h1>Lietuvos kalendorius <span>ir orai</span></h1>
-      <p class="home-heading__intro">Peržiūrėkite šventes, suskaičiuokite darbo dienas ir suplanuokite atostogas.</p>
+      <p class="home-heading__intro" data-home-holiday>2027 m. sausio 1 d. yra penktadienis. Pirmoji darbo savaitė prasideda sausio 4 d.</p>
       <div class="home-heading__actions">
         <a class="home-heading__button home-heading__button--primary" href="#kalendorius">
           {% include shell-art.html name="calendar" size=24 %}
@@ -53,7 +53,7 @@ homepage_tool_shortcuts:
         width="{{ weather_photo.width }}" height="{{ weather_photo.height }}" alt="{{ weather_photo.alt | escape }}" decoding="async" fetchpriority="low">
       <div class="home-heading__weather-copy">
         {% include shell-art.html name="cloud" size=42 %}
-        <span class="home-heading__weather-title">Orai visoje Lietuvoje</span>
+        <span class="home-heading__weather-title">Orai<span> visoje Lietuvoje</span></span>
         <span class="home-heading__weather-detail">Valandinė ir 15 dienų prognozė, orai keliuose</span>
       </div>
       <span class="home-heading__weather-action">Rasti vietovę <span class="home-heading__arrow">{% include calendar-catalog-arrow.html %}</span></span>
@@ -61,12 +61,12 @@ homepage_tool_shortcuts:
     <nav class="home-heading__shortcuts" aria-label="Mėnesių kalendoriai ir atostogos">
       <a class="home-tool-card" href="/menesiai/">
         {% include shell-art.html name="month" size=35 %}
-        <span><strong>Mėnesių kolekcijos</strong><small>Pasirinkite metus ir mėnesį</small></span>
+        <span><strong><span class="home-link-long">Mėnesių kolekcijos</span><span class="home-link-short">Mėnesiai</span></strong><small>Pasirinkite metus ir mėnesį</small></span>
         <span class="home-heading__arrow">{% include calendar-catalog-arrow.html %}</span>
       </a>
       <a class="home-tool-card" href="/atostogu-planavimas/">
         {% include shell-art.html name="vacation" size=35 %}
-        <span><strong>Atostogų planuoklis</strong><small>Geriausi laikotarpiai ilgesniam poilsiui</small></span>
+        <span><strong><span class="home-link-long">Atostogų planuoklis</span><span class="home-link-short">Atostogos</span></strong><small>Geriausi laikotarpiai ilgesniam poilsiui</small></span>
         <span class="home-heading__arrow">{% include calendar-catalog-arrow.html %}</span>
       </a>
     </nav>

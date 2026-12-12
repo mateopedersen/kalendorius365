@@ -68,6 +68,7 @@ test('all Lithuanian benefits routes are responsive and in the sitemap and tools
 test('VMI monthly NPD, annual tiers, and extracting VAT change the calculated amounts', async ({ page }) => {
   await page.goto(taxes);
   const pay = page.locator('#skaiciuoti');
+  await pay.locator('[name="edition"]').selectOption('2026');
   await expect(pay.locator('[data-result-value]')).toContainText('1174,99');
   await pay.locator('[name="npd"]').uncheck();
   await expect(pay.locator('[data-result-value]')).toContainText('1089,00');
@@ -134,14 +135,18 @@ test('benefit filters, date boundaries and local reminders work', async ({ page 
   await expect(page.locator('[data-result-value]')).toContainText('814,00');
   await birth.fill('2026-06-01');
   await expect(page.locator('[data-result-value]')).toContainText('1036,00');
+  await birth.fill('2027-01-01');
+  await expect(page.locator('[data-result-value]')).toContainText('1092,00');
 
   await page.goto(hub + 'sildymo-kompensacija/');
+  await page.locator('[name="edition"]').selectOption('2026');
   await expect(page.locator('[data-result-value]')).toContainText('68,90');
   await page.locator('[name="members"]').fill('4');
   await expect(page.locator('[data-result-rows]')).toContainText('70 m²');
   await expect(page.locator('[data-result-value]')).toContainText('80,00');
 
   await page.goto(hub + 'nedarbo-ismoka/');
+  await page.locator('[name="edition"]').selectOption('2026');
   await expect(page.locator('[data-result-value]')).toContainText('847,95');
   await page.locator('[name="insurance"]').fill('11');
   await expect(page.locator('[data-result-value]')).toHaveText('Trūksta draudimo stažo');
@@ -150,6 +155,7 @@ test('benefit filters, date boundaries and local reminders work', async ({ page 
 test('child, care, illness and household estimates react to the supplied inputs', async ({ page }) => {
   const value = page.locator('[data-result-value]');
   await page.goto(hub + 'vaiko-pinigai/');
+  await page.locator('[name="edition"]').selectOption('2026');
   await page.locator('[name="children"]').fill('2');
   await page.locator('[name="eligible"]').fill('1');
   await expect(value).toContainText('335,22');
@@ -165,6 +171,7 @@ test('child, care, illness and household estimates react to the supplied inputs'
   await page.goto(hub + 'motinystes-ir-tevystes-ismokos/');
   await expect(value).toContainText('65,94');
   await page.goto(hub + 'aukles-kompensacija/');
+  await page.locator('[name="edition"]').selectOption('2026');
   await page.locator('[name="children"]').fill('2');
   await expect(value).toContainText('769,60');
 
@@ -173,9 +180,28 @@ test('child, care, illness and household estimates react to the supplied inputs'
   await expect(value).toContainText('83,34');
 
   await page.goto(hub + 'socialine-pasalpa/');
+  await page.locator('[name="edition"]').selectOption('2026');
   await expect(value).toContainText('126,20');
   await page.locator('[name="duration"]').selectOption('2');
   await expect(value).toContainText('56,30');
   await page.locator('[name="income"]').fill('256.30');
   await expect(value).toContainText('0,00');
+});
+
+test('change years without changing the household and keep carry-over caps distinct', async ({page}) => {
+  for (const [route,value] of [
+    [taxes,'1184,01'], [hub+'vaiko-pinigai/','136,50'], [hub+'aukles-kompensacija/','405,60'],
+    [hub+'sildymo-kompensacija/','72,50'], [hub+'socialine-pasalpa/','143,00'], [hub+'nedarbo-ismoka/','861,75'],
+  ]) {
+    await page.goto(route);
+    const calculator = page.locator('#skaiciuoti');
+    await calculator.locator('[name="edition"]').selectOption('2027');
+    await expect(calculator.locator('[data-result-value]')).toContainText(value);
+    await expect(calculator.locator('[data-result-note]')).toContainText('2027');
+  }
+  await page.locator('[name="income"]').fill('10000');
+  await expect(page.locator('[data-result-value]')).toContainText('1765,51');
+  await page.locator('[name="edition"]').selectOption('carry');
+  await expect(page.locator('[data-result-value]')).toContainText('1618,51');
+  await expect(page.locator('[data-result-rows]')).toContainText('186,75');
 });

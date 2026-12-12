@@ -98,6 +98,7 @@
 .hg-years a { min-width: 58px; }
 .hg-date-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-top: 10px; padding: 10px; border: 1px solid #d2dfd2; border-radius: 11px; background: #eef4eb; }
 .hg-date-panel__top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.hg .hg-date-panel__top .hg-work-day { margin: 0; flex: 1 1 100%; font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; }
 .hg-date-panel h3 { font-size: 1.14rem; line-height: 1.2; }
 .hg-date-panel h3 + p { font-size: .86rem; }
 .hg-date-tile { display: grid; align-content: center; min-width: 65px; min-height: 63px; padding: 4px 7px; border: 1px solid #d1bb7d; border-radius: 8px; background: #f7e5b4; text-align: center; line-height: 1.15; color: #654217; }

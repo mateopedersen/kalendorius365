@@ -1,7 +1,7 @@
 import './calendar-downloads.js';
 import { holidays as statutoryHolidays, today as currentVilniusDate } from "./calendar.js";
 import { solarFor } from "./phase-5-6-8-core.js";
-import { foldIcsLine, recommendAnnualWeekendPlan, shiftIsoDate, thirdFridayOfMay } from "./discovery-core.js";
+import { foldIcsLine, recommendAnnualWeekendPlan, shiftIsoDate } from "./discovery-core.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -30,6 +30,9 @@ function setupCommemorations() {
   const search = $("#commemoration-search");
   const year = $("#commemoration-year");
   const category = $("#commemoration-category");
+  const monthFilter = $("#commemoration-month");
+  const yearNow = currentVilniusDate().slice(0,4);
+  if ([...year.options].some(o=>o.value===yearNow)) year.value=yearNow;
   const status = $("#commemoration-status");
   const exportButton = $("#commemoration-export");
   const favoritesOnly = $("#commemoration-favorites-only");
@@ -43,7 +46,12 @@ function setupCommemorations() {
   const favoriteKey = "kalendorius365:commemoration-favorites:v1";
   let favorites = new Set();
   try { favorites = new Set(JSON.parse(localStorage.getItem(favoriteKey) || "[]")); } catch { favorites = new Set(); }
-  const favoriteId = (card) => $("h3 a", card)?.getAttribute("href") || card.dataset.monthDay || card.dataset.floating;
+  const items = new Map(cards.map(card => [card, {
+    dates: JSON.parse(card.dataset.dates),
+    path: $("h3 a",card).getAttribute("href"),
+    search: normalize([$("h3",card),$("p:not(.muted)",card),$(".commemoration-tag",card)].map(n=>n.textContent).join(" "))
+  }]));
+  const favoriteId = card => items.get(card).path;
   for (const card of cards) {
     const button = document.createElement("button");
     button.type = "button";
@@ -56,24 +64,37 @@ function setupCommemorations() {
     });
     card.prepend(button);
   }
-  const eventDate = (card) => card.dataset.floating === "third-friday-may"
-    ? thirdFridayOfMay(Number(year.value))
-    : year.value + "-" + card.dataset.monthDay;
+  const eventDate = card => items.get(card).dates[year.value];
+  let lastYear;
+  const refreshDays = () => {
+    // Moving anniversaries can change places within a month every year.
+    for (const month of months) {
+      const list = $(".resource-grid",month);
+      const ordered = [...list.children].sort((a,b)=>eventDate(a).localeCompare(eventDate(b)) ||
+        Number(a.dataset.lawPoint)-Number(b.dataset.lawPoint));
+      list.append(...ordered);
+    }
+    for (const card of cards) {
+      const date = eventDate(card);
+      const stamp = $("[data-event-date]",card);
+      stamp.dateTime = date;
+      stamp.textContent = formatDate(date)+" · "+dateWeekday(date);
+      $("h3 a",card).href = favoriteId(card)+"?metai="+year.value;
+    }
+    lastYear = year.value;
+  };
 
   function render() {
+    if (lastYear!==year.value) refreshDays();
+    const query = normalize(search.value.trim());
     let count = 0;
     for (const card of cards) {
       const date = eventDate(card);
-      const dateNode = $("[data-event-date]", card);
-      if (dateNode) {
-        dateNode.dateTime = date;
-        dateNode.textContent = formatDate(date) + " · " + dateWeekday(date);
-      }
-      const searchable = [$("h3", card)?.textContent, $("p:not(.muted)", card)?.textContent, $(".commemoration-tag", card)?.textContent].filter(Boolean).join(" ");
-      const matchesSearch = !search.value.trim() || normalize(searchable).includes(normalize(search.value.trim()));
+      const matchesSearch = !query || items.get(card).search.includes(query) || date.includes(query);
+      const matchesMonth = monthFilter.value === "all" || monthFilter.value === date.slice(5,7);
       const matchesCategory = category.value === "all" || card.dataset.category === category.value;
       const matchesFavorite = !favoritesOnly.checked || favorites.has(favoriteId(card));
-      card.hidden = !(matchesSearch && matchesCategory && matchesFavorite);
+      card.hidden = !(matchesSearch && matchesMonth && matchesCategory && matchesFavorite);
       const favoriteButton = $(".commemoration-favorite", card);
       const isFavorite = favorites.has(favoriteId(card));
       favoriteButton.textContent = isFavorite ? "★" : "☆";
@@ -86,17 +107,21 @@ function setupCommemorations() {
     const visible = cards.filter((card) => !card.hidden).map((card) => ({ card, date: eventDate(card) })).sort((a, b) => a.date.localeCompare(b.date));
     const today = currentVilniusDate();
     const upcoming = visible.filter((item) => item.date >= today);
-    const next = upcoming[0] || visible[0];
+    const next = upcoming[0] || visible.at(-1);
+    const sameDate = next ? visible.filter(row=>row.date===next.date).length : 0;
+    nextLink.hidden = !next;
+    $(".commemoration-next-copy .eyebrow").textContent = !next ? "PAIEŠKA" :
+      upcoming.length ? "ARTIMIAUSIA DATA" : "PASKUTINĖ PASIRINKTO LAIKOTARPIO DATA";
     if (next) {
       nextTitle.textContent = cleanText($("h3", next.card)?.textContent || "Atmintina diena");
-      nextDate.textContent = formatDate(next.date) + " · " + dateWeekday(next.date);
+      nextDate.textContent = formatDate(next.date) + " · " + dateWeekday(next.date) + (sameDate>1 ? " · Temų tą dieną: "+sameDate : "");
       nextLink.href = $("h3 a", next.card)?.getAttribute("href") || "/sventes/";
       if (upcoming.length) {
         nextCount.textContent = String(Math.max(0, Math.ceil((utcDate(next.date) - utcDate(today)) / 86400000)));
-        nextLabel.textContent = "dienų liko";
+        nextLabel.textContent = today===next.date ? "šiandien" : "liko dienų";
       } else {
         nextCount.textContent = "—";
-        nextLabel.textContent = "artimiausia šiame filtre";
+        nextLabel.textContent = "jau praėjo";
       }
     } else {
       nextTitle.textContent = "Pagal šiuos filtrus dienų nerasta";
@@ -106,7 +131,7 @@ function setupCommemorations() {
       nextLabel.textContent = "";
     }
     status.textContent = count
-      ? "Rodoma " + count + " iš " + cards.length + " dienų · " + year.value + " m." + (favoritesOnly.checked ? " · tik išsaugotos" : "")
+      ? "Temų: " + count + " iš " + cards.length + " · Skirtingų datų: " + new Set(visible.map(item=>item.date)).size + " · " + year.value + " m." + (favoritesOnly.checked ? " · tik išsaugotos" : "")
       : "Pagal šiuos filtrus dienų nerasta. Pakeiskite paiešką arba pasirinkite kitą temą.";
     exportButton.disabled = count === 0;
   }
@@ -114,17 +139,19 @@ function setupCommemorations() {
   search.addEventListener("input", render);
   year.addEventListener("change", render);
   category.addEventListener("change", render);
+  monthFilter.addEventListener("change", render);
   favoritesOnly.addEventListener("change", render);
   $("#commemoration-clear")?.addEventListener("click", () => {
     search.value = "";
     category.value = "all";
+    monthFilter.value = "all";
     favoritesOnly.checked = false;
     render();
     search.focus();
   });
   exportButton.addEventListener("click", () => {
     const now = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-    const events = cards.filter((card) => !card.hidden).map((card) => {
+    const events = $$("[data-commemoration]:not([hidden])",root).map((card) => {
       const date = eventDate(card);
       const nextDate = new Date(utcDate(date).getTime() + 86400000).toISOString().slice(0, 10);
       const title = cleanText($("h3", card)?.textContent || "Atmintina diena");
@@ -137,6 +164,7 @@ function setupCommemorations() {
         "DTEND;VALUE=DATE:" + nextDate.replace(/-/g, ""),
         "SUMMARY:" + escapeIcs(title),
         "DESCRIPTION:" + escapeIcs(description),
+        "URL:https://kalendorius365.lt" + favoriteId(card)+"?metai="+year.value,
         "END:VEVENT",
       ].join("\r\n");
     });
@@ -144,6 +172,17 @@ function setupCommemorations() {
     downloadText("atmintinos-dienos-" + year.value + ".ics", lines.map(foldIcsLine).join("\r\n") + "\r\n", "text/calendar;charset=utf-8");
   });
   render();
+  let lastDay = currentVilniusDate();
+  const updateAtMidnight = () => {
+    const now = currentVilniusDate();
+    if (now!==lastDay) {
+      if (year.value===lastDay.slice(0,4) && items.get(cards[0]).dates[now.slice(0,4)]) year.value=now.slice(0,4);
+      lastDay=now;
+      render();
+    }
+  };
+  document.addEventListener("visibilitychange",()=>{ if (!document.hidden) updateAtMidnight(); });
+  setInterval(updateAtMidnight,60000);
 }
 
 const clockParts = new Intl.DateTimeFormat("lt-LT", {

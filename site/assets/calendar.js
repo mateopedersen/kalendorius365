@@ -82,6 +82,17 @@ export function holidays(y, data) {
     })
     .sort((a, b) => a.date.localeCompare(b.date));
 }
+// The date in the masthead follows Vilnius even when the planner opens a shared date.
+export function homeFacts(date, data) {
+  const next = upcomingCalendarEntries(date, data);
+  const when = next[0].date;
+  const names = next.filter(entry => entry.date === when).map(entry => entry.name).join(" ir ");
+  const days = difference(date, when);
+  const until = days === 0 ? "Šiandien" : days === 1 ? "Rytoj" : `Po ${days} d.`;
+  const holiday = `${until} · ${names}, ${formatDate(when, {year:undefined})}`;
+  return { date, when, days, holiday };
+}
+
 // Keep suggestions and workday calculations on the same Lithuanian holiday rules.
 export function upcomingCalendarEntries(fromDate, data, commemorations = []) {
   const year = parse(fromDate).getUTCFullYear();

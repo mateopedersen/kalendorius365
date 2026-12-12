@@ -357,7 +357,7 @@ related: ics-importas-ir-laiko-juostos, seimos-kalendorius-namuose
 Jei įvykį matote telefone, lengva manyti, kad jis saugiai laukia ir kažkur serveryje. Kalendorius365 veikia kitaip: asmeninis kalendorius, užrašai bei užduotys lieka jūsų naudojamos naršyklės vietinėje saugykloje. Svetainė neturi paskyros, prie kurios prisijungę automatiškai atgautumėte šiuos įrašus naujame įrenginyje.
 
 Tai suteikia aiškią duomenų ribą, bet kartu reiškia, kad kopija turite pasirūpinti patys. Naršyklės duomenų išvalymas, privataus lango uždarymas arba įrenginio pakeitimas gali pašalinti vietoje laikytą informaciją. Prieš tokius veiksmus pirmiausia eksportuokite duomenis. Nelaukite, kol senasis telefonas jau bus ištrintas ar nebeveiks.
-## Pilnai kalendoriaus kopijai rinkitės JSON
+## Visai kalendoriaus kopijai rinkitės JSON
 Pagrindinio kalendoriaus JSON kopija skirta jo įvykiams, užduotims, užrašams ir nuostatoms atkurti. Ji naudingiausia, kai norite išlaikyti tos pačios programos būseną arba persikelti į kitą naršyklę. Atsisiuntę patikrinkite, kad failas iš tiesų atsirado įrenginio failų aplanke, o ne liko vien atsisiuntimo pranešimas.
 
 Failo pavadinime galite pasižymėti kopijos datą. Jei kopijas darote reguliariai, išsaugokite bent ankstesnę veikiančią versiją, kol patikrinsite naują. Pamokų planuoklis turi atskirą kopijos funkciją. Pagrindinio kalendoriaus failas neturėtų būti laikomas visų skirtingų svetainės įrankių bendra atsargine kopija nepatikrinus jų paskirties.

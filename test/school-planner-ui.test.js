@@ -11,7 +11,7 @@ test("school planner offers week/day views and labeled narrow-screen lesson card
   assert.match(page, /data-school-day="5"/);
   assert.match(page, /id="school-conflicts"/);
   assert.match(page, /id="homework-subject-filter"/);
-  assert.match(styles, /@media \(max-width: 760px\)[\s\S]*\.school-table tr \{\s*display: grid/);
+  assert.match(styles, /@media \(max-width: 960px\)[\s\S]*#main \.school-studio \.school-table tr \{\s*display: grid/);
   assert.match(styles, /\.school-table td::before \{\s*content: attr\(data-label\)/);
   assert.match(script, /visibleLessons\(state\.lessons, \{ days: state\.days, view, day: viewDay \}\)/);
   assert.match(script, /subjectFilter\.replaceChildren/);

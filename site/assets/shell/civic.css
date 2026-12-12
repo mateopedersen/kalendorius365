@@ -129,9 +129,9 @@
   margin: -4px 0 4px;
   filter: drop-shadow(0 7px 8px #092c2475);
 }
-.civic-ticket dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-.civic-ticket dl div { display: flex; flex-direction: column-reverse; justify-content: start; gap: 4px; border-top: 1px solid #a1c7a977; padding-top: 10px; }
-.civic-ticket dt { color: #ebf5ed; font-size: .93rem; line-height: 1.3; }
+.civic-ticket dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); gap: 13px; }
+.civic-ticket dl div { min-width: 0; display: flex; flex-direction: column-reverse; justify-content: start; gap: 4px; border-top: 1px solid #a1c7a977; padding-top: 10px; }
+.civic-ticket dt { overflow-wrap: anywhere; hyphens: auto; color: #ebf5ed; font-size: .93rem; line-height: 1.3; }
 .civic-ticket dd { color: #fff0be; font-size: clamp(1.36rem, 2.95vw, 2.45rem); line-height: 1.06; font-weight: 900; letter-spacing: -.035em; overflow-wrap: anywhere; }
 
 .civic-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 9px 0; border-bottom: 1px solid #d5dfd2; }
@@ -224,7 +224,7 @@
 }
 .civic-result__details > div { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; padding: 7px 0; border-bottom: 1px solid #c6d9c5; }
 .civic-result__details dd { text-align: end; color: #163f31; font-weight: 700; max-width: 28ch; }
-.civic-result__details dt { min-width: 0; }
+.civic-result__details dt { min-width: 0; overflow-wrap:anywhere; hyphens:auto; }
 .civic-result__note:not(:empty),.civic-result button { margin-top: 12px; }
 .civic-reminders :is(h3,li,p) { margin-bottom: 9px; }
 .civic-reminders ul { padding: 0; list-style: none; }
@@ -270,6 +270,10 @@
   .civic-card .shell-art { width: 52px; height: 52px; }
   .civic-page .civic-card { grid-template-columns: 52px minmax(0,1fr); }
   .civic-page :is(.civic-portal-link,.civic-hero__secondary .civic-button) { width: 100%; }
+}
+@media (min-width: 721px) and (max-width: 930px), (min-width: 361px) and (max-width: 460px) {
+  .civic-result__details > div { grid-template-columns: minmax(0,1fr); gap: 3px; }
+  .civic-result__details dd { text-align: start; max-width: none; }
 }
 @media (max-width: 360px) {
   .civic-hero { padding-inline: 14px; }

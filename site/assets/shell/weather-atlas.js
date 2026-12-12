@@ -1,3 +1,4 @@
+import { journeyDefaults, journeyPlan } from "../data/local-outlook.js";
 import { solarFor } from "../phase-5-6-8-core.js";
 import { daylightMarkup, withLocalSun } from "../data/daylight-outlook.js";
 import { briefContents, condition, currentReading, dayAt, dayBrief, label, rainBrief, readingLight, readingSource, roadBrief, roadStationLabel } from "../data/weather-brief.js";
@@ -526,6 +527,7 @@ function setup(root) {
 
   let rainData, rainHour, selectedRainTime;
   let rainRefreshFailed = false;
+  const updateTrip = setupTrip(root, () => rainRefreshFailed ? null : rainData);
   const hourMs = 3_600_000;
   function precipitationType(symbol = "") {
     if (symbol.includes("sleet")) return "Šlapdriba";
@@ -626,9 +628,11 @@ function setup(root) {
       if (!Array.isArray(data.slots)) throw Error("No hourly periods");
       rainData = data;
       rainRefreshFailed = false;
+      updateTrip();
     } catch {
       if (date !== currentDate()) return;
       rainRefreshFailed = true;
+      updateTrip();
       if (!rainData) {
         const summary = node("rain-summary");
         if (Number(summary.dataset.initial) > Date.now()) {
@@ -895,6 +899,7 @@ function setup(root) {
   void loadRain();
   function refreshReadings() {
     if (document.hidden) return;
+    updateTrip();
     if (refreshDue("oru-prognoze", "krituliai")) void loadRain();
     else if (rainData && rainHour !== Math.floor(Date.now() / hourMs) * hourMs) renderRain();
     if (environmentActive && refreshDue("oru-prognoze", "aplinka")) void loadEnvironment();
@@ -904,6 +909,58 @@ function setup(root) {
   }
   setInterval(refreshReadings, 30_000);
   document.addEventListener("visibilitychange", refreshReadings);
+}
+
+// Enhance the server result without touching forecast controls, location history
+// or the visitor's calendar. Data for the second endpoint stays on its own page.
+function setupTrip(atlas, currentRain) {
+  const panel = atlas.querySelector("[data-local-outlook]");
+  if (!panel) return () => {};
+  const find = selector => panel.querySelector(selector);
+  const from = { name:find("[data-trip-from]").textContent, lat:Number(atlas.dataset.latitude), lon:Number(atlas.dataset.longitude) };
+  const pick = find("[data-trip-to]"), date = find("[data-trip-date]");
+  const hour = find("[data-trip-hour]"), duration = find("[data-trip-length]");
+  const result = find(".wx-trip-result"), limits = find(".wx-trip-times"), error = find(".wx-trip-error");
+  let touched = false, lastHour = -1, lastRain;
+  function refresh(force = false) {
+    const now = Date.now(), rain = currentRain();
+    if (!force && lastRain===rain && lastHour===Math.floor(now/3600000)) return;
+    lastRain=rain;
+    lastHour=Math.floor(now/3600000);
+    const range = journeyDefaults(now);
+    date.min = range.first;
+    date.max = range.last;
+    if (!touched) {
+      date.value = range.date;
+      hour.value = String(range.hour);
+    }
+    const selected = pick.selectedOptions[0];
+    const to = { name:selected.textContent, lat:Number(selected.dataset.lat), lon:Number(selected.dataset.lon) };
+    const row = date.value && date.validity.valid && journeyPlan({
+      from, to, date:date.value, hour:Number(hour.value), duration:Number(duration.value), rain, now,
+    }, solarFor);
+    error.hidden = !!row;
+    error.textContent = row ? "" : `Pasirinkite datą nuo ${range.first} iki ${range.last}.`;
+    result.hidden = limits.hidden = find(".wx-trip-route").hidden = !row;
+    if (!row) return;
+    result.dataset.fits=String(row.fit);
+    for (const key of ["destination","distance","window","schedule","result","latest","rain","sourceHours","targetHours"]) {
+      const el = find(`[data-trip="${key}"]`);
+      if (el.textContent!==row[key]) el.textContent=row[key];
+    }
+    for (const [id,x,end] of [["sun",row.begin,row.finish],["plan",row.out,Math.min(row.end,1440)]]) {
+      const bar = find(`[data-trip-${id}]`);
+      bar.setAttribute("x",String(x));
+      bar.setAttribute("width",String(end-x));
+    }
+    const link = find("[data-trip-link]");
+    if (/^\/orai\/[a-z0-9-]+\/$/.test(pick.value)) link.setAttribute("href",pick.value);
+    link.textContent = "Orų prognozė · "+to.name;
+  }
+  find(".wx-trip-controls").addEventListener("change",()=>{touched=true;refresh(true)});
+  find(".wx-trip-controls").hidden = false;
+  refresh(true);
+  return refresh;
 }
 
 function enableSearch(form) {

@@ -15,20 +15,6 @@ SITE = ROOT / 'site'
 MONTHS = ['sausis','vasaris','kovas','balandis','geguze','birzelis','liepa','rugpjutis','rugsejis','spalis','lapkritis','gruodis']
 GEN = ['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio']
 DAYS = ['pirmadienis','antradienis','trečiadienis','ketvirtadienis','penktadienis','šeštadienis','sekmadienis']
-PRINT_PLANS = (
-    (8, 'metų pradžios susitikimą', 'pirmo darbų aptarimo datą ir atskirą priminimą pasiruošti'),
-    (16, 'Vasario 16-osios savaitę', 'valstybės šventę viena spalva, o savo susitikimus kita'),
-    (11, 'Kovo 11-osios savaitę', 'minėjimo pradžią ir laiką, kada turite išvykti iš namų'),
-    (20, 'pavasario darbus sode', 'planuojamą sėjos laiką ir faktiškai tinkamų orų datą'),
-    (15, 'gegužės šeimos išvyką', 'susitikimo vietą, išvykimo ir grįžimo laiką'),
-    (24, 'Joninių savaitę', 'šventinę datą atskirai nuo renginio išvakarėse'),
-    (6, 'Liepos 6-osios savaitę', 'Tautiškos giesmės renginį ir šeimos kelionės etapus'),
-    (15, 'Žolinės savaitę', 'šventę, kelionę ir registraciją kaip tris atskirus įrašus'),
-    (1, 'mokslo metų pradžią', 'mokyklos paskelbtą susitikimą, pamokas ir būrelius'),
-    (25, 'rudens laiko pokyčius', 'vietos valandą prie susitikimų kitose laiko juostose'),
-    (2, 'Vėlinių savaitę', 'planuojamą išvyką į kapines ir papildomą kelionės laiką'),
-    (24, 'Kalėdų savaitę', 'Kūčias ir abi Kalėdų dienas, o šalia atskirai svečių atvykimą'),
-)
 BEGIN = '<!-- K365_EDITORIAL_V2_START -->'
 END = '<!-- K365_EDITORIAL_V2_END -->'
 def e(text):return html.escape(str(text), quote=True)
@@ -53,7 +39,6 @@ def prepare():
     moon = load('data/lunar/calendar.json')
     moon['records'].extend(load('data/lunar/calendar-2030.json'))
     manifest = load('site/assets/data/manifest.json')['assets']
-    designs_with_notes = {(a['year'], a['month']):a for a in manifest if a['kind']=='monthly' and a['design']=='08'}
     def add(route, body):additions[route] = additions.get(route,'') + body
     for year in years:
         y = year['year']
@@ -63,24 +48,14 @@ def prepare():
             for other in years:
                 om=other['months'][m-1];ow=other['work5'][m-1]
                 compare.append((other['year'],om['length'],DAYS[dt.date(other['year'],m,1).weekday()],ow['days'],ow['hours']))
-            first=dt.date(y,m,1);last=dt.date(y,m,month['length']);mid=dt.date(y,m,15)
-            # A full week around the15th shows actual dates, including adjacent months.
-            start=mid-dt.timedelta(days=mid.weekday());end=start+dt.timedelta(days=6)
-            holidays={h['date'] for h in year['holidays']}
-            working=[start+dt.timedelta(days=i)for i in range(7)if (start+dt.timedelta(days=i)).weekday()<5 and (start+dt.timedelta(days=i)).isoformat() not in holidays]
-            holiday_names=[h['name']for h in year['holidays'] if start.isoformat()<=h['date']<=end.isoformat()]
-            body=f'<h2>{y} m. {GEN[m-1]} planavimo pavyzdys</h2>'
-            body+=p(f'Pažiūrėkite į savaitę nuo <strong>{start.isoformat()} iki {end.isoformat()}</strong>. Joje pagal pirmadienio–penktadienio darbo savaitę ir Lietuvos šventes darbo dienų yra <strong>{len(working)}</strong>. '+('Šiame intervale: '+e('; '.join(holiday_names))+'.' if holiday_names else 'Šiame intervale Lietuvos šventinių dienų nėra.')+' Jei planuojate penkias atskiras užduotis, pirmiausia palyginkite šį darbo dienų skaičių su jų trukme. Pamainų režimui šis bendras modelis netaikomas automatiškai.')
-            body+=p(f'Mėnesio pradžia yra <strong>{DAYS[first.weekday()]}</strong>, o paskutinė data – <strong>{last.isoformat()}</strong>. Pirmą ir paskutinę tinklelio eilutes skaitykite kaip pilnas savaites: šviesesni gretimo mėnesio langeliai nepailgina {GEN[m-1]} mėnesio. Perrašydami terminą išsaugokite metus ir visą datą. Vien savaitės numerio arba mėnesio dienos nepakanka, jei tą patį lapą naudosite ir kitais metais.')
-            body+=table(f'{GEN[m-1].capitalize()} mėnesio palyginimas: kiti metai turi kitas savaitės dienas',['Metai','Kalendorinės dienos','Mėnesio pradžia','Darbo dienos (5 d.)','Valandos (standartinis modelis)'],compare)
-            body+=p(f'Pasirinktam {y} m. mėnesiui darbo valandų įvertis yra <strong>{work["hours"]}</strong>. Jis remiasi svetainės penkių dienų savaitės modeliu ir prieššventinės dienos trumpinimu. '+('Šį mėnesį modelyje trumpinamos datos: '+', '.join(work['shortened'])+'.' if work['shortened'] else 'Šį mėnesį modelyje nėra trumpinamų darbo datų.')+' Tai nėra individualaus darbuotojo darbo užmokesčio ar visų jo sutarties sąlygų skaičiavimas.')
-            body+=p('Metų palyginimas naudingas ir spausdinant: nekeiskite vien seno lapo antraštės. Turi sutapti visi dienų stulpeliai, papildoma keliamųjų metų data ir kilnojamos šventės. Prie pasirinkto dizaino atverkite tikrą PDF, patikrinkite laikotarpį ir tik tuomet spausdinkite. Dydžio bei paraščių bandymą rasite '+link('/blogas/kaip-spausdinti-kalendoriu/','spausdinimo gide')+'.')
-            example_day, purpose, reminder = PRINT_PLANS[m-1]
-            example_date = dt.date(y,m,example_day)
-            sample = designs_with_notes[(y,m)]
-            body+=f'<h3>Spausdinamas lapas šio mėnesio užrašams</h3>'
-            body+=p(f'Planuojate {purpose}? Atsiverskite {y} m. {GEN[m-1]} {example_day} d. langelį. Tai {DAYS[example_date.weekday()]}. Greta pažymėkite {reminder}. Jei du įrašai turi tą pačią datą, atskirkite gatvės adresą arba pradžios valandą. Tuščios šablono vietos skirtos jūsų įrašams.')
-            body+=p(f'Dizainą „{e(sample["name"])}“ galima atsisiųsti kaip {link(sample["pdf"],"spausdinamą PDF")} arba kaip {link(sample["webp"],"atsisiunčiamą paveikslėlį")}. Vientisam popieriniam lapui rinkitės PDF, o vaizdą naudokite, kai kalendorių įdedate į dokumentą. Prieš pasižymėdami nedarbo datą patikrinkite {link(f"/sventes/{y}/{MONTHS[m-1]}/", "šio mėnesio šventinių ir atmintinų dienų gidą")}.')
+            # Compare the same month across years, including the change in
+            # weekday and in shortened working days. Examples in decisions.json
+            # use an individually selected date, plan and printable design.
+            body=f'<h2>Kaip keičiasi {GEN[m-1]} darbo dienų skaičius?</h2>'
+            body+=table(f'{GEN[m-1].capitalize()} mėnuo skirtingais metais',['Metai','Dienos','Pirmoji diena','Darbo dienos','Darbo valandos'],compare)
+            note = ('Šį mėnesį valanda trumpesnės darbo dienos: '+', '.join(work['shortened'])+'.' if work['shortened']
+                    else 'Šį mėnesį pagal šį grafiką nėra trumpesnių prieššventinių darbo dienų.')
+            body+=p(f'{y} m. {GEN[m-1]} mėnesio valandų skaičius apskaičiuotas dirbant nuo pirmadienio iki penktadienio po 8 valandas. {note} '+link(f'/darbo-dienos/{y}/','Palyginti su šešių dienų savaite')+'.')
             add(route,body)
         quarter=[]
         for q in range(4):
@@ -102,29 +77,44 @@ def prepare():
             samples=[v for v in moon['records'] if v['date_local'].startswith(prefix)]
             first=ev[0];utc=dt.datetime.fromisoformat(first['utc'].replace('Z','+00:00'));local=utc.astimezone(ZoneInfo('Europe/Vilnius'))
             nearest=min(samples,key=lambda v:abs((dt.date.fromisoformat(v['date_local'])-dt.date.fromisoformat(first['local_date'])).days))
-            body=f'<h2>Vienas konkretus {GEN[m-1]} fazės skaitymo pavyzdys</h2>'
-            body+=p(f'Pirmas šį mėnesį lentelėje nurodytas pagrindinės fazės momentas: <strong>{e(first["label_lt"])} – {first["local_date"]} {first["local_time"]}</strong> Lietuvos laiku. Tas pats momentas UTC užrašomas <strong>{utc:%Y-%m-%d %H:%M}</strong>. Šiai datai taikomas UTC poslinkis {local:%z}. Lygindami kitą kalendorių pirmiausia sulyginkite laiko juostas, o ne spręskite vien pagal laikrodžio valandą.')
-            body+=p(f'Tos dienos langelyje apšviesta disko dalis skaičiuojama 12:00 Lietuvos laiku: <strong>{decimal(nearest["illumination_fraction"]*100)} %</strong>. Pagrindinės fazės akimirka ir vidurdienio vaizdas yra du atskiri duomenų taškai. Disko apšvietimo procentas neparodo, ar Mėnulis tuo metu bus virš jūsų vietos horizonto. Debesuotumo ir konkretaus kiemo matomumo šis kalendorius taip pat neprognozuoja.')
+            body=f'<h2>Kurią valandą keičiasi pirmoji {GEN[m-1]} fazė?</h2>'
+            body+=p(f'{e(first["label_lt"])} Lietuvos laiku: <strong>{first["local_date"]} {first["local_time"]}</strong>. Pagal UTC tai {utc:%Y-%m-%d %H:%M}. '
+                    + ('Laiko juostos keičia ir kalendoriaus datą. ' if utc.date()!=local.date() else '')
+                    + f'Kalendoriuje tos dienos paveikslėlis rodo apšviestą dalį vidurdienį ({decimal(nearest["illumination_fraction"]*100)} %).')
             select=[samples[0],samples[len(samples)//2],samples[-1]]
             body+=table('Kaip pasikeičia šio mėnesio vidurdienio vaizdas',['Lietuvos data','Geometrinio disko apšvietimas','Modelio laikotarpio pavadinimas'],[(v['date_local'],decimal(v['illumination_fraction']*100)+' %',v['phase_label_lt'])for v in select])
-            body+=p('Stebėjimo užraše palikite datą, vietą, tikrą laikrodžio valandą ir pastebėtas sąlygas. Tada savo fotografiją galėsite palyginti su atitinkamu momentu, o ne su visai kitai valandai parengta miniatiūra. Fazės pavadinimas neaprašo sveikatos, sėjos sėkmės ar asmeninių sprendimų. Plačiau apie momentų ir iliustracijų skirtumą skaitykite '+link('/blogas/menulio-faziu-kalendoriaus-skaitymas/','Mėnulio kalendoriaus gide')+'.')
             add(f'/menulio-kalendorius/{y}/{MONTHS[m-1]}/',body)
         full=[v for v in events if v['phase']=='full'];new=[v for v in events if v['phase']=='new']
         add(f'/menulio-kalendorius/{y}/',f'<h2>Ką rodo {y} metų fazių seka?</h2>'+p(f'Pagal šiame kalendoriuje naudojamus USNO momentus {y} metų Lietuvos kalendorinėse datose yra <strong>{len(full)} pilnaties ir {len(new)} jaunaties momentai</strong>. Tai momentų skaičius tarp sausio pirmosios ir gruodžio paskutinės dienos, o ne fiksuota taisyklė visiems metams. Fazės ciklas neprasideda iš naujo pirmą mėnesio dieną.')+table('Metų ribos: pirmas ir paskutinis fazės momentas',['Riba','Fazė','Lietuvos data','Lietuvos laikas'],[(label,v['label_lt'],v['local_date'],v['local_time'])for label,v in [('Pirmas',events[0]),('Paskutinis',events[-1])]])+p('Mėnesio puslapyje atverkite tikslią datą ir palyginkite jos vidurdienio diską su fazės lentele. Spausdinami lapai bei interaktyvūs vaizdai remiasi tais pačiais duomenimis, tačiau yra skirtingos paskirties: lapas padeda planuoti ir žymėtis stebėjimus, o lentelė nurodo tikslią fazės akimirką. Visi laikai perskaičiuoti į Europe/Vilnius; prie kiekvieno mėnesio pateiktas konkretus UTC palyginimo pavyzdys.'))
     namedays=load('data/namedays/cc-by-sa-4.0/snapshot.json')['records']
-    for m in range(1,13):
+    # Explicit examples from the monthly notes. Rebuild all date links from
+    # the attributed source so an amended record cannot leave a dead shortcut.
+    examples = (
+        ('Povilas','Paulius','Viltė'), ('Gustis','Valentinas','Valentina'),
+        ('Kazimieras','Daina','Juozas'), ('Aistė','Jurgita','Leonas'),
+        ('Antanina','Monika','Irena'), ('Jonas','Petras','Povilas'),
+        ('Marija','Mindaugas','Ona'), ('Rugilė','Aistė','Laima'),
+        ('Mykolas','Marija','Gabrielius'), ('Teresė','Pranas','Pranciškus'),
+        ('Martynas','Andrius','Milvydė'), ('Ieva','Mikas','Silvestras')
+    )
+    for m,names in enumerate(examples,1):
         records=[r for r in namedays if r['date'].startswith(f'{m:02d}-')]
-        count=sum(len(r['names'])for r in records);distinct={n for r in records for n in r['names']};example=max(records,key=lambda r:len(r['names']))
-        repeated=sorted(n for n in distinct if sum(n in r['names']for r in records)>1)
-        body=f'<h2>{GEN[m-1].capitalize()} sąrašo aprėptis ir paieškos pavyzdys</h2>'
-        body+=p(f'Šio mėnesio išsaugotoje šaltinių redakcijoje <strong>kalendorinių datų – {len(records)}, vardų įrašų – {count}, skirtingų tiksliai užrašytų vardų formų – {len(distinct)}</strong>. Vienas vardas gali pasitaikyti daugiau nei vieną dieną, todėl įrašų suma nėra skirtingų žmonių ar unikalių vardų skaičius. Duomenys neaprašo, kiek žmonių Lietuvoje turi šiuos vardus.')
-        body+=p(f'Pavyzdžiui, datos <strong>{example["date"]}</strong> šaltinio sąraše yra {len(example["names"])} vardų formos. Pirmos trys: <strong>{e(", ".join(example["names"][:3]))}</strong>. Jei ieškote vieno žmogaus vardo, iš pradžių patikrinkite tikslią jo rašybą, tada galimus paieškos be diakritinių ženklų rezultatus. Paieškos supaprastinimas nėra leidimas pakeisti patį žmogaus vardą sveikinime.')
-        body+=p(('Šiame mėnesyje keliomis datomis įrašyta, pavyzdžiui: '+e(', '.join(repeated[:5]))+'. ' if repeated else 'Šioje mėnesio redakcijoje ta pati tiksliai užrašyta vardų forma nesikartoja skirtingomis dienomis. ')+'Pasirinktą datą palyginkite su '+link(example['source_revision'],'konkrečia išsaugota pirminio straipsnio redakcija')+'. Tai paaiškina, iš kur įrašas paimtas; bendruomeninis sąrašas nėra oficialus vardadienių registras. Jei taisote šaltinio neatitikimą, nurodykite ir vardą, ir konkrečią datą.')
-        if m==2:body+=p('Vasario 29-osios eilutė įtraukta į 366 datų šaltinių rinkinį, tačiau ji neatsiranda kiekvienais metais. 2028 metai yra keliamieji; 2027 ir 2029 metų vasaris turi po 28 dienas. Pasikartojantį kalendoriaus įrašą tikrinkite gavėjo programoje: jos elgesio nekeliamaisiais metais vien šis vardadienių sąrašas nenustato.')
+        count=sum(len(r['names']) for r in records)
+        distinct={n for r in records for n in r['names']}
+        body=f'<h2>{GEN[m-1].capitalize()} vardai ir kitos jų datos</h2>'
+        for name in names:
+            assert name in distinct,(m,name)
+            dates=[]
+            for record in namedays:
+                if name not in record['names']:continue
+                mm,dd=map(int,record['date'].split('-'))
+                dates.append(link(f'/vardadieniai/{MONTHS[mm-1]}/#diena-{dd:02}', f'{GEN[mm-1]} {dd} d.'))
+            body+=p('<strong>'+e(name)+'</strong> · '+', '.join(dates))
+        body+=p(f'Šio mėnesio sąraše yra {len(distinct)} skirtingų vardų. Skaičiuojant kiekvieną vardo ir datos porą susidaro {count} įrašai. Prie kiekvienos dienos rasite nuorodą į naudotą „Vikipedijos“ versiją. Šeimos pasirinkta vardadienio data gali skirtis.')
         add(f'/vardadieniai/{MONTHS[m-1]}/',body)
     for year in years:
         y=year['year'];hs=year['holidays'];weekday=[h for h in hs if dt.date.fromisoformat(h['date']).weekday()<5]
-        add(f'/sventes/{y}/',f'<h2>{y} metų datų statuso patikrinimas</h2>'+p(f'Šiame sąraše yra <strong>{len(hs)} atskiros šventinės datos</strong>, iš jų {len(weekday)} tenka pirmadieniui–penktadieniui. Tai nėra automatiškai suteikiamų papildomų atostogų skaičius: kai kurios šventės sutampa su savaitgaliu, o jūsų darbo režimas gali skirtis nuo penkių dienų savaitės.')+table('Pirmos ir paskutinės metų šventinės datos',['Riba','Data','Savaitės diena','Pavadinimas'],[(label,h['date'],DAYS[dt.date.fromisoformat(h['date']).weekday()],h['name'])for label,h in [('Pirma',hs[0]),('Paskutinė',hs[-1])]])+p('Planuodami atskirkite tris įrašus: pačią šventinę datą, patvirtintą renginį su valanda ir savo darbo grafiko išimtį. Vien pirmas įrašas kitų dviejų nepatvirtina. Kultūrinės ar profesinės progos, kurios nėra šiame šventinių dienų rinkinyje, savaime nesuteikia nedarbo dienos. '+link('/blogas/sventines-ir-atmintinos-dienos/','Gide apie datų statusą')+' pateikiamas Vasario 16-osios ir Sausio 13-osios palyginimas.'))
+        add(f'/sventes/{y}/',f'<h2>{y} metų šventės savaitgaliais ir darbo dienomis</h2>'+p(f'Šventinių dienų skaičius per metus: <strong>{len(hs)}</strong>. Dirbant nuo pirmadienio iki penktadienio {len(weekday)} iš jų pakeičia įprastas darbo dienas. Kitos sutampa su savaitgaliu.')+table('Pirmos ir paskutinės metų šventinės datos',['Riba','Data','Savaitės diena','Pavadinimas'],[(label,h['date'],DAYS[dt.date.fromisoformat(h['date']).weekday()],h['name'])for label,h in [('Pirma',hs[0]),('Paskutinė',hs[-1])]])+p('Planuodami atskirkite tris įrašus: pačią šventinę datą, patvirtintą renginį su valanda ir savo darbo grafiko išimtį. Vien pirmas įrašas kitų dviejų nepatvirtina. Kultūrinės ar profesinės progos, kurios nėra šiame šventinių dienų rinkinyje, savaime nesuteikia nedarbo dienos. '+link('/blogas/sventines-ir-atmintinos-dienos/','Gide apie datų statusą')+' pateikiamas Vasario 16-osios ir Sausio 13-osios palyginimas.'))
     for y in (2027,2028,2029,2030):
         dates=[dt.date(y,1,1),dt.date(y,12,31)]
         add(f'/savaites/{y}/',f'<h2>{y} metų ribinių datų patikra</h2>'+table('Kalendorinių ir ISO savaitės metų skirtumas',['Kalendorinė data','Savaitės diena','ISO savaitės metai','ISO savaitė'],[(d.isoformat(),DAYS[d.weekday()],d.isocalendar().year,d.isocalendar().week)for d in dates])+p('Perduodami ataskaitą nurodykite ir savaitės metus, jei naudojate ISO numerį. Vien pirmadienio nustatymas pirmuoju stulpeliu dar nepasako, kaip programa apibrėžia pirmą metų savaitę. Jei kitas įrankis rodo kitą numerį, palyginkite būtent metų ribos datą ir jo nustatymus. '+link('/blogas/iso-savaiciu-numeriai/','Išsamus 2027 metų sausio pavyzdys')+' paaiškina, kodėl kalendorinė sausio pirmoji gali priklausyti ankstesnių metų savaitei.'))

@@ -1,0 +1,2176 @@
+{
+  "groups": [
+    [
+      "history",
+      "Istorija ir valstybė"
+    ],
+    [
+      "culture",
+      "Mokslas ir kultūra"
+    ],
+    [
+      "community",
+      "Visuomenė ir šeima"
+    ],
+    [
+      "nature",
+      "Sveikata ir gamta"
+    ],
+    [
+      "careers",
+      "Profesijos ir tarnybos"
+    ]
+  ],
+  "total": 122,
+  "movable": 14,
+  "first": 2027,
+  "last": 2030,
+  "months": [
+    {
+      "name": "Sausis",
+      "key": "01",
+      "items": [
+        {
+          "href": "/sventes/lietuvos-veliavos-diena/",
+          "title": "Lietuvos vėliavos diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Prie Naujųjų metų kalendoriuje įrašykite ir trispalvės iškėlimo Gedimino pilies bokšte istoriją.",
+          "month": 1,
+          "dates": {
+            "2027": "2027-01-01",
+            "2028": "2028-01-01",
+            "2029": "2029-01-01",
+            "2030": "2030-01-01"
+          },
+          "day": "2027 m. sausio 1 d.",
+          "rule": "Lietuvos vėliavos diena",
+          "point": 1
+        },
+        {
+          "href": "/sventes/pasauline-brailio-rasto-diena/",
+          "title": "Pasaulinė Brailio rašto diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Pasirinkite kasdienį daiktą su iškiliais ženklais. Kuo skiriasi užrašas Brailio raštu ir paprastas reljefinis simbolis?",
+          "month": 1,
+          "dates": {
+            "2027": "2027-01-04",
+            "2028": "2028-01-04",
+            "2029": "2029-01-04",
+            "2030": "2030-01-04"
+          },
+          "day": "2027 m. sausio 4 d.",
+          "rule": "Pasaulinė Brailio rašto diena",
+          "point": 2
+        },
+        {
+          "href": "/sventes/sausio-13-oji/",
+          "title": "Laisvės gynėjų diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Šeimos prisiminimus apie 1991 m. sausį galima sudėti į vieną žemėlapį su Televizijos bokštu ir Seimo rūmais.",
+          "month": 1,
+          "dates": {
+            "2027": "2027-01-13",
+            "2028": "2028-01-13",
+            "2029": "2029-01-13",
+            "2030": "2030-01-13"
+          },
+          "day": "2027 m. sausio 13 d.",
+          "rule": "Laisvės gynėjų diena",
+          "point": 3
+        },
+        {
+          "href": "/sventes/klaipedos-krasto-diena/",
+          "title": "Klaipėdos krašto diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Kaip 1923 m. įvykiai Klaipėdos krašte siejasi su vėlesniu krašto statusu? Atskirkite sausio įvykius nuo susitarimų datų.",
+          "month": 1,
+          "dates": {
+            "2027": "2027-01-15",
+            "2028": "2028-01-15",
+            "2029": "2029-01-15",
+            "2030": "2030-01-15"
+          },
+          "day": "2027 m. sausio 15 d.",
+          "rule": "Klaipėdos krašto diena",
+          "point": 4
+        },
+        {
+          "href": "/sventes/1863-metu-sukilimo-pradzios-diena/",
+          "title": "1863–1864 m. sukilimo pradžios diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Sukilimo pradžios datą ir pirmuosius įvykius savo krašte surašykite atskirai. Jie nebūtinai sutaps.",
+          "month": 1,
+          "dates": {
+            "2027": "2027-01-22",
+            "2028": "2028-01-22",
+            "2029": "2029-01-22",
+            "2030": "2030-01-22"
+          },
+          "day": "2027 m. sausio 22 d.",
+          "rule": "1863–1864 m. sukilimo prieš okupacinę Rusijos imperijos valdžią pradžios diena",
+          "point": 5
+        },
+        {
+          "href": "/sventes/vilniaus-gimtadienis/",
+          "title": "Vilniaus gimtadienis",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Kieno laiškas sieja sausio 25 dieną su Vilniaus vardu? Pažiūrėkite, kodėl ši data vadinama ir Vilniaus pagarsinimo diena.",
+          "month": 1,
+          "dates": {
+            "2027": "2027-01-25",
+            "2028": "2028-01-25",
+            "2029": "2029-01-25",
+            "2030": "2030-01-25"
+          },
+          "day": "2027 m. sausio 25 d.",
+          "rule": "Vilniaus pagarsinimo diena, Lietuvos samariečių bendrijos diena",
+          "point": 6
+        },
+        {
+          "href": "/sventes/lietuvos-samarieciu-bendrijos-diena/",
+          "title": "Lietuvos samariečių bendrijos diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Savanoriauti norinčiai klasei verta iš anksto pasiteirauti vietos samariečių, kokios pagalbos šiuo metu labiausiai reikia.",
+          "month": 1,
+          "dates": {
+            "2027": "2027-01-25",
+            "2028": "2028-01-25",
+            "2029": "2029-01-25",
+            "2030": "2030-01-25"
+          },
+          "day": "2027 m. sausio 25 d.",
+          "rule": "Vilniaus pagarsinimo diena, Lietuvos samariečių bendrijos diena",
+          "point": 6
+        }
+      ]
+    },
+    {
+      "name": "Vasaris",
+      "key": "02",
+      "items": [
+        {
+          "href": "/sventes/baltijos-saliu-energetines-nepriklausomybes-diena/",
+          "title": "Baltijos šalių energetinės nepriklausomybės diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Pažymėkite 2025 metų Baltijos elektros tinklų sinchronizaciją su žemynine Europa ir atskirkite ją nuo išvakarėse vykusio atsijungimo.",
+          "month": 2,
+          "dates": {
+            "2027": "2027-02-09",
+            "2028": "2028-02-09",
+            "2029": "2029-02-09",
+            "2030": "2030-02-09"
+          },
+          "day": "2027 m. vasario 9 d.",
+          "rule": "Baltijos šalių energetinės nepriklausomybės diena",
+          "point": 7
+        },
+        {
+          "href": "/sventes/bausmiu-vykdymo-sistemos-pareigunu-diena/",
+          "title": "Bausmių vykdymo sistemos pareigūnų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Profesijų pristatymui išsiaiškinkite, kaip skiriasi darbas laisvės atėmimo vietoje ir pagalba žmogui sugrįžtant į bendruomenę.",
+          "month": 2,
+          "dates": {
+            "2027": "2027-02-11",
+            "2028": "2028-02-11",
+            "2029": "2029-02-11",
+            "2030": "2030-02-11"
+          },
+          "day": "2027 m. vasario 11 d.",
+          "rule": "Pasaulinė ligonių diena, Bausmių vykdymo sistemos pareigūnų diena",
+          "point": 8
+        },
+        {
+          "href": "/sventes/pasauline-ligoniu-diena/",
+          "title": "Pasaulinė ligonių diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Prieš lankydami artimą žmogų susitarkite dėl patogaus laiko. Kartais naudingiau atvežti daiktų ar sutvarkyti kasdienį reikalą.",
+          "month": 2,
+          "dates": {
+            "2027": "2027-02-11",
+            "2028": "2028-02-11",
+            "2029": "2029-02-11",
+            "2030": "2030-02-11"
+          },
+          "day": "2027 m. vasario 11 d.",
+          "rule": "Pasaulinė ligonių diena, Bausmių vykdymo sistemos pareigūnų diena",
+          "point": 8
+        },
+        {
+          "href": "/sventes/nacionaline-emancipacijos-diena/",
+          "title": "Nacionalinė emancipacijos diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Kas galėjo dalyvauti priimant sprendimus atkuriant valstybę? Gretinkite Vasario 16-osios ir Vasario 17-osios įvykius.",
+          "month": 2,
+          "dates": {
+            "2027": "2027-02-17",
+            "2028": "2028-02-17",
+            "2029": "2029-02-17",
+            "2030": "2030-02-17"
+          },
+          "day": "2027 m. vasario 17 d.",
+          "rule": "Nacionalinė emancipacijos diena",
+          "point": 9
+        },
+        {
+          "href": "/sventes/pasauline-nevyriausybiniu-organizaciju-diena/",
+          "title": "Pasaulinė nevyriausybinių organizacijų diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Atsirinkite organizaciją pagal vieną nuveiktą darbą savo mieste ir sužinokite, kaip prie jo prisidėjo savanoriai.",
+          "month": 2,
+          "dates": {
+            "2027": "2027-02-27",
+            "2028": "2028-02-27",
+            "2029": "2029-02-27",
+            "2030": "2030-02-27"
+          },
+          "day": "2027 m. vasario 27 d.",
+          "rule": "Pasaulinė nevyriausybinių organizacijų diena",
+          "point": 10
+        }
+      ]
+    },
+    {
+      "name": "Kovas",
+      "key": "03",
+      "items": [
+        {
+          "href": "/sventes/tarptautine-vezimelio-diena/",
+          "title": "Tarptautinė žmonių su negalia vežimėlio diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Planuodami susitikimą įvertinkite visą kelią iki renginio vietos, įėjimą, liftą ir vietą prie stalo.",
+          "month": 3,
+          "dates": {
+            "2027": "2027-03-01",
+            "2028": "2028-03-01",
+            "2029": "2029-03-01",
+            "2030": "2030-03-01"
+          },
+          "day": "2027 m. kovo 1 d.",
+          "rule": "Tarptautinė žmonių su negalia vežimėlio diena",
+          "point": 11
+        },
+        {
+          "href": "/sventes/sv-kazimiero-diena/",
+          "title": "Šv. Kazimiero diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Kalendoriuje atskirkite kovo 4 dienos vardadienį ir konkretaus miesto Kaziuko mugės savaitgalį.",
+          "month": 3,
+          "dates": {
+            "2027": "2027-03-04",
+            "2028": "2028-03-04",
+            "2029": "2029-03-04",
+            "2030": "2030-03-04"
+          },
+          "day": "2027 m. kovo 4 d.",
+          "rule": "Lietuvos globėjo šv. Kazimiero diena",
+          "point": 12
+        },
+        {
+          "href": "/sventes/tarptautine-moters-diena/",
+          "title": "Tarptautinė moters diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Užrašykite vienos jūsų krašte dirbusios moters istoriją ir raskite jos darbą liudijantį laišką, leidinį ar fotografiją.",
+          "month": 3,
+          "dates": {
+            "2027": "2027-03-08",
+            "2028": "2028-03-08",
+            "2029": "2029-03-08",
+            "2030": "2030-03-08"
+          },
+          "day": "2027 m. kovo 8 d.",
+          "rule": "Tarptautinė moterų solidarumo diena",
+          "point": 13
+        },
+        {
+          "href": "/sventes/lietuvos-vardo-diena/",
+          "title": "Lietuvos vardo diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Kodėl minimi 1009 metai? Suraskite Lietuvos vardo paminėjimą Kvedlinburgo analuose ir palyginkite skirtingus jo vertimus.",
+          "month": 3,
+          "dates": {
+            "2027": "2027-03-09",
+            "2028": "2028-03-09",
+            "2029": "2029-03-09",
+            "2030": "2030-03-09"
+          },
+          "day": "2027 m. kovo 9 d.",
+          "rule": "Lietuvos vardo diena",
+          "point": 14
+        },
+        {
+          "href": "/sventes/kovos-su-smurtu-pries-medikus-diena/",
+          "title": "Europos kovos su smurtu prieš medikus diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Aptarkite, kaip pacientui pateikti klausimą ar nusiskundimą, kai laukimo laikas pailgėja ir kyla įtampa.",
+          "month": 3,
+          "dates": {
+            "2027": "2027-03-12",
+            "2028": "2028-03-12",
+            "2029": "2029-03-12",
+            "2030": "2030-03-12"
+          },
+          "day": "2027 m. kovo 12 d.",
+          "rule": "Europos kovos su smurtu prieš gydytojus ir asmens sveikatos priežiūros specialistus diena",
+          "point": 15
+        },
+        {
+          "href": "/sventes/lietuvos-zydu-gelbetoju-diena/",
+          "title": "Lietuvos žydų gelbėtojų diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Raskite savo krašto gelbėtojų liudijimą. Išsaugokite ir gelbėto, ir jį slėpusio žmogaus vardą, jei jie viešai žinomi.",
+          "month": 3,
+          "dates": {
+            "2027": "2027-03-15",
+            "2028": "2028-03-15",
+            "2029": "2029-03-15",
+            "2030": "2030-03-15"
+          },
+          "day": "2027 m. kovo 15 d.",
+          "rule": "Lietuvos žydų gelbėtojų diena, Pasaulinė vartotojų teisių diena",
+          "point": 16
+        },
+        {
+          "href": "/sventes/pasauline-vartotoju-teisiu-diena/",
+          "title": "Pasaulinė vartotojų teisių diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Pasiimkite vieną tikrą pirkimo dokumentą ir suraskite pardavėjo pavadinimą, datą bei prekės aprašymą.",
+          "month": 3,
+          "dates": {
+            "2027": "2027-03-15",
+            "2028": "2028-03-15",
+            "2029": "2029-03-15",
+            "2030": "2030-03-15"
+          },
+          "day": "2027 m. kovo 15 d.",
+          "rule": "Lietuvos žydų gelbėtojų diena, Pasaulinė vartotojų teisių diena",
+          "point": 16
+        },
+        {
+          "href": "/sventes/zemes-diena/",
+          "title": "Žemės diena Lietuvoje",
+          "category": "nature",
+          "label": "Sveikata ir gamta",
+          "copy": "Lietuvoje minimą kovo 20-ąją atskirkite nuo balandžio 22-osios ir nuo kasmet kintančio lygiadienio laiko.",
+          "month": 3,
+          "dates": {
+            "2027": "2027-03-20",
+            "2028": "2028-03-20",
+            "2029": "2029-03-20",
+            "2030": "2030-03-20"
+          },
+          "day": "2027 m. kovo 20 d.",
+          "rule": "Žemės diena",
+          "point": 17
+        },
+        {
+          "href": "/sventes/socialinio-draudimo-diena/",
+          "title": "Socialinio draudimo diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Kuo socialinio draudimo įmoka skiriasi nuo socialinės paramos? Palyginkite vienos išmokos sąlygas ir jos mokėjimo datą.",
+          "month": 3,
+          "dates": {
+            "2027": "2027-03-23",
+            "2028": "2028-03-23",
+            "2029": "2029-03-23",
+            "2030": "2030-03-23"
+          },
+          "day": "2027 m. kovo 23 d.",
+          "rule": "Socialinio draudimo diena",
+          "point": 18
+        },
+        {
+          "href": "/sventes/tarptautine-teatro-diena/",
+          "title": "Tarptautinė teatro diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Teatro programėlėje raskite ne vien aktorių, bet ir šviesų, garso ar scenografijos kūrėjų pavardes.",
+          "month": 3,
+          "dates": {
+            "2027": "2027-03-27",
+            "2028": "2028-03-27",
+            "2029": "2029-03-27",
+            "2030": "2030-03-27"
+          },
+          "day": "2027 m. kovo 27 d.",
+          "rule": "Tarptautinė teatro diena",
+          "point": 19
+        },
+        {
+          "href": "/sventes/lietuvos-istojimo-i-nato-diena/",
+          "title": "Lietuvos įstojimo į NATO diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Įvykių juostoje įrašykite Lietuvos narystės Aljanse pradžią. Įstojimas į Europos Sąjungą minimas gegužės 1-ąją.",
+          "month": 3,
+          "dates": {
+            "2027": "2027-03-29",
+            "2028": "2028-03-29",
+            "2029": "2029-03-29",
+            "2030": "2030-03-29"
+          },
+          "day": "2027 m. kovo 29 d.",
+          "rule": "Lietuvos įstojimo į NATO diena",
+          "point": 20
+        },
+        {
+          "href": "/sventes/prokuraturos-diena/",
+          "title": "Prokuratūros diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Kam priklauso skirtingi vaidmenys teisme? Pasirinkę viešą bylos aprašymą atskirkite prokuroro ir teisėjo darbą.",
+          "month": 3,
+          "dates": {
+            "2027": "2027-03-30",
+            "2028": "2028-03-30",
+            "2029": "2029-03-30",
+            "2030": "2030-03-30"
+          },
+          "day": "2027 m. kovo 30 d.",
+          "rule": "Prokuratūros diena",
+          "point": 21
+        }
+      ]
+    },
+    {
+      "name": "Balandis",
+      "key": "04",
+      "items": [
+        {
+          "href": "/sventes/pasauline-autizmo-supratimo-diena/",
+          "title": "Pasaulinė autizmo supratimo diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Kviečiant į renginį verta nurodyti, kada salėje bus tyliau, kaip atrodo įėjimas ir kur galima trumpam atsitraukti.",
+          "month": 4,
+          "dates": {
+            "2027": "2027-04-02",
+            "2028": "2028-04-02",
+            "2029": "2029-04-02",
+            "2030": "2030-04-02"
+          },
+          "day": "2027 m. balandžio 2 d.",
+          "rule": "Pasaulinė autizmo supratimo diena",
+          "point": 22
+        },
+        {
+          "href": "/sventes/saugaus-eismo-diena/",
+          "title": "Saugaus eismo diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Eidami į mokyklą pažymėkite vietas, kuriose sunku matyti artėjantį eismą. Pastabas aptarkite su mokyklos bendruomene.",
+          "month": 4,
+          "dates": {
+            "2027": "2027-04-06",
+            "2028": "2028-04-06",
+            "2029": "2029-04-06",
+            "2030": "2030-04-06"
+          },
+          "day": "2027 m. balandžio 6 d.",
+          "rule": "Saugaus eismo diena",
+          "point": 23
+        },
+        {
+          "href": "/sventes/pasauline-sveikatos-diena/",
+          "title": "Pasaulinė sveikatos diena",
+          "category": "nature",
+          "label": "Sveikata ir gamta",
+          "copy": "Pažiūrėkite, kurią temą šiemet pasirinko Pasaulio sveikatos organizacija, ir patikrinkite, kuriems metams skirtas jos plakatas.",
+          "month": 4,
+          "dates": {
+            "2027": "2027-04-07",
+            "2028": "2028-04-07",
+            "2029": "2029-04-07",
+            "2030": "2030-04-07"
+          },
+          "day": "2027 m. balandžio 7 d.",
+          "rule": "Pasaulinė sveikatos diena",
+          "point": 24
+        },
+        {
+          "href": "/sventes/pasauline-meno-diena/",
+          "title": "Pasaulinė meno diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Išsirinkite vieną kūrinį vietos galerijoje. Kiek jo sukūrimo istorijos galima sužinoti iš užrašo prie paveikslo?",
+          "month": 4,
+          "dates": {
+            "2027": "2027-04-15",
+            "2028": "2028-04-15",
+            "2029": "2029-04-15",
+            "2030": "2030-04-15"
+          },
+          "day": "2027 m. balandžio 15 d.",
+          "rule": "Pasaulinė meno diena",
+          "point": 25
+        },
+        {
+          "href": "/sventes/lietuvos-energetiku-diena/",
+          "title": "Lietuvos energetikų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Pasižiūrėkite, ką apie miesto elektrifikaciją pasakoja senosios elektrinės pastatas, jo įranga ar istorinis planas.",
+          "month": 4,
+          "dates": {
+            "2027": "2027-04-17",
+            "2028": "2028-04-17",
+            "2029": "2029-04-17",
+            "2030": "2030-04-17"
+          },
+          "day": "2027 m. balandžio 17 d.",
+          "rule": "Lietuvos energetikų diena",
+          "point": 26
+        },
+        {
+          "href": "/sventes/krepsinio-diena/",
+          "title": "Krepšinio diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Nuo 2027 m. balandžio 23-ioji įrašyta į atmintinų dienų sąrašą. Datos ištakų ieškokite 1922 metų Kaune.",
+          "month": 4,
+          "dates": {
+            "2027": "2027-04-23",
+            "2028": "2028-04-23",
+            "2029": "2029-04-23",
+            "2030": "2030-04-23"
+          },
+          "day": "2027 m. balandžio 23 d.",
+          "rule": "Krepšinio diena",
+          "point": 27
+        },
+        {
+          "href": "/sventes/tarptautine-veterinarijos-diena/",
+          "title": "Tarptautinė veterinarijos diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Pažymėkite paskutinį balandžio šeštadienį. Aptarkite, kur, be gyvūnų klinikų, dar dirba veterinarijos gydytojai.",
+          "month": 4,
+          "dates": {
+            "2027": "2027-04-24",
+            "2028": "2028-04-29",
+            "2029": "2029-04-28",
+            "2030": "2030-04-27"
+          },
+          "day": "2027 m. balandžio 24 d.",
+          "rule": "Tarptautinė veterinarijos diena",
+          "point": 31
+        },
+        {
+          "href": "/sventes/geologu-diena/",
+          "title": "Geologų diena",
+          "category": "nature",
+          "label": "Sveikata ir gamta",
+          "copy": "Geologų dienai pasirinkite matomą atodangą. Stebėjimus užrašykite vietoje, palikdami uolienas ten, kur jas radote.",
+          "month": 4,
+          "dates": {
+            "2027": "2027-04-25",
+            "2028": "2028-04-30",
+            "2029": "2029-04-29",
+            "2030": "2030-04-28"
+          },
+          "day": "2027 m. balandžio 25 d.",
+          "rule": "Pasaulinė gyvybės diena, Geologų diena",
+          "point": 32
+        },
+        {
+          "href": "/sventes/pasauline-gyvybes-diena/",
+          "title": "Pasaulinė gyvybės diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Paskutinis balandžio sekmadienis tinka susipažinti su bendruomenės iniciatyvomis, palaikančiomis vaikus ir šeimas.",
+          "month": 4,
+          "dates": {
+            "2027": "2027-04-25",
+            "2028": "2028-04-30",
+            "2029": "2029-04-29",
+            "2030": "2030-04-28"
+          },
+          "day": "2027 m. balandžio 25 d.",
+          "rule": "Pasaulinė gyvybės diena, Geologų diena",
+          "point": 32
+        },
+        {
+          "href": "/sventes/pasauline-intelektines-nuosavybes-diena/",
+          "title": "Pasaulinė intelektinės nuosavybės diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Prieš dėdami nuotrauką į klasės plakatą susiraskite autorių, originalą ir nurodytas naudojimo sąlygas.",
+          "month": 4,
+          "dates": {
+            "2027": "2027-04-26",
+            "2028": "2028-04-26",
+            "2029": "2029-04-26",
+            "2030": "2030-04-26"
+          },
+          "day": "2027 m. balandžio 26 d.",
+          "rule": "Pasaulinė intelektinės nuosavybės diena",
+          "point": 28
+        },
+        {
+          "href": "/sventes/medicinos-darbuotoju-diena/",
+          "title": "Medicinos darbuotojų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Ruošdami padėką prisiminkite skirtingas priežiūros grandis, nuo registratūros ir slaugos iki laboratorijos.",
+          "month": 4,
+          "dates": {
+            "2027": "2027-04-27",
+            "2028": "2028-04-27",
+            "2029": "2029-04-27",
+            "2030": "2030-04-27"
+          },
+          "day": "2027 m. balandžio 27 d.",
+          "rule": "Medicinos darbuotojų diena",
+          "point": 29
+        },
+        {
+          "href": "/sventes/pasauline-darbuotoju-saugos-ir-sveikatos-diena/",
+          "title": "Pasaulinė darbuotojų saugos ir sveikatos diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Darbo vietos apžiūrai pasirinkite vieną dažnai pasikartojančią užduotį. Ką būtų galima pakeisti, kad ją atlikti būtų patogiau?",
+          "month": 4,
+          "dates": {
+            "2027": "2027-04-28",
+            "2028": "2028-04-28",
+            "2029": "2029-04-28",
+            "2030": "2030-04-28"
+          },
+          "day": "2027 m. balandžio 28 d.",
+          "rule": "Pasaulinė darbuotojų saugos ir sveikatos diena",
+          "point": 30
+        }
+      ]
+    },
+    {
+      "name": "Gegužė",
+      "key": "05",
+      "items": [
+        {
+          "href": "/sventes/lietuvos-istojimo-i-europos-sajunga-diena/",
+          "title": "Lietuvos įstojimo į Europos Sąjungą diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Gegužės 1-oji žymi Lietuvos narystės ES pradžią. Laisvadienio pagrindas tą pačią dieną yra Darbo šventė.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-01",
+            "2028": "2028-05-01",
+            "2029": "2029-05-01",
+            "2030": "2030-05-01"
+          },
+          "day": "2027 m. gegužės 1 d.",
+          "rule": "Lietuvos įstojimo į Europos Sąjungą diena",
+          "point": 33
+        },
+        {
+          "href": "/sventes/1791-metu-konstitucijos-diena/",
+          "title": "1791 m. gegužės 3-iosios Konstitucijos diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Gegužės 3-iosios dokumentą skaitykite kartu su spalio 20-osios Abiejų Tautų tarpusavio įžadu.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-03",
+            "2028": "2028-05-03",
+            "2029": "2029-05-03",
+            "2030": "2030-05-03"
+          },
+          "day": "2027 m. gegužės 3 d.",
+          "rule": "1791 m. pirmosios rašytinės Konstitucijos Europoje diena",
+          "point": 35
+        },
+        {
+          "href": "/sventes/sv-florijono-diena/",
+          "title": "Ugniagesių globėjo šv. Florijono diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Prieš lankydamiesi ugniagesių komandoje išsiaiškinkite, ar ji rengia atvirų durų dieną ir ar reikia užsiregistruoti.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-04",
+            "2028": "2028-05-04",
+            "2029": "2029-05-04",
+            "2030": "2030-05-04"
+          },
+          "day": "2027 m. gegužės 4 d.",
+          "rule": "Ugniagesių globėjo šv. Florijono diena",
+          "point": 36
+        },
+        {
+          "href": "/sventes/pasauline-mamu-psichikos-sveikatos-diena/",
+          "title": "Pasaulinė mamų psichikos sveikatos diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Pirmą gegužės trečiadienį artimam žmogui pasiūlykite konkretų laiką, kada galite pasirūpinti kasdieniais darbais.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-05",
+            "2028": "2028-05-03",
+            "2029": "2029-05-02",
+            "2030": "2030-05-01"
+          },
+          "day": "2027 m. gegužės 5 d.",
+          "rule": "Pasaulinė mamų psichikos sveikatos diena",
+          "point": 34
+        },
+        {
+          "href": "/sventes/europos-zmoniu-su-negalia-savarankisko-gyvenimo-diena/",
+          "title": "Europos žmonių su negalia savarankiško gyvenimo diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Savarankišką gyvenimą aptarkite per pasirinkimus, kasdienę pagalbą ir galimybę pačiam spręsti, kur ir su kuo gyventi.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-05",
+            "2028": "2028-05-05",
+            "2029": "2029-05-05",
+            "2030": "2030-05-05"
+          },
+          "day": "2027 m. gegužės 5 d.",
+          "rule": "Europos žmonių su negalia savarankiško gyvenimo diena",
+          "point": 37
+        },
+        {
+          "href": "/sventes/spaudos-atgavimo-kalbos-ir-knygos-diena/",
+          "title": "Spaudos atgavimo, kalbos ir knygos diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Suraskite du tos pačios knygos leidimus ir pažiūrėkite, kaip keitėsi spaudos vieta, raidynas ir kalba.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-07",
+            "2028": "2028-05-07",
+            "2029": "2029-05-07",
+            "2030": "2030-05-07"
+          },
+          "day": "2027 m. gegužės 7 d.",
+          "rule": "Spaudos atgavimo, kalbos ir knygos diena",
+          "point": 38
+        },
+        {
+          "href": "/sventes/antrojo-pasaulinio-karo-auku-atminimo-diena/",
+          "title": "Antrojo pasaulinio karo aukų atminimo diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Lankydami atminimo vietą perskaitykite įrašus skirtingomis kalbomis ir patikrinkite, ką konkrečiai jie įamžina.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-08",
+            "2028": "2028-05-08",
+            "2029": "2029-05-08",
+            "2030": "2030-05-08"
+          },
+          "day": "2027 m. gegužės 8 d.",
+          "rule": "Antrojo pasaulinio karo aukų atminimo diena",
+          "point": 39
+        },
+        {
+          "href": "/sventes/europos-diena/",
+          "title": "Europos diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Gegužės 9-oji susijusi su Šumano deklaracija. Lietuvos įstojimo į ES datą kalendoriuje rasite gegužės pradžioje.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-09",
+            "2028": "2028-05-09",
+            "2029": "2029-05-09",
+            "2030": "2030-05-09"
+          },
+          "day": "2027 m. gegužės 9 d.",
+          "rule": "Europos diena",
+          "point": 40
+        },
+        {
+          "href": "/sventes/pagarbos-mokesciu-moketojams-diena/",
+          "title": "Pagarbos mokesčių mokėtojams diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Savivaldybės biudžete pasirinkite vieną vietos paslaugą ir pasidomėkite, kokiomis lėšomis ji finansuojama.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-11",
+            "2028": "2028-05-11",
+            "2029": "2029-05-11",
+            "2030": "2030-05-11"
+          },
+          "day": "2027 m. gegužės 11 d.",
+          "rule": "Pagarbos mokesčių mokėtojams diena",
+          "point": 41
+        },
+        {
+          "href": "/sventes/jaunimo-darbuotoju-diena/",
+          "title": "Jaunimo darbuotojų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Atvirame jaunimo centre pasidomėkite, kada galima užeiti be registracijos ir kaip jaunuoliai patys siūlo veiklas.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-14",
+            "2028": "2028-05-14",
+            "2029": "2029-05-14",
+            "2030": "2030-05-14"
+          },
+          "day": "2027 m. gegužės 14 d.",
+          "rule": "Pilietinio pasipriešinimo diena, Jaunimo darbuotojų diena",
+          "point": 42
+        },
+        {
+          "href": "/sventes/pilietinio-pasipriesinimo-diena/",
+          "title": "Pilietinio pasipriešinimo diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Kaip Kaune prisimenamas Romas Kalanta? Vietos pavadinimą ir datą susiekite su liudininkų prisiminimais.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-14",
+            "2028": "2028-05-14",
+            "2029": "2029-05-14",
+            "2030": "2030-05-14"
+          },
+          "day": "2027 m. gegužės 14 d.",
+          "rule": "Pilietinio pasipriešinimo diena, Jaunimo darbuotojų diena",
+          "point": 42
+        },
+        {
+          "href": "/sventes/steigiamojo-seimo-diena/",
+          "title": "Steigiamojo Seimo susirinkimo ir Respublikos diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Peržiūrėkite, kur rinkosi 1920 metų Steigiamasis Seimas ir kas pirmininkavo jo pirmajam posėdžiui.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-15",
+            "2028": "2028-05-15",
+            "2029": "2029-05-15",
+            "2030": "2030-05-15"
+          },
+          "day": "2027 m. gegužės 15 d.",
+          "rule": "Steigiamojo Seimo susirinkimo diena, Respublikos diena, Tarptautinė šeimos diena",
+          "point": 43
+        },
+        {
+          "href": "/sventes/tarptautine-seimos-diena/",
+          "title": "Tarptautinė šeimos diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Šeimos susitikimui parinkite vieną bendrą darbą, prie kurio tiktų prisidėti skirtingo amžiaus šeimos nariams.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-15",
+            "2028": "2028-05-15",
+            "2029": "2029-05-15",
+            "2030": "2030-05-15"
+          },
+          "day": "2027 m. gegužės 15 d.",
+          "rule": "Steigiamojo Seimo susirinkimo diena, Respublikos diena, Tarptautinė šeimos diena",
+          "point": 43
+        },
+        {
+          "href": "/sventes/partizanu-pagerbimo-diena/",
+          "title": "Partizanų pagerbimo, kariuomenės ir visuomenės vienybės diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Trečiojo gegužės sekmadienio minėjimo ieškokite savo savivaldybėje. Vietos ceremonijos valanda skelbiama atskirai.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-16",
+            "2028": "2028-05-21",
+            "2029": "2029-05-20",
+            "2030": "2030-05-19"
+          },
+          "day": "2027 m. gegužės 16 d.",
+          "rule": "Partizanų pagerbimo, kariuomenės ir visuomenės vienybės diena",
+          "point": 47
+        },
+        {
+          "href": "/sventes/pasauline-informacines-visuomenes-diena/",
+          "title": "Pasaulinė informacinės visuomenės diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Patikrinkite, ar jūsų bendruomenės skelbimas perskaitomas telefone, o jo esmę galima sužinoti ir be paveikslėlio.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-17",
+            "2028": "2028-05-17",
+            "2029": "2029-05-17",
+            "2030": "2030-05-17"
+          },
+          "day": "2027 m. gegužės 17 d.",
+          "rule": "Pasaulinė informacinės visuomenės diena",
+          "point": 44
+        },
+        {
+          "href": "/sventes/lietuvos-tautiniu-bendriju-diena/",
+          "title": "Lietuvos tautinių bendrijų diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Raskite savo miesto bendrijos leidinį ir pažiūrėkite, kaip ta pati vietovė vadinama keliomis kalbomis.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-21",
+            "2028": "2028-05-21",
+            "2029": "2029-05-21",
+            "2030": "2030-05-21"
+          },
+          "day": "2027 m. gegužės 21 d.",
+          "rule": "Lietuvos tautinių bendrijų diena",
+          "point": 45
+        },
+        {
+          "href": "/sventes/vaiko-diena/",
+          "title": "Vaiko diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Vaiko diena minima trečiąjį gegužės penktadienį. Mažiesiems pasiūlykite patiems pasirinkti vieną bendrą veiklą.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-21",
+            "2028": "2028-05-19",
+            "2029": "2029-05-18",
+            "2030": "2030-05-17"
+          },
+          "day": "2027 m. gegužės 21 d.",
+          "rule": "Vaiko diena",
+          "point": 46
+        },
+        {
+          "href": "/sventes/tarptautine-dingusiu-vaiku-diena/",
+          "title": "Tarptautinė dingusių vaikų diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Prieš persiųsdami paieškos skelbimą patikrinkite jo paskelbimo laiką ir ar pirminiame šaltinyje paieška tebėra aktuali.",
+          "month": 5,
+          "dates": {
+            "2027": "2027-05-25",
+            "2028": "2028-05-25",
+            "2029": "2029-05-25",
+            "2030": "2030-05-25"
+          },
+          "day": "2027 m. gegužės 25 d.",
+          "rule": "Tarptautinė dingusių vaikų diena",
+          "point": 48
+        }
+      ]
+    },
+    {
+      "name": "Birželis",
+      "key": "06",
+      "items": [
+        {
+          "href": "/sventes/sajudzio-diena/",
+          "title": "Sąjūdžio diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Kas susitiko 1988 metų birželio 3 dieną? Atskirkite iniciatyvinės grupės susikūrimą nuo vėlesnio steigiamojo suvažiavimo.",
+          "month": 6,
+          "dates": {
+            "2027": "2027-06-03",
+            "2028": "2028-06-03",
+            "2029": "2029-06-03",
+            "2030": "2030-06-03"
+          },
+          "day": "2027 m. birželio 3 d.",
+          "rule": "Sąjūdžio diena",
+          "point": 49
+        },
+        {
+          "href": "/sventes/lietuvos-oreiviu-diena/",
+          "title": "Lietuvos oreivių diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Oro balionų šventės laiką patvirtina organizatoriai. Birželio 11-oji yra oreiviams skirta kalendoriaus data.",
+          "month": 6,
+          "dates": {
+            "2027": "2027-06-11",
+            "2028": "2028-06-11",
+            "2029": "2029-06-11",
+            "2030": "2030-06-11"
+          },
+          "day": "2027 m. birželio 11 d.",
+          "rule": "Lietuvos oreivių diena",
+          "point": 50
+        },
+        {
+          "href": "/sventes/gedulo-ir-vilties-diena/",
+          "title": "Gedulo ir vilties diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Birželio trėmimus prisiminkite perskaitydami vienos šeimos istoriją. Pažymėkite ir išvykimo vietą, ir tremties kelią.",
+          "month": 6,
+          "dates": {
+            "2027": "2027-06-14",
+            "2028": "2028-06-14",
+            "2029": "2029-06-14",
+            "2030": "2030-06-14"
+          },
+          "day": "2027 m. birželio 14 d.",
+          "rule": "Gedulo ir vilties diena, Palaimintojo arkivyskupo Teofiliaus Matulionio diena, Pasaulinė kraujo donorų diena",
+          "point": 51
+        },
+        {
+          "href": "/sventes/palaimintojo-teofiliaus-matulionio-diena/",
+          "title": "Palaimintojo arkivyskupo Teofiliaus Matulionio diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Susipažinkite su Teofiliaus Matulionio gyvenimo vietomis ir jo laiškuose minimais žmonėmis.",
+          "month": 6,
+          "dates": {
+            "2027": "2027-06-14",
+            "2028": "2028-06-14",
+            "2029": "2029-06-14",
+            "2030": "2030-06-14"
+          },
+          "day": "2027 m. birželio 14 d.",
+          "rule": "Gedulo ir vilties diena, Palaimintojo arkivyskupo Teofiliaus Matulionio diena, Pasaulinė kraujo donorų diena",
+          "point": 51
+        },
+        {
+          "href": "/sventes/pasauline-kraujo-donoru-diena/",
+          "title": "Pasaulinė kraujo donorų diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Padėkos donorams renginys ir kraujo surinkimo laikas gali skirtis. Tikrinkite konkretaus centro skelbiamą grafiką.",
+          "month": 6,
+          "dates": {
+            "2027": "2027-06-14",
+            "2028": "2028-06-14",
+            "2029": "2029-06-14",
+            "2030": "2030-06-14"
+          },
+          "day": "2027 m. birželio 14 d.",
+          "rule": "Gedulo ir vilties diena, Palaimintojo arkivyskupo Teofiliaus Matulionio diena, Pasaulinė kraujo donorų diena",
+          "point": 51
+        },
+        {
+          "href": "/sventes/okupacijos-ir-genocido-diena/",
+          "title": "Okupacijos ir genocido diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Ką žymi 1940 m. birželio 15 diena ir kuo jos įvykiai skiriasi nuo po metų vykusių tremčių?",
+          "month": 6,
+          "dates": {
+            "2027": "2027-06-15",
+            "2028": "2028-06-15",
+            "2029": "2029-06-15",
+            "2030": "2030-06-15"
+          },
+          "day": "2027 m. birželio 15 d.",
+          "rule": "Okupacijos ir genocido diena",
+          "point": 52
+        },
+        {
+          "href": "/sventes/birzelio-sukilimo-diena/",
+          "title": "Birželio sukilimo diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "1941 metų įvykių chronologijoje sugretinkite skirtingų gyventojų liudijimus ir atskirkite juos nuo vėlesnių vertinimų.",
+          "month": 6,
+          "dates": {
+            "2027": "2027-06-23",
+            "2028": "2028-06-23",
+            "2029": "2029-06-23",
+            "2030": "2030-06-23"
+          },
+          "day": "2027 m. birželio 23 d.",
+          "rule": "Birželio sukilimo diena, Tarptautinė valstybės tarnautojų diena",
+          "point": 53
+        },
+        {
+          "href": "/sventes/tarptautine-valstybes-tarnautoju-diena/",
+          "title": "Tarptautinė valstybės tarnautojų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Pasirinkite viešąją paslaugą ir suraskite, kuri įstaiga atsako į klausimus, o kuri priima galutinį sprendimą.",
+          "month": 6,
+          "dates": {
+            "2027": "2027-06-23",
+            "2028": "2028-06-23",
+            "2029": "2029-06-23",
+            "2030": "2030-06-23"
+          },
+          "day": "2027 m. birželio 23 d.",
+          "rule": "Birželio sukilimo diena, Tarptautinė valstybės tarnautojų diena",
+          "point": 53
+        }
+      ]
+    },
+    {
+      "name": "Liepa",
+      "key": "07",
+      "items": [
+        {
+          "href": "/sventes/giminiu-diena/",
+          "title": "Giminių diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Pirmasis liepos šeštadienis tinka giminių susitikimui. Prie senos nuotraukos kartu surašykite žmonių vardus ir vietovę.",
+          "month": 7,
+          "dates": {
+            "2027": "2027-07-03",
+            "2028": "2028-07-01",
+            "2029": "2029-07-07",
+            "2030": "2030-07-06"
+          },
+          "day": "2027 m. liepos 3 d.",
+          "rule": "Giminių diena",
+          "point": 54
+        },
+        {
+          "href": "/sventes/globeju-diena/",
+          "title": "Globėjų diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Pirmą liepos sekmadienį prisimenami globėjai. Informacinių susitikimų šeimoms ieškokite savo vietos globos centre.",
+          "month": 7,
+          "dates": {
+            "2027": "2027-07-04",
+            "2028": "2028-07-02",
+            "2029": "2029-07-01",
+            "2030": "2030-07-07"
+          },
+          "day": "2027 m. liepos 4 d.",
+          "rule": "Globėjų diena",
+          "point": 55
+        },
+        {
+          "href": "/sventes/durbe-musio-diena/",
+          "title": "Durbės mūšio diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Žemėlapyje suraskite Durbės ežerą Latvijoje ir aptarkite, kodėl 1260 m. mūšis svarbus abiejų šalių istorijai.",
+          "month": 7,
+          "dates": {
+            "2027": "2027-07-13",
+            "2028": "2028-07-13",
+            "2029": "2029-07-13",
+            "2030": "2030-07-13"
+          },
+          "day": "2027 m. liepos 13 d.",
+          "rule": "Durbės mūšio diena",
+          "point": 56
+        },
+        {
+          "href": "/sventes/zalgirio-musio-diena/",
+          "title": "Žalgirio mūšio diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Kur vyko 1410 metų mūšis ir kokiais skirtingais pavadinimais jį rasite Lietuvos ir Lenkijos muziejuose?",
+          "month": 7,
+          "dates": {
+            "2027": "2027-07-15",
+            "2028": "2028-07-15",
+            "2029": "2029-07-15",
+            "2030": "2030-07-15"
+          },
+          "day": "2027 m. liepos 15 d.",
+          "rule": "Žalgirio mūšio diena",
+          "point": 57
+        },
+        {
+          "href": "/sventes/agronomu-diena/",
+          "title": "Agronomų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Apžiūrėkite vietos lauką skirtingais mėnesiais. Kuriuos pasėlių pokyčius matote ir ko reikėtų paklausti agronomo?",
+          "month": 7,
+          "dates": {
+            "2027": "2027-07-16",
+            "2028": "2028-07-16",
+            "2029": "2029-07-16",
+            "2030": "2030-07-16"
+          },
+          "day": "2027 m. liepos 16 d.",
+          "rule": "Agronomų diena",
+          "point": 58
+        },
+        {
+          "href": "/sventes/pasaulio-lietuviu-vienybes-diena/",
+          "title": "Pasaulio lietuvių vienybės diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Susiekite Dariaus ir Girėno skrydžio atminimą su užsienyje gyvenančių lietuvių istorijomis.",
+          "month": 7,
+          "dates": {
+            "2027": "2027-07-17",
+            "2028": "2028-07-17",
+            "2029": "2029-07-17",
+            "2030": "2030-07-17"
+          },
+          "day": "2027 m. liepos 17 d.",
+          "rule": "Pasaulio lietuvių vienybės diena",
+          "point": 59
+        },
+        {
+          "href": "/sventes/juros-diena/",
+          "title": "Jūros diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Įstatyme nurodytas paskutinis liepos sekmadienis. Klaipėdos Jūros šventės programą tikrinkite atskirai.",
+          "month": 7,
+          "dates": {
+            "2027": "2027-07-25",
+            "2028": "2028-07-30",
+            "2029": "2029-07-29",
+            "2030": "2030-07-28"
+          },
+          "day": "2027 m. liepos 25 d.",
+          "rule": "Jūros diena, Žvejų diena",
+          "point": 60
+        },
+        {
+          "href": "/sventes/zveju-diena/",
+          "title": "Žvejų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Žvejų dienai pasirinkite vietos prieplauką ar muziejų ir palyginkite senas žūklės priemones su dabartinėmis.",
+          "month": 7,
+          "dates": {
+            "2027": "2027-07-25",
+            "2028": "2028-07-30",
+            "2029": "2029-07-29",
+            "2030": "2030-07-28"
+          },
+          "day": "2027 m. liepos 25 d.",
+          "rule": "Jūros diena, Žvejų diena",
+          "point": 60
+        },
+        {
+          "href": "/sventes/medininku-zudyniu-diena/",
+          "title": "Medininkų žudynių diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Medininkų pasienio posto vietoje susipažinkite su 1991 m. liepos 31 d. žuvusių pareigūnų istorijomis.",
+          "month": 7,
+          "dates": {
+            "2027": "2027-07-31",
+            "2028": "2028-07-31",
+            "2029": "2029-07-31",
+            "2030": "2030-07-31"
+          },
+          "day": "2027 m. liepos 31 d.",
+          "rule": "Medininkų žudynių diena",
+          "point": 61
+        }
+      ]
+    },
+    {
+      "name": "Rugpjūtis",
+      "key": "08",
+      "items": [
+        {
+          "href": "/sventes/romu-genocido-atminimo-diena/",
+          "title": "Romų genocido atminimo diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Pasidomėkite, kokias romų šeimų istorijas saugo Lietuvos muziejai ir kodėl atminimo dienai pasirinkta rugpjūčio 2-oji.",
+          "month": 8,
+          "dates": {
+            "2027": "2027-08-02",
+            "2028": "2028-08-02",
+            "2029": "2029-08-02",
+            "2030": "2030-08-02"
+          },
+          "day": "2027 m. rugpjūčio 2 d.",
+          "rule": "Romų genocido atminimo diena",
+          "point": 62
+        },
+        {
+          "href": "/sventes/bitininku-diena/",
+          "title": "Bitininkų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Bitininkų šventę galite planuoti pirmą rugpjūčio šeštadienį. Apsilankymą konkrečiame bityne derinkite iš anksto.",
+          "month": 8,
+          "dates": {
+            "2027": "2027-08-07",
+            "2028": "2028-08-05",
+            "2029": "2029-08-04",
+            "2030": "2030-08-03"
+          },
+          "day": "2027 m. rugpjūčio 7 d.",
+          "rule": "Bitininkų diena",
+          "point": 63
+        },
+        {
+          "href": "/sventes/lituanistines-mokyklos-diena/",
+          "title": "Lituanistinės mokyklos diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Pasidomėkite, kur už Lietuvos ribų veikia lietuviškos mokyklos ir kaip jos sudaro mokslo metų kalendorių.",
+          "month": 8,
+          "dates": {
+            "2027": "2027-08-10",
+            "2028": "2028-08-10",
+            "2029": "2029-08-10",
+            "2030": "2030-08-10"
+          },
+          "day": "2027 m. rugpjūčio 10 d.",
+          "rule": "Lituanistinės mokyklos diena",
+          "point": 64
+        },
+        {
+          "href": "/sventes/tarptautine-jaunimo-diena/",
+          "title": "Tarptautinė jaunimo diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Jei mieste vyksta jaunimo forumas, palyginkite darbotvarkę su pačių jaunuolių pasiūlymais.",
+          "month": 8,
+          "dates": {
+            "2027": "2027-08-12",
+            "2028": "2028-08-12",
+            "2029": "2029-08-12",
+            "2030": "2030-08-12"
+          },
+          "day": "2027 m. rugpjūčio 12 d.",
+          "rule": "Tarptautinė jaunimo diena",
+          "point": 65
+        },
+        {
+          "href": "/sventes/baltijos-kelio-diena/",
+          "title": "Baltijos kelio diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Lietuvą, Latviją ir Estiją sujungusioje grandinėje suraskite artimiesiems pažįstamą vietą. Prisiminkite ir 1939 m. paktą.",
+          "month": 8,
+          "dates": {
+            "2027": "2027-08-23",
+            "2028": "2028-08-23",
+            "2029": "2029-08-23",
+            "2030": "2030-08-23"
+          },
+          "day": "2027 m. rugpjūčio 23 d.",
+          "rule": "Europos diena stalinizmo ir nacizmo aukoms atminti, Baltijos kelio diena",
+          "point": 66
+        },
+        {
+          "href": "/sventes/laisves-diena/",
+          "title": "Laisvės diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Kuris įvykis 1993 metų rugpjūčio pabaigoje užbaigė Rusijos kariuomenės išvedimą iš Lietuvos?",
+          "month": 8,
+          "dates": {
+            "2027": "2027-08-31",
+            "2028": "2028-08-31",
+            "2029": "2029-08-31",
+            "2030": "2030-08-31"
+          },
+          "day": "2027 m. rugpjūčio 31 d.",
+          "rule": "Laisvės diena",
+          "point": 67
+        }
+      ]
+    },
+    {
+      "name": "Rugsėjis",
+      "key": "09",
+      "items": [
+        {
+          "href": "/sventes/mokslo-ir-ziniu-diena/",
+          "title": "Mokslo ir žinių diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Pirmojo skambučio valandą ir klasės susitikimo vietą skelbia mokykla. Patikrinkite, kurioms klasėms skirtas pranešimas.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-01",
+            "2028": "2028-09-01",
+            "2029": "2029-09-01",
+            "2030": "2030-09-01"
+          },
+          "day": "2027 m. rugsėjo 1 d.",
+          "rule": "Mokslo ir žinių diena",
+          "point": 68
+        },
+        {
+          "href": "/sventes/seneliu-diena/",
+          "title": "Senelių diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Pirmąjį rugsėjo sekmadienį užrašykite vieną senelių prisiminimą ir su jais pasitikslinkite žmonių bei vietų vardus.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-05",
+            "2028": "2028-09-03",
+            "2029": "2029-09-02",
+            "2030": "2030-09-01"
+          },
+          "day": "2027 m. rugsėjo 5 d.",
+          "rule": "Senelių diena",
+          "point": 69
+        },
+        {
+          "href": "/sventes/padekos-uz-laisves-apgynima-diena/",
+          "title": "Padėkos už Lietuvos nepriklausomybės ir laisvės apgynimą diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Rugsėjo 8 dienos padėkos minėjimą susiekite su konkrečia savo krašto laisvės gynėjų istorija.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-08",
+            "2028": "2028-09-08",
+            "2029": "2029-09-08",
+            "2030": "2030-09-08"
+          },
+          "day": "2027 m. rugsėjo 8 d.",
+          "rule": "Šilinė (Švč. Mergelės Marijos gimimo diena), Vytauto Didžiojo karūnavimo diena, Padėkos už Lietuvos nepriklausomybės ir laisvės apgynimą diena",
+          "point": 70
+        },
+        {
+          "href": "/sventes/siline/",
+          "title": "Šilinė",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Kalendoriuje pažymėta Švč. Mergelės Marijos gimimo diena. Šiluvos atlaidų programa gali trukti gerokai ilgiau.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-08",
+            "2028": "2028-09-08",
+            "2029": "2029-09-08",
+            "2030": "2030-09-08"
+          },
+          "day": "2027 m. rugsėjo 8 d.",
+          "rule": "Šilinė (Švč. Mergelės Marijos gimimo diena), Vytauto Didžiojo karūnavimo diena, Padėkos už Lietuvos nepriklausomybės ir laisvės apgynimą diena",
+          "point": 70
+        },
+        {
+          "href": "/sventes/vytauto-didziojo-karunavimo-diena/",
+          "title": "Vytauto Didžiojo karūnavimo diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Kodėl minima planuota, tačiau neįvykusi karūnacija? Sugretinkite 1430 metų sumanymą ir vėlesnę minėjimo tradiciją.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-08",
+            "2028": "2028-09-08",
+            "2029": "2029-09-08",
+            "2030": "2030-09-08"
+          },
+          "day": "2027 m. rugsėjo 8 d.",
+          "rule": "Šilinė (Švč. Mergelės Marijos gimimo diena), Vytauto Didžiojo karūnavimo diena, Padėkos už Lietuvos nepriklausomybės ir laisvės apgynimą diena",
+          "point": 70
+        },
+        {
+          "href": "/sventes/statybininku-diena/",
+          "title": "Statybininkų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Antrąjį rugsėjo šeštadienį pasirinkite pažįstamą pastatą ir sužinokite, kurių profesijų žmonės prisidėjo jį statant.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-11",
+            "2028": "2028-09-09",
+            "2029": "2029-09-08",
+            "2030": "2030-09-14"
+          },
+          "day": "2027 m. rugsėjo 11 d.",
+          "rule": "Statybininkų diena",
+          "point": 72
+        },
+        {
+          "href": "/sventes/vilko-vaiku-atminimo-diena/",
+          "title": "Vilko vaikų atminimo diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Perskaitykite vaikystės liudijimą ir raskite kelią iš buvusios Rytų Prūsijos į Lietuvą. Kodėl vaikams teko keisti vardus?",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-14",
+            "2028": "2028-09-14",
+            "2029": "2029-09-14",
+            "2030": "2030-09-14"
+          },
+          "day": "2027 m. rugsėjo 14 d.",
+          "rule": "Vilko vaikų atminimo diena",
+          "point": 71
+        },
+        {
+          "href": "/sventes/lietuvos-istojimo-i-jungtines-tautas-diena/",
+          "title": "Lietuvos įstojimo į Jungtines Tautas diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "1991 metų rugsėjo 17 dieną Lietuva priimta į Jungtines Tautas. Atmintinų dienų sąrašas šia data papildytas nuo 2027 metų.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-17",
+            "2028": "2028-09-17",
+            "2029": "2029-09-17",
+            "2030": "2030-09-17"
+          },
+          "day": "2027 m. rugsėjo 17 d.",
+          "rule": "Lietuvos įstojimo į Jungtines Tautas diena",
+          "point": 73
+        },
+        {
+          "href": "/sventes/miskininku-diena/",
+          "title": "Miškininkų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Trečiasis rugsėjo šeštadienis skirtas miškininkams. Miško pažintiniame take pažiūrėkite, kaip žymimi skirtingo amžiaus medynai.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-18",
+            "2028": "2028-09-16",
+            "2029": "2029-09-15",
+            "2030": "2030-09-21"
+          },
+          "day": "2027 m. rugsėjo 18 d.",
+          "rule": "Miškininkų diena",
+          "point": 74
+        },
+        {
+          "href": "/sventes/baltu-vienybes-diena/",
+          "title": "Baltų vienybės diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Pasidomėkite Saulės mūšio atminimu ir iš anksto patikrinkite, kurioje šalyje vyks bendras lietuvių ir latvių renginys.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-22",
+            "2028": "2028-09-22",
+            "2029": "2029-09-22",
+            "2030": "2030-09-22"
+          },
+          "day": "2027 m. rugsėjo 22 d.",
+          "rule": "Baltų vienybės diena, Kultūros diena",
+          "point": 75
+        },
+        {
+          "href": "/sventes/kulturos-diena/",
+          "title": "Kultūros diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Išsirinkite viešai prieinamą vietos archyvo įrašą ir palyginkite jį su šiandienine miesto ar miestelio nuotrauka.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-22",
+            "2028": "2028-09-22",
+            "2029": "2029-09-22",
+            "2030": "2030-09-22"
+          },
+          "day": "2027 m. rugsėjo 22 d.",
+          "rule": "Baltų vienybės diena, Kultūros diena",
+          "point": 75
+        },
+        {
+          "href": "/sventes/lietuvos-zydu-genocido-atminimo-diena/",
+          "title": "Lietuvos žydų genocido atminimo diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Vilniaus geto likvidavimo metines susiekite su vardais ir vietomis. Pasirinkite vieno buvusio bendruomenės nario biografiją.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-23",
+            "2028": "2028-09-23",
+            "2029": "2029-09-23",
+            "2030": "2030-09-23"
+          },
+          "day": "2027 m. rugsėjo 23 d.",
+          "rule": "Lietuvos žydų genocido atminimo diena, Tarptautinė gestų kalbų diena, Ekologijos diena",
+          "point": 76
+        },
+        {
+          "href": "/sventes/ekologijos-diena/",
+          "title": "Ekologijos diena",
+          "category": "nature",
+          "label": "Sveikata ir gamta",
+          "copy": "Pažymėkite tą patį parko plotą ir pakartokite stebėjimą po mėnesio. Kurie pokyčiai matomi iš tos pačios vietos?",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-23",
+            "2028": "2028-09-23",
+            "2029": "2029-09-23",
+            "2030": "2030-09-23"
+          },
+          "day": "2027 m. rugsėjo 23 d.",
+          "rule": "Lietuvos žydų genocido atminimo diena, Tarptautinė gestų kalbų diena, Ekologijos diena",
+          "point": 76
+        },
+        {
+          "href": "/sventes/tarptautine-gestu-kalbu-diena/",
+          "title": "Tarptautinė gestų kalbų diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Sužinokite, kur rasti lietuvių gestų kalbos žodyną ir kaip prieš renginį pasitikslinti dėl vertimo.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-23",
+            "2028": "2028-09-23",
+            "2029": "2029-09-23",
+            "2030": "2030-09-23"
+          },
+          "day": "2027 m. rugsėjo 23 d.",
+          "rule": "Lietuvos žydų genocido atminimo diena, Tarptautinė gestų kalbų diena, Ekologijos diena",
+          "point": 76
+        },
+        {
+          "href": "/sventes/lietuvos-socialiniu-darbuotoju-diena/",
+          "title": "Lietuvos socialinių darbuotojų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Pasidomėkite, kokiais klausimais konsultuoja socialinis darbuotojas ir kur jūsų savivaldybėje kreiptis pirmą kartą.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-27",
+            "2028": "2028-09-27",
+            "2029": "2029-09-27",
+            "2030": "2030-09-27"
+          },
+          "day": "2027 m. rugsėjo 27 d.",
+          "rule": "Lietuvos socialinių darbuotojų diena",
+          "point": 77
+        },
+        {
+          "href": "/sventes/tuskulenu-auku-atminimo-diena/",
+          "title": "Tuskulėnų aukų atminimo diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Tuskulėnų rimties parko ekspozicijai ir aukų atminimo vietai numatykite atskirą laiką.",
+          "month": 9,
+          "dates": {
+            "2027": "2027-09-28",
+            "2028": "2028-09-28",
+            "2029": "2029-09-28",
+            "2030": "2030-09-28"
+          },
+          "day": "2027 m. rugsėjo 28 d.",
+          "rule": "Tuskulėnų aukų atminimo diena",
+          "point": 78
+        }
+      ]
+    },
+    {
+      "name": "Spalis",
+      "key": "10",
+      "items": [
+        {
+          "href": "/sventes/besimokanciu-senjoru-diena/",
+          "title": "Besimokančių senjorų diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Bibliotekos užsiėmimas, kalbos pamoka ar trečiojo amžiaus universiteto kursas? Patikrinkite, kada prasideda registracija.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-01",
+            "2028": "2028-10-01",
+            "2029": "2029-10-01",
+            "2030": "2030-10-01"
+          },
+          "day": "2027 m. spalio 1 d.",
+          "rule": "Tarptautinė pagyvenusių žmonių diena, Besimokančių senjorų diena",
+          "point": 79
+        },
+        {
+          "href": "/sventes/tarptautine-pagyvenusiu-zmoniu-diena/",
+          "title": "Tarptautinė pagyvenusių žmonių diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Prieš organizuodami susitikimą paklauskite dalyvių, kuris laikas, kelionės būdas ir patalpa jiems patogiausi.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-01",
+            "2028": "2028-10-01",
+            "2029": "2029-10-01",
+            "2030": "2030-10-01"
+          },
+          "day": "2027 m. spalio 1 d.",
+          "rule": "Tarptautinė pagyvenusių žmonių diena, Besimokančių senjorų diena",
+          "point": 79
+        },
+        {
+          "href": "/sventes/kuno-kulturos-ir-sporto-diena/",
+          "title": "Kūno kultūros ir sporto diena",
+          "category": "nature",
+          "label": "Sveikata ir gamta",
+          "copy": "Pirmą spalio šeštadienį išbandykite šeimos maršrutą su trumpesniu ir ilgesniu grįžimo keliu.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-02",
+            "2028": "2028-10-07",
+            "2029": "2029-10-06",
+            "2030": "2030-10-05"
+          },
+          "day": "2027 m. spalio 2 d.",
+          "rule": "Kūno kultūros ir sporto diena",
+          "point": 81
+        },
+        {
+          "href": "/sventes/pasauline-gyvunijos-diena/",
+          "title": "Pasaulinė gyvūnijos diena",
+          "category": "nature",
+          "label": "Sveikata ir gamta",
+          "copy": "Jei norite padėti gyvūnų prieglaudai, pirmiausia atverkite jos dabartinį poreikių sąrašą.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-04",
+            "2028": "2028-10-04",
+            "2029": "2029-10-04",
+            "2030": "2030-10-04"
+          },
+          "day": "2027 m. spalio 4 d.",
+          "rule": "Pasaulinė gyvūnijos diena, Šv. Pranciškaus Asyžiečio, gyvūnų globėjo, diena",
+          "point": 80
+        },
+        {
+          "href": "/sventes/tarptautine-mokytoju-diena/",
+          "title": "Tarptautinė mokytojų diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Padėkos laiškui pasirinkite vieną išlikusį prisiminimą iš pamokos ir parašykite, kur tos žinios pravertė.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-05",
+            "2028": "2028-10-05",
+            "2029": "2029-10-05",
+            "2030": "2030-10-05"
+          },
+          "day": "2027 m. spalio 5 d.",
+          "rule": "Tarptautinė mokytojų diena",
+          "point": 82
+        },
+        {
+          "href": "/sventes/derliaus-diena/",
+          "title": "Derliaus diena",
+          "category": "nature",
+          "label": "Sveikata ir gamta",
+          "copy": "Derliaus diena minima antrą spalio šeštadienį. Vietos mugė gali būti paskelbta kitu laiku.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-09",
+            "2028": "2028-10-14",
+            "2029": "2029-10-13",
+            "2030": "2030-10-12"
+          },
+          "day": "2027 m. spalio 9 d.",
+          "rule": "Derliaus diena",
+          "point": 84
+        },
+        {
+          "href": "/sventes/pasauline-psichikos-sveikatos-diena/",
+          "title": "Pasaulinė psichikos sveikatos diena",
+          "category": "nature",
+          "label": "Sveikata ir gamta",
+          "copy": "Ieškodami renginio atskirkite viešą paskaitą nuo individualios konsultacijos. Patikrinkite, ar reikės registruotis.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-10",
+            "2028": "2028-10-10",
+            "2029": "2029-10-10",
+            "2030": "2030-10-10"
+          },
+          "day": "2027 m. spalio 10 d.",
+          "rule": "Vietos savivaldos diena, Pasaulinė psichikos sveikatos diena",
+          "point": 83
+        },
+        {
+          "href": "/sventes/vietos-savivaldos-diena/",
+          "title": "Vietos savivaldos diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Susiraskite savo savivaldybės posėdžių kalendorių ir pažiūrėkite, kada svarstomas jūsų apylinkei svarbus klausimas.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-10",
+            "2028": "2028-10-10",
+            "2029": "2029-10-10",
+            "2030": "2030-10-10"
+          },
+          "day": "2027 m. spalio 10 d.",
+          "rule": "Vietos savivaldos diena, Pasaulinė psichikos sveikatos diena",
+          "point": 83
+        },
+        {
+          "href": "/sventes/pasauline-baltosios-lazdeles-diena/",
+          "title": "Pasaulinė baltosios lazdelės diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Pažįstamame maršrute atkreipkite dėmesį, ar neužstatyti vedimo paviršiai, durys ir praėjimai.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-15",
+            "2028": "2028-10-15",
+            "2029": "2029-10-15",
+            "2030": "2030-10-15"
+          },
+          "day": "2027 m. spalio 15 d.",
+          "rule": "Pasaulinė baltosios lazdelės diena",
+          "point": 85
+        },
+        {
+          "href": "/sventes/mazosios-lietuvos-gyventoju-genocido-diena/",
+          "title": "Mažosios Lietuvos gyventojų genocido diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Vietovardžius iš išlikusių šeimų liudijimų palyginkite su istoriniu Mažosios Lietuvos žemėlapiu.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-16",
+            "2028": "2028-10-16",
+            "2029": "2029-10-16",
+            "2030": "2030-10-16"
+          },
+          "day": "2027 m. spalio 16 d.",
+          "rule": "Mažosios Lietuvos gyventojų genocido diena",
+          "point": 86
+        },
+        {
+          "href": "/sventes/abieju-tautu-tarpusavio-izado-diena/",
+          "title": "Abiejų Tautų tarpusavio įžado diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Išsiaiškinkite, ką spalio mėnesį priimtas dokumentas papildė po 1791 m. gegužės 3 dienos Konstitucijos.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-20",
+            "2028": "2028-10-20",
+            "2029": "2029-10-20",
+            "2030": "2030-10-20"
+          },
+          "day": "2027 m. spalio 20 d.",
+          "rule": "1791 m. Abiejų Tautų (Lietuvos ir Lenkijos) tarpusavio įžado paskelbimo diena",
+          "point": 87
+        },
+        {
+          "href": "/sventes/konstitucijos-diena/",
+          "title": "Konstitucijos diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Palyginkite Konstitucijos priėmimo referendume dieną ir jos įsigaliojimo datą. Abi datos turi savo paskirtį.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-25",
+            "2028": "2028-10-25",
+            "2029": "2029-10-25",
+            "2030": "2030-10-25"
+          },
+          "day": "2027 m. spalio 25 d.",
+          "rule": "Konstitucijos diena",
+          "point": 88
+        },
+        {
+          "href": "/sventes/teismo-ekspertu-diena/",
+          "title": "Teismo ekspertų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Kuo skiriasi ekspertui užduotas klausimas, tyrimo išvada ir teismo sprendimas? Atsakymų ieškokite viešuose pavyzdžiuose.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-29",
+            "2028": "2028-10-29",
+            "2029": "2029-10-29",
+            "2030": "2030-10-29"
+          },
+          "day": "2027 m. spalio 29 d.",
+          "rule": "Teismo ekspertų diena",
+          "point": 89
+        },
+        {
+          "href": "/sventes/reformacijos-diena/",
+          "title": "Reformacijos diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Reformacijos istoriją Lietuvoje tyrinėkite per spaudą. Raskite pirmosios lietuviškos knygos leidimo vietą ir metus.",
+          "month": 10,
+          "dates": {
+            "2027": "2027-10-31",
+            "2028": "2028-10-31",
+            "2029": "2029-10-31",
+            "2030": "2030-10-31"
+          },
+          "day": "2027 m. spalio 31 d.",
+          "rule": "Reformacijos diena",
+          "point": 90
+        }
+      ]
+    },
+    {
+      "name": "Lapkritis",
+      "key": "11",
+      "items": [
+        {
+          "href": "/sventes/sv-huberto-diena/",
+          "title": "Šv. Huberto, medžiotojų globėjo, diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Pasidomėkite, kokiuose Lietuvos bažnyčių meno kūriniuose atpažįstamas šv. Hubertas ir jo simboliai.",
+          "month": 11,
+          "dates": {
+            "2027": "2027-11-03",
+            "2028": "2028-11-03",
+            "2029": "2029-11-03",
+            "2030": "2030-11-03"
+          },
+          "day": "2027 m. lapkričio 3 d.",
+          "rule": "Šv. Huberto, medžiotojų globėjo, diena",
+          "point": 91
+        },
+        {
+          "href": "/sventes/karjeros-specialistu-diena/",
+          "title": "Karjeros specialistų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Į susitikimą su karjeros specialistu atsineškite dviejų mokymo programų aprašymus ir palyginkite praktikos trukmę.",
+          "month": 11,
+          "dates": {
+            "2027": "2027-11-12",
+            "2028": "2028-11-12",
+            "2029": "2029-11-12",
+            "2030": "2030-11-12"
+          },
+          "day": "2027 m. lapkričio 12 d.",
+          "rule": "Karjeros specialistų diena",
+          "point": 92
+        },
+        {
+          "href": "/sventes/pasauline-diabeto-diena/",
+          "title": "Pasaulinė diabeto diena",
+          "category": "nature",
+          "label": "Sveikata ir gamta",
+          "copy": "Patikrinkite, kas rengia informacinę paskaitą, kam ji skirta ir ar paskelbta medžiaga priklauso šių metų kampanijai.",
+          "month": 11,
+          "dates": {
+            "2027": "2027-11-14",
+            "2028": "2028-11-14",
+            "2029": "2029-11-14",
+            "2030": "2030-11-14"
+          },
+          "day": "2027 m. lapkričio 14 d.",
+          "rule": "Pasaulinė diabeto diena",
+          "point": 93
+        },
+        {
+          "href": "/sventes/mecenatystes-diena/",
+          "title": "Mecenatystės diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Vietos muziejuje ar bibliotekoje pasidomėkite, kokia kolekcija tapo prieinama mecenatų dėka.",
+          "month": 11,
+          "dates": {
+            "2027": "2027-11-15",
+            "2028": "2028-11-15",
+            "2029": "2029-11-15",
+            "2030": "2030-11-15"
+          },
+          "day": "2027 m. lapkričio 15 d.",
+          "rule": "Mecenatystės diena",
+          "point": 94
+        },
+        {
+          "href": "/sventes/sutartiniu-diena/",
+          "title": "Lietuvių sutartinių diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Paklausykite sutartinės įrašo kelis kartus. Kada įstoja kitas balsas ir kurią eilutę galite sekti atskirai?",
+          "month": 11,
+          "dates": {
+            "2027": "2027-11-16",
+            "2028": "2028-11-16",
+            "2029": "2029-11-16",
+            "2030": "2030-11-16"
+          },
+          "day": "2027 m. lapkričio 16 d.",
+          "rule": "Tarptautinė tolerancijos diena, Lietuvių polifoninių dainų – sutartinių diena",
+          "point": 95
+        },
+        {
+          "href": "/sventes/tarptautine-tolerancijos-diena/",
+          "title": "Tarptautinė tolerancijos diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Grupės diskusijai paprašykite kiekvieno dalyvio savais žodžiais atpasakoti kito išsakytą mintį.",
+          "month": 11,
+          "dates": {
+            "2027": "2027-11-16",
+            "2028": "2028-11-16",
+            "2029": "2029-11-16",
+            "2030": "2030-11-16"
+          },
+          "day": "2027 m. lapkričio 16 d.",
+          "rule": "Tarptautinė tolerancijos diena, Lietuvių polifoninių dainų – sutartinių diena",
+          "point": 95
+        },
+        {
+          "href": "/sventes/pasauline-vaiko-teisiu-diena/",
+          "title": "Pasaulinė vaiko teisių diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Lapkričio 20-ąją atsiverskite Vaiko teisių konvenciją. Lietuvoje minima gegužės Vaiko diena turi kitą datos taisyklę.",
+          "month": 11,
+          "dates": {
+            "2027": "2027-11-20",
+            "2028": "2028-11-20",
+            "2029": "2029-11-20",
+            "2030": "2030-11-20"
+          },
+          "day": "2027 m. lapkričio 20 d.",
+          "rule": "Pasaulinė vaiko teisių diena",
+          "point": 96
+        },
+        {
+          "href": "/sventes/lietuvos-kariuomenes-diena/",
+          "title": "Lietuvos kariuomenės diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Atskirkite lapkričio 23 dienos minėjimą nuo pavasarį rengiamos kariuomenės ir visuomenės vienybės dienos.",
+          "month": 11,
+          "dates": {
+            "2027": "2027-11-23",
+            "2028": "2028-11-23",
+            "2029": "2029-11-23",
+            "2030": "2030-11-23"
+          },
+          "day": "2027 m. lapkričio 23 d.",
+          "rule": "Lietuvos kariuomenės diena",
+          "point": 97
+        },
+        {
+          "href": "/sventes/tilzes-akto-diena/",
+          "title": "Mažosios Lietuvos prisijungimo prie Didžiosios Lietuvos akto diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Ką 1918 m. lapkričio 30 d. skelbė Tilžės aktas ir kodėl Klaipėdos krašto diena minima sausį?",
+          "month": 11,
+          "dates": {
+            "2027": "2027-11-30",
+            "2028": "2028-11-30",
+            "2029": "2029-11-30",
+            "2030": "2030-11-30"
+          },
+          "day": "2027 m. lapkričio 30 d.",
+          "rule": "Mažosios Lietuvos prisijungimo prie Didžiosios Lietuvos akto diena",
+          "point": 98
+        }
+      ]
+    },
+    {
+      "name": "Gruodis",
+      "key": "12",
+      "items": [
+        {
+          "href": "/sventes/lietuvos-advokaturos-diena/",
+          "title": "Lietuvos advokatūros diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Pasirinkite teismo proceso aprašymą ir pasižiūrėkite, kam atstovauja advokatas ir kas priima sprendimą.",
+          "month": 12,
+          "dates": {
+            "2027": "2027-12-03",
+            "2028": "2028-12-03",
+            "2029": "2029-12-03",
+            "2030": "2030-12-03"
+          },
+          "day": "2027 m. gruodžio 3 d.",
+          "rule": "Lietuvos advokatūros diena, Tarptautinė žmonių su negalia diena",
+          "point": 99
+        },
+        {
+          "href": "/sventes/tarptautine-zmoniu-su-negalia-diena/",
+          "title": "Tarptautinė žmonių su negalia diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Patikrinkite renginio skelbimą. Ar jame aprašytas patekimas į salę, vertimas ir galimybė kreiptis dėl pagalbos?",
+          "month": 12,
+          "dates": {
+            "2027": "2027-12-03",
+            "2028": "2028-12-03",
+            "2029": "2029-12-03",
+            "2030": "2030-12-03"
+          },
+          "day": "2027 m. gruodžio 3 d.",
+          "rule": "Lietuvos advokatūros diena, Tarptautinė žmonių su negalia diena",
+          "point": 99
+        },
+        {
+          "href": "/sventes/padekos-savanoriams-diena/",
+          "title": "Padėkos savanoriams diena",
+          "category": "community",
+          "label": "Visuomenė ir šeima",
+          "copy": "Padėkoje paminėkite konkretų savanorio darbą. Prieš viešindami žmogaus nuotrauką ar pavardę, atsiklauskite.",
+          "month": 12,
+          "dates": {
+            "2027": "2027-12-05",
+            "2028": "2028-12-05",
+            "2029": "2029-12-05",
+            "2030": "2030-12-05"
+          },
+          "day": "2027 m. gruodžio 5 d.",
+          "rule": "Padėkos savanoriams diena",
+          "point": 100
+        },
+        {
+          "href": "/sventes/nacionaline-vyno-kulturos-diena/",
+          "title": "Nacionalinė vyno kultūros diena",
+          "category": "culture",
+          "label": "Mokslas ir kultūra",
+          "copy": "Lietuvos maisto paveldo pasakojimui palyginkite istoriniuose šaltiniuose minimus sodo vaisius ir uogas.",
+          "month": 12,
+          "dates": {
+            "2027": "2027-12-07",
+            "2028": "2028-12-07",
+            "2029": "2029-12-07",
+            "2030": "2030-12-07"
+          },
+          "day": "2027 m. gruodžio 7 d.",
+          "rule": "Nacionalinė vyno kultūros diena",
+          "point": 101
+        },
+        {
+          "href": "/sventes/tarptautine-zmogaus-teisiu-diena/",
+          "title": "Tarptautinė žmogaus teisių diena",
+          "category": "history",
+          "label": "Istorija ir valstybė",
+          "copy": "Vieną Visuotinės žmogaus teisių deklaracijos straipsnį perskaitykite dviem kalbomis ir aptarkite jo taikymą kasdienybėje.",
+          "month": 12,
+          "dates": {
+            "2027": "2027-12-10",
+            "2028": "2028-12-10",
+            "2029": "2029-12-10",
+            "2030": "2030-12-10"
+          },
+          "day": "2027 m. gruodžio 10 d.",
+          "rule": "Tarptautinė žmogaus teisių diena",
+          "point": 102
+        },
+        {
+          "href": "/sventes/lietuvos-teismu-diena/",
+          "title": "Lietuvos teismų diena",
+          "category": "careers",
+          "label": "Profesijos ir tarnybos",
+          "copy": "Sužinokite, kaip veikia skirtingų pakopų teismai ir kur tikrinamas viešo posėdžio laikas.",
+          "month": 12,
+          "dates": {
+            "2027": "2027-12-15",
+            "2028": "2028-12-15",
+            "2029": "2029-12-15",
+            "2030": "2030-12-15"
+          },
+          "day": "2027 m. gruodžio 15 d.",
+          "rule": "Lietuvos teismų diena",
+          "point": 103
+        }
+      ]
+    }
+  ]
+}

@@ -117,3 +117,14 @@ test('the actual Ruby generator preserves all thirteen pages and 366 ICS through
 test('source parser boundaries and malformed input are independently exercised',()=>{
  execFileSync(process.env.K365_PYTHON||'python3',['-m','unittest','discover','-s','test','-p','test_namedays_import.py'],{cwd:fileURLToPath(new URL('..',import.meta.url)),encoding:'utf8'});
 });
+
+test('favorites begin on or after the actual Vilnius day and respect individual date choices',()=>{
+ const map=new Map(records.map(x=>[x.date,x]));
+ const excluded=new Map([['Andrius',new Set(['11-01','11-10','02-04','05-16'])]]);
+ const events=favoriteNameDayEvents(index,['Andrius','Ieva','Gustis'],map,'2026-12-12',excluded);
+ assert.deepEqual(events.map(e=>e.start),['2026-12-24','2027-11-30','2028-02-29']);
+ assert.deepEqual(importICS(exportICS(events)).imported.map(e=>e.start).sort(),events.map(e=>e.start));
+ assert.equal(favoriteNameDayEvents(index,['Ieva'],map,'2026-12-24')[0].start,'2026-12-24');
+ assert.equal(favoriteNameDayEvents(index,['Gustis'],map,'2028-03-01')[0].start,'2032-02-29');
+ assert.equal(favoriteNameDayEvents(index,['Andrius'],map,'2026-12-12').length,5);
+});

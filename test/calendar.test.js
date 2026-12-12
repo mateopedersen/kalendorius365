@@ -396,3 +396,16 @@ test("personal-data deletion removes unreadable data when overwrite fails", () =
   assert.equal(store.locked, false);
   assert.deepEqual(store.data.events, []);
 });
+
+test("the homepage answers from today's Lithuanian date, including overlaps and the year boundary", () => {
+  const christmas = c.homeFacts("2026-12-12",data);
+  assert.equal(christmas.when, "2026-12-24");
+  assert.equal(christmas.days,12);
+  assert.match(christmas.holiday,/Kūčių diena/);
+  assert.match(c.homeFacts("2027-03-27",data).holiday,/^Rytoj.*Velykos/);
+  assert.match(c.homeFacts("2027-03-28",data).holiday,/^Šiandien.*Velykos/);
+  const newYear = c.homeFacts("2027-12-31",data);
+  assert.equal(newYear.days,1);
+  assert.equal(newYear.when,"2028-01-01");
+  assert.match(c.homeFacts("2033-05-01",data).holiday,/Tarptautinė darbo diena ir Motinos diena/);
+});

@@ -21,9 +21,9 @@ function enhance(root) {
   const downloads = root.querySelectorAll('[data-occasion-download]');
 
   function event() {
-    const { start, end } = year.selectedOptions[0].dataset;
+    const { start, end, visit } = year.selectedOptions[0].dataset;
     return {
-      id: `proga-${slug}-${start}`, title,
+      id: `proga-${slug}${visit ? "-visit" : ""}-${start}`, title,
       description: `${root.dataset.location}\n${source}`,
       start, end: addDays(end, -1), allDay: true, category: 0, repeat: 'none', until: '', important: false,
       ...(reminder.value === '' ? {} : { reminder: Number(reminder.value) }),
@@ -39,7 +39,9 @@ function enhance(root) {
     const date = select('[data-occasion-date]');
     date.dateTime = start;
     date.textContent = start === end ? formatDate(start) : `${formatDate(start)} – ${formatDate(end)}`;
-    select('[data-occasion-duration]').textContent = start === end ? 'Visą dieną' : 'Kelių dienų įvykis';
+    select('[data-occasion-last]')?.remove();
+    select('[data-occasion-duration]').textContent = sourceOption.visit
+      ? 'Pasirinkta apsilankymo diena' : start === end ? 'Visą dieną' : 'Kelių dienų įvykis';
     const url = new URL(google.href);
     url.searchParams.set('dates', [start, sourceOption.end].map(day => day.replaceAll('-', '')).join('/'));
     google.href = url.href;
@@ -56,6 +58,7 @@ function enhance(root) {
   }
 
   function syncFromLocation() {
+    if (year.hasAttribute("data-visit-picker")) return;
     const hash = location.hash.match(/^#metai-(\d{4})$/)?.[1];
     const query = new URLSearchParams(location.search).get('metai');
     selectYear([...year.options].some(option => option.value === hash) ? hash : query);
@@ -63,6 +66,7 @@ function enhance(root) {
 
   year.addEventListener('change', () => {
     render();
+    if (year.hasAttribute("data-visit-picker")) return;
     const anchor = host.querySelector(`a[data-hd-select="${year.value}"], .hg-years a[href="#metai-${year.value}"]`);
     if (anchor) anchor.click();
     else {

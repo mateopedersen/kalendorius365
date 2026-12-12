@@ -240,3 +240,23 @@
   .commemoration-card { transition: none; }
   .commemoration-card:hover { transform: none; }
 }
+
+.commemoration-timeline .commemoration-card {min-height:0;gap:.25rem;grid-template-rows:auto auto 1fr auto;overflow-wrap:anywhere}
+.commemoration-timeline .commemoration-card[hidden],.commemoration-month[hidden]{display:none}
+.commemoration-card[data-category="careers"]{border-top-color:#2c719a}
+.commemoration-card[data-category="nature"]{border-top-color:#66953c}
+.commemoration-card[data-category="careers"] .commemoration-tag{background:#eaf5fe;color:#205877}
+.commemoration-card[data-category="nature"] .commemoration-tag{background:#eff7e7;color:#37601c}
+.commemoration-timeline .commemoration-card .commemoration-tag{max-width:100%;white-space:normal}
+@media(min-width:901px){
+ .discovery-tool:has(#commemoration-tools-title) .discovery-filter-grid {grid-template-columns:minmax(6rem,.7fr) 1fr 1.4fr 1.6fr}
+}
+@media(max-width:900px){
+ .discovery-tool:has(#commemoration-tools-title) .commemoration-search-label,
+ .discovery-tool:has(#commemoration-tools-title) .discovery-filter-grid label:nth-of-type(3){grid-column:1/-1}
+}
+@media(max-width:500px){
+ .commemoration-timeline .commemoration-card {padding:.9rem}
+ .commemoration-timeline .commemoration-card .muted {margin-bottom:0}
+ .commemoration-month .resource-grid{gap:.7rem}
+}

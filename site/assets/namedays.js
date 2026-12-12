@@ -34,11 +34,45 @@ async function init(){
   if(requestedQuery)$('#nd-query').value=requestedQuery.slice(0,80);
   function clearPrepared(){if(preparedURL)globalThis.Calendar365Downloads.release(preparedURL);preparedURL='';$('#nd-file-link').hidden=true;$('#nd-file-link').removeAttribute('href');}
   const feedback=(message,error=false)=>{const e=$('#nd-feedback');e.textContent=message;e.setAttribute('role',error?'alert':'status');};
-  function updateFavoriteStatus(){
-    $('#nd-favorites-status').textContent=favoriteStorageAvailable
-      ? `Išsaugotų vardų: ${favorites.size}. ${favorites.size?'Eksportuokite visas jų datas vienu ICS failu.':'Paspauskite žvaigždutę prie vardo, kad jį išsaugotumėte.'}`
-      : 'Naršyklė neleido išsaugoti mėgstamų vardų. Paieška ir kalendoriaus eksportas vis tiek veikia.';
-    $('#nd-export-favorites').disabled=!favorites.size;
+  // Only names are saved. Date exclusions apply during this visit.
+  const excluded = new Map();
+  function updateFavoriteStatus() {
+    const count = [...$('#nd-occurrence-list').querySelectorAll('input:checked')].length;
+    const note = favoriteStorageAvailable
+      ? `Išsaugotų vardų: ${favorites.size}.`
+      : 'Naršyklė neleido išsaugoti vardų. Šį sąrašą galite atsisiųsti, kol esate puslapyje.';
+    $('#nd-favorites-status').textContent = note + ' ' + (favorites.size ?
+      `Pažymėta datų: ${count}. Kiekvienas įrašas kartosis kasmet nuo artimiausio vardadienio.` :
+      'Paspauskite žvaigždutę prie vardo, kad jį išsaugotumėte.');
+    $('#nd-export-favorites').disabled = count === 0;
+  }
+  function renderFavoriteDates() {
+    const list = $('#nd-occurrence-list'), now = today();
+    list.replaceChildren();
+    $('#nd-occurrences').hidden = favorites.size === 0;
+    for (const {name, dates} of index) {
+      if (!favorites.has(name)) continue;
+      const group = node('fieldset');
+      group.append(node('legend',name));
+      for (const key of dates) {
+        const date=nextOccurrence(key,now);
+        if (!date) continue;
+        const option=node('label',undefined,'nd-check'), box=node('input');
+        box.type='checkbox';
+        box.checked=!excluded.get(name)?.has(key);
+        box.addEventListener('change',()=>{
+          if (!excluded.has(name)) excluded.set(name,new Set());
+          if (box.checked) excluded.get(name).delete(key);
+          else excluded.get(name).add(key);
+          clearPrepared();
+          updateFavoriteStatus();
+        });
+        option.append(box,node('span',dateLabel(date)));
+        group.append(option);
+      }
+      list.append(group);
+    }
+    updateFavoriteStatus();
   }
   function ensureYear(year){
     const select=$('#nd-year');
@@ -81,6 +115,7 @@ async function init(){
   function chooseKey(key,name=''){
     const y=Number(selected.slice(0,4));
     const date=validOccurrence(key,y)||nextOccurrence(key,`${y}-01-01`);
+    if(!date){feedback('Šios datos iki 2100 metų nėra. Pasirinkite ankstesnius metus.',true);return;}
     selectDate(date,name);
     if(date.slice(0,4)!==String(y))feedback(`${y} m. vasaris turi 28 dienas. Parodyta artimiausia data: ${dateLabel(date)}.`);
   }
@@ -130,7 +165,7 @@ async function init(){
         wasFavorite?favorites.delete(result.name):favorites.add(result.name);
         try{localStorage.setItem(favoriteKey,JSON.stringify([...favorites]));favoriteStorageAvailable=true;}
         catch{wasFavorite?favorites.add(result.name):favorites.delete(result.name);favoriteStorageAvailable=false;updateFavoriteStatus();return;}
-        updateFavoriteStatus();renderSearch();
+        excluded.delete(result.name);clearPrepared();renderFavoriteDates();renderSearch();
         const next=[...$('#nd-results').querySelectorAll('[data-favorite-name]')].find(button=>button.dataset.favoriteName===result.name);
         (next||$('#nd-query')).focus();
       });
@@ -164,7 +199,7 @@ async function init(){
   $('#nd-more').addEventListener('click',()=>{shown+=12;renderSearch();});
   $('#nd-export-favorites').addEventListener('click',()=>{
     try{
-      const events=favoriteNameDayEvents(index,[...favorites],records,2028);
+      const events=favoriteNameDayEvents(index,[...favorites],records,today(),excluded);
       if(!events.length)throw Error('Nėra išsaugotų vardų, kuriuos būtų galima eksportuoti.');
       clearPrepared();preparedURL=URL.createObjectURL(new Blob([exportICS(events)],{type:'text/calendar;charset=utf-8'}));
       const link=$('#nd-file-link');link.href=preparedURL;link.download='isaugoti-vardadieniai.ics';link.hidden=false;link.click();
@@ -174,7 +209,7 @@ async function init(){
   $('#nd-date').addEventListener('change',e=>selectDate(e.target.value));
   $('#nd-year').addEventListener('change',e=>{
     const date=validOccurrence(selected.slice(5),Number(e.target.value));
-    if(date)selectDate(date);else{e.target.value=selected.slice(0,4);feedback('Vasario 29-oji yra tik keliamaisiais metais. Data neperkelta; rinkitės 2028 metus arba kitą dieną.',true);}
+    if(date)selectDate(date,$('#nd-export-name').value);else{e.target.value=selected.slice(0,4);feedback('Vasario 29-oji yra tik keliamaisiais metais. Data neperkelta; rinkitės 2028 metus arba kitą dieną.',true);}
   });
   $('#nd-today').addEventListener('click',()=>selectDate(today()));$('#nd-tomorrow').addEventListener('click',()=>selectDate(addDays(today(),1)));
   for(const a of root.querySelectorAll('[data-select-day]'))a.addEventListener('click',()=>chooseKey(a.dataset.selectDay));
@@ -183,10 +218,19 @@ async function init(){
   $('#nd-export-form').addEventListener('submit',e=>{e.preventDefault();try{const item=event();clearPrepared();preparedURL=URL.createObjectURL(new Blob([exportICS([item])],{type:'text/calendar;charset=utf-8'}));const link=$('#nd-file-link');link.href=preparedURL;link.download=`vardadienis-${selected}.ics`;link.hidden=false;link.click();feedback(item.repeat==='yearly'?'Parengtas kasmetinis ICS įrašas. Jei atsisiuntimas neprasidėjo, paspauskite žemiau esančią failo nuorodą. Vasario 29-oji neperkeliama.':'Parengtas vienkartinis visos dienos ICS įrašas. Jei atsisiuntimas neprasidėjo, paspauskite žemiau esančią failo nuorodą.');}catch(error){feedback(error.message,true);}});
   $('#nd-add').addEventListener('click',()=>{try{const item=event(),store=new Store();if(store.data.events.some(e=>e.id===item.id)){feedback('Šis vardadienis jau įtrauktas į šios naršyklės kalendorių.');return;}store.update(state=>state.events.push(item));feedback(`Išsaugota šioje naršyklėje: ${item.title}. Atverkite asmeninį kalendorių.`);}catch(error){feedback(error.message,true);}});
   if(pageMonth)$('#nd-month-filter').value=String(pageMonth);
-  updateFavoriteStatus();
-  const hash=location.hash.match(/^#diena-(\d{2})$/);if(hash&&pageMonth)chooseKey(`${String(pageMonth).padStart(2,'0')}-${hash[1]}`);else selectDate(selected);
+  renderFavoriteDates();
+  function fromHash() {
+    const hash = location.hash.match(/^#diena-(\d{2})$/);
+    if (!hash || !pageMonth) return false;
+    const key = `${String(pageMonth).padStart(2,'0')}-${hash[1]}`;
+    if (!records.has(key)) return false;
+    chooseKey(key);
+    return true;
+  }
+  if (!fromHash()) selectDate(selected);
+  window.addEventListener("hashchange",fromHash);
   renderSearch();renderToday();
   let last=today();
-  function refresh(){const current=today();if(current!==last){if(selected===last)selectDate(current);last=current;renderToday();renderGrid();}}
+  function refresh(){const current=today();if(current!==last){if(selected===last)selectDate(current);last=current;clearPrepared();renderFavoriteDates();renderToday();renderGrid();}}
   setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 }

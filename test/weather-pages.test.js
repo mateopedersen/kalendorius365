@@ -227,3 +227,32 @@ test("forecast periods and month switches are navigable HTML, including the year
   assert.equal([...short.matchAll(/class="wx-day"/g)].length,1);
   assert.doesNotMatch(short, /id="wx-climate-days"/);
 });
+
+test("travel comparison has distinct real locations and still works without client requests",()=>{
+  const seen=new Set();
+  for (const key of ["vilnius","savivaldybes/kauno-m","adomaiciu-10032","adomaiciu-10033","zalgirio-31593"]) {
+    const page=renderWeatherPage(shell,key,{},Date.parse("2026-12-31T17:00Z"));
+    const section=page.match(/<section[^>]+data-local-outlook[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(section);
+    const name=section.match(/data-trip-from>([^<]+)</)[1];
+    assert.ok(!seen.has(name),name);
+    seen.add(name);
+    assert.match(section,/data-trip="schedule">2027 m. sausio 1 d./);
+    assert.match(section,/data-trip="rain"><\/p>/);
+    const targets = Array.from(section.matchAll(/option value="\/orai\/([^"]+)\/"/g), match => match[1]);
+    assert.equal(new Set(targets).size,targets.length);
+    assert.ok(targets.length>=5 && targets.every(q=>weatherPlaces.has(q)&&q!==key));
+    assert.ok(section.includes('href="/orai/'+targets[0]+'/"'));
+  }
+});
+test("both weather directories link to each county with its actual number of entries",()=>{
+  for(const slug of ["savivaldybes","miestai"]) {
+    const page=renderWeatherPage(shell,slug);
+    const section=page.match(/<section class="wx-section wx-overview"[^>]*>([\s\S]*?)<\/section>/)[1];
+    const links=Array.from(section.matchAll(/<a href="#([^"]+)">.+?<span>[^·]+· (\d+)<\/span><\/a>/g));
+    assert.equal(links.length,10);
+    for(const [,anchor] of links)assert.ok(page.includes(' id="'+anchor+'"'));
+    const places=Array.from(weatherPlaces.values()).filter(p=>slug==="miestai" ? p.solar : !p.municipality);
+    assert.equal(links.reduce((sum,[,,num])=>sum+Number(num),0),places.length);
+  }
+});

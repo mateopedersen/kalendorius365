@@ -223,7 +223,7 @@ module HoroscopesPages
           <div class="horoscope-hub-hero__copy">
             #{update_status(daily, 'horoscope-hub-hero__date', date_label)}
             <h1>Horoskopai šiandien</h1>
-            <p class="horoscope-hub-hero__intro">Ką sako jūsų horoskopas šiandien? Pasirinkite Zodiako ženklą ir skaitykite dienos įžvalgas apie santykius, darbus ir kasdienius pasirinkimus.</p>
+            <p class="horoscope-hub-hero__intro" data-horoscope-intro>Ką sako jūsų horoskopas šiandien? Pasirinkite Zodiako ženklą ir skaitykite dienos įžvalgas apie santykius, darbus ir kasdienius pasirinkimus.</p>
             <a class="horoscope-hub-hero__guide" href="/zodiakas/#mano-zenklas">Rasti savo Zodiako ženklą #{hub_icon('arrow')}</a>
           </div>
           <div class="horoscope-hub-hero__art"><img src="/assets/visuals/horoscope-icons.svg" width="250" height="250" alt="" aria-hidden="true" decoding="async"></div>
