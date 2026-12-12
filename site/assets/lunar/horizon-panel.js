@@ -1,4 +1,4 @@
-import { moonCrossings, crossingSummary, moonTableCSV } from "./horizon.js";
+import { moonCrossings, moonPositions, crossingSummary, moonTableCSV } from "./horizon.js";
 
 export function setupHorizon(scope) {
   const root = scope.querySelector("#menulio-horizontas");
@@ -25,6 +25,12 @@ export function setupHorizon(scope) {
   const label = new Intl.DateTimeFormat("lt-LT", {
     timeZone: "UTC", year: "numeric", month: "long", day: "numeric"
   });
+  const clock = find("[data-moment-clock]");
+  const results = find("[data-moment-result]");
+  const slot = find("[data-moment]");
+  const examples = find(".moon-when__examples");
+  const storedTime = query.get("laikas");
+  if (/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(storedTime)) clock.value = storedTime;
   const storedCity = query.get("miestas");
   if (Array.from(city.options).some(o => o.value === storedCity)) city.value = storedCity;
   // A manually entered day takes precedence over the URL on slow connections.
@@ -57,6 +63,41 @@ export function setupHorizon(scope) {
     }
     rowsCity = city.value;
   }
+  function updatePosition(date) {
+    results.replaceChildren();
+    if (!clock.value || !clock.validity.valid) {
+      results.textContent = "Pasirinkite valandą ir minutes.";
+      return;
+    }
+    const {lat, lon} = place();
+    const readings = moonPositions(date, clock.value, lat, lon);
+    if (!readings.length) {
+      results.textContent = "Šią naktį laikrodis pasukamas iš 03:00 į 04:00. Pasirinkite kitą laiką.";
+      return;
+    }
+    if (readings.length === 2) results.textContent = "Šią naktį pasirinkta valanda kartojasi.";
+    for (const row of readings) {
+      const group = document.createElement("div");
+      group.className = "moon-when__row";
+      const ring = document.createElement("span");
+      ring.className = "moon-when__dial";
+      ring.setAttribute("aria-hidden", "true");
+      ring.style.setProperty("--bearing", row.azimuth + "deg");
+      ring.textContent = "Š";
+      const copy = document.createElement("div");
+      const title = document.createElement("strong");
+      const height = row.altitude.toFixed(1).replace(".", ",");
+      const moment = readings.length > 1 ? clock.value + " (UTC+" + row.offset + ")" : clock.value;
+      title.textContent = moment + " · " + (row.altitude < 0 ? "Centras žemiau horizonto" : row.direction)
+        + " · " + height + "°";
+      const line = document.createElement("p");
+      line.textContent = "Azimutas " + row.azimuth + "°. Apšviesta " + row.illumination
+        + " % disko." + (row.solarAltitude > 0 ? " Saulė virš horizonto." : "");
+      copy.append(title, line);
+      group.append(ring, copy);
+      results.append(group);
+    }
+  }
   function refresh(date, persist = true) {
     if (!dates.includes(date)) return;
     const result = at(date);
@@ -77,16 +118,33 @@ export function setupHorizon(scope) {
       else row.removeAttribute("aria-current");
     }
     updateTable();
+    updatePosition(date);
     if (persist) {
       const url = new URL(location.href);
       url.searchParams.set("miestas", city.value);
       url.searchParams.set("data", date);
+      if (clock.value && clock.value !== clock.defaultValue) url.searchParams.set("laikas", clock.value);
+      else url.searchParams.delete("laikas");
       if (url.href !== location.href) history.replaceState(history.state, "", url);
     }
   }
   sheet.addEventListener("toggle", updateTable);
   city.addEventListener("change", () => refresh(picker.value));
   picker.addEventListener("change", () => selectDate(picker.value));
+  clock.addEventListener("change", () => refresh(picker.value));
+  for (const option of examples.querySelectorAll("[data-moment-day]")) {
+    option.addEventListener("click", () => {
+      const {momentCity, momentDay, momentTime} = option.dataset;
+      city.value = momentCity;
+      clock.value = momentTime;
+      selectDate(momentDay);
+      // The day might be unchanged, but the place/time can still be new.
+      refresh(momentDay);
+      const target = slot.querySelector("h3");
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "center" });
+    });
+  }
   sample.addEventListener("click", () => {
     selectDate(sample.dataset.tryHorizon);
     heading.focus({ preventScroll: true });
@@ -111,5 +169,7 @@ export function setupHorizon(scope) {
   });
   const current = dates.includes(initialDate) ? initialDate : dates[0];
   refresh(current, selected.value !== selected.defaultValue);
+  slot.hidden = false;
+  examples.hidden = false;
   if (selected.value !== current) selectDate(current);
 }

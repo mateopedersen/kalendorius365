@@ -73,3 +73,30 @@ export function moonTableCSV(dates, place) {
   }
   return "\uFEFF" + rows.join("\r\n") + "\r\n";
 }
+
+// Resolve the wall clock in Lithuania, irrespective of the viewer's timezone.
+// A local minute can occur zero times (spring), once, or twice (autumn).
+export function moonPositions(date, time, latitude, longitude) {
+  if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) throw new RangeError("Netinkamas laikas");
+  const {start, end} = civilBounds(date);
+  const observer = new A.Observer(latitude, longitude, 0);
+  const wall = Date.parse(date + "T" + time + ":00Z");
+  const result = [];
+  for (const offset of [3, 2]) {
+    const instant = new Date(wall - offset * hour);
+    if (+instant < start || +instant >= end || clock.format(instant) !== time) continue;
+    const position = body => {
+      const eq = A.Equator(body, instant, observer, true, true);
+      return A.Horizon(instant, observer, eq.ra, eq.dec, "normal");
+    };
+    const moon = position(A.Body.Moon);
+    const azimuth = Math.round(moon.azimuth) % 360;
+    result.push({
+      offset, azimuth, direction: points[Math.round(azimuth / 45) % 8],
+      altitude: +moon.altitude.toFixed(1),
+      illumination: Math.round(A.Illumination(A.Body.Moon, instant).phase_fraction * 100),
+      solarAltitude: +position(A.Body.Sun).altitude.toFixed(1)
+    });
+  }
+  return result;
+}

@@ -3,8 +3,21 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {holidays,addDays,weekday,difference} from '../site/assets/calendar.js';
 import { solarFor } from '../site/assets/phase-5-6-8-core.js';
-import { foldIcsLine, recommendAnnualWeekendPlan, recommendExtendedWeekend, thirdFridayOfMay } from '../site/assets/discovery-core.js';
+import { commemorationPath, foldIcsLine, recommendAnnualWeekendPlan, recommendExtendedWeekend, thirdFridayOfMay } from '../site/assets/discovery-core.js';
 const read = path => fs.readFileSync(new URL('../'+path, import.meta.url),'utf8');
+test('commemoration navigation preserves each published local slug and clean year',()=>{
+ const html=read('public/atmintinos-dienos/index.html');
+ const paths=[...html.matchAll(/data-commemoration\b(?!-)[\s\S]*?<h3><a href="([^"]+)"/g)].map(match=>match[1]);
+ assert.ok(paths.length>100);
+ for (const path of paths) {
+  assert.equal(commemorationPath(path),path);
+  assert.equal(commemorationPath(path,2029),path+'?metai=2029');
+ }
+ assert.equal(commemorationPath(null),'/sventes/');
+ assert.equal(commemorationPath('/sventes/','2027'),'/sventes/');
+ assert.equal(commemorationPath('https://example.org/sventes/diena/',2027),'/sventes/');
+ assert.equal(commemorationPath('/sventes/diena/', 'šiemet'),'/sventes/diena/');
+});
 test('header and discovery routes link to existing pages',()=>{
  const html=read('public/index.html');
  const parts=[html.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)[0],html.match(/<section class="home-discovery"[\s\S]*?<\/section>/)[0]];

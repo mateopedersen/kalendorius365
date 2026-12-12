@@ -1,4 +1,4 @@
-import { journeyDefaults, journeyPlan } from "../data/local-outlook.js";
+import { journeyDefaults, journeyPlan, rainWindow, waterAmount } from "../data/local-outlook.js";
 import { solarFor } from "../phase-5-6-8-core.js";
 import { daylightMarkup, withLocalSun } from "../data/daylight-outlook.js";
 import { briefContents, condition, currentReading, dayAt, dayBrief, label, rainBrief, readingLight, readingSource, roadBrief, roadStationLabel } from "../data/weather-brief.js";
@@ -527,7 +527,13 @@ function setup(root) {
 
   let rainData, rainHour, selectedRainTime;
   let rainRefreshFailed = false;
-  const updateTrip = setupTrip(root, () => rainRefreshFailed ? null : rainData);
+  const latestRain = () => rainRefreshFailed ? null : rainData;
+  const updateTrip = setupTrip(root, latestRain);
+  const updateWater = setupWater(root, latestRain);
+  root.querySelector('a[href="#kita-vietove"]')?.addEventListener("click", () => {
+    const choices = root.querySelector("#kita-vietove");
+    if (choices) choices.open = true;
+  });
   const hourMs = 3_600_000;
   function precipitationType(symbol = "") {
     if (symbol.includes("sleet")) return "Šlapdriba";
@@ -536,6 +542,7 @@ function setup(root) {
     return "Krituliai";
   }
   function renderRain() {
+    updateWater();
     if (!rainData) return;
     updateDaylight();
     const brief = rainBrief(rainData, Date.now());
@@ -909,6 +916,47 @@ function setup(root) {
   }
   setInterval(refreshReadings, 30_000);
   document.addEventListener("visibilitychange", refreshReadings);
+}
+
+function setupWater(atlas, getRain) {
+  const panel = atlas.querySelector("[data-water]");
+  if (!panel) return () => {};
+  const source = panel.querySelector("[data-water-source]");
+  const forecast = source.querySelector('[value="forecast"]');
+  const area = panel.querySelector("[data-water-area]");
+  const custom = panel.querySelector("[data-water-mm]");
+  const output = panel.querySelector("output strong"), caption = panel.querySelector("output span");
+  const note = panel.querySelector("[data-water-status]");
+  const parse = input => {
+    const value = input.value.trim();
+    return /^\d+(?:[,.]\d{1,2})?$/.test(value) ? Number(value.replace(",", ".")) : NaN;
+  };
+  function recalc() {
+    const six = rainWindow(getRain());
+    const useRain = source.value === "forecast", manual = source.value === "manual";
+    forecast.disabled = !six;
+    custom.parentElement.hidden = !manual;
+    const mm = manual ? parse(custom) : useRain ? six?.mm :
+      Number(source.selectedOptions[0].dataset.mm);
+    const result = waterAmount(parse(area), mm);
+    const unavailable = useRain && !six;
+    const areaInvalid = !waterAmount(parse(area), 1);
+    area.setAttribute("aria-invalid", String(areaInvalid));
+    custom.setAttribute("aria-invalid", String(manual && !waterAmount(1, mm)));
+    note.hidden = Boolean(six);
+    note.textContent = six ? "" : "Skaičiavimui pagal prognozę reikia visų šešių artimiausių pilnų valandų duomenų. Galite įvesti savo matavimą.";
+    output.textContent = unavailable ? "Šešių valandų duomenų šiuo metu trūksta." :
+      areaInvalid ? "Įrašykite plotą nuo 0,1 iki 10000 m²." :
+      !result ? "Įrašykite kritulių kiekį nuo 0 iki 2000 mm." : result.label;
+    caption.textContent = !result ? "" : manual ? "Pagal įvestą kritulių kiekį." :
+      useRain ? `MET Norway prognozė nuo ${six.interval}. Modelio laikas · ${six.issue}.` :
+      source.selectedOptions[0].textContent + " · 1991–2020 m. mėnesio norma";
+  }
+  source.addEventListener("change", recalc);
+  for (const input of [area,custom]) input.addEventListener("input", recalc);
+  panel.querySelector(".wx-water-controls").hidden = false;
+  recalc();
+  return recalc;
 }
 
 // Enhance the server result without touching forecast controls, location history

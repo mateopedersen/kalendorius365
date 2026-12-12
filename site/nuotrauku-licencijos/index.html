@@ -11,6 +11,8 @@ hero_share: true
     <a href="/oru-saltiniai/#miestu-nuotraukos">Miestų nuotraukos</a>
     <a href="/oru-saltiniai/#vakaro-nuotraukos">Miestų vakaro vaizdai</a>
     <a href="#photo-credits-title">Kitos svetainės nuotraukos</a>
+    <a href="#guide-attribution-title">Kaip nurodyti autorių</a>
+    <a href="#blogo-nuotraukos">Tinklaraščio nuotraukos</a>
   </nav>
   {% include weather-data-sources.html %}
 </div>
@@ -33,10 +35,14 @@ hero_share: true
   {% include photo-credit.html photo=photo id=photo.id url=photo.page %}
 {% endfor %}
 </section>
+<section class="panel" aria-labelledby="guide-attribution-title">
+  <h2 id="guide-attribution-title">Kaip nurodyti autorių ir licenciją</h2>
+  {{ page.reading_example }}
+</section>
 <section id="blogo-nuotraukos" class="photo-credit-list" aria-labelledby="guide-photo-credits-title">
 <h2 id="guide-photo-credits-title">Kalendoriaus tinklaraščio nuotraukos</h2>
 {% for guide in site.data.blog %}
-  {% assign credit_id = guide.slug | prepend: 'gidas-' %}
+{% assign credit_id = guide.slug | prepend: 'gidas-' %}
   {% include photo-credit.html photo=guide.photo id=credit_id url=guide.url %}
 {% endfor %}
 </section>

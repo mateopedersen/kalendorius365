@@ -14,6 +14,8 @@ og_image_alt: "Mėnulio paviršiaus vizualizacija ir 2027–2030 m. Mėnulio kal
 <h3>Kur stebėti vėlai tekantį rugpjūčio Mėnulį?</h3>
 <p>Rugpjūčio 13 d. Vilniuje apie 22:46 ieškokite atviro ruožo į šiaurės rytus, ties 47° azimutu. Net 23 val. Mėnulio centras bus tik apie laipsnį virš horizonto. Jei apačioje matyti miško juosta, numatykite laiko palaukti.</p>
 <button class="lunar-button" type="button" data-try-horizon="2028-08-13" hidden>Rodyti rugpjūčio 13 d. laikus</button>
+{{ page.reading_example }}
+<div class="moon-when__examples" role="group" aria-label="Palyginkite abu stebėjimo laikus" hidden><button type="button" class="lunar-button" data-moment-day="2028-08-28" data-moment-city="rokiskis" data-moment-time="22:00">Rokiškis · rugpjūčio 28 d. 22:00</button><button type="button" class="lunar-button" data-moment-day="2028-08-29" data-moment-city="rokiskis" data-moment-time="22:00">Rokiškis · rugpjūčio 29 d. 22:00</button></div>
 <details><summary>Kaip nustatyti kryptį?</summary>
 <p>Azimutą skaičiuokite nuo tikrosios šiaurės pagal laikrodžio rodyklę. Rytai yra ties 90°, pietūs ties 180°, vakarai ties 270°. Skaičiuojame viršutinio disko krašto pasirodymą arba išnykimą ties lygiu horizontu, įvertinę įprastą atmosferos šviesos lūžį. Pastatai ir vietovės reljefas gali užstoti diską.</p>
 <p>„Nėra“ reiškia, kad tą vietos parą toks įvykis neįvyksta. Patikrinkite gretimą dieną. Laikas suapvalintas iki minutės. 24:00 žymi tos paros pabaigą. Keičiantis laikui nurodytas ir poslinkis nuo UTC.</p>
@@ -31,6 +33,12 @@ og_image_alt: "Mėnulio paviršiaus vizualizacija ir 2027–2030 m. Mėnulio kal
 <dl><div><dt>Patekėjimas</dt><dd><strong data-horizon-rise>19:20</strong><span data-bearing-rise>139° · pietryčiai</span></dd></div><div><dt>Nusileidimas</dt><dd><strong data-horizon-set>00:53</strong><span data-bearing-set>221° · pietvakariai</span></dd></div></dl>
 </div>
 <p class="lunar-fine">Lietuvos laikas. Ryte gali leistis išvakarėse patekėjęs Mėnulis.</p>
+<section class="moon-when" data-moment hidden>
+  <h3 tabindex="-1">Mėnulis pasirinktą valandą</h3>
+  <label>Laikas Lietuvoje <input aria-describedby="moon-time-note" data-moment-clock type="time" required value="21:00"></label>
+  <div data-moment-result role="status" aria-atomic="true"></div>
+  <p id="moon-time-note">Aukštis skaičiuojamas iki disko centro. Kryptis matuojama nuo šiaurės. Debesys, medžiai ir pastatai gali užstoti vaizdą.</p>
+</section>
 <a data-horizon-solar href="/saule/vilnius/?data=2028-08-01">Saulės laikai tą pačią dieną</a>
 <details class="moon-crossings__month">
 <summary>Viso mėnesio laikai</summary>

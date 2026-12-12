@@ -152,7 +152,7 @@ async function init(){
   function renderSearch(){
     const allMatches=searchNames(index,{query:$('#nd-query').value,letter,month:$('#nd-month-filter').value});
     const matches=$('#nd-favorites-only').checked?allMatches.filter(result=>favorites.has(result.name)):allMatches;
-    const list=$('#nd-results');list.replaceChildren();
+    const list=$('#nd-results');list.replaceChildren();list.scrollTop=0;
     for(const result of matches.slice(0,shown)){
       const li=node('li'),heading=node('div',undefined,'nd-result-heading');heading.append(node('strong',result.name));
       const favorite=node('button',favorites.has(result.name)?'★':'☆','nd-favorite-toggle');favorite.type='button';favorite.dataset.favoriteName=result.name;
@@ -196,7 +196,16 @@ async function init(){
   $('#nd-favorites-only').addEventListener('change',()=>{shown=12;renderSearch();});
   $('#nd-reset').addEventListener('click',()=>{letter='';shown=12;$('#nd-query').value='';$('#nd-month-filter').value='';for(const b of root.querySelectorAll('[data-letter]'))b.setAttribute('aria-pressed',String(b.dataset.letter===''));renderSearch();$('#nd-query').focus();});
   for(const b of root.querySelectorAll('[data-letter]'))b.addEventListener('click',()=>{letter=b.dataset.letter;shown=12;for(const x of root.querySelectorAll('[data-letter]'))x.setAttribute('aria-pressed',String(x===b));renderSearch();});
-  $('#nd-more').addEventListener('click',()=>{shown+=12;renderSearch();});
+  $('#nd-more').addEventListener('click',()=>{
+    const firstNew=shown;
+    shown+=12;
+    renderSearch();
+    const row=$('#nd-results').children[firstNew];
+    if(row){
+      row.scrollIntoView({block:"nearest"});
+      row.querySelector('a')?.focus({preventScroll:true});
+    }
+  });
   $('#nd-export-favorites').addEventListener('click',()=>{
     try{
       const events=favoriteNameDayEvents(index,[...favorites],records,today(),excluded);

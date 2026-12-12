@@ -47,6 +47,29 @@ def examples(years, observations, events):
     return notes
 
 
+@lru_cache(maxsize=1)
+def observation_times():
+    names = {city['id']:city['name'] for city in json.loads(
+        (ROOT / 'data/astronomy/sun-cities.json').read_text(encoding='utf-8')
+    )['cities']}
+    result = {}
+    for line in (ROOT / 'data/editorial/moon-hours.psv').read_text(encoding='utf-8').splitlines():
+        city, first, t1, _, _, _, second, t2, _, _, _ = line.split('|')
+        dates = (date.fromisoformat(first), date.fromisoformat(second))
+        key = (dates[0].year, dates[0].month)
+        if first[:7] != second[:7] or key in result or (first, t1) >= (second, t2):
+            raise ValueError(f'Inconsistent observation dates for {first}')
+        buttons = []
+        for day, clock in zip(dates, [t1, t2]):
+            if not re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]', clock):
+                raise ValueError(f'Invalid time in {line}')
+            label = f'{names[city]} · {GENITIVE[day.month-1]} {day.day} d. {clock}'
+            buttons.append(f'<button type="button" class="lunar-button" data-moment-day="{day}" '
+                           f'data-moment-city="{escape(city)}" data-moment-time="{clock}">{escape(label)}</button>')
+        result[key] = ''.join(buttons)
+    return result
+
+
 def panel(note, records):
     example, question, story = note
     month = GENITIVE[example.month - 1]
@@ -70,6 +93,8 @@ def panel(note, records):
 <h3>{escape(question)}</h3>
 <p>{escape(story)}</p>
 <button class="lunar-button" type="button" data-try-horizon="{example}" hidden>Rodyti {month} {example.day} d. laikus</button>
+{{{{ page.reading_example }}}}
+<div class="moon-when__examples" role="group" aria-label="Palyginkite abu stebėjimo laikus" hidden>{observation_times()[example.year, example.month]}</div>
 <details><summary>Kaip nustatyti kryptį?</summary>
 <p>Azimutą skaičiuokite nuo tikrosios šiaurės pagal laikrodžio rodyklę. Rytai yra ties 90°, pietūs ties 180°, vakarai ties 270°. Skaičiuojame viršutinio disko krašto pasirodymą arba išnykimą ties lygiu horizontu, įvertinę įprastą atmosferos šviesos lūžį. Pastatai ir vietovės reljefas gali užstoti diską.</p>
 <p>„Nėra“ reiškia, kad tą vietos parą toks įvykis neįvyksta. Patikrinkite gretimą dieną. Laikas suapvalintas iki minutės. 24:00 žymi tos paros pabaigą. Keičiantis laikui nurodytas ir poslinkis nuo UTC.</p>
@@ -87,6 +112,12 @@ def panel(note, records):
 <dl>{details}</dl>
 </div>
 <p class="lunar-fine">Lietuvos laikas. Ryte gali leistis išvakarėse patekėjęs Mėnulis.</p>
+<section class="moon-when" data-moment hidden>
+  <h3 tabindex="-1">Mėnulis pasirinktą valandą</h3>
+  <label>Laikas Lietuvoje <input aria-describedby="moon-time-note" data-moment-clock type="time" required value="21:00"></label>
+  <div data-moment-result role="status" aria-atomic="true"></div>
+  <p id="moon-time-note">Aukštis skaičiuojamas iki disko centro. Kryptis matuojama nuo šiaurės. Debesys, medžiai ir pastatai gali užstoti vaizdą.</p>
+</section>
 <a data-horizon-solar href="/saule/vilnius/?data={first_day}">Saulės laikai tą pačią dieną</a>
 <details class="moon-crossings__month">
 <summary>Viso mėnesio laikai</summary>

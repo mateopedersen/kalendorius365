@@ -138,8 +138,8 @@
     },
     {
       "path": "/assets/data/local-outlook.js",
-      "source_bytes": 4882,
-      "generated_bytes": 3231
+      "source_bytes": 6920,
+      "generated_bytes": 4406
     },
     {
       "path": "/assets/data/weather-backgrounds.js",
@@ -168,13 +168,13 @@
     },
     {
       "path": "/assets/discovery-core.js",
-      "source_bytes": 6275,
-      "generated_bytes": 3468
+      "source_bytes": 6801,
+      "generated_bytes": 3742
     },
     {
       "path": "/assets/discovery.js",
-      "source_bytes": 33490,
-      "generated_bytes": 20857
+      "source_bytes": 33543,
+      "generated_bytes": 20843
     },
     {
       "path": "/assets/holiday-editorial.js",
@@ -208,13 +208,13 @@
     },
     {
       "path": "/assets/lunar/horizon-panel.js",
-      "source_bytes": 5230,
-      "generated_bytes": 3255
+      "source_bytes": 8020,
+      "generated_bytes": 5000
     },
     {
       "path": "/assets/lunar/horizon.js",
-      "source_bytes": 3523,
-      "generated_bytes": 2141
+      "source_bytes": 4766,
+      "generated_bytes": 2825
     },
     {
       "path": "/assets/lunar/lunar-engine.js",
@@ -248,8 +248,8 @@
     },
     {
       "path": "/assets/namedays.js",
-      "source_bytes": 18171,
-      "generated_bytes": 13528
+      "source_bytes": 18401,
+      "generated_bytes": 13678
     },
     {
       "path": "/assets/notice.js",
@@ -428,8 +428,8 @@
     },
     {
       "path": "/assets/shell/weather-atlas.js",
-      "source_bytes": 55260,
-      "generated_bytes": 33652
+      "source_bytes": 57779,
+      "generated_bytes": 35330
     },
     {
       "path": "/assets/shopping/guide-d245d9bcf38b.js",
@@ -448,13 +448,13 @@
     },
     {
       "path": "/assets/sunrise-readings.js",
-      "source_bytes": 4192,
-      "generated_bytes": 2604
+      "source_bytes": 5178,
+      "generated_bytes": 3064
     },
     {
       "path": "/assets/sunrise.js",
-      "source_bytes": 24377,
-      "generated_bytes": 15635
+      "source_bytes": 26506,
+      "generated_bytes": 17042
     },
     {
       "path": "/assets/tool-directory-core.js",

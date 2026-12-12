@@ -150,6 +150,7 @@ test('school homework, formats, clear undo and JSON restore preserve synthetic r
 test('name-day filters, more results, reset and calendar insertion respond',async({page})=>{
  await page.goto('/vardadieniai/');await page.locator('#nd-query').fill('');
  await expect(page.locator('#nd-results>li')).toHaveCount(12);await page.locator('#nd-more').click();await expect(page.locator('#nd-results>li')).toHaveCount(24);
+ await expect(page.locator('#nd-results>li').nth(12).locator('a').first()).toBeFocused();
  await page.locator('[data-letter="J"]').click();await expect(page.locator('[data-letter="J"]')).toHaveAttribute('aria-pressed','true');
  await page.locator('#nd-month-filter').selectOption('6');await page.locator('#nd-reset').click();await expect(page.locator('#nd-month-filter')).toHaveValue('');
  await page.locator('#nd-query').fill('Jonas');await page.locator('#nd-results a').first().click();await expect(page.locator('#nd-export-name')).toHaveValue('Jonas');

@@ -16,6 +16,9 @@ CATEGORIES = {
 }
 # Verified against the original file's author field. Some other guide credits
 # identify an archive or an uploader, so a credit alone does not prove authorship.
+# Keep the documented source credit and the person or institution named by
+# the original record separate. Ambiguous historical records have no creator.
+PHOTO_CREATORS = json.loads((ROOT / 'scripts/monthly_holidays/photograph_creators.json').read_text())
 REVIEWED_CREATORS = {
     'https://commons.wikimedia.org/wiki/File:Lithuanian_multipart_song_(sutartin%C4%97)_about_king_Sudaitis_written_down_by_Mykolas_Mie%C5%BEinis,_ca_1849.webp': {'@type': 'Person', 'name': 'Mykolas Miežinis'},
     'https://commons.wikimedia.org/wiki/File:%C5%A0v._Mergel%C4%97s_Marijos_Lietuvos_laisv%C4%97s_koply%C4%8Dia.JPG': {'@type': 'Person', 'name': 'Vilensija'},
@@ -171,6 +174,7 @@ def render_details(records, engines, links, fold_ics, ics_escape):
         reading = f'''<div class="hg-reading{reading_class}">
   <section class="hg-text"{history_id}><h2>{history_heading}</h2><p>{escape(record['meaning'])}</p></section>
   <section class="hg-text" id="kur"><h2>{observance_heading}</h2><p>{visit}</p>{anchor(record['source'], record['source_label'], 'hg-btn hg-btn--outline')}</section>
+  {{{{ page.reading_example }}}}
 </div>{notes.get(slug, '')}'''
         overview = f'{navigation}\n{reading}\n' if commemorative else ''
         visit_link = '' if commemorative else anchor('#kur', 'Kur ir kaip minima', 'hg-btn hg-btn--outline')
@@ -217,6 +221,9 @@ def render_details(records, engines, links, fold_ics, ics_escape):
                 'acquireLicensePage': photo['commons_url'], 'isBasedOn': photo['commons_url'],
             }
             creator = REVIEWED_CREATORS.get(photo['commons_url'])
+            source_review = PHOTO_CREATORS.get(photo['commons_url'])
+            if source_review and source_review['credit'] == photo['author']:
+                creator = source_review['creator']
             if creator:
                 schema['image']['creator'] = creator
             data.update(og_image=photo['src'], og_image_type='image/webp', og_image_width=photo['width'],

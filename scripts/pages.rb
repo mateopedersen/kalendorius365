@@ -435,6 +435,7 @@ module Pages
    <section aria-labelledby="print-case" data-print-guide="#{date.iso8601}">
      <h2 id="print-case">#{esc(note.question)}</h2>
      <p>#{esc(note.answer)}</p>
+     {{ page.reading_example }}
      <nav class="guide-actions" aria-label="Plano pavyzdys">
        <a href="/mano-diena/?data=#{date.iso8601}">Planuoti #{esc(label)}</a>
        <a class="select-design" href="#{download_href(asset,'webp')}" data-stem="#{esc(asset['stem'])}">Peržiūrėti maketą „#{esc(asset['name'])}“</a>
@@ -592,7 +593,7 @@ module Pages
    day = Date.new(y,m,d)
    %(<a href="/sventes#{month_url(y,m)}#data-#{day.iso8601}">#{label}</a>)
   end
-  %(<section aria-labelledby="day-case"><h2 id="day-case">#{heading}</h2><p>#{summary}</p><nav class="guide-actions" aria-label="#{y} m. minėjimai pagal datą">#{links.join}</nav></section>)
+  %(<section aria-labelledby="day-case"><h2 id="day-case">#{heading}</h2><p>#{summary}</p>{{ page.reading_example }}<nav class="guide-actions" aria-label="#{y} m. minėjimai pagal datą">#{links.join}</nav></section>)
  end
  def generate_holidays(y)
   annual=MANIFEST.find { |e|e['kind']=='annual' && e['year']==y }
@@ -616,7 +617,7 @@ module Pages
    short=stats.flat_map { |s|s['shortened'] }
    "<section data-work-table=\"#{six ? 6 : 5}\" #{six ? 'hidden' : ''}><div class=\"table-scroll\"><table class=\"data-table\"><caption>#{six ? 'Šešių' : 'Penkių'} dienų savaitė</caption><thead><tr><th>Mėnuo</th><th>Darbo dienos</th><th>Poilsio dienos</th><th>Šventės darbo dienomis</th><th>Trumpinimai (1 val.)</th><th>Darbo valandos</th></tr></thead><tbody>#{rows}</tbody><tfoot><tr><td>Iš viso</td>#{totals.map { |n|"<td>#{n}</td>" }.join}</tr></tfoot></table></div><h2>Prieššventinės darbo dienos</h2><p>#{short.empty? ? 'Nėra.' : short.join(', ')}.</p></section>"
   end.join
-  comparison='<section class="workday-compare panel" aria-labelledby="workday-compare-title"><div class="workday-compare__heading"><span>Du 40 valandų darbo savaitės pavyzdžiai</span><h2 id="workday-compare-title">Palyginkite 5 ir 6 dienų grafiką</h2><p>Abu skaičiai apskaičiuoti iš žemiau pateiktų mėnesio lentelių, taikant tą patį švenčių rinkinį ir švenčių išvakarės trumpinimus.</p></div><div class="workday-compare__grid" role="group" aria-label="Standartinių savaitės grafikų metiniai skaičiai"><article data-work-compare="5"><h3>5 dienos per savaitę</h3><p><strong data-work-days>—</strong><span>darbo dienų</span></p><p><strong data-work-hours>—</strong><span>darbo valandų</span></p></article><article data-work-compare="6"><h3>6 dienos per savaitę</h3><p><strong data-work-days>—</strong><span>darbo dienų</span></p><p><strong data-work-hours>—</strong><span>darbo valandų</span></p></article></div><p id="workday-compare-delta" role="status" aria-live="polite">Skaičiai įkeliami iš mėnesio lentelių.</p></section>'
+  comparison='<section class="workday-compare panel" aria-labelledby="workday-compare-title"><div class="workday-compare__heading"><span>Du 40 valandų darbo savaitės pavyzdžiai</span><h2 id="workday-compare-title">Palyginkite 5 ir 6 dienų grafiką</h2><p>Abiem grafikams taikome tą patį švenčių sąrašą. Trumpiname tik tas švenčių išvakares, kurios pagal pasirinktą grafiką yra darbo dienos.</p></div><div class="workday-compare__grid" role="group" aria-label="Standartinių savaitės grafikų metiniai skaičiai"><article data-work-compare="5"><h3>5 dienos per savaitę</h3><p><strong data-work-days>—</strong><span>darbo dienų</span></p><p><strong data-work-hours>—</strong><span>darbo valandų</span></p></article><article data-work-compare="6"><h3>6 dienos per savaitę</h3><p><strong data-work-days>—</strong><span>darbo dienų</span></p><p><strong data-work-hours>—</strong><span>darbo valandų</span></p></article></div><p id="workday-compare-delta" role="status" aria-live="polite">Skaičiai įkeliami iš mėnesio lentelių.</p></section>'
   # The comparison remains useful before JavaScript and when scripting is disabled.
   comparison=comparison.sub('<section class="workday-compare ', '<section id="workday-compare" class="workday-compare ')
   comparison_totals={}

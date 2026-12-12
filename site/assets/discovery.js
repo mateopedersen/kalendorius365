@@ -1,7 +1,7 @@
 import './calendar-downloads.js';
 import { holidays as statutoryHolidays, today as currentVilniusDate } from "./calendar.js";
 import { solarFor } from "./phase-5-6-8-core.js";
-import { foldIcsLine, recommendAnnualWeekendPlan, shiftIsoDate } from "./discovery-core.js";
+import { commemorationPath, foldIcsLine, recommendAnnualWeekendPlan, shiftIsoDate } from "./discovery-core.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -48,7 +48,7 @@ function setupCommemorations() {
   try { favorites = new Set(JSON.parse(localStorage.getItem(favoriteKey) || "[]")); } catch { favorites = new Set(); }
   const items = new Map(cards.map(card => [card, {
     dates: JSON.parse(card.dataset.dates),
-    path: $("h3 a",card).getAttribute("href"),
+    path: commemorationPath($("h3 a",card).getAttribute("href")),
     search: normalize([$("h3",card),$("p:not(.muted)",card),$(".commemoration-tag",card)].map(n=>n.textContent).join(" "))
   }]));
   const favoriteId = card => items.get(card).path;
@@ -79,7 +79,7 @@ function setupCommemorations() {
       const stamp = $("[data-event-date]",card);
       stamp.dateTime = date;
       stamp.textContent = formatDate(date)+" · "+dateWeekday(date);
-      $("h3 a",card).href = favoriteId(card)+"?metai="+year.value;
+      $("h3 a",card).href = commemorationPath(favoriteId(card), year.value);
     }
     lastYear = year.value;
   };
@@ -115,7 +115,7 @@ function setupCommemorations() {
     if (next) {
       nextTitle.textContent = cleanText($("h3", next.card)?.textContent || "Atmintina diena");
       nextDate.textContent = formatDate(next.date) + " · " + dateWeekday(next.date) + (sameDate>1 ? " · Temų tą dieną: "+sameDate : "");
-      nextLink.href = $("h3 a", next.card)?.getAttribute("href") || "/sventes/";
+      nextLink.href = commemorationPath(favoriteId(next.card), year.value);
       if (upcoming.length) {
         nextCount.textContent = String(Math.max(0, Math.ceil((utcDate(next.date) - utcDate(today)) / 86400000)));
         nextLabel.textContent = today===next.date ? "šiandien" : "liko dienų";
@@ -164,7 +164,7 @@ function setupCommemorations() {
         "DTEND;VALUE=DATE:" + nextDate.replace(/-/g, ""),
         "SUMMARY:" + escapeIcs(title),
         "DESCRIPTION:" + escapeIcs(description),
-        "URL:https://kalendorius365.lt" + favoriteId(card)+"?metai="+year.value,
+        "URL:https://kalendorius365.lt" + commemorationPath(favoriteId(card), year.value),
         "END:VEVENT",
       ].join("\r\n");
     });

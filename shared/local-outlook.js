@@ -77,3 +77,45 @@ export function journeyPlan({from,to,date,hour,duration,rain,now=Date.now()}, so
     result:when+outcome, latest:limit, rain:departureRain(start,rain,now),
   };
 }
+
+// A forecast amount is the water equivalent over a horizontal surface.
+// The next six complete hourly intervals exclude a partially elapsed hour.
+// Iterate UTC instants, not local clock labels, on daylight saving weekends.
+const offsetTime = new Intl.DateTimeFormat("lt-LT", {
+  timeZone: zone, hour:"2-digit", minute:"2-digit", hourCycle:"h23", timeZoneName:"shortOffset",
+});
+function forecastClock(t) {
+  const value = clock.format(t);
+  return [t - HOUR, t + HOUR].some(near => clock.format(near) === value)
+    ? offsetTime.format(t) : value;
+}
+export function rainWindow(outlook, now = Date.now()) {
+  const issue = Date.parse(outlook?.updatedAt);
+  if (!Number.isFinite(now) || !Number.isFinite(issue) || now - issue > 24 * HOUR ||
+      issue > now + 300000 || !Array.isArray(outlook?.slots)) return null;
+  const start = Math.ceil(now / HOUR) * HOUR;
+  const end = start + 6 * HOUR;
+  const amounts = new Map();
+  for (const slot of outlook.slots) {
+    if (!Number.isInteger(slot?.time) || slot.time < start || slot.time >= end) continue;
+    if (slot.time % HOUR || amounts.has(slot.time) || !Number.isFinite(slot.mm) || slot.mm < 0) return null;
+    amounts.set(slot.time, slot.mm);
+  }
+  let mm = 0;
+  for (let time = start; time < end; time += HOUR) {
+    if (!amounts.has(time)) return null;
+    mm += amounts.get(time);
+  }
+  if (!waterAmount(1, mm)) return null;
+  const stamp = t => ltDate.format(noon(vilnius.format(t))) + " " + forecastClock(t);
+  const until = vilnius.format(end) === vilnius.format(start) ? forecastClock(end) : stamp(end);
+  return { mm, start, end, interval: `${stamp(start)} iki ${until}`, issue: stamp(issue) };
+}
+
+export function waterAmount(area, mm) {
+  if (!Number.isFinite(area) || area < 0.1 || area > 10000 ||
+      !Number.isFinite(mm) || mm < 0 || mm > 2000) return null;
+  const litres = area * mm;
+  const show = value => value > 0 && value < 0.01 ? "<0,01" : precipitation.format(value);
+  return { litres, label: `${show(mm)} mm × ${show(area)} m² ≈ ${show(litres)} l` };
+}

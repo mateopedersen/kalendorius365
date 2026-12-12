@@ -194,6 +194,9 @@ Dir.chdir(ROOT) do
  end
  calendar_redirect_count=redirects.length
  redirects.unshift('/apie/ /apie-mus/ 301', '/apie /apie-mus/ 301')
+ # The shopping directory is not an asset. Refer to the page comparing
+ # both event dates. Keep the actual calendar and image URLs untouched.
+ redirects << '/assets/shopping/ /juodasis-penktadienis/#sg-dates 301'
  # Only these retired dataset revisions were reported as missing by GSC.
  # Never redirect every release path: existing immutable snapshots must remain
  # immutable and old module graphs must not be mixed with the current graph.

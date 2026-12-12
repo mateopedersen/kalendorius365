@@ -92,3 +92,21 @@ export function horizonAngle(height, distance) {
   const tenths = Math.ceil(Math.atan2(height, distance) * 1800 / Math.PI - 1e-10);
   return tenths > 899 ? null : Math.max(1, tenths) / 10;
 }
+
+// Projection of an upright segment onto level ground, using geometric altitude.
+// At Lithuanian latitudes a stable direct shadow cannot occur in the repeated
+// or skipped 03:00 hour. From 04:00 the UTC offset is the same as at noon.
+export function groundShadow(date, city, wallTime, height) {
+  if (!Number.isFinite(height) || height < .1 || height > 100 || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(wallTime)) {
+    throw new RangeError("Nurodykite laiką ir aukštį nuo 0,1 iki 100 m.");
+  }
+  const [hour, minute] = wallTime.split(":").map(Number);
+  if (hour < 4) return null;
+  const noon = Date.parse(date + "T12:00:00Z");
+  const civilHour = Number(sunClock(noon).slice(0, 2));
+  const instant = noon + ((hour - civilHour) * 60 + minute) * 60000;
+  const { altitude, azimuth } = solarPositionAt(date, instant, city);
+  if (altitude < 3) return null;
+  const length = height / Math.tan(altitude * Math.PI / 180);
+  return { length, altitude, direction: (azimuth + 180) % 360 };
+}

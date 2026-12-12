@@ -46,6 +46,7 @@
 
   <section class="civic-section" id="klausimai" aria-labelledby="civic-faq">
     <header class="civic-section__head"><h2 id="civic-faq">Dažniausi klausimai</h2></header>
+{% unless page.civic == 'tax' or page.civic == 'pension' %}    {{ page.reading_example }}{% endunless %}
     <div class="civic-faq">{% for section in guide.sections %}<details{% if forloop.first %} open{% endif %}><summary>{{ section[0] | escape }}</summary><p>{{ section[1] | escape }}</p></details>{% endfor %}</div>
   </section>
 

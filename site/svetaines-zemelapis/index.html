@@ -7,7 +7,7 @@ hero_share: true
 <div class="sitemap-directory">
 <section class="panel sitemap-editorial" aria-labelledby="sitemap-editorial-title">
   <h2 id="sitemap-editorial-title"><a href="/blogas/">Kalendoriaus užrašai ir gidai</a></h2>
-  {% assign guide_groups = site.data.blog | group_by: "category" | sort: "name" %}
+  {{ page.reading_example }}{% assign guide_groups = site.data.blog | group_by: "category" | sort: "name" %}
   <div class="sitemap-guide-groups">
     {% for group in guide_groups %}
     <details>

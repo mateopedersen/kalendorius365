@@ -25,6 +25,9 @@ class Page(HTMLParser):
         self.print_sizes = []
         self.print_roots = []
         self.text = []
+        self.guides = []
+        self.examples = []
+        self.main_links = []
         self.current = None
         self.current_text = []
         self.card = None
@@ -32,6 +35,13 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, raw_attrs):
         attrs = dict(raw_attrs)
+        if tag == "section" and "data-print-guide" in attrs:
+            self.guides.append(attrs["data-print-guide"])
+        if tag == "a" and "href" in attrs:
+            self.main_links.append(attrs)
+        if tag == "h2" and attrs.get("id") == "print-case":
+            self.current = "case"
+            self.current_text = []
         if tag == "h1":
             self.current = "h1"
             self.current_text = []
@@ -66,6 +76,9 @@ class Page(HTMLParser):
             self.current_text.append(data)
 
     def handle_endtag(self, tag):
+        if tag == "h2" and self.current == "case":
+            self.examples.append("".join(self.current_text).strip())
+            self.current = None
         if (tag == "h1" and self.current == "h1") or (tag == "title" and self.current == "title"):
             value = "".join(self.current_text).strip()
             if self.current == "h1":
@@ -90,12 +103,24 @@ def check_page(route: str, assets: list[dict], expected_h1: str, print_asset: di
     assert page.canonical == [canonical], (route, "canonical", page.canonical)
     assert len(page.cards) == 10, (route, "exactly ten designs", len(page.cards))
     assert len(page.options) == 10, (route, "design selector options", len(page.options))
+    # Validate the actual date, heading, recommendation and example for the
+    # selected month/year, rather than requiring the old shared heading.
+    year = print_asset["year"]
+    month = print_asset["month"] if print_asset["kind"] == "monthly" else 0
+    day, design, lead, question, explanation = print_guides[f"{year}-{month:02d}"]
+    chosen = next(a for a in assets if a["design"] == design)
+    assert page.guides == [f"{year}-{day}"], (route, "planning date", page.guides)
+    assert page.examples == [question] and explanation in page.text, (route, "missing print example")
+    assert any(a["href"] == f"/mano-diena/?data={year}-{day}" for a in page.main_links), (route, "plan link")
+    assert any(a.get("data-stem") == chosen["stem"] and path_of(a["href"]) == chosen["webp"]
+               for a in page.main_links), (route, "recommended artwork")
     if route.strip("/").isdigit():
         assert page.print_roots.count("annual") == 1, (route, "annual overview print root", page.print_roots)
-        assert any("ketvirtyje yra daugiausia" in part for part in page.text), (route, "missing annual planning example")
+        assert f"{year} metų planas ketvirčiais" in page.text
+        assert all(f"{q} ketvirtis" in page.text for q in range(1, 5)), (route, "quarterly plan")
     else:
         assert page.print_sizes == [("landscape" if print_asset["landscape"] else "portrait", "A3")], (route, "A3 browser print size", page.print_sizes)
-        assert "Spausdinamas lapas šio mėnesio užrašams" in page.text, (route, "missing monthly print example")
+        assert any(lead in part for part in page.text), (route, "missing month-specific introduction")
         assert "atsisiunčiamą paveikslėlį" in page.text, (route, "missing image download from the example")
     by_stem = {asset["stem"]: asset for asset in assets}
     assert {card["attrs"].get("id", "").removeprefix("dizainas-") for card in page.cards} == set(by_stem)
@@ -125,6 +150,9 @@ def check_page(route: str, assets: list[dict], expected_h1: str, print_asset: di
         assert webp_links[0]["download"] == Path(asset["webp"]).name
 
 
+print_guides = {key: row for key, *row in (line.split("|") for line in
+                (ROOT / "data/editorial/print-guides.psv").read_text().splitlines())}
+assert len(print_guides) == len({r[3] for r in print_guides.values()}) == len({r[4] for r in print_guides.values()}) == 52
 manifest = json.loads((ROOT / "site/assets/data/manifest.json").read_text())
 package = validate_import_evidence(ROOT, manifest, check_files=True)
 assets = [asset for asset in manifest["assets"] if asset["year"] in PRINT_YEARS and asset["kind"] in {"monthly", "annual"}]
@@ -162,10 +190,12 @@ for revision in "8ec94ea4da1621689bce 8c2e69aab7b1c6a7a73c 631021764703ff033b36 
     expected_redirects[f"/assets/releases/{revision}/data/namedays/cc-by-sa-4.0.json"] = "/assets/data/namedays/cc-by-sa-4.0.json"
 for index, (slug, *_names) in enumerate(months, start=1):
     expected_redirects[f"/2026/{slug}/"] = f"/?data=2026-{index:02d}-01"
-assert redirect_map == expected_redirects and len(redirect_map) == 1585
+expected_redirects["/assets/shopping/"] = "/juodasis-penktadienis/#sg-dates"
+assert 'id="sg-dates"' in (ROOT / "public/juodasis-penktadienis/index.html").read_text()
+assert redirect_map == expected_redirects and len(redirect_map) == 1586
 
 tree = ET.parse(ROOT / "public/sitemap.xml")
 image_locations = [element.text for element in tree.iter() if element.tag.endswith("}loc") and element.text and "/downloads/" in element.text]
 assert len(image_locations) == len(assets) == 520
 assert set(image_locations) == {"https://kalendorius365.lt" + asset["webp"] for asset in assets}
-print("PASS: all 48 monthly and 4 annual pages expose ten A3 designs, localized downloads, responsive alt-text previews, working filters, 1,560 calendar redirects, two about-page redirects, 23 historical route recoveries, and 520 sitemap images.")
+print("PASS: all 48 monthly and 4 annual pages expose ten A3 designs, localized downloads, responsive alt-text previews, working filters, 1,560 calendar redirects, two about-page redirects, 24 historical route recoveries, and 520 sitemap images.")

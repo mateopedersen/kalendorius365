@@ -1219,5 +1219,103 @@
       }
     ],
     "changes": "Apkirpta santykiu 1200:630, sumažinta ir paruošta WebP formatu; pašalinti EXIF metaduomenys."
+  },
+  "jonines-kada-svesti-ir-kada-nedirbama": {
+    "author": "Matasg",
+    "source": "https://commons.wikimedia.org/wiki/File:Celebration_of_Jonin%C4%97s_in_Jonava%2C_Lithuania_in_2008.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "original_sha256": "4db68c8e347520e9ee6aab50d16cca362f44c8b148b3361ba3b547b0fb796fc1",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Celebration_of_Jonin%C4%97s_in_Jonava%2C_Lithuania_in_2008.jpg",
+    "input_kind": "original",
+    "source_name": "Wikimedia Commons",
+    "input_sha256": "4db68c8e347520e9ee6aab50d16cca362f44c8b148b3361ba3b547b0fb796fc1",
+    "spec_sha256": "8ab07ef9f306a4f6f65cda5192b1f523d6c5f45e91e886e8ee33496564f4323a",
+    "input_dimensions": [
+      2816,
+      2112
+    ],
+    "alt": "Žmonės sėdi ant žole apaugusio šlaito ir stebi Joninių šventę Jonavoje.",
+    "caption": "Jonava, 2008 m. birželio 23 d. Archyvinė Joninių nuotrauka primena, kad žmonės švęsti renkasi jau išvakarėse.",
+    "review": {
+      "method": "Source preview, verified original hash and article crop",
+      "reviewed_at": "2026-12-12",
+      "observation": "Žiūrovai ant šlaito, žmonės pievoje, medžių juosta ir dūmai tolumoje.",
+      "scope": "Photo, date, location, attribution and historical context",
+      "input_sha256": "4db68c8e347520e9ee6aab50d16cca362f44c8b148b3361ba3b547b0fb796fc1"
+    },
+    "variants": [
+      {
+        "src": "/assets/blog/photos/jonines-kada-svesti-ir-kada-nedirbama-fbf7150c64bd8f22-480.webp",
+        "width": 480,
+        "height": 252,
+        "bytes": 27130,
+        "sha256": "fbf7150c64bd8f22baa3f83e6ff3e61cee4d37f5b05ea0ab7d8c63a7035857f4"
+      },
+      {
+        "src": "/assets/blog/photos/jonines-kada-svesti-ir-kada-nedirbama-230fe492624620a3-800.webp",
+        "width": 800,
+        "height": 420,
+        "bytes": 59966,
+        "sha256": "230fe492624620a3625b0b200dfb2ad12f53fa7c76d06f306dcd88b6ac5bfd4c"
+      },
+      {
+        "src": "/assets/blog/photos/jonines-kada-svesti-ir-kada-nedirbama-c4dc953189b1ad0c-1200.webp",
+        "width": 1200,
+        "height": 630,
+        "bytes": 108936,
+        "sha256": "c4dc953189b1ad0c59c3526495308088738d6733f203e735816c22bb656b5ded"
+      }
+    ],
+    "changes": "Apkirpta santykiu 1200:630, sumažinta ir paruošta WebP formatu; pašalinti EXIF metaduomenys."
+  },
+  "kaip-patikrinti-orus-pries-isvyka": {
+    "author": "John Samuel",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_and_clouds_In_Vilnius.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original_sha256": "4d5d01816e83236f5c5b385a3552e051969f2e753e21658a06883f15be7d71c7",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Skyline_and_clouds_In_Vilnius.jpg",
+    "input_kind": "original",
+    "source_name": "Wikimedia Commons",
+    "input_sha256": "4d5d01816e83236f5c5b385a3552e051969f2e753e21658a06883f15be7d71c7",
+    "spec_sha256": "6f5c5fab7490177bb05519a16ce18bbdd3407d1c84788c81dafc565c936a0c5a",
+    "input_dimensions": [
+      4272,
+      2848
+    ],
+    "alt": "Sluoksniuoti debesys virš Vilniaus stogų ir bokštų, pirmame plane suoliukai ant kalvos.",
+    "caption": "Vilnius 2019 m. rugpjūčio 20 d. Iš debesų nuotraukos negalima spręsti, kur ir kada palis.",
+    "review": {
+      "method": "Source preview, verified original hash and article crop",
+      "reviewed_at": "2026-12-12",
+      "observation": "Tolumoje Vilniaus pastatai ir bokštai, apniukusi padangė, apačioje žalias šlaitas.",
+      "scope": "Photo, date, location, attribution and historical context",
+      "input_sha256": "4d5d01816e83236f5c5b385a3552e051969f2e753e21658a06883f15be7d71c7"
+    },
+    "variants": [
+      {
+        "src": "/assets/blog/photos/kaip-patikrinti-orus-pries-isvyka-96ddd83602e6c5d7-480.webp",
+        "width": 480,
+        "height": 252,
+        "bytes": 15646,
+        "sha256": "96ddd83602e6c5d7985bf723932410cbd9e95027c42f0a9d72d313e3e9bcde6d"
+      },
+      {
+        "src": "/assets/blog/photos/kaip-patikrinti-orus-pries-isvyka-89091efcadae08b7-800.webp",
+        "width": 800,
+        "height": 420,
+        "bytes": 39148,
+        "sha256": "89091efcadae08b722a0b4492b12344811099f98f9302bd2b5ba167e1029fe9b"
+      },
+      {
+        "src": "/assets/blog/photos/kaip-patikrinti-orus-pries-isvyka-e7ede4eeb65c3b56-1200.webp",
+        "width": 1200,
+        "height": 630,
+        "bytes": 79036,
+        "sha256": "e7ede4eeb65c3b5691e495afca77417f16ff65d6a29a2d0e6b29ac110ed47a7f"
+      }
+    ],
+    "changes": "Apkirpta santykiu 1200:630, sumažinta ir paruošta WebP formatu; pašalinti EXIF metaduomenys."
   }
 }

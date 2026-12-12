@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'cgi'
+require 'date'
 require 'json'
 require 'open3'
 
@@ -232,6 +233,56 @@ module SunrisePage
     HTML
   end
 
+  def shadow_samples
+    @shadow_samples ||= begin
+      path = File.expand_path('../data/editorial/shadow-samples.psv', __dir__)
+      rows = File.readlines(path, chomp: true).reject(&:empty?).map { |row| row.split('|') }
+      raise 'Missing or duplicate shadow samples' unless rows.map(&:first).sort == cities.map { |city| city.fetch('id') }.sort
+
+      rows.to_h do |id, height, date1, time1, date2, time2|
+        raise 'Invalid height' unless height.match?(/\A\d{1,2}(?:\.\d)?\z/) && height.to_f.positive?
+        options = [[date1, time1], [date2, time2]].map do |date, time|
+          raise 'Invalid shadow time' unless time.match?(/\A(?:[01]\d|2[0-3]):[0-5]\d\z/)
+          stamp = Date.iso8601(date).strftime('%Y-%m-%d')
+          %(<button type="button" data-shadow-day="#{stamp}" data-shadow-at="#{time}" data-shadow-height="#{height}">#{stamp} · #{time}</button>)
+        end
+        [id, options.join]
+      end.freeze
+    end
+  end
+
+  def shadow_panel(city, date, local)
+    actions = if local
+                buttons = shadow_samples.fetch(city.fetch('id'))
+                %(<div class="sun-shadow__samples" data-sun-interactive hidden role="group" aria-label="Išbandykite abu pavyzdžio laikus">#{buttons}</div>)
+              end
+    <<~HTML
+      <section class="sun-panel sun-shadow" id="seselis" aria-labelledby="shadow-heading">
+        <div class="sun-shadow__case">
+          <h2 id="shadow-heading">Šešėlio ilgis ir kryptis</h2>
+          {{ page.reading_example }}
+      #{actions ? "    #{actions}" : ""}
+        </div>
+        <div class="sun-shadow__work">
+          <div data-shadow-controls data-sun-interactive hidden>
+            <h3 tabindex="-1" id="shadow-place">Šešėlis #{CGI.escapeHTML(city.fetch('locative'))}</h3>
+            <div class="sun-shadow__fields">
+              <label>Šešėlio data<input id="shadow-date" type="date" min="2000-01-01" max="2100-12-31" required value="#{date}"></label>
+              <label>Vietos laikas<input id="shadow-time" type="time" required value="12:00"></label>
+              <label>Aukštis (m)<input id="shadow-height" type="number" min="0.1" max="100" step="0.1" required value="2" inputmode="decimal"></label>
+            </div>
+            <div class="sun-shadow__output" role="status" aria-atomic="true">
+              <span id="shadow-compass" aria-hidden="true" hidden>Š</span>
+              <div><strong id="shadow-length"></strong><span id="shadow-bearing"></span></div>
+            </div>
+          </div>
+          <p>Skaičiuojame vertikalaus daikto šešėlį ant lygaus paviršiaus. Aukštį dalijame iš Saulės aukščio kampo tangento. Šešėlis krypsta priešingai nei Saulė. Žemiau 3° rezultato nerodome, nes šviesą lengvai užstoja vietos kliūtys.</p>
+          <a href="https://aa.usno.navy.mil/data/AltAz">Saulės aukštis ir azimutas pagal USNO</a>
+        </div>
+      </section>
+    HTML
+  end
+
   def body(place = nil)
     primary = PRIMARY_CITIES.map { |id| cities.find { |city| city['id'] == id } }
     other = cities.reject { |city| PRIMARY_CITIES.include?(city['id']) }
@@ -271,6 +322,7 @@ module SunrisePage
             #{metric('length', 'Dienos trukmė', 'sun-day-length', 'sun-day-change', day.fetch('daylight'))}
           </section>
           #{light_window(city, week, place)}
+          #{shadow_panel(city, day.fetch("date"), place)}
           #{outlook(city, week.fetch('rows'), week.fetch('comparison'))}#{seasonal_comparison(city, week) if place}
           <section class="sun-stage sun-panel" data-sun-interactive hidden aria-labelledby="sun-experience-title">
             <header class="sun-stage__header">

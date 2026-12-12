@@ -53,22 +53,38 @@ def prepare():
             # use an individually selected date, plan and printable design.
             body=f'<h2>Kaip keičiasi {GEN[m-1]} darbo dienų skaičius?</h2>'
             body+=table(f'{GEN[m-1].capitalize()} mėnuo skirtingais metais',['Metai','Dienos','Pirmoji diena','Darbo dienos','Darbo valandos'],compare)
-            note = ('Šį mėnesį valanda trumpesnės darbo dienos: '+', '.join(work['shortened'])+'.' if work['shortened']
-                    else 'Šį mėnesį pagal šį grafiką nėra trumpesnių prieššventinių darbo dienų.')
-            body+=p(f'{y} m. {GEN[m-1]} mėnesio valandų skaičius apskaičiuotas dirbant nuo pirmadienio iki penktadienio po 8 valandas. {note} '+link(f'/darbo-dienos/{y}/','Palyginti su šešių dienų savaite')+'.')
+            dates = [str(int(value[-2:])) for value in work['shortened']]
+            note = (f" Trumpiau dirbama {GEN[m-1]} {' ir '.join(dates)} d." if dates else '')
+            hours = f"{work['days']} × 8" + (f" − {len(dates)}" if dates else "")
+            body+=p(f'{y} m. {GEN[m-1]} mėnesio darbo valandos dirbant nuo pirmadienio iki penktadienio po aštuonias valandas skaičiuojamos taip: {hours} = {work["hours"]} val.{note} '+link(f'/darbo-dienos/{y}/','Palyginti su šešių dienų savaite')+'.')
             add(route,body)
         quarter=[]
+        rates=[]
         for q in range(4):
-            months=year['months'][q*3:q*3+3];work=year['work5'][q*3:q*3+3]
-            quarter.append((f'{q+1} ketvirtis',sum(m['length']for m in months),sum(w['days']for w in work),sum(w['hours']for w in work)))
-        body=f'<h2>{y} metų planas ketvirčiais</h2>'+p('Metų maketas padeda pasirinkti ilgesnį laikotarpį. Ketvirčių suvestinė leidžia palyginti kalendorinę trukmę ir standartinio darbo modelio dienas, nes vienodi trys mėnesiai neturi vienodo dienų skaičiaus. Prieš paskirdami didelį darbą ketvirčiui įvertinkite atostogas, savo užimtumą bei sutartus terminus.')
+            months=year['months'][q*3:q*3+3]
+            five=year['work5'][q*3:q*3+3]
+            six=year['work6'][q*3:q*3+3]
+            days=sum(w['days'] for w in five)
+            hours=sum(w['hours'] for w in five)
+            quarter.append((f'{q+1} ketvirtis',sum(m['length']for m in months),days,hours))
+            rates.append((f'{q+1} ketvirtis',days,hours,sum(w['days'] for w in six),sum(w['hours'] for w in six)))
+        takeaway = {
+            2027: 'Sausį, vasarį ir kovą iš viso susidaro 60 darbo dienų. Liepą, rugpjūtį ir rugsėjį jų yra penkiomis daugiau. Jei dirbsite tik pirmadieniais–penktadieniais, trečiam ketvirčiui galėsite skirti 41 valanda daugiau nei pirmam.',
+            2028: 'Papildoma vasario diena tenka antradieniui. Pirmą ketvirtį susidaro 64 darbo dienos, o paskutinį tik 61. Rinkdamiesi, kada rengti ilgus mokymus, atkreipkite dėmesį ir į valandas. Skirtumas tarp šių ketvirčių yra 23 valandos.',
+            2029: 'Pirmuosiuose trijuose ketvirčiuose susidaro po 63 darbo dienas. Vien iš jų skaičiaus nepamatysite, kad trečią ketvirtį dirbama viena valanda trumpiau. Tada trumpesnės ir liepos 5, ir rugpjūčio 14 dienos.',
+            2030: 'Pirmą, antrą ir ketvirtą ketvirtį yra po 62 darbo dienas. Paskutinį ketvirtį trys iš jų bus trumpesnės, nes spalio 31, gruodžio 23 ir 31 d. yra švenčių išvakarės. Todėl paskutiniam ketvirčiui lieka 493 darbo valandos, dviem mažiau nei pirmajam.',
+        }
+        body=f'<h2>{y} metų planas ketvirčiais</h2>'+p(takeaway[y])
         body+=table(f'{y} metų ketvirčiai',['Laikotarpis','Kalendorinės dienos','Darbo dienos (5 d.)','Valandos'],quarter)
-        body+=p(f'{y} metų kalendoriuje yra {sum(m["length"]for m in year["months"])} kalendorinės dienos. Skaičiai pateikti pagal tuos pačius duomenis kaip mėnesių ir darbo dienų puslapiuose. Ketvirčio valandos nėra vien dienų daugyba iš aštuonių: modelis įvertina prieššventinių dienų trumpinimą. Jeigu sudarote individualų grafiką, rinkitės '+link('/pamainu-grafikas/','pamainų planuoklį')+' ir patvirtintas savo darbo sąlygas.')
-        top = max(enumerate(quarter,1), key=lambda value:value[1][2])
-        start_month = (top[0]-1)*3
-        body+=p(f'{top[0]} ketvirtyje yra daugiausia standartinio grafiko darbo dienų ({top[1][2]}). Ilgesniam projektui pradėti atverkite {link(f"/{y}/{MONTHS[start_month]}/", f"{GEN[start_month]} kalendorių su PDF ir vaizdo failais")} ir perkelkite pirmą tarpinį terminą iš metų lapo į to mėnesio dienos langelį. Kitoms datoms palikite laiko patikrinti darbo grafiką ir pasirinktą spausdinimo mastelį.')
+        body+=p('Lentelėje skaičiuojama penkių dienų savaitė, atmetamos šventinės dienos ir įvertinamas darbas jų išvakarėse. Jei dirbate slenkančiu grafiku, savaitgalius ir laisvas dienas sudėliokite '+link('/pamainu-grafikas/','pamainų planuoklyje')+'.')
         add(f'/{y}/',body)
-        add(f'/darbo-dienos/{y}/',body+p(f'Šventes, dėl kurių keičiasi darbo dienų skaičius, rasite '+link(f'/sventes/{y}/',f'{y} m. šventinių dienų sąraše')+'. Savaitei priskirtą numerį patikrinkite '+link(f'/savaites/{y}/',f'{y} m. ISO savaičių lentelėje')+'.'))
+        delta = sum(r[4] - r[2] for r in rates)
+        hours_delta = ('tiek pat valandų' if delta==0 else f'{abs(delta)} val. '+('daugiau' if delta>0 else 'mažiau'))
+        work_body = f'<h2>Kiek darbo valandų tenka kiekvienam {y} metų ketvirčiui?</h2>'
+        work_body += p(f'Pasirinkus šešių dienų savaitę, darbo dienų per metus padaugėja. Skirtumas siekia {sum(r[3]-r[1] for r in rates)} d. Pagal šį grafiką per metus dirbama {hours_delta} nei dirbant penkias dienas per savaitę.')
+        work_body += table('40 valandų savaitė pagal du grafikus',['Laikotarpis','5 d. savaitė, dienos','5 d. savaitė, valandos','6 d. savaitė, dienos','6 d. savaitė, valandos'],rates)
+        work_body += p('Prieš perkeldami darbo laiką į savo planą, patikrinkite '+link(f'/sventes/{y}/',f'{y} metų šventes')+' ir '+link(f'/savaites/{y}/','savaičių ribas')+'.')
+        add(f'/darbo-dienos/{y}/',work_body)
     # Lunar examples use exactly the same validated dataset as the rendered calendar.
     for y in (2027,2028,2029,2030):
         events=[v for v in moon['events'] if v['local_date'].startswith(str(y))]
@@ -110,7 +126,7 @@ def prepare():
                 mm,dd=map(int,record['date'].split('-'))
                 dates.append(link(f'/vardadieniai/{MONTHS[mm-1]}/#diena-{dd:02}', f'{GEN[mm-1]} {dd} d.'))
             body+=p('<strong>'+e(name)+'</strong> · '+', '.join(dates))
-        body+=p(f'Šio mėnesio sąraše yra {len(distinct)} skirtingų vardų. Skaičiuojant kiekvieną vardo ir datos porą susidaro {count} įrašai. Prie kiekvienos dienos rasite nuorodą į naudotą „Vikipedijos“ versiją. Šeimos pasirinkta vardadienio data gali skirtis.')
+        body+=p(f'Skirtingų vardų šį mėnesį: <strong>{len(distinct)}</strong>. Vardų ir datų porų: <strong>{count}</strong>. Prie konkrečios dienos rasite tos datos sąrašo šaltinį ir redakcijos numerį.')
         add(f'/vardadieniai/{MONTHS[m-1]}/',body)
     for year in years:
         y=year['year'];hs=year['holidays'];weekday=[h for h in hs if dt.date.fromisoformat(h['date']).weekday()<5]
@@ -145,6 +161,12 @@ def prepare():
             route,body=block.split('\n',1);add('/'+route.strip().strip('/')+'/' if route.strip().strip('/') else '/',body.strip())
     decisions=[]
     for route,body in additions.items():
+        # Calendar galleries, individual observances and festival profiles have
+        # their own article slots. Don't repeat those notes after the tables.
+        if not route.startswith(('/sventes/', '/renginiai/', '/dalintis/', '/saule/')) and not re.match(r'^/20[0-9]{2}/|^/menulio-kalendorius/[0-9]{4}/[^/]+/|^/horoskopai/[^/]+/v-|^/horoskopai/istorija/', route):
+            body += '{{ page.reading_example }}'
+        elif route == '/sventes/':
+            body += '{{ page.reading_example }}'
         attach(route,body)
         decisions.append({'route':route,'added_words':len(re.findall(r'\b[^\W\d_][\w-]*\b',re.sub('<[^>]+>',' ',body))), 'sha256':hashlib.sha256(body.encode()).hexdigest(),'review':'AI-assisted source-bound calculation/example review; no independent human editor claimed'})
     output=ROOT/'docs/adsense-v2/catalogue-enrichment.json';output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(decisions,ensure_ascii=False,indent=2)+'\n')

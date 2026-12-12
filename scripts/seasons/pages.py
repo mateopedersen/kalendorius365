@@ -7,6 +7,7 @@ import artwork
 ROOT=Path(__file__).resolve().parents[2]
 D=json.loads((ROOT/'site/assets/data/seasons.json').read_text())
 PHOTOS=json.loads((ROOT/'site/_data/season_photos.json').read_text())
+PHOTO_CREATORS=json.loads((ROOT/'scripts/monthly_holidays/photograph_creators.json').read_text())
 IDS=['spring','summer','autumn','winter']
 SLUGS=['pavasario-lygiadienis','vasaros-saulegriza','rudens-lygiadienis','ziemos-saulegriza']
 NAMES=['Pavasario lygiadienis','Vasaros saulėgrįža','Rudens lygiadienis','Žiemos saulėgrįža']
@@ -96,7 +97,11 @@ def front(slug,title,description,body,id=None):
  ld={'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage','url':url,'name':title,'description':description,'inLanguage':'lt-LT','dateModified':'2026-11-20','publisher':{'@type':'Organization','name':'Kalendorius365','url':'https://kalendorius365.lt/'},'citation':['https://aa.usno.navy.mil/data/Earth_Seasons','https://spaceplace.nasa.gov/seasons/en/']}
  photo=PHOTOS[id or 'hub']
  ld['primaryImageOfPage']={'@type':'ImageObject','contentUrl':'https://kalendorius365.lt'+photo['src'],
-  'caption':photo['caption'],'creditText':photo['credit'],'license':photo['license']}
+  'caption':photo['caption'],'creditText':photo['credit'],'license':photo['license'],
+  'copyrightNotice':photo['credit'],'isBasedOn':photo['source'],'acquireLicensePage':photo['source']}
+ record=PHOTO_CREATORS.get(photo['source'])
+ if record and record['credit']==photo['credit'].split(' · ')[0]:
+  ld['primaryImageOfPage']['creator']=record['creator']
  fm={'layout':'default','title':title,'description':description,'seasons':True,'season_event':id or False,
      'breadcrumb_label':NAMES[IDS.index(id)] if id else 'Metų laikai','og_image':photo['social'],
      'og_image_type':'image/jpeg','og_image_width':1200,'og_image_height':630,'og_image_alt':photo['alt']}

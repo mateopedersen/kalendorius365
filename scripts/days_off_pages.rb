@@ -166,6 +166,7 @@ module DaysOffPages
           <h2 id="days-off-plan-title">Kaip planuoti laisvas dienas #{year} m.?</h2>
           <p>Velykos bus #{days_off_date(easter)}, antroji Velykų diena – #{days_off_date(easter + 1)} Kūčių ir Kalėdų šventinės dienos – #{winter} Ilgiausias metų laisvų dienų laikotarpis trunka #{longest.size} d. (#{days_off_range(longest)}).</p>
           #{bridge_text}
+          {{ page.reading_example }}
           <nav class="days-off-related" aria-label="Susiję #{year} m. kalendoriai">
             <a class="days-off-link" href="/darbo-dienos/#{year}/">Darbo dienos ir valandos <span aria-hidden="true">↗</span></a>
             <a class="days-off-link" href="/sventes/#{year}/">Šventės ir atmintinos dienos <span aria-hidden="true">↗</span></a>

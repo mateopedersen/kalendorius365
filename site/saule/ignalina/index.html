@@ -94,6 +94,30 @@ phase_module: "sun"
   </div>
 </section>
 
+    <section class="sun-panel sun-shadow" id="seselis" aria-labelledby="shadow-heading">
+  <div class="sun-shadow__case">
+    <h2 id="shadow-heading">Šešėlio ilgis ir kryptis</h2>
+    {{ page.reading_example }}
+    <div class="sun-shadow__samples" data-sun-interactive hidden role="group" aria-label="Išbandykite abu pavyzdžio laikus"><button type="button" data-shadow-day="2027-06-21" data-shadow-at="09:00" data-shadow-height="1.6">2027-06-21 · 09:00</button><button type="button" data-shadow-day="2027-06-21" data-shadow-at="14:00" data-shadow-height="1.6">2027-06-21 · 14:00</button></div>
+  </div>
+  <div class="sun-shadow__work">
+    <div data-shadow-controls data-sun-interactive hidden>
+      <h3 tabindex="-1" id="shadow-place">Šešėlis Ignalinoje</h3>
+      <div class="sun-shadow__fields">
+        <label>Šešėlio data<input id="shadow-date" type="date" min="2000-01-01" max="2100-12-31" required value="2026-12-12"></label>
+        <label>Vietos laikas<input id="shadow-time" type="time" required value="12:00"></label>
+        <label>Aukštis (m)<input id="shadow-height" type="number" min="0.1" max="100" step="0.1" required value="2" inputmode="decimal"></label>
+      </div>
+      <div class="sun-shadow__output" role="status" aria-atomic="true">
+        <span id="shadow-compass" aria-hidden="true" hidden>Š</span>
+        <div><strong id="shadow-length"></strong><span id="shadow-bearing"></span></div>
+      </div>
+    </div>
+    <p>Skaičiuojame vertikalaus daikto šešėlį ant lygaus paviršiaus. Aukštį dalijame iš Saulės aukščio kampo tangento. Šešėlis krypsta priešingai nei Saulė. Žemiau 3° rezultato nerodome, nes šviesą lengvai užstoja vietos kliūtys.</p>
+    <a href="https://aa.usno.navy.mil/data/AltAz">Saulės aukštis ir azimutas pagal USNO</a>
+  </div>
+</section>
+
     <section class="sun-panel sun-week" aria-labelledby="sun-week-title">
   <h2 id="sun-week-title">Saulės laikų lentelė nuo pasirinktos datos</h2>
   <p id="sun-week-change">Paskutinę lentelės dieną šviesus paros metas yra 5 min. trumpesnis nei pirmąją.</p>

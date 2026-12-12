@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { civilBounds, moonCrossings, moonTableCSV } from "../site/assets/lunar/horizon.js";
+import { civilBounds, moonCrossings, moonTableCSV, moonPositions } from "../site/assets/lunar/horizon.js";
 
 const { cities } = JSON.parse(readFileSync(new URL("../data/astronomy/sun-cities.json", import.meta.url)));
 const city = id => cities.find(row => row.id === id);
@@ -61,4 +61,34 @@ test("Across Lithuania, every displayed event belongs to the requested local day
       assert.match(event.time,/^\d\d:\d\d$/);
     }
   }
+});
+
+test("Moon centre and bearing at local clock times respect the missing and repeated hour", () => {
+  assert.deepEqual(moonPositions("2027-03-28","03:30",54.69,25.28),[]);
+  const repeated = moonPositions("2027-10-31","03:30",54.69,25.28);
+  assert.deepEqual(repeated.map(row=>row.offset),[3,2]);
+  assert.notEqual(repeated[0].altitude,repeated[1].altitude);
+  assert.throws(()=>moonPositions("2028-03-26","25:20",54,25));
+  assert.throws(()=>moonPositions("2029-02-29","22:00",54,25));
+  assert.equal(moonPositions("2030-07-23","00:04",54,25)[0].offset,3);
+  assert.equal(moonPositions("2028-02-29","23:51",54,25)[0].offset,2);
+});
+
+test("Both observing times in every article resolve to the quoted position and lit fraction", () => {
+  const data=readFileSync(new URL("../data/editorial/moon-hours.psv",import.meta.url),"utf8").trim().split(/\r?\n/);
+  const months=new Set();
+  for(const line of data){
+    const [place,...items]=line.split("|");
+    assert.equal(items.length,10);
+    const {latitude,longitude}=city(place);
+    months.add(items[0].slice(0,7));
+    for(const at of [0,5]){
+      const [date,time,alt,az,light]=items.slice(at,at+5);
+      const [row]=moonPositions(date,time,latitude,longitude);
+      assert.deepEqual([row.altitude,row.azimuth,row.illumination],[+alt,+az,+light],date);
+      assert.ok(row.solarAltitude<0, date);
+    }
+  }
+  assert.equal(data.length,48);
+  assert.equal(months.size,48);
 });

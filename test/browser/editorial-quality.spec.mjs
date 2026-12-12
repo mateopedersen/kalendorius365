@@ -58,7 +58,11 @@ test('blog photographs have working responsive sources and visible provenance',a
 });
 
 test('Lithuanian calendar stories link to sources, calendar tools and photo credits',async({page,request})=>{
- const routes=[
+ const latest=[
+  '/blogas/jonines-kada-svesti-ir-kada-nedirbama/',
+  '/blogas/kaip-patikrinti-orus-pries-isvyka/',
+ ];
+ const earlier=[
   'baltijos-kelias-rugpjucio-23',
   'kaziuko-muges-kalendorius',
   'gandrines-ir-pavasario-stebejimai',
@@ -66,14 +70,17 @@ test('Lithuanian calendar stories link to sources, calendar tools and photo cred
   'veliniu-lapkricio-kalendorius',
  ].map(slug=>`/blogas/${slug}/`);
  await page.goto('/blogas/');
- expect(await page.locator('.editorial-card>a').evaluateAll(items=>items.slice(0,5).map(a=>a.getAttribute('href')))).toEqual(routes);
+ const routes=[...latest,...earlier];
+ const listed=await page.locator('.editorial-card>a').evaluateAll(items=>items.map(a=>a.getAttribute('href')));
+ expect(listed.slice(0,routes.length)).toEqual(routes);
+ expect(listed).toEqual(blog.map(entry=>entry.url));
  const licenses=await (await request.get('/nuotrauku-licencijos/')).text();
 
  for(const route of routes){
   await page.goto(route);
   const article=page.locator('.editorial-article');
   await expect(article.locator('h1')).toHaveCount(1);
-  await expect(article.locator('.editorial-byline time')).toHaveAttribute('datetime','2026-11-21');
+  await expect(article.locator('.editorial-byline time')).toHaveAttribute('datetime',latest.includes(route)?'2026-12-12':'2026-11-21');
   const photo=article.locator('.editorial-photograph img');
   await expect(photo).toBeVisible();
   await expect.poll(()=>photo.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);

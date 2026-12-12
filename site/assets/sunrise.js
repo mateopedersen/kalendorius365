@@ -1,7 +1,7 @@
 import { solarFor, solarPositionAt } from "./phase-5-6-8-core.js";
 import { buildSolarScene, svg } from "./shell/sunrise-scene.js";
 import { today } from "./calendar.js";
-import { dateAfter, daylightLabel as minutesLabel, solarWeek, sunClock as clock, sunDateLabel, sunAboveAngle, horizonAngle } from "./sunrise-readings.js";
+import { dateAfter, daylightLabel as minutesLabel, solarWeek, sunClock as clock, sunDateLabel, sunAboveAngle, horizonAngle, groundShadow } from "./sunrise-readings.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const DAY = 86400000;
@@ -102,6 +102,54 @@ function updateSeasons(entries) {
   $("#sun-season-gap").textContent = `${minutesLabel(days[0].dayMinutes - days[1].dayMinutes)} ilgiau`;
 }
 
+function setupShadow(root) {
+  const panel = $("[data-shadow-controls]", root);
+  if (!panel) return () => {};
+  const date = $("#shadow-date", panel), time = $("#shadow-time", panel), height = $("#shadow-height", panel);
+  const place = $("#shadow-place", panel), dial = $("#shadow-compass", panel);
+  const result = $("#shadow-length", panel), bearing = $("#shadow-bearing", panel);
+  let city;
+  function update() {
+    if (!city) return;
+    dial.hidden = true;
+    bearing.textContent = "";
+    if (!date.validity.valid || !time.validity.valid || !height.validity.valid) {
+      result.textContent = !date.validity.valid ? "Pasirinkite datą nuo 2000 iki 2100 m." :
+        !time.validity.valid ? "Pasirinkite laiką." : "Įrašykite aukštį nuo 0,1 iki 100 m dešimtųjų tikslumu.";
+      return;
+    }
+    const shadow = groundShadow(date.value, city, time.value, height.valueAsNumber);
+    if (!shadow) {
+      result.textContent = "Saulė per žemai arba žemiau horizonto.";
+      bearing.textContent = "Pamėginkite laiką arčiau vidurdienio.";
+      return;
+    }
+    dial.style.setProperty("--shadow-direction", shadow.direction + "deg");
+    dial.hidden = false;
+    const meters = shadow.length.toFixed(2).replace(".", ",");
+    result.textContent = "Apie " + meters + " m";
+    bearing.textContent = compass(shadow.direction) + " · " + (Math.round(shadow.direction) % 360)
+      + "° nuo šiaurės. Saulės aukštis " + angleLabel(shadow.altitude) + ".";
+  }
+  panel.addEventListener("input", update);
+  for (const button of root.querySelectorAll("[data-shadow-day]")) {
+    button.addEventListener("click", () => {
+      date.value = button.dataset.shadowDay;
+      time.value = button.dataset.shadowAt;
+      height.value = button.dataset.shadowHeight;
+      update();
+      place.focus({preventScroll: true});
+      panel.scrollIntoView({block: "nearest"});
+    });
+  }
+  return (day, location) => {
+    city = location;
+    date.value = day;
+    place.textContent = "Šešėlis " + city.place;
+    update();
+  };
+}
+
 function setupSun() {
   const root = $("#sun-tool");
   if (!root) return;
@@ -129,6 +177,7 @@ function setupSun() {
   let frame = null;
   let yearCache;
   let scene;
+  const updateShadow = setupShadow(root);
 
   function stopPlayback() {
     if (frame !== null) cancelAnimationFrame(frame);
@@ -166,6 +215,7 @@ function setupSun() {
         document.title = `${citySpecific ? title : "Saulėtekis, saulėlydis ir Saulės kelias Lietuvoje"} | Kalendorius365`;
       }
       renderAnswer(city.place, solarWeek(date, city, times), date === today());
+      updateShadow(date, city);
       $("#sun-summary").textContent = `${city.name}, ${displayDate(date)}. Saulėtekis ${clock(times.sunrise)}, saulėlydis ${clock(times.sunset)}. Dienos trukmė ${minutesLabel(times.dayMinutes)}.`;
       $("#sunrise-time").textContent = clock(times.sunrise);
       $("#sunset-time").textContent = clock(times.sunset);

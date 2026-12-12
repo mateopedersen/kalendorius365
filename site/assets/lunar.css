@@ -289,3 +289,42 @@
 @media print {
   .lunar-horizon { display: none; }
 }
+
+.moon-when__examples {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));
+  gap:.55rem;
+}
+.moon-when__examples .lunar-button { width:100%; height:100%; }
+.moon-when {
+  margin-block:.6rem; border-block:1px solid #cbdedc; padding-block:.85rem;
+  display:grid; gap:.6rem;
+}
+.moon-when h3 { margin:0; scroll-margin-top:8rem; }
+.moon-when label {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.5rem;
+  justify-content:space-between; font-weight:700;
+}
+.moon-when input[type=time] {
+  min-width:0; inline-size:min(9.25rem,100%); min-height:46px; padding:.35rem .6rem;
+  font:inherit; font-size:max(1rem,16px); font-variant-numeric:tabular-nums;
+  color:#19382e; background:white; border:1px solid #718885; border-radius:8px;
+}
+.moon-when__row {
+  display:grid; align-items:center; grid-template-columns:auto minmax(0,1fr);
+  gap:.8rem; border-radius:10px; background:#eef5f6; color:#19384a; padding:.7rem;
+  font-variant-numeric:tabular-nums;
+}
+.moon-when__row + .moon-when__row { margin-top:.4rem; }
+.moon-when__dial {
+  position:relative; width:3rem; aspect-ratio:1; border-radius:50%;
+  border:1px solid #9cb1b6; color:#24446b; background:white;
+  text-align:center; font-size:.7rem; font-weight:bold; line-height:1.2;
+}
+.moon-when__dial::after {
+  content:""; display:block; position:absolute; left:calc(50% - 4px); top:23%;
+  width:8px; height:51%; transform-origin:50% 53%; transform:rotate(var(--bearing));
+  background:linear-gradient(#a73628 0 53%,#204366 53%);
+  clip-path:polygon(50% 0,100% 53%,50% 100%,0 53%);
+}
+.lunar-horizon .moon-when p { font-size:.93rem; line-height:1.48; margin:0; }
+@media print { .moon-when, .moon-when__examples { display:none; } }

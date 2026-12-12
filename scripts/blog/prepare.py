@@ -91,7 +91,10 @@ def prepare():
 </header>'''
   body+='<nav class="editorial-toc" aria-label="Straipsnio turinys"><strong>Šiame straipsnyje</strong><ol>'+''.join(f'<li><a href="#dalis-{i}">{e(s["heading"])}</a></li>' for i,s in enumerate(post['sections'],1))+'</ol></nav>'
   for i,s in enumerate(post['sections'],1):
-   body+=f'<section id="dalis-{i}"><h2>{e(s["heading"])}</h2>'+''.join(f'<p>{inline_links(t)}</p>' for t in s['text'].split('\n\n'))+'</section>'
+   body+=f'<section id="dalis-{i}"><h2>{e(s["heading"])}</h2>'+''.join(f'<p>{inline_links(t)}</p>' for t in s['text'].split('\n\n'))
+   if i==len(post['sections']):
+    body+='{{ page.reading_example }}'
+   body+='</section>'
    if i==len(post['sections']) and slug in tool_examples:
     shot=tool_examples[slug];v=shot['variants'][-1];ss=', '.join(f'{item["src"]} {item["width"]}w'for item in shot['variants'])
     body+=f'<figure class="editorial-example"><a href="{e(shot["route"])}"><img src="{v["src"]}" srcset="{ss}" sizes="(max-width: 820px) 94vw, 780px" width="{v["width"]}" height="{v["height"]}" alt="{e(shot["alt"])}" loading="lazy" decoding="async"></a><figcaption>{e(shot["public_caption"])} <a href="{e(shot["route"])}">Atverti šį įrankį ir išbandyti →</a></figcaption></figure>'

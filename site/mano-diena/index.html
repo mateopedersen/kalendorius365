@@ -6,7 +6,6 @@ hero_share: true
 preserve_source: true
 ---
 {% assign published = site.data.personal_planner %}
-{% include planner-reminders.html %}
 <div class="personal-planner" data-personal-planner>
   <header class="personal-hero">
     <div class="personal-hero__copy">
@@ -19,6 +18,7 @@ preserve_source: true
       <a class="personal-button personal-button--light" href="/">Visas kalendorius {% include calendar-catalog-arrow.html %}</a>
     </div>
   </header>
+  {% include planner-reminders.html %}
 
   <p class="personal-startup" role="status" data-personal-startup>Ruošiamas savaitės planas…</p>
   <noscript><p>Planuokliui reikia „JavaScript“. <a href="/metai/">Spauzdinamus kalendorius</a> galite atverti ir be jo.</p></noscript>
@@ -201,7 +201,7 @@ preserve_source: true
 </script>
 
 <!-- K365_EDITORIAL_V2_START -->
-<section class="content-guide" data-editorial-review="20261103-v2"><h2>Vienos savaitės planas praktikoje</h2>
+<section class="content-guide" data-editorial-review="20261103-v2"><h2>Kaip viename plane matyti įvykius ir pasiruošimą?</h2>
 <p>Kelionei antradienio devintą valandą pridėkite įvykį ir pasižymėkite, kurią valandą turite išvykti. Dokumentų patikrinimą užrašykite kaip atskirą užduotį pirmadieniui. Užrašuose palikite tai, ką reikia turėti po ranka, pavyzdžiui, susitikimo vietą. Savaitės rodinyje bus aišku, kuris veiksmas turi konkretų laiką ir ką galima atlikti iš anksto.</p>
-<p>Jei naujame įrenginyje norite tęsti darbą su įvykiais, užduotimis ir užrašais, pirmiausia išsaugokite JSON kopiją. Vieno susitikimo perdavimui patogiau rinktis kalendoriaus įrašą. <a href="/blogas/ics-importas-ir-laiko-juostos/">ICS gide</a> paaiškinta, kaip tikrinti importuotą datą ir laiką.</p></section>
+<p>Jei naujame įrenginyje norite tęsti darbą su įvykiais, užduotimis ir užrašais, pirmiausia išsaugokite JSON kopiją. Vieno susitikimo perdavimui patogiau rinktis kalendoriaus įrašą. <a href="/blogas/ics-importas-ir-laiko-juostos/">ICS gide</a> paaiškinta, kaip tikrinti importuotą datą ir laiką.</p>{{ page.reading_example }}</section>
 <!-- K365_EDITORIAL_V2_END -->

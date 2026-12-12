@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { journeyDefaults, journeyPlan, departureRain } from "../shared/local-outlook.js";
+import { journeyDefaults, journeyPlan, departureRain, rainWindow, waterAmount } from "../shared/local-outlook.js";
 import { solarFor } from "../site/assets/phase-5-6-8-core.js";
 
 const from = {name:"Vilnius", lat:54.6872, lon:25.2797};
@@ -53,4 +53,67 @@ test("the default day follows Vilnius and moves into the new year after the afte
   assert.equal(day("2026-12-31T22:00:00Z").first,"2027-01-01");
   assert.equal(day("2027-05-10T07:01:00Z").hour,11);
   assert.equal(day("2028-02-28T15:01:00Z").date,"2028-02-29");
+});
+
+const hour = 3600000;
+function sampleRain(now) {
+  const first = Math.ceil(now / hour) * hour;
+  return {updatedAt:new Date(now - hour).toISOString(),
+    slots:[12,0,1,0.25,0.5,0,0.25,7].map((mm,i)=>({time:first+(i-1)*hour,mm}))};
+}
+
+test("six complete hours start at an hourly boundary, without the preceding or following slot",()=>{
+  for (const t of ["2027-07-15T12:22Z","2027-07-15T13:00Z"]) {
+    const now = Date.parse(t), data = sampleRain(now);
+    const row = rainWindow({...data,slots:[...data.slots].reverse()},now);
+    assert.equal(row.start,Date.parse("2027-07-15T13:00Z"));
+    assert.equal(row.end,Date.parse("2027-07-15T19:00Z"));
+    assert.equal(row.mm,2);
+    assert.match(row.interval,/16:00 iki 22:00/);
+    for (const period of data.slots) period.mm = 0;
+    assert.equal(rainWindow(data,now).mm,0);
+  }
+});
+
+test("unavailable, stale, double-counted and partial forecasts never fabricate dry hours",()=>{
+  const now = Date.parse("2027-01-31T18:11Z"), data = sampleRain(now);
+  const {slots} = data;
+  for (const bad of [null, {}, {updatedAt:"invalid",slots}, {updatedAt:new Date(now-25*hour).toISOString(),slots},
+    {updatedAt:new Date(now+hour).toISOString(),slots}, {...data,slots:slots.slice(2)},
+    {...data,slots:[...slots,slots[3]]}, {...data,slots:[...slots,{time:slots[1].time+1,mm:4}]}]) {
+    assert.equal(rainWindow(bad,now), null);
+  }
+  for (const mm of [-1,Infinity,NaN,2001,"3",null,undefined]) {
+    const copy = sampleRain(now);
+    copy.slots[3].mm = mm;
+    assert.equal(rainWindow(copy,now), null);
+  }
+  const interval = rainWindow(data,now).interval;
+  assert.match(interval,/sausio 31/);
+  assert.match(interval,/vasario 1/);
+});
+
+test("Vilnius DST changes count six physical hours and label ambiguous instants",()=>{
+  const spring = Date.parse("2027-03-27T23:25Z");
+  const before = rainWindow(sampleRain(spring),spring);
+  assert.match(before.interval,/02:00 iki 09:00/);
+  for (const [iso,offset,until] of [["2027-10-30T23:25Z","GMT+3","08:00"],["2027-10-31T00:25Z","GMT+2","09:00"]]) {
+    const now = Date.parse(iso), period = rainWindow(sampleRain(now),now);
+    assert.equal(period.end-period.start,6*hour);
+    assert.ok(period.interval.includes("03:00") && period.interval.includes(offset),period.interval);
+    assert.ok(period.interval.endsWith(until),period.interval);
+  }
+});
+
+test("one millimetre on one square metre is a litre, including small and non-integer areas",()=>{
+  assert.equal(waterAmount(10,1).litres,10);
+  assert.equal(waterAmount(2.5,4.5).label,"4,5 mm × 2,5 m² ≈ 11,25 l");
+  assert.equal(waterAmount(0.1,0.01).label,"0,01 mm × 0,1 m² ≈ <0,01 l");
+  assert.equal(waterAmount(10000,0).litres,0);
+  for (const invalid of [null,"",NaN,Infinity,-1,20001]) {
+    assert.equal(waterAmount(invalid,1),null);
+    assert.equal(waterAmount(1,invalid),null);
+  }
+  assert.equal(waterAmount(0,1),null);
+  assert.equal(waterAmount(1,2001),null);
 });

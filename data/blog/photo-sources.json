@@ -478,5 +478,57 @@
       "observation": "Tamsiose kapinėse tarp medžių ir kapų tvorelių šviečia Vėlinių žvakės.",
       "scope": "Visible subject, primary attribution and documentary context"
     }
+  },
+  {
+    "slug": "jonines-kada-svesti-ir-kada-nedirbama",
+    "source_file": "data/blog/source-media/jonines-kada-svesti-ir-kada-nedirbama.jpg",
+    "source_file_sha256": "4db68c8e347520e9ee6aab50d16cca362f44c8b148b3361ba3b547b0fb796fc1",
+    "attribution": {
+      "author": "Matasg",
+      "source": "https://commons.wikimedia.org/wiki/File:Celebration_of_Jonin%C4%97s_in_Jonava%2C_Lithuania_in_2008.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "original_sha256": "4db68c8e347520e9ee6aab50d16cca362f44c8b148b3361ba3b547b0fb796fc1",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Celebration_of_Jonin%C4%97s_in_Jonava%2C_Lithuania_in_2008.jpg",
+      "input_kind": "original"
+    },
+    "alt": "Žmonės sėdi ant žole apaugusio šlaito ir stebi Joninių šventę Jonavoje.",
+    "caption": "Jonava, 2008 m. birželio 23 d. Archyvinė Joninių nuotrauka primena, kad žmonės švęsti renkasi jau išvakarėse.",
+    "crop_center": [
+      0.5,
+      0.64
+    ],
+    "review": {
+      "method": "Source preview, verified original hash and article crop",
+      "reviewed_at": "2026-12-12",
+      "observation": "Žiūrovai ant šlaito, žmonės pievoje, medžių juosta ir dūmai tolumoje.",
+      "scope": "Photo, date, location, attribution and historical context"
+    }
+  },
+  {
+    "slug": "kaip-patikrinti-orus-pries-isvyka",
+    "source_file": "data/blog/source-media/kaip-patikrinti-orus-pries-isvyka.jpg",
+    "source_file_sha256": "4d5d01816e83236f5c5b385a3552e051969f2e753e21658a06883f15be7d71c7",
+    "attribution": {
+      "author": "John Samuel",
+      "source": "https://commons.wikimedia.org/wiki/File:Skyline_and_clouds_In_Vilnius.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_sha256": "4d5d01816e83236f5c5b385a3552e051969f2e753e21658a06883f15be7d71c7",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Skyline_and_clouds_In_Vilnius.jpg",
+      "input_kind": "original"
+    },
+    "alt": "Sluoksniuoti debesys virš Vilniaus stogų ir bokštų, pirmame plane suoliukai ant kalvos.",
+    "caption": "Vilnius 2019 m. rugpjūčio 20 d. Iš debesų nuotraukos negalima spręsti, kur ir kada palis.",
+    "crop_center": [
+      0.5,
+      0.58
+    ],
+    "review": {
+      "method": "Source preview, verified original hash and article crop",
+      "reviewed_at": "2026-12-12",
+      "observation": "Tolumoje Vilniaus pastatai ir bokštai, apniukusi padangė, apačioje žalias šlaitas.",
+      "scope": "Photo, date, location, attribution and historical context"
+    }
   }
 ]

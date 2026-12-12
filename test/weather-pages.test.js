@@ -256,3 +256,39 @@ test("both weather directories link to each county with its actual number of ent
     assert.equal(links.reduce((sum,[,,num])=>sum+Number(num),0),places.length);
   }
 });
+
+test("settlement links distinguish namesakes even inside one district and never include the active place",()=>{
+  for (const [slug, ward, other, destination] of [
+    ["pakalniskiu-22976","Zarasų sen.","pakalniskiu-22977","Turmanto sen."],
+    ["pakalniskiu-22977","Turmanto sen.","pakalniskiu-22976","Zarasų sen."]
+  ]) {
+    const html = renderWeatherPage(shell,slug);
+    assert.ok(html.includes('href="#kita-vietove"'));
+    assert.ok(html.includes(`<span class="wx-title-area">Zarasų r. sav. · ${ward}</span></h1>`));
+    const picker = html.split('id="kita-vietove"')[1].split('</details>')[0];
+    assert.ok(picker.includes(`Zarasų r. sav. · ${ward}</strong>`));
+    assert.ok(picker.includes(`href="/orai/${other}/"><span>Zarasų r. sav. · ${destination}</span>`));
+    const choices = [...picker.matchAll(/href="\/orai\/([^"]+)\/"/g)].map(m => m[1]);
+    assert.equal(choices.length,30);
+    assert.equal(new Set(choices).size,30);
+    assert.ok(!choices.includes(slug));
+    for (const id of choices) assert.equal(weatherPlaces.get(id).name,weatherPlaces.get(slug).name);
+  }
+  for (const slug of ["vilnius","savivaldybes/kauno-m"])
+    assert.ok(!renderWeatherPage(shell,slug).includes('id="kita-vietove"'));
+});
+
+test("rain equivalence includes two separate climate stations and an offline example",()=>{
+  for (const slug of ["vilnius","pakalniskiu-22976","savivaldybes/kauno-m"]) {
+    const page = renderWeatherPage(shell,slug,{},Date.parse("2027-08-11T12:00Z"));
+    const example = page.split('id="wx-water-title"')[1].split('</article>')[0];
+    const stations = [...example.matchAll(/<dt>([^<]+)<\/dt>/g)].map(m=>m[1]);
+    assert.equal(stations.length,2);
+    assert.notEqual(stations[0],stations[1]);
+    const normal = Number(example.match(/value="normal" data-mm="(\d+)"/)[1]);
+    assert.ok(example.includes(`${normal} mm × 10 m² ≈ ${normal * 10} l`));
+    assert.ok(example.includes('value="forecast" disabled'));
+    assert.ok(example.includes('href="/sejos-kalendorius/"'));
+    assert.ok(example.includes("bom.gov.au"));
+  }
+});

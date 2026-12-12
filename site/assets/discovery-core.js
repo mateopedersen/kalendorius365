@@ -1,5 +1,16 @@
 const DAY_MS = 86400000;
 
+// Favorites keep the unversioned route. Navigation and calendar exports must
+// always use an internal holiday path, even if the source link is malformed.
+export function commemorationPath(path, year) {
+  const match = /^\/sventes\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/.exec(path);
+  if (!match) return "/sventes/";
+  const slug = encodeURIComponent(match[1]);
+  const selected = String(year);
+  const suffix = /^\d{4}$/.test(selected) ? "?metai=" + encodeURIComponent(selected) : "";
+  return "/sventes/" + slug + "/" + suffix;
+}
+
 function validDate(value) {
   if (!/^\d{4}-\d\d-\d\d$/.test(value)) throw new Error("Patikrinkite datą.");
   const instant = Date.parse(value + "T00:00:00Z");

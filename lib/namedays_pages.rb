@@ -79,7 +79,7 @@ module NamedaysPages
         <summary>Pasirinkti eksportuojamas datas</summary>
         <p>Pažymėkite norimus vardadienius iš visų metų. Paieškos filtrai šio sąrašo nekeičia. Vardai išliks naršyklėje, o datos pasirinktos tik šiam atsisiuntimui.</p>
         <div id="nd-occurrence-list"></div>
-      </details><button type="button" class="nd-button nd-button--light" id="nd-export-favorites" disabled>Atsisiųsti vardų sąrašą (.ics)</button></div></div><ul id="nd-results" class="nd-search-results"></ul><button type="button" class="nd-button nd-button--light" id="nd-more" hidden>Rodyti daugiau vardų</button>
+      </details><button type="button" class="nd-button nd-button--light" id="nd-export-favorites" disabled>Atsisiųsti vardų sąrašą (.ics)</button></div></div><ul id="nd-results" aria-label="Vardadienių paieškos rezultatai" class="nd-search-results"></ul><button type="button" class="nd-button nd-button--light" id="nd-more" hidden>Rodyti daugiau vardų</button>
       <noscript><p>Paieškai įjunkite JavaScript arba naudokite žemiau pateiktus mėnesių sąrašus – visi vardai pasiekiami ir be JavaScript.</p></noscript></section>
     HTML
   end
@@ -102,7 +102,7 @@ module NamedaysPages
   def static_days(month)
     '<ol class="nd-days">' + month_rows(month).map do |r|
       day = r['date'][-2,2].to_i
-      %(<li id="diena-#{format('%02d',day)}" data-day="#{r['date']}"><span class="nd-day-num" aria-hidden="true">#{format('%02d',day)}</span><div><h3>#{MONTHS[month-1][2]} #{day} d.</h3><div class="nd-static-names">#{r['names'].map { |n| "<span>#{esc(n)}</span>" }.join}</div><a class="nd-day-select" href="#pasirinkta-data" data-select-day="#{r['date']}">Pasirinkti datą #{icon('arrow')}</a><a class="nd-source-link nd-static-export" href="/assets/namedays-ics/#{r['date']}.ics" download>#{icon('download')} ICS</a><details class="nd-day-source"><summary>Šaltiniai</summary><p class="nd-source-link">#{source_link(r)}</p></details></div></li>)
+      %(<li id="diena-#{format('%02d',day)}" data-day="#{r['date']}"><span class="nd-day-num" aria-hidden="true">#{format('%02d',day)}</span><div><h3>#{MONTHS[month-1][2]} #{day} d.</h3><div class="nd-static-names">#{r['names'].map { |n| "<span>#{esc(n)}</span>" }.join}</div><div class="nd-day-links"><a class="nd-day-select" href="#pasirinkta-data" data-select-day="#{r['date']}">Pasirinkti datą #{icon('arrow')}</a><a class="nd-source-link nd-static-export" href="/assets/namedays-ics/#{r['date']}.ics" download>#{icon('download')} ICS</a></div><details class="nd-day-source"><summary>Šaltiniai</summary><p class="nd-source-link">#{source_link(r)}</p></details></div></li>)
     end.join + '</ol>'
   end
   def write_data
