@@ -66,15 +66,36 @@ test('Escape closes the dialog and restores focus to the share control',async({p
  await page.goto('/2027/');await dismissConsent(page);const trigger=page.locator('.share-entry>summary');await trigger.click();await expect(page.getByRole('dialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);await expect(trigger).toBeFocused();
 });
 
-test('a delayed earlier share request cannot replace the latest selected content',async({page})=>{
- await page.goto('/2027/');await dismissConsent(page);
- let started;const firstHead=new Promise(resolve=>started=resolve);
- await page.route('**/2027/',async route=>{if(route.request().method()==='HEAD'){started();await new Promise(resolve=>setTimeout(resolve,600));await route.fulfill({status:200,headers:{date:new Date().toUTCString()}});}else await route.continue();});
- await page.locator('.share-entry>summary').click();await firstHead;
- await page.locator('[data-share-site]').click();
- await expect(page.getByRole('dialog').locator('.share-content-title')).toHaveText('Kalendorius365');
- await page.waitForTimeout(750);
- await expect(page.getByRole('dialog').locator('.share-content-title')).toHaveText('Kalendorius365');
+test('a delayed earlier share request cannot replace the latest selected content', async ({page}) => {
+  const now = Date.now();
+  await page.clock.install({time: now});
+  await page.goto('/2027/');
+  await dismissConsent(page);
+  // Keep the date lookup's abort timer from racing WebKit's scroll to the footer.
+  await page.clock.pauseAt(now + 60_000);
+  const calendar = page.locator('.share-entry>summary');
+  const dialog = page.getByRole('dialog');
+  let hold;
+  const pendingDate = new Promise(resolve => { hold = resolve; });
+  await page.route('**/2027/', route => {
+    if (route.request().method() !== 'HEAD') return route.continue();
+    hold(route);
+  });
+
+  await calendar.click();
+  const first = await pendingDate;
+  try {
+    await page.locator('[data-share-site]').click();
+    await expect(dialog.locator('.share-content-title')).toHaveText('Kalendorius365');
+    await expect(calendar).toHaveAttribute('aria-busy', 'true');
+  } finally {
+    await first.fulfill({status: 200, headers: {date: new Date(now).toUTCString()}});
+  }
+  // The first handler has now settled. A stale result must not replace the site link.
+  await expect(calendar).not.toHaveAttribute('aria-busy', 'true');
+  await expect(dialog).toHaveCount(1);
+  await expect(dialog.locator('.share-content-title')).toHaveText('Kalendorius365');
+  await expect(dialog.locator('input[type=url]')).toHaveValue('https://kalendorius365.lt/');
 });
 
 test('platform cancellation is announced as cancellation instead of a failed post',async({page})=>{
