@@ -7,6 +7,7 @@ from collections import defaultdict
 from cover_art import annual_cover, collection_cover, monthly_cover
 from observations import annual_observation, load_observations, monthly_observation
 from pairs import examples, render_pair
+import horizon
 from core import ROOT,MONTHS,GENITIVE,SLUGS,WEEKDAYS,PRIMARY,STAGES,SOCIAL_IMAGE,load_data
 
 D=load_data()
@@ -155,7 +156,7 @@ def month_cards(year):
         cards.append(f'<a class="lunar-month-card" href="/menulio-kalendorius/{year}/{SLUGS[month-1]}/"><div class="lunar-month-card__heading"><span>{month:02}</span><h3>{MONTHS[month-1]}</h3><span aria-hidden="true">↗</span></div><div class="lunar-month-card__phases">{phase_images}</div><p>Dienų: {len(rows)} · fazių momentų: {len(ev)}</p><span>{format_label}</span></a>')
     return '<div class="lunar-month-cards">'+''.join(cards)+'</div>'
 
-def month_page(year,month,observations):
+def month_page(year,month,observations,horizon_note):
     rows=[r for r in D['records'] if r['date_local'].startswith(f'{year}-{month:02}')]
     events=[e for e in D['events'] if e['local_date'].startswith(f'{year}-{month:02}')]
     title=f'{year} m. {GENITIVE[month-1]} Mėnulio kalendorius'
@@ -187,7 +188,7 @@ def month_page(year,month,observations):
     hero=heading(title, f'{phases} Laikai pateikti Lietuvos laiku. Žemiau – kasdienis Mėnulio vaizdas{print_note}.', artwork, years(year, SLUGS[month-1]))
     peak=max(rows,key=lambda day:day['illumination_fraction'])
     peak_note=f"Didžiausia apšviesta dalis tarp šio mėnesio vidurdienių – {pct(peak['illumination_fraction'])} % ({GENITIVE[month-1]} {int(peak['date_local'][-2:])} d.)."
-    grid=f'<section class="lunar-month-section"{print_root}><div class="lunar-panel lunar-calendar-panel"><div class="lunar-section-heading"><h2>{MONTHS[month-1]} {year}</h2><span>Vaizdas 12:00</span></div>{table}<p class="lunar-fine">Pasirinkite dieną. Klaviatūra judėkite rodyklėmis. Auksinis taškas žymi pagrindinės fazės dieną. {peak_note}</p></div><aside class="lunar-panel lunar-selected" aria-labelledby="lunar-selected-title"><p class="lunar-eyebrow">Pasirinktos dienos vaizdas</p><h2 id="lunar-selected-title">{year} m. {GENITIVE[month-1]} 1 d.</h2><canvas data-selected-moon width="512" height="512" role="img" aria-label="Pasirinktos dienos Mėnulio vizualizacija"></canvas><div data-selected-details aria-live="polite"><strong>{rows[0]["phase_label_lt"]}</strong><p>Apšviesta {pct(rows[0]["illumination_fraction"])} % disko.</p></div><label>Kita šio mėnesio diena<input type="date" data-selected-date value="{year}-{month:02}-01" min="{year}-{month:02}-01" max="{rows[-1]["date_local"]}"></label><p class="lunar-fine">Lietuvos vietos laikas: 12:00. Tai geometrinė, šiaurę viršuje rodanti vizualizacija.</p></aside></section>'
+    grid=f'<section class="lunar-month-section"{print_root}><div class="lunar-panel lunar-calendar-panel"><div class="lunar-section-heading"><h2>{MONTHS[month-1]} {year}</h2><span>Vaizdas 12:00</span></div>{table}<p class="lunar-fine">Pasirinkite dieną. Klaviatūra judėkite rodyklėmis. Auksinis taškas žymi pagrindinės fazės dieną. {peak_note}</p></div><aside class="lunar-panel lunar-selected" aria-labelledby="lunar-selected-title"><p class="lunar-eyebrow">Pasirinktos dienos vaizdas</p><h2 id="lunar-selected-title">{year} m. {GENITIVE[month-1]} 1 d.</h2><canvas data-selected-moon width="512" height="512" role="img" aria-label="Pasirinktos dienos Mėnulio vizualizacija"></canvas><div data-selected-details aria-live="polite"><strong>{rows[0]["phase_label_lt"]}</strong><p>Apšviesta {pct(rows[0]["illumination_fraction"])} % disko.</p></div><label>Kita šio mėnesio diena<input type="date" data-selected-date value="{year}-{month:02}-01" min="{year}-{month:02}-01" max="{rows[-1]["date_local"]}"></label><p class="lunar-fine">Lietuvos vietos laikas: 12:00. Tai geometrinė, šiaurę viršuje rodanti vizualizacija.</p><a href="#menulio-horizontas">Mėnulio patekėjimas ir laida</a></aside></section>'
     insight=render_pair(PAIRS[year,month],month,day_image_url,pct)
     if has_print_assets:
         prints='<section class="lunar-print-section"><p class="lunar-eyebrow">Kalendorius jūsų erdvei</p><h2>Du skirtingi mėnesio maketai</h2><div class="lunar-print-gallery">'+''.join(asset_card(a) for a in A if a['year']==year and a['month']==month)+'</div></section>'
@@ -195,7 +196,7 @@ def month_page(year,month,observations):
     else:
         prints='<div class="lunar-section-heading"><button type="button" class="lunar-button" data-print>Spausdinti kalendorių</button></div>'
         description='Kasdieniai Mėnulio vaizdai, apšviestumas ir spausdinamas naršyklės kalendorius.'
-    page(f'menulio-kalendorius/{year}/{SLUGS[month-1]}',title,f'{year} m. {GENITIVE[month-1]} Mėnulio fazės ir jų laikas Lietuvoje. {description}',hero+grid+insight+monthly_observation(year,month,observations)+event_table(events)+prints+f'<nav class="lunar-adjacent" aria-label="Gretimi mėnesiai">{adjacent}</nav>'+methodology(year)+related(year,month)+event_data(events))
+    page(f'menulio-kalendorius/{year}/{SLUGS[month-1]}',title,f'{year} m. {GENITIVE[month-1]} Mėnulio fazės, patekėjimas ir laida. {description}',hero+grid+horizon.panel(horizon_note,observations)+insight+monthly_observation(year,month,observations)+event_table(events)+prints+f'<nav class="lunar-adjacent" aria-label="Gretimi mėnesiai">{adjacent}</nav>'+methodology(year)+related(year,month)+event_data(events))
 
 def phase_explanation():
     return '''<section class="lunar-panel lunar-phase-explainer" aria-labelledby="lunar-phase-cause"><h2 id="lunar-phase-cause">Kodėl keičiasi Mėnulio fazės?</h2><p>Saulė apšviečia maždaug pusę Mėnulio. Jam skriejant aplink Žemę, matome vis kitokią apšviestosios pusės dalį. Taip keičiasi regimasis Mėnulio vaizdas.</p><h3>Kodėl per priešpilnį matyti pusė disko?</h3><p>Per priešpilnį ir delčią matome apšviestą pusę regimojo Mėnulio disko. Pavadinimai „pirmasis ketvirtis“ ir „paskutinis ketvirtis“ nurodo vietą fazių cikle, o ne apšviesto disko plotą.</p><h3>Kuo fazė skiriasi nuo užtemimo?</h3><p>Įprastą fazių kaitą lemia Mėnulio padėtis Žemės ir Saulės atžvilgiu. Žemės šešėlis Mėnulį uždengia tik per Mėnulio užtemimą.</p><p class="lunar-fine">Paaiškinimų šaltiniai: <a href="https://www.vle.lt/straipsnis/menulio-faze/" rel="noopener">Visuotinė lietuvių enciklopedija: Mėnulio fazė</a> ir <a href="https://spaceplace.nasa.gov/moon-phases/en/" rel="noopener">NASA fazių paaiškinimas</a>.</p></section>'''
@@ -204,12 +205,14 @@ def main():
     manifest=list(csv.DictReader((ROOT/'data/lunar/requested-months.csv').open()))
     assert len(manifest)==36
     groups=defaultdict(list)
-    for day,row in load_observations(YEARS).items():
+    observations=load_observations(YEARS)
+    fieldnotes=horizon.examples(YEARS,observations,D['events'])
+    for day,row in observations.items():
         groups[(int(day[:4]),int(day[5:7]))].append((day,row))
     months = [(int(row["year"]), int(row["month_number"])) for row in manifest]
     months.extend((2030, month) for month in range(1, 13))
     for year, month in months:
-        month_page(year, month, groups[(year, month)])
+        month_page(year, month, groups[(year, month)], fieldnotes[(year, month)])
     posters={a['year']: a for a in A if a['month'] is None}
     for year in YEARS:
         events=[e for e in D['events'] if e['local_date'].startswith(str(year))]

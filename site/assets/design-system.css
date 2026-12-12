@@ -5471,7 +5471,7 @@ button.primary:hover, a.button.primary:hover, .success:hover{
 .tool-directory-card[hidden],.tool-directory-group[hidden]{display:none!important}
 .tool-directory-card__heading,.tool-directory-card__kind,.tool-directory-card__description,.tool-directory-card__example,.tool-directory-card__outputs{grid-column:2;min-width:0}
 .tool-directory-card__heading{grid-row:1;align-self:end;font-size:1.08rem;font-weight:750;line-height:1.3;overflow-wrap:anywhere;hyphens:auto}
-.tool-directory-card__kind{grid-row:2;color:var(--tool-accent,var(--green));font-size:.82rem;font-weight:700}
+.tool-directory-card__kind{grid-row:2;color:var(--green);font-size:.82rem;font-weight:700}
 .tool-directory-card__description{grid-column:1/-1;grid-row:3;color:var(--ink);line-height:1.5}
 .tool-directory-card__example{grid-column:1/-1;grid-row:4;color:var(--muted);font-size:.91rem;line-height:1.45}
 .tool-directory-card__outputs{grid-column:1/-1;grid-row:5;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;color:var(--muted);font-size:.82rem}

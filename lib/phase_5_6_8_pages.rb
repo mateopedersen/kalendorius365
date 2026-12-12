@@ -64,7 +64,7 @@ module Phase568Pages
   SunrisePage.cities.each do |city|
     place = city.fetch('locative')
     page("saule/#{city.fetch('id')}", "Saulėtekis ir saulėlydis #{place}",
-      "Kada šiandien teka ir leidžiasi Saulė #{place}? Saulėtekio, saulėlydžio ir civilinės prieblandos laikai, dienos trukmė ir artimiausių dienų lentelė.", SunrisePage.body(city), 'sun')
+      "Saulėtekis ir saulėlydis #{place}, dienos ilgumas ir šviesos kryptis. #{SunrisePage.scenes.fetch(city.fetch('id')).fetch(:title)}", SunrisePage.body(city), 'sun')
   end
 
   moon=Pages.intro('Mėnulio fazės','Jaunaties, pirmojo ketvirčio, pilnaties ir paskutinio ketvirčio momentai paversti Lietuvos vietos laiku.')+<<~HTML

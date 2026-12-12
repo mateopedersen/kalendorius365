@@ -207,14 +207,24 @@
       "generated_bytes": 116487
     },
     {
+      "path": "/assets/lunar/horizon-panel.js",
+      "source_bytes": 5230,
+      "generated_bytes": 3255
+    },
+    {
+      "path": "/assets/lunar/horizon.js",
+      "source_bytes": 3523,
+      "generated_bytes": 2141
+    },
+    {
       "path": "/assets/lunar/lunar-engine.js",
       "source_bytes": 3529,
       "generated_bytes": 3026
     },
     {
       "path": "/assets/lunar/lunar-loader.js",
-      "source_bytes": 5116,
-      "generated_bytes": 3267
+      "source_bytes": 5735,
+      "generated_bytes": 3611
     },
     {
       "path": "/assets/lunar/lunar.js",
@@ -438,13 +448,13 @@
     },
     {
       "path": "/assets/sunrise-readings.js",
-      "source_bytes": 2175,
-      "generated_bytes": 1614
+      "source_bytes": 4192,
+      "generated_bytes": 2604
     },
     {
       "path": "/assets/sunrise.js",
-      "source_bytes": 20993,
-      "generated_bytes": 13516
+      "source_bytes": 24377,
+      "generated_bytes": 15635
     },
     {
       "path": "/assets/tool-directory-core.js",

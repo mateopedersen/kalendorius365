@@ -1,4 +1,4 @@
-import { solarFor } from "./phase-5-6-8-core.js";
+import { solarFor, solarPositionAt } from "./phase-5-6-8-core.js";
 import { TZ } from "./calendar.js";
 
 const dateLabel = new Intl.DateTimeFormat("lt-LT", {
@@ -49,4 +49,46 @@ export function solarWeek(date, city, first = solarFor(date, city)) {
       : `Paskutinę lentelės dieną šviesus paros metas yra ${Math.abs(difference)} min. ${difference > 0 ? "ilgesnis" : "trumpesnis"} nei pirmąją.`;
   }
   return { rows, comparison };
+}
+
+// Lithuania has one continuous interval of daylight. Work on whole UTC
+// minutes, then format in Europe/Vilnius. A nearest-minute rounding of the
+// rise can put the centre of the Sun just below the requested clearance.
+export function sunAboveAngle(date, city, angle, times = solarFor(date, city)) {
+  if (!Number.isFinite(angle) || angle < 0.1 || angle > 89.9) {
+    throw new RangeError("Pasirinkite kampą nuo 0,1° iki 89,9°.");
+  }
+  const start = Math.ceil(times.sunrise / 60000);
+  const end = Math.floor(times.sunset / 60000);
+  const at = minute => solarPositionAt(date, minute * 60000, city);
+  const height = minute => at(minute).altitude;
+  const firstTrue = (lo, hi, test) => {
+    while (lo < hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      if (test(mid)) hi = mid;
+      else lo = mid + 1;
+    }
+    return lo;
+  };
+  // A change in solar declination can move the highest sampled point
+  // slightly away from clock noon and even from the meridian transit.
+  const peak = firstTrue(start, end, m => height(m) >= height(m + 1));
+  const max = height(peak);
+  if (max < angle) return { max, first: null, last: null };
+  const record = (m, firstCrossing) => {
+    const instant = m * 60000;
+    const offset = firstCrossing
+      ? `${Math.round((instant - times.sunrise) / 60000)} min. po saulėtekio`
+      : `${Math.round((times.sunset - instant) / 60000)} min. iki saulėlydžio`;
+    return { instant, offset, time: sunClock(instant), azimuth: Math.round(at(m).azimuth * 10) / 10 };
+  };
+  const first = firstTrue(start, peak, m => height(m) >= angle);
+  const last = firstTrue(peak + 1, end, m => height(m) < angle) - 1;
+  return { max, first: record(first, true), last: record(last, false) };
+}
+
+export function horizonAngle(height, distance) {
+  if (![height, distance].every(n => Number.isFinite(n) && n > 0)) return null;
+  const tenths = Math.ceil(Math.atan2(height, distance) * 1800 / Math.PI - 1e-10);
+  return tenths > 899 ? null : Math.max(1, tenths) / 10;
 }

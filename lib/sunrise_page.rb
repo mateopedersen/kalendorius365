@@ -105,13 +105,13 @@ module SunrisePage
     <<~HTML
       <section class="sun-panel sun-week" id="sezonu-palyginimas" aria-labelledby="sun-seasonal-title">
         <h2 id="sun-seasonal-title">Kiek skiriasi vasaros ir žiemos dienos #{location}?</h2>
-        <p>Birželio 21 d. diena #{location} trunka <strong>#{readings.fetch('seasonalDifference')} ilgiau</strong> nei gruodžio 21 d. Palyginkite ne tik vakaro saulėlydį, bet ir rytą: dalis šio skirtumo atsiranda dėl ankstesnio saulėtekio.</p>
+        <p>Birželio 21 d. diena #{location} trunka <strong id="sun-season-gap">#{readings.fetch('seasonalDifference')} ilgiau</strong> nei gruodžio 21 d. Vasarą Saulė ir anksčiau teka, ir vėliau leidžiasi.</p>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Sezoninis Saulės laikų palyginimas">
           <table class="data-table"><caption>Abiejų datų laikai Lietuvos laiku</caption>
-            <thead><tr><th scope="col">Data</th><th scope="col">Saulėtekis</th><th scope="col">Saulėlydis</th><th scope="col">Dienos trukmė</th></tr></thead><tbody>#{rows}</tbody>
+            <thead><tr><th scope="col">Data</th><th scope="col">Saulėtekis</th><th scope="col">Saulėlydis</th><th scope="col">Dienos trukmė</th></tr></thead><tbody id="sun-season-days">#{rows}</tbody>
           </table>
         </div>
-        <p>Laikai apskaičiuoti miesto atskaitos taškui ir lygiam horizontui. Rytiniam pasivaikščiojimui ar vakaro fotografijai pasirinkite tikrą išvykos datą viršuje ir patikrinkite debesuotumą <a href="/orai/miestai/">miesto orų prognozėje</a>. <a href="/dienos-ilgumas/">Palyginkite dienos trukmę kituose Lietuvos miestuose</a>.</p>
+        <p>Laikai apskaičiuoti miesto atskaitos taškui ir lygiam horizontui. Rytiniam pasivaikščiojimui ar vakaro fotografijai pasirinkite tikrą išvykos datą viršuje ir patikrinkite debesuotumą <a id="sun-visit-weather" href="/orai/miestai/">miesto orų prognozėje</a>. <a href="/dienos-ilgumas/">Palyginkite dienos trukmę kituose Lietuvos miestuose</a>.</p>
       </section>
     HTML
   end
@@ -146,6 +146,88 @@ module SunrisePage
           <article><h3>Miestų koordinatės</h3><p>Naudojami #{cities.size} miestų atskaitos taškai. Daugumai miestų naudojami apytiksliai ribų centrai iš VĮ Registrų centro Adresų registro rinkinio Nr. 1347 (CC BY 4.0). <a href="https://www.geoportal.lt/geoportal/atviri-duomenys">Lietuvos erdvinės informacijos portale</a> pateikiama prieiga prie registro erdvinių duomenų. Penkiems didiesiems miestams naudojamos <a href="https://www.geonames.org/export/">„GeoNames“ koordinatės (CC BY)</a>.</p></article>
         </div>
         <p class="sun-method__sources"><a href="https://aa.usno.navy.mil/faq/sun_approx">USNO Saulės koordinačių metodika</a> · <a href="https://aa.usno.navy.mil/faq/RST_defs">Horizontas ir prieblandos apibrėžimai</a></p>
+      </section>
+    HTML
+  end
+
+  def scenes
+    @scenes ||= begin
+      file = File.expand_path('../data/editorial/sun-scenes.psv', __dir__)
+      rows = File.readlines(file, chomp: true).map { |line| line.split('|') }
+      unless rows.map(&:first).sort == cities.map { |c| c.fetch('id') }.sort
+        raise 'Each mapped city needs exactly one local scene'
+      end
+      rows.to_h do |row|
+        id, period, angle, title, note, label, source = row
+        unless row.size == 7 && %w[am pm].include?(period) && (1..59).cover?(Integer(angle)) &&
+               title.end_with?('?') && !note.empty? && !label.empty? && source.start_with?('https://')
+          raise "Invalid daylight field note for #{id}"
+        end
+        [id, { period: period, angle: angle, title: title, note: note, label: label, source: source }.freeze]
+      end.freeze
+    end
+  end
+
+  def light_window(city, week, local)
+    example = scenes.fetch(city.fetch('id'))
+    data = week.fetch('light')
+    first_day = week.fetch('rows').first
+    esc = ->(s) { CGI.escapeHTML(s.to_s) }
+    frame = if local
+              <<~HTML
+                <h2 id="sun-photo-title">#{esc.call(example[:title])}</h2>
+                <p>#{esc.call(example[:note])}</p>
+                <a class="sun-local-source" href="#{esc.call(example[:source])}">#{esc.call(example[:label])}</a>
+              HTML
+            else
+              <<~HTML
+                <h2 id="sun-photo-title">Kada Saulė pakils virš stogų?</h2>
+                <p>Už lango matomas stogas gali užstoti tiesioginius ryto spindulius. Jei jo kraštas yra 3 m aukščiau akių ir už 30 m nuo jūsų, pasirinkite 5,8° kampą. Ryto laiką naudokite žiūrėdami į rytų pusę, vakaro laiką į vakarų pusę. Abiem atvejais patikrinkite, ar stogas yra nurodyta kryptimi.</p>
+                <a class="sun-local-source" href="#sun-method-title">Kaip skaičiuojama Saulės padėtis?</a>
+              HTML
+            end
+    samples = [%w[first Ryte am], %w[last Vakare pm]].map do |key, title, period|
+      row = data[key]
+      time = row && row.fetch('time')
+      heading = row ? "#{row.fetch('azimuth').to_s.tr('.', ',')}°" : ''
+      <<~HTML
+        <div class="sun-window__reading#{' sun-window__reading--focus' if local && period == example[:period]}" data-crossing="#{key}">
+          <span>#{title}</span>
+          <strong>#{time}</strong>
+          <small>#{heading}</small>
+          <small class="sun-window__offset">#{row && row.fetch('offset')}</small>
+          <button type="button" data-sun-interactive hidden>Rodyti danguje</button>
+        </div>
+      HTML
+    end.join
+    missing = !data['first']
+    max = data.fetch('max').round(1).to_s.tr('.', ',')
+    <<~HTML
+      <section class="sun-panel sun-window" id="sviesa" aria-labelledby="sun-photo-title">
+        <div class="sun-window__story">#{frame}</div>
+        <p class="sun-window__hint">Pirma ir paskutinė minutė, kai Saulės centras siekia pasirinktą aukštį arba yra aukščiau. Nurodytas Lietuvos laikas. Azimutas skaičiuojamas nuo tikrosios šiaurės pagal laikrodžio rodyklę. Skaičiuojama miesto atskaitos taškui, be atmosferos lūžio. Vietos reljefas ir debesys neįvertinti.</p>
+        <div class="sun-window__tool">
+          <h3 id="sun-window-location">Saulės aukštis #{esc.call(city.fetch('locative'))}</h3>
+          <time id="sun-window-date" datetime="#{first_day.fetch('date')}">#{first_day.fetch('label')}</time>
+          <div class="sun-window__select">
+            <label for="sun-angle">Kampas virš horizonto (°)</label>
+            <input type="number" id="sun-angle" min="0.1" max="89.9" step="0.1" inputmode="decimal" value="#{example[:angle]}" required disabled>
+          </div>
+          <details data-sun-interactive hidden class="sun-window__measure">
+            <summary>Apskaičiuoti kampą pagal kliūtį</summary>
+            <p>Įrašykite, kiek kliūties viršus yra aukščiau jūsų akių ir koks horizontalus atstumas iki jos.</p>
+            <form id="sun-obstacle">
+              <label>Aukščio skirtumas (m)<input type="number" min="0.01" step="any" inputmode="decimal" value="3" name="height" required></label>
+              <label>Atstumas (m)<input type="number" min="0.01" step="any" inputmode="decimal" value="30" name="distance" required></label>
+              <button type="submit">Pritaikyti kampą</button>
+            </form>
+            <p id="sun-measure-warning" role="status" hidden></p>
+          </details>
+          <div class="sun-window__output" aria-live="polite" aria-atomic="true">
+            <p id="sun-window-message"#{' hidden' unless missing}>#{missing ? "Šią dieną didžiausias Saulės aukštis yra apie #{max}°. Pasirinkite mažesnį kampą." : ''}</p>
+            <div class="sun-window__times"#{' hidden' if missing}>#{samples}</div>
+          </div>
+        </div>
       </section>
     HTML
   end
@@ -188,10 +270,11 @@ module SunrisePage
             #{metric('set', 'Saulėlydis', 'sunset-time', 'sunset-date', day.fetch('sunset'))}
             #{metric('length', 'Dienos trukmė', 'sun-day-length', 'sun-day-change', day.fetch('daylight'))}
           </section>
+          #{light_window(city, week, place)}
           #{outlook(city, week.fetch('rows'), week.fetch('comparison'))}#{seasonal_comparison(city, week) if place}
           <section class="sun-stage sun-panel" data-sun-interactive hidden aria-labelledby="sun-experience-title">
             <header class="sun-stage__header">
-              <div><h2 id="sun-experience-title">Saulės kelias danguje</h2><p id="sun-scene-caption">Pasirinktos vietos laikas ir apšvietimas.</p></div>
+              <div><h2 id="sun-experience-title" tabindex="-1">Saulės kelias danguje</h2><p id="sun-scene-caption">Pasirinktos vietos laikas ir apšvietimas.</p></div>
               <button id="sun-trajectory" type="button" aria-pressed="true"><span aria-hidden="true" class="sun-trajectory-line"></span> Saulės trajektorija</button>
             </header>
             <div class="sun-stage__visual">

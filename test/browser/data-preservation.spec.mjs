@@ -218,3 +218,54 @@ test('tools use their own calendar snapshot without a second network dependency'
  expect(missing).toEqual([]);
  expect(errors).toEqual([]);
 });
+
+test('lunar rise and set follow shared dates, calendar clicks and menu changes',async({page})=>{
+ await page.goto('/menulio-kalendorius/2028/vasaris/?data=2028-02-29&miestas=klaipeda#menulio-horizontas');
+ const city=page.locator('[data-horizon-city]'),day=page.locator('[data-horizon-date]');
+ const rise=page.locator('[data-horizon-rise]'),set=page.locator('[data-horizon-set]');
+ await expect(city).toHaveValue('klaipeda');
+ await expect(day).toHaveValue('2028-02-29');
+ await expect(set).toHaveText('23:22');
+ await city.selectOption('vilnius');
+ await expect(rise).toHaveText('07:41');
+ await expect(set).toHaveText('23:01');
+ await page.locator('.moon-crossings__month summary').click();
+ await expect(page.locator('tr[data-horizon-day]')).toHaveCount(29);
+ await day.selectOption('2028-02-10');
+ await expect(page.locator('[data-selected-date]')).toHaveValue('2028-02-10');
+ await expect(page.locator('[data-horizon-day="2028-02-10"]')).toHaveAttribute('aria-current','date');
+ await expect(rise).toHaveText(await page.locator('[data-horizon-day="2028-02-10"] td').first().innerText());
+ await page.locator('[data-lunar-date="2028-02-12"]').click();
+ await expect(day).toHaveValue('2028-02-12');
+ await page.locator('[data-try-horizon]').click();
+ await expect(day).toHaveValue('2028-02-29');
+ await expect(rise).toHaveText('07:41');
+ await expect(page.locator('[data-horizon-solar]')).toHaveAttribute('href',/\/saule\/vilnius\/\?data=2028-02-29$/);
+ const [file]=await Promise.all([page.waitForEvent('download'),page.locator('[data-horizon-save]').click()]);
+ expect(await file.failure()).toBeNull();
+ const csv=await fs.readFile(await file.path(),'utf8');
+ expect(csv.trim().split(/\r?\n/)).toHaveLength(59);
+ expect(csv).toContain('2028-02-29;Vilnius;Nusileidimas;23:01;2;299;');
+});
+
+test('city daylight angles support an obstructed horizon and a different year',async({page})=>{
+ await page.goto('/saule/akmene/?data=2028-02-29#sviesa');
+ await expect(page.locator('#sun-window-date')).toHaveAttribute('datetime','2028-02-29');
+ await expect(page.locator('#sun-season-days time').first()).toHaveAttribute('datetime','2028-06-21');
+ const input=page.locator('#sun-angle');
+ await input.fill('80');
+ await expect(page.locator('#sun-window-message')).toBeVisible();
+ await expect(page.locator('.sun-window__times')).toBeHidden();
+ await page.locator('.sun-window__measure summary').click();
+ await page.locator('#sun-obstacle button').click();
+ await expect(input).toHaveValue('5.8');
+ const row=page.locator('[data-crossing="last"]');
+ const time=await row.locator('strong').innerText();
+ expect(time).toMatch(/^\d\d:\d\d$/);
+ await row.locator('button').click();
+ await expect(page.locator('#sun-sim-time')).toHaveText(time);
+ await page.locator('#sun-date').fill('2029-06-21');
+ await page.locator('#sun-date').dispatchEvent('change');
+ await expect(page.locator('#sun-season-days time').last()).toHaveAttribute('datetime','2029-12-21');
+ await expect(page.locator('#sun-window-date')).toHaveAttribute('datetime','2029-06-21');
+});

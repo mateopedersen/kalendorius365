@@ -192,3 +192,103 @@
   .sun-week :is(th,td) { padding-inline: .26rem; }
 }
 @media print { .sun-cities { display: none; } }
+
+.sun-atlas .sun-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(390px, 1.1fr);
+  grid-template-rows: max-content 1fr;
+  grid-template-areas: "story tool" "hint tool";
+  gap: 1.25rem clamp(18px, 3vw, 44px);
+  align-items: start;
+  background: linear-gradient(120deg, #fff9ed 0%, #fafbf6 54%, #ebf3ed 100%);
+}
+.sun-window [hidden] { display: none !important; }
+.sun-window :is(.sun-window__story,.sun-window__tool) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sun-atlas .sun-window__hint {
+  grid-area: hint; border-top: 1px solid var(--solar-border); padding-top: 1rem;
+  line-height: 1.6;
+}
+.sun-window__story {
+  grid-area: story;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  line-height: 1.65;
+}
+.sun-window__story h2 { max-width: 28ch; text-wrap: balance; }
+.sun-local-source { font-weight: 700; text-underline-offset: .18em; }
+.sun-window__tool {
+  grid-area: tool;
+  display: grid;
+  gap: .75rem;
+  padding: clamp(12px, 1.9vw, 22px);
+  background: white;
+  border: 1px solid var(--solar-border);
+  border-radius: 13px;
+}
+.sun-window__tool h3 { margin: 0; line-height: 1.25; font-size: 1.22rem; }
+.sun-window__tool time { color: var(--solar-muted); margin-top: -.45rem; }
+.sun-window__select { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .45rem; }
+.sun-window label { color: var(--solar-ink); font-weight: 700; }
+.sun-window input {
+  min-width: 0; max-width: 100%; width: 100%; min-height: 44px; padding: .4rem .6rem;
+  border-radius: 8px; border: 1px solid #728c7d; color: var(--solar-ink); background: white;
+  font: inherit; font-size: max(1rem, 16px); font-variant-numeric: tabular-nums;
+}
+.sun-window #sun-angle { width: 6.5rem; }
+.sun-window__measure summary {
+  cursor: pointer; padding: .65rem 0; color: #125941; font-weight: 700;
+  text-decoration: underline; text-underline-offset: .18em;
+}
+.sun-window__measure p, .sun-window__hint { font-size: .91rem; line-height: 1.5; color: var(--solar-muted); }
+#sun-obstacle {
+  display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-top: .75rem;
+}
+#sun-obstacle label { display: grid; grid-template-rows: 1fr auto; align-items: end; gap: .35rem; }
+#sun-obstacle button { grid-column: 1 / -1; }
+.sun-window button {
+  min-width: 0; max-width: 100%; min-height: 44px;
+  font: inherit; font-size: .95rem; line-height: 1.3; font-weight: 700;
+  border-radius: 8px; border: 1px solid #7e9d91; background: white; color: #12533e;
+  cursor: pointer; padding: .5rem .7rem; white-space: normal;
+}
+.sun-window button:hover, .sun-window button:focus-visible {
+  background: #164b39; color: white; border-color: #164b39;
+}
+.sun-window__times {
+  display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+.sun-window__reading {
+  display: grid; gap: .25rem; padding: .75rem;
+  border: 1px solid var(--solar-border); border-radius: 11px;
+  background: #f3f7f4; grid-template-rows: auto auto 1fr 1fr auto;
+}
+.sun-window__reading--focus { background: #fff4d9; border-color: #ddbf77; }
+.sun-window__reading span { font-weight: 700; }
+.sun-window__reading strong { white-space: nowrap; font-size: clamp(1.65rem, 4vw, 2.1rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sun-window__reading small { font-size: .95rem; color: var(--solar-muted); }
+.sun-window__reading .sun-window__offset { font-size: .85rem; line-height: 1.28; }
+.sun-window__reading button { margin-top: .4rem; }
+#sun-window-message, #sun-measure-warning { background: #fff2d9; padding: .75rem; border-radius: .5rem; color: #674609; }
+@media (max-width: 840px) {
+  .sun-atlas .sun-window {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "story" "tool" "hint";
+  }
+  .sun-window__story h2 { max-width: none; }
+}
+@media (max-width: 430px) {
+  .sun-window__times { grid-template-columns: minmax(0, 1fr); }
+  .sun-window__reading { grid-template-columns: minmax(0,1fr) auto; grid-template-rows: repeat(4, auto); align-items: center; column-gap: .65rem; }
+  .sun-window__reading button { grid-area: 1/2/5/3; margin: 0; max-width: 6rem; }
+  #sun-obstacle { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 350px) {
+  .sun-window__reading { grid-template-columns: minmax(0, 1fr); }
+  .sun-window__reading button { grid-area: auto; max-width: none; }
+}

@@ -33,7 +33,7 @@ class FakeEvent {
   }
 }
 
-function makeHarness({ importModule = () => Promise.resolve(), withObserver = true } = {}) {
+function makeHarness({ importModule = () => Promise.resolve(), withObserver = true, search = "" } = {}) {
   const listeners = {};
   const scope = {
     addEventListener(type, listener) { listeners[type] = listener; },
@@ -52,6 +52,7 @@ function makeHarness({ importModule = () => Promise.resolve(), withObserver = tr
   const context = {
     document: { querySelector: () => scope },
     window,
+    URL, location: {href: "https://kalendorius365.lt/menulio-kalendorius/2028/vasaris/" + search},
     Element: FakeElement,
     IntersectionObserver: FakeObserver,
     MouseEvent: FakeEvent,
@@ -67,6 +68,19 @@ function makeHarness({ importModule = () => Promise.resolve(), withObserver = tr
 }
 
 const flush = () => new Promise((resolve) => setImmediate(resolve));
+
+test('loads a shared day and place without waiting for a scroll', async () => {
+  let imports = 0;
+  const harness = makeHarness({ search: "?data=2028-02-29&miestas=klaipeda", importModule: () => {
+    imports += 1;
+    return Promise.resolve();
+  } });
+  await flush();
+  assert.equal(imports, 1);
+  harness.observerCallback([{ isIntersecting: true }]);
+  await flush();
+  assert.equal(imports, 1);
+});
 
 test('keeps the astronomy module unloaded until the live tool enters view', async () => {
   let imports = 0;

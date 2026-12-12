@@ -1,7 +1,7 @@
 import { solarFor, solarPositionAt } from "./phase-5-6-8-core.js";
 import { buildSolarScene, svg } from "./shell/sunrise-scene.js";
 import { today } from "./calendar.js";
-import { dateAfter, daylightLabel as minutesLabel, solarWeek, sunClock as clock } from "./sunrise-readings.js";
+import { dateAfter, daylightLabel as minutesLabel, solarWeek, sunClock as clock, sunDateLabel, sunAboveAngle, horizonAngle } from "./sunrise-readings.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const DAY = 86400000;
@@ -30,6 +30,76 @@ function phaseFor(instant, times) {
   if (instant < times.sunrise + 3600000) return phaseLabel.morning;
   if (instant < times.sunset - 3600000) return phaseLabel.day;
   return instant < times.sunset ? phaseLabel.golden : phaseLabel.dusk;
+}
+
+
+function refreshLightGuide(date, city, times, inspect) {
+  const input = $("#sun-angle"), measure = $("#sun-obstacle");
+  if (!input || !measure) return;
+  input.disabled = false;
+  $("#sun-window-location").textContent = `Saulės aukštis ${city.place}`;
+  const stamp = $("#sun-window-date");
+  stamp.dateTime = date;
+  stamp.textContent = sunDateLabel(date);
+  const message = $("#sun-window-message"), results = $(".sun-window__times");
+  const fail = text => {
+    results.hidden = true;
+    message.textContent = text;
+    message.hidden = false;
+  };
+  function recalculate() {
+    if (!input.validity.valid || !Number.isFinite(input.valueAsNumber)) {
+      fail("Įrašykite kampą nuo 0,1° iki 89,9° vieno skaitmens po kablelio tikslumu.");
+      return;
+    }
+    const points = sunAboveAngle(date, city, input.valueAsNumber, times);
+    if (!points.first) {
+      fail(`Šią dieną didžiausias Saulės aukštis yra apie ${angleLabel(points.max)}. Pasirinkite mažesnį kampą.`);
+      return;
+    }
+    for (const key of ["first", "last"]) {
+      const el = $(`[data-crossing="${key}"]`), point = points[key];
+      $("strong", el).textContent = point.time;
+      $("small", el).textContent = `${angleLabel(point.azimuth)} · ${compass(point.azimuth)}`;
+      $(".sun-window__offset", el).textContent = point.offset;
+      const locate = $("button", el);
+      locate.setAttribute("aria-label", `Rodyti danguje ${point.time} val.`);
+      locate.onclick = () => inspect(point.instant);
+    }
+    message.hidden = true;
+    results.hidden = false;
+  }
+  input.oninput = recalculate;
+  measure.onsubmit = event => {
+    event.preventDefault();
+    const { height, distance } = measure.elements;
+    const result = horizonAngle(height.valueAsNumber, distance.valueAsNumber);
+    const warning = $("#sun-measure-warning");
+    warning.hidden = result !== null;
+    if (result === null) {
+      warning.textContent = "Patikrinkite abu atstumus. Kampas turi būti mažesnis nei 90°.";
+      return;
+    }
+    measure.closest("details").open = false;
+    input.value = String(result);
+    recalculate();
+    input.focus({ preventScroll: true });
+  };
+  recalculate();
+}
+
+function updateSeasons(entries) {
+  const body = $("#sun-season-days");
+  if (!body) return;
+  const days = ["06-21", "12-21"].map(suffix => entries.find(item => item.date.endsWith(suffix)));
+  body.replaceChildren(...days.map(day => {
+    const row = html("tr");
+    const header = html("th", undefined, { scope: "row" });
+    header.append(html("time", sunDateLabel(day.date), { datetime: day.date }));
+    row.append(header, html("td", clock(day.sunrise)), html("td", clock(day.sunset)), html("td", minutesLabel(day.dayMinutes)));
+    return row;
+  }));
+  $("#sun-season-gap").textContent = `${minutesLabel(days[0].dayMinutes - days[1].dayMinutes)} ilgiau`;
 }
 
 function setupSun() {
@@ -76,9 +146,11 @@ function setupSun() {
       const option = cityInput.selectedOptions[0];
       const city = { id: option.value, name: option.textContent, lat: Number(option.dataset.lat), lon: Number(option.dataset.lon), place: option.dataset.locative };
       if (weatherLink) {
+        const localWeather = $("#sun-visit-weather");
         const slug = weatherSlugs[city.id] || city.id;
         weatherLink.href = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ? `/orai/${slug}/` : '/orai/';
         weatherLink.textContent = `Orai ${city.place}`;
+        if (localWeather) localWeather.href = weatherLink.href;
       }
       const times = solarFor(date, city);
       if (Object.keys(moments).some(key => !Number.isFinite(times[key]))) throw Error("Nurodytai vietai ir datai Saulės laikų apskaičiuoti nepavyko.");
@@ -140,6 +212,14 @@ function setupSun() {
       const initialTime = Math.min(times.sunrise + 32 * 60000, times.noon);
       slider.value = String(sliderValue(initialTime));
       setInstant(initialTime);
+      refreshLightGuide(date, city, times, instant => {
+        stopPlayback();
+        slider.value = String(sliderValue(instant));
+        setInstant(instant);
+        const heading = $("#sun-experience-title");
+        heading.focus({ preventScroll: true });
+        heading.closest("section").scrollIntoView({ block: "center" });
+      });
 
       play.onclick = () => {
         if (frame !== null) { stopPlayback(); return; }
@@ -166,6 +246,7 @@ function setupSun() {
           return { date: stamp, ...solarFor(stamp, city) };
         });
         yearCache = { key, entries };
+        updateSeasons(entries);
       }
       const monthData = yearCache.entries.filter(item => Number(item.date.slice(5, 7)) === month);
       const monthName = new Intl.DateTimeFormat("lt-LT", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));

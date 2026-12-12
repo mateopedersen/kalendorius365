@@ -1,6 +1,6 @@
 ---
 title: "Saulėtekis ir saulėlydis Joniškyje"
-description: "Kada šiandien teka ir leidžiasi Saulė Joniškyje? Saulėtekio, saulėlydžio ir civilinės prieblandos laikai, dienos trukmė ir artimiausių dienų lentelė."
+description: "Saulėtekis ir saulėlydis Joniškyje, dienos ilgumas ir šviesos kryptis. Kaip vienoje nuotraukoje išlaikyti abiejų sinagogų spalvas?"
 tool: true
 phase_module: "sun"
 ---
@@ -50,6 +50,50 @@ phase_module: "sun"
 </article>
 
     </section>
+    <section class="sun-panel sun-window" id="sviesa" aria-labelledby="sun-photo-title">
+  <div class="sun-window__story"><h2 id="sun-photo-title">Kaip vienoje nuotraukoje išlaikyti abiejų sinagogų spalvas?</h2>
+<p>Joniškyje greta stovi Baltoji ir Raudonoji sinagogos. Jeigu šviesioji siena jau saulėta, o kita tebėra šešėlyje, vienas fasadas nuotraukoje gali prarasti detales. Patikrinkite kitą tos pačios dienos laiką, kai Saulė bus tokiame pat aukštyje, bet švies iš kitos pusės. Apsiniaukusi diena taip pat padeda sumažinti kontrastą.</p>
+<a class="sun-local-source" href="https://www.visitjoniskis.lt/sinagogu-kompleksas-2/">Joniškio sinagogų kompleksas</a>
+</div>
+  <p class="sun-window__hint">Pirma ir paskutinė minutė, kai Saulės centras siekia pasirinktą aukštį arba yra aukščiau. Nurodytas Lietuvos laikas. Azimutas skaičiuojamas nuo tikrosios šiaurės pagal laikrodžio rodyklę. Skaičiuojama miesto atskaitos taškui, be atmosferos lūžio. Vietos reljefas ir debesys neįvertinti.</p>
+  <div class="sun-window__tool">
+    <h3 id="sun-window-location">Saulės aukštis Joniškyje</h3>
+    <time id="sun-window-date" datetime="2026-12-12">2026 m. gruodžio 12 d.</time>
+    <div class="sun-window__select">
+      <label for="sun-angle">Kampas virš horizonto (°)</label>
+      <input type="number" id="sun-angle" min="0.1" max="89.9" step="0.1" inputmode="decimal" value="9" required disabled>
+    </div>
+    <details data-sun-interactive hidden class="sun-window__measure">
+      <summary>Apskaičiuoti kampą pagal kliūtį</summary>
+      <p>Įrašykite, kiek kliūties viršus yra aukščiau jūsų akių ir koks horizontalus atstumas iki jos.</p>
+      <form id="sun-obstacle">
+        <label>Aukščio skirtumas (m)<input type="number" min="0.01" step="any" inputmode="decimal" value="3" name="height" required></label>
+        <label>Atstumas (m)<input type="number" min="0.01" step="any" inputmode="decimal" value="30" name="distance" required></label>
+        <button type="submit">Pritaikyti kampą</button>
+      </form>
+      <p id="sun-measure-warning" role="status" hidden></p>
+    </details>
+    <div class="sun-window__output" aria-live="polite" aria-atomic="true">
+      <p id="sun-window-message" hidden></p>
+      <div class="sun-window__times"><div class="sun-window__reading sun-window__reading--focus" data-crossing="first">
+  <span>Ryte</span>
+  <strong>11:02</strong>
+  <small>162,1°</small>
+  <small class="sun-window__offset">133 min. po saulėtekio</small>
+  <button type="button" data-sun-interactive hidden>Rodyti danguje</button>
+</div>
+<div class="sun-window__reading" data-crossing="last">
+  <span>Vakare</span>
+  <strong>13:36</strong>
+  <small>197,8°</small>
+  <small class="sun-window__offset">133 min. iki saulėlydžio</small>
+  <button type="button" data-sun-interactive hidden>Rodyti danguje</button>
+</div>
+</div>
+    </div>
+  </div>
+</section>
+
     <section class="sun-panel sun-week" aria-labelledby="sun-week-title">
   <h2 id="sun-week-title">Saulės laikų lentelė nuo pasirinktos datos</h2>
   <p id="sun-week-change">Paskutinę lentelės dieną šviesus paros metas yra 6 min. trumpesnis nei pirmąją.</p>
@@ -67,18 +111,18 @@ phase_module: "sun"
 </section>
 <section class="sun-panel sun-week" id="sezonu-palyginimas" aria-labelledby="sun-seasonal-title">
   <h2 id="sun-seasonal-title">Kiek skiriasi vasaros ir žiemos dienos Joniškyje?</h2>
-  <p>Birželio 21 d. diena Joniškyje trunka <strong>10 val. 47 min. ilgiau</strong> nei gruodžio 21 d. Palyginkite ne tik vakaro saulėlydį, bet ir rytą: dalis šio skirtumo atsiranda dėl ankstesnio saulėtekio.</p>
+  <p>Birželio 21 d. diena Joniškyje trunka <strong id="sun-season-gap">10 val. 47 min. ilgiau</strong> nei gruodžio 21 d. Vasarą Saulė ir anksčiau teka, ir vėliau leidžiasi.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Sezoninis Saulės laikų palyginimas">
     <table class="data-table"><caption>Abiejų datų laikai Lietuvos laiku</caption>
-      <thead><tr><th scope="col">Data</th><th scope="col">Saulėtekis</th><th scope="col">Saulėlydis</th><th scope="col">Dienos trukmė</th></tr></thead><tbody><tr><th scope="row"><time datetime="2026-06-21">2026 m. birželio 21 d.</time></th><td>04:36</td><td>22:17</td><td>17 val. 41 min.</td></tr><tr><th scope="row"><time datetime="2026-12-21">2026 m. gruodžio 21 d.</time></th><td>08:56</td><td>15:50</td><td>6 val. 54 min.</td></tr></tbody>
+      <thead><tr><th scope="col">Data</th><th scope="col">Saulėtekis</th><th scope="col">Saulėlydis</th><th scope="col">Dienos trukmė</th></tr></thead><tbody id="sun-season-days"><tr><th scope="row"><time datetime="2026-06-21">2026 m. birželio 21 d.</time></th><td>04:36</td><td>22:17</td><td>17 val. 41 min.</td></tr><tr><th scope="row"><time datetime="2026-12-21">2026 m. gruodžio 21 d.</time></th><td>08:56</td><td>15:50</td><td>6 val. 54 min.</td></tr></tbody>
     </table>
   </div>
-  <p>Laikai apskaičiuoti miesto atskaitos taškui ir lygiam horizontui. Rytiniam pasivaikščiojimui ar vakaro fotografijai pasirinkite tikrą išvykos datą viršuje ir patikrinkite debesuotumą <a href="/orai/miestai/">miesto orų prognozėje</a>. <a href="/dienos-ilgumas/">Palyginkite dienos trukmę kituose Lietuvos miestuose</a>.</p>
+  <p>Laikai apskaičiuoti miesto atskaitos taškui ir lygiam horizontui. Rytiniam pasivaikščiojimui ar vakaro fotografijai pasirinkite tikrą išvykos datą viršuje ir patikrinkite debesuotumą <a id="sun-visit-weather" href="/orai/miestai/">miesto orų prognozėje</a>. <a href="/dienos-ilgumas/">Palyginkite dienos trukmę kituose Lietuvos miestuose</a>.</p>
 </section>
 
     <section class="sun-stage sun-panel" data-sun-interactive hidden aria-labelledby="sun-experience-title">
       <header class="sun-stage__header">
-        <div><h2 id="sun-experience-title">Saulės kelias danguje</h2><p id="sun-scene-caption">Pasirinktos vietos laikas ir apšvietimas.</p></div>
+        <div><h2 id="sun-experience-title" tabindex="-1">Saulės kelias danguje</h2><p id="sun-scene-caption">Pasirinktos vietos laikas ir apšvietimas.</p></div>
         <button id="sun-trajectory" type="button" aria-pressed="true"><span aria-hidden="true" class="sun-trajectory-line"></span> Saulės trajektorija</button>
       </header>
       <div class="sun-stage__visual">

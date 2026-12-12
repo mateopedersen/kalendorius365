@@ -50,6 +50,50 @@ phase_module: "sun"
 </article>
 
     </section>
+    <section class="sun-panel sun-window" id="sviesa" aria-labelledby="sun-photo-title">
+  <div class="sun-window__story"><h2 id="sun-photo-title">Kada Saulė pakils virš stogų?</h2>
+<p>Už lango matomas stogas gali užstoti tiesioginius ryto spindulius. Jei jo kraštas yra 3 m aukščiau akių ir už 30 m nuo jūsų, pasirinkite 5,8° kampą. Ryto laiką naudokite žiūrėdami į rytų pusę, vakaro laiką į vakarų pusę. Abiem atvejais patikrinkite, ar stogas yra nurodyta kryptimi.</p>
+<a class="sun-local-source" href="#sun-method-title">Kaip skaičiuojama Saulės padėtis?</a>
+</div>
+  <p class="sun-window__hint">Pirma ir paskutinė minutė, kai Saulės centras siekia pasirinktą aukštį arba yra aukščiau. Nurodytas Lietuvos laikas. Azimutas skaičiuojamas nuo tikrosios šiaurės pagal laikrodžio rodyklę. Skaičiuojama miesto atskaitos taškui, be atmosferos lūžio. Vietos reljefas ir debesys neįvertinti.</p>
+  <div class="sun-window__tool">
+    <h3 id="sun-window-location">Saulės aukštis Vilniuje</h3>
+    <time id="sun-window-date" datetime="2026-12-12">2026 m. gruodžio 12 d.</time>
+    <div class="sun-window__select">
+      <label for="sun-angle">Kampas virš horizonto (°)</label>
+      <input type="number" id="sun-angle" min="0.1" max="89.9" step="0.1" inputmode="decimal" value="5" required disabled>
+    </div>
+    <details data-sun-interactive hidden class="sun-window__measure">
+      <summary>Apskaičiuoti kampą pagal kliūtį</summary>
+      <p>Įrašykite, kiek kliūties viršus yra aukščiau jūsų akių ir koks horizontalus atstumas iki jos.</p>
+      <form id="sun-obstacle">
+        <label>Aukščio skirtumas (m)<input type="number" min="0.01" step="any" inputmode="decimal" value="3" name="height" required></label>
+        <label>Atstumas (m)<input type="number" min="0.01" step="any" inputmode="decimal" value="30" name="distance" required></label>
+        <button type="submit">Pritaikyti kampą</button>
+      </form>
+      <p id="sun-measure-warning" role="status" hidden></p>
+    </details>
+    <div class="sun-window__output" aria-live="polite" aria-atomic="true">
+      <p id="sun-window-message" hidden></p>
+      <div class="sun-window__times"><div class="sun-window__reading" data-crossing="first">
+  <span>Ryte</span>
+  <strong>09:33</strong>
+  <small>143,7°</small>
+  <small class="sun-window__offset">60 min. po saulėtekio</small>
+  <button type="button" data-sun-interactive hidden>Rodyti danguje</button>
+</div>
+<div class="sun-window__reading" data-crossing="last">
+  <span>Vakare</span>
+  <strong>14:52</strong>
+  <small>216,3°</small>
+  <small class="sun-window__offset">60 min. iki saulėlydžio</small>
+  <button type="button" data-sun-interactive hidden>Rodyti danguje</button>
+</div>
+</div>
+    </div>
+  </div>
+</section>
+
     <section class="sun-panel sun-week" aria-labelledby="sun-week-title">
   <h2 id="sun-week-title">Saulės laikų lentelė nuo pasirinktos datos</h2>
   <p id="sun-week-change">Paskutinę lentelės dieną šviesus paros metas yra 5 min. trumpesnis nei pirmąją.</p>
@@ -68,7 +112,7 @@ phase_module: "sun"
 
     <section class="sun-stage sun-panel" data-sun-interactive hidden aria-labelledby="sun-experience-title">
       <header class="sun-stage__header">
-        <div><h2 id="sun-experience-title">Saulės kelias danguje</h2><p id="sun-scene-caption">Pasirinktos vietos laikas ir apšvietimas.</p></div>
+        <div><h2 id="sun-experience-title" tabindex="-1">Saulės kelias danguje</h2><p id="sun-scene-caption">Pasirinktos vietos laikas ir apšvietimas.</p></div>
         <button id="sun-trajectory" type="button" aria-pressed="true"><span aria-hidden="true" class="sun-trajectory-line"></span> Saulės trajektorija</button>
       </header>
       <div class="sun-stage__visual">

@@ -7,6 +7,15 @@ function loadLunarTools() {
   if (moduleLoaded) return Promise.resolve(true);
   modulePromise ||= import("./lunar.js").then(() => {
     moduleLoaded = true;
+    const panel = scope.querySelector("#menulio-horizontas");
+    if (panel instanceof Element) {
+      // The calendar and its downloads must remain usable if the optional
+      // location tool cannot load. It reads the calendar's selected day.
+      import("./horizon-panel.js").then(({setupHorizon}) => setupHorizon(scope)).catch(() => {
+        const note = panel.querySelector("[data-horizon-status]");
+        if (note) note.hidden = false;
+      });
+    }
     return true;
   }).catch(() => {
     modulePromise = undefined;
@@ -18,6 +27,7 @@ function loadLunarTools() {
 }
 
 if (scope) {
+  if (scope.querySelector("#menulio-horizontas") && new URL(location.href).searchParams.has("data")) loadLunarTools();
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
@@ -25,7 +35,7 @@ if (scope) {
         loadLunarTools();
       }
     });
-    for (const target of scope.querySelectorAll(".lunar-selected, [data-live-moon]")) {
+    for (const target of scope.querySelectorAll(".lunar-selected, [data-live-moon], #menulio-horizontas")) {
       observer.observe(target);
     }
   } else {

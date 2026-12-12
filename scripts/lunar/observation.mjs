@@ -1,5 +1,8 @@
 import { Astronomy } from '../../site/assets/lunar/astronomy-engine.js';
 import { lunarState, noonInVilnius, ZONE } from '../../site/assets/lunar/lunar-engine.js';
+import { moonCrossings, crossingSummary } from '../../site/assets/lunar/horizon.js';
+import { solarFor } from '../../site/assets/phase-5-6-8-core.js';
+import { sunClock } from '../../site/assets/sunrise-readings.js';
 import { WEATHER_CITY_BY_ID } from '../../shared/weather-cities.js';
 
 const cities = ['vilnius', 'klaipeda'];
@@ -29,7 +32,13 @@ for (const year of years) {
     for (const [city, observer] of observers) {
       const sun = geometricAltitude(Astronomy.Body.Sun, time, observer);
       const moon = geometricAltitude(Astronomy.Body.Moon, time, observer);
-      report[date][city] = { sun, moon };
+      const { latitude, longitude } = WEATHER_CITY_BY_ID.get(city);
+      const { sunrise, sunset } = solarFor(date, { lat: latitude, lon: longitude });
+      const { rise, set, hours } = moonCrossings(date, latitude, longitude);
+      report[date][city] = {
+        sun, moon, sunrise: sunClock(sunrise), sunset: sunClock(sunset),
+        rise: crossingSummary(rise, hours), set: crossingSummary(set, hours)
+      };
     }
   }
 }
