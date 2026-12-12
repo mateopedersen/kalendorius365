@@ -186,3 +186,26 @@
 .lunar-live-art canvas[aria-label="Mėnulio paviršiaus iliustracija"] {
   background: url("/assets/lunar/albedo-web.webp") center / contain no-repeat;
 }
+
+/* Same orientation and sampling time for both noon views. */
+.lunar-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:center;gap:clamp(16px,3vw,38px);min-width:0}
+.lunar-pair>div{min-width:0}
+.lunar-pair h2{font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.25;margin:0 0 12px;text-wrap:balance}
+.lunar-pair p{line-height:1.65;margin:0}
+.lunar-pair-tool{padding:clamp(14px,2.4vw,24px);border:1px solid #bed1d3;background:#f4f8f7;border-radius:16px}
+.lunar-pair-tool h3{margin:0 0 4px;font-size:1.15rem}
+.lunar-pair-tool>p{font-size:.94rem;color:#425664}
+.lunar-pair-images{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,202px),1fr));margin-top:16px}
+.lunar-pair-images>[data-sample-day]{min-width:0;display:grid;grid-template-columns:clamp(56px,6vw,82px) minmax(0,1fr);align-items:center;gap:10px}
+.lunar-pair-images img{width:100%;height:auto;aspect-ratio:1;border-radius:50%;background:#0b1620}
+.lunar-pair-images strong{display:block;line-height:1.25;margin:6px 0;font-variant-numeric:tabular-nums;font-size:1.28rem;color:#193e44}
+.lunar-pair-images span,.lunar-pair-actions output{font-size:.92rem;line-height:1.4;color:#354d56;overflow-wrap:anywhere}
+.lunar-pair-images :is(time,a){font-weight:700}
+.lunar-pair-tool [hidden]{display:none}
+.lunar-pair-tool select{width:100%;margin:0;padding:6px 20px 6px 7px;min-width:0;min-height:44px;color:#17343c;background-color:#fff;border:1px solid #778f92;border-radius:8px;font:inherit;font-size:1rem}
+.lunar-pair-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:14px;border-top:1px solid #c6d7d6;margin-top:14px}
+.lunar-pair-actions output{flex:1 1 156px}
+.lunar-pair-actions .lunar-button{border:1px solid #678683;color:#153f3b;background:#fff;font-size:.94rem;min-height:44px}
+.lunar-pair-actions .lunar-button:disabled{border-color:#c6d7d6;color:#576663;cursor:default}
+.lunar-pair-actions .lunar-button:enabled:hover{color:#fff;background:#15463e}
+@media print{.lunar-pair{display:none}}

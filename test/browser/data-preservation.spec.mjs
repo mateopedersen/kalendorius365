@@ -27,7 +27,7 @@ test('homepage blocks note controls until its calendar data and handlers are rea
 
 test('shift planner does not accept and discard input before required data loads',async({page})=>{
  let release;const gate=new Promise(resolve=>{release=resolve;});
- await page.route('**/data/calendar.json',async route=>{await gate;await route.continue();});
+ await page.route('**/phase-5-6-8.js*',async route=>{await gate;await route.continue();});
  try {
   await page.goto('/pamainu-grafikas/',{waitUntil:'domcontentloaded'});
   await expect(page.locator('#shift-planner')).toHaveAttribute('aria-busy','true');
@@ -38,9 +38,9 @@ test('shift planner does not accept and discard input before required data loads
  } finally {release();}
 });
 
-test('date calculator keeps browser-filled dates while its calendar data is loading',async({page})=>{
+test('date calculator keeps browser-filled dates while the tool module is loading',async({page})=>{
  let release;const gate=new Promise(resolve=>{release=resolve;});
- await page.route('**/data/calendar.json',async route=>{await gate;await route.continue();});
+ await page.route('**/tools.js*',async route=>{await gate;await route.continue();});
  const navigation=page.goto('/datos-skaiciuokle/',{waitUntil:'domcontentloaded'});
  try{
   const form=page.locator('#calculator');await expect(form).toHaveAttribute('aria-busy','true');
@@ -56,7 +56,7 @@ test('date calculator keeps browser-filled dates while its calendar data is load
 
 test('ISO date input survives async tool startup without being reset',async({page})=>{
  let release;const gate=new Promise(resolve=>{release=resolve;});
- await page.route('**/data/calendar.json',async route=>{await gate;await route.continue();});
+ await page.route('**/tools.js*',async route=>{await gate;await route.continue();});
  const navigation=page.goto('/savaites/2027/',{waitUntil:'domcontentloaded'});
  try{
   const input=page.locator('#iso-date');await expect(input).toHaveAttribute('aria-busy','true');
@@ -69,7 +69,7 @@ test('ISO date input survives async tool startup without being reset',async({pag
 
 test('workday date control stays inert until its holiday data and calculation are ready',async({page})=>{
  let release;const gate=new Promise(resolve=>{release=resolve;});
- await page.route('**/data/calendar.json',async route=>{await gate;await route.continue();});
+ await page.route('**/tools.js*',async route=>{await gate;await route.continue();});
  const navigation=page.goto('/darbo-dienos/2027/',{waitUntil:'domcontentloaded'});
  try{
   const form=page.locator('#workday-check-form');await expect(form).toHaveAttribute('aria-busy','true');
@@ -198,4 +198,23 @@ test('annual lunar ICS downloads on the first interaction without loading anothe
  await page.goto('/menulio-kalendorius/2028/');
  const [file]=await Promise.all([page.waitForEvent('download',{timeout:15000}),page.locator('[data-all-ics]').click()]);
  expect(await file.failure()).toBeNull();const text=(await fs.readFile(await file.path())).toString('utf8');expect(text).toContain('BEGIN:VCALENDAR');expect(text).toContain('BEGIN:VEVENT');expect(text).toContain('2028');
+});
+
+test('tools use their own calendar snapshot without a second network dependency',async({page})=>{
+ const missing=[],errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/data/calendar.json',route=>{missing.push(route.request().url());return route.abort()});
+ await page.route('**/data/lt/work-rest-rules.json',route=>{missing.push(route.request().url());return route.abort()});
+ await page.goto('/darbo-dienos/2027/');
+ await expect(page.locator('#workday-check-form')).toHaveAttribute('aria-busy','false');
+ await page.locator('#workday-check-date').fill('2027-02-16');
+ await page.locator('#workday-check-date').dispatchEvent('change');
+ await expect(page.locator('[data-workday-state]')).toHaveText('Šventinė nedarbo diena');
+ await page.goto('/savaites/2028/');
+ await expect(page.locator('#iso-date')).toHaveAttribute('aria-busy','false');
+ await page.goto('/pamainu-grafikas/');
+ await expect(page.locator('#shift-planner')).not.toHaveAttribute('aria-busy','true');
+ await expect(page.locator('#shift-preset')).toBeEnabled();
+ expect(missing).toEqual([]);
+ expect(errors).toEqual([]);
 });

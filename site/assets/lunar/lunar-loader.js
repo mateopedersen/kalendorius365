@@ -71,3 +71,52 @@ if (scope) {
     });
   }, true);
 }
+
+// The two-date comparison works even when a texture or the astronomy module is unavailable.
+const pair = scope?.querySelector("[data-pair-select]")?.closest(".lunar-pair-tool");
+if (pair) {
+  const dates = new Map();
+  for (const b of scope.querySelectorAll("[data-lunar-date]")) {
+    dates.set(b.dataset.lunarDate, {
+      date: b.dataset.lunarDate, pct: b.dataset.noonPct,
+      phase: b.dataset.stage, image: b.querySelector("img").src,
+    });
+  }
+  const format = new Intl.DateTimeFormat("lt-LT", { timeZone: "UTC", month: "long", day: "numeric" });
+  const items = Array.from(pair.querySelectorAll("[data-sample-day]"));
+  const controls = items.map(c => c.querySelector("select"));
+  const reset = pair.querySelector("[data-pair-reset]");
+  const reflect = () => {
+    const selected = controls.map(c => dates.get(c.value));
+    for (const [i, frame] of items.entries()) {
+      frame.querySelector("strong").textContent = selected[i].pct + " %";
+      frame.querySelector("span").textContent = selected[i].phase;
+      frame.querySelector("img").src = selected[i].image;
+    }
+    const [a, b] = selected;
+    // Compare the displayed tenths, not more precise values hidden from the reader.
+    const difference = Math.abs(Number(b.pct.replace(",", ".")) - Number(a.pct.replace(",", ".")));
+    const number = difference.toFixed(1).replace(".", ",");
+    pair.querySelector("output").textContent = a.date === b.date
+      ? "Pasirinkote tą pačią datą."
+      : difference < 0.05 ? "Suapvalintos reikšmės sutampa."
+      : "Skirtumas procentiniais punktais – " + number + ".";
+    reset.disabled = items.every((item, i) => item.dataset.sampleDay === selected[i].date);
+  };
+  for (const [idx, control] of controls.entries()) {
+    for (const key of dates.keys()) {
+      control.add(new Option(format.format(new Date(key + "T12:00:00Z")), key));
+    }
+    control.value = items[idx].dataset.sampleDay;
+    control.addEventListener("change", reflect);
+    control.hidden = false;
+  }
+  reset.onclick = () => {
+    controls.forEach((c, i) => { c.value = items[i].dataset.sampleDay; });
+    reflect();
+    controls[0].focus();
+  };
+  reflect();
+  items.forEach(item => { item.querySelector("time").hidden = true; });
+  pair.querySelector(".lunar-pair-actions").hidden = false;
+}

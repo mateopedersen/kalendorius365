@@ -5,7 +5,7 @@ hero_share: true
 catalog_finder: true
 ---
 {% include tool-page-head.html icon="celebrations" title="Lietuvos renginių kalendorius" lead="Festivalių, mugių ir miesto švenčių datos, programos bei praktinė informacija lankytojams." %}
-{% assign confirmed = site.data.lithuanian_dates.festivals | where_exp: "event", "event.start" | sort: "start" %}
+{% assign confirmed = site.data.lithuanian_dates.festivals | where_exp: "event", "event.start" | by_event_date %}
 {% assign upcoming_programmes = site.data.lithuanian_dates.festivals | where_exp: "event", "event.start == nil" %}
 {% assign cities = site.data.lithuanian_dates.festivals | map: "city" | uniq | sort_natural %}
 <section class="panel catalog-finder" data-event-finder aria-labelledby="event-finder-title" hidden>

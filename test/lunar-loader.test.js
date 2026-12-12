@@ -38,7 +38,7 @@ function makeHarness({ importModule = () => Promise.resolve(), withObserver = tr
   const scope = {
     addEventListener(type, listener) { listeners[type] = listener; },
     querySelectorAll() { return [new FakeElement('visible')]; },
-    querySelector() { return { textContent: '' }; },
+    querySelector(selector) { return selector === '[data-pair-select]' ? null : { textContent: '' }; },
   };
   let observerCallback;
   class FakeObserver {

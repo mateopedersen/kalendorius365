@@ -129,6 +129,33 @@ def month_example(year, month, day_groups, statutory, summary):
 <p>{E(answer)}</p><p>{links}</p></section>'''
 
 
+def read_month_cases():
+    """Keep prose paired with its event and day, even if recurrence rules change."""
+    cases = {}
+    seen = set()
+    for row in (ROOT / 'data/editorial/holiday-choices.psv').read_text().splitlines():
+        key, theme, intro, question, answer, *features = row.split('|')
+        year, month = map(int, key.split('-'))
+        cards = []
+        for item in features:
+            day, name, title, text = item.split('~')
+            cards.append((date(year, month, int(day)).isoformat(), name, title, text))
+        values = [intro, question, answer, *(item[3] for item in cards)]
+        if ((year, month) in cases or not intro.startswith(f'{year} m.')
+                or len(cards) != 3 or len(set(x[1] for x in cards)) != 3
+                or not all(values) or len(set(values)) != len(values) or seen.intersection(values)):
+            raise ValueError(f'Incomplete or repeated holiday guide: {key}')
+        seen.update(values)
+        cases[year, month] = (theme, intro, question, answer, cards)
+    expected = {(y, m) for y in YEARS if y != 2027 for m in range(1, 13)}
+    if set(cases) != expected:
+        raise ValueError(f'Check holiday guide inventory: {expected ^ set(cases)}')
+    return cases
+
+
+MONTH_CASES = read_month_cases()
+
+
 def render_year(year, engine, links, festivals):
     entries = sorted(events_in_year(year, engine, links), key=lambda e: (e['date'], not e['statutory_nonworking'], e['id']))
     for m, (theme, intro, spots, q, a) in enumerate(MONTH_NOTES, 1):
@@ -136,15 +163,13 @@ def render_year(year, engine, links, festivals):
         media = MEDIA[m-1]
         events = [event for event in entries if date.fromisoformat(event['date']).month == m]
         if year != 2027:
-            chosen = [e for key, _, _ in spots for e in events if e['id'] == key]
-            chosen += [e for e in events if e not in chosen]
-            spots = [(e['id'], e['title'], e['summary']) for e in chosen[:3]]
-            theme = 'Lietuvos švenčių kalendorius'
-            examples = ', '.join(f"{e['title']} ({readable(e['date'])})" for e in chosen[:3])
-            intro = f'{year} m. {gen} datos: {examples}. Pasirinkite dieną, kad atvertumėte jos gidą.'
-            q = f'Kiek {gen} yra šventinių nedarbo dienų?'
-            dates = [readable(e['date']) for e in events if e['statutory_nonworking']]
-            a = ('Pagal Darbo kodekso 123 straipsnį: ' + ', '.join(dates)) if dates else 'Pagal Darbo kodekso 123 straipsnį šiame mėnesyje šventinių nedarbo dienų nėra.'
+            theme, intro, q, a, cards = MONTH_CASES[year, m]
+            calendar_days = {item['id']: item['date'] for item in events}
+            spots = []
+            for day, event_id, heading, tip in cards:
+                if calendar_days.get(event_id) != day:
+                    raise ValueError(f'Holiday guide needs review: {day} {event_id}')
+                spots.append((event_id, heading, tip))
         for e in events:
             # Share the current source copy with the holiday detail pages while
             # preserving the verified registry's dates and legal categories.
@@ -162,8 +187,8 @@ def render_year(year, engine, links, festivals):
         holidays = {event['date']: event['title'] for event in events if event['statutory_nonworking']}
         month_answer = f'{year} m. {gen} mėnesį šventinių dienų pagal Darbo kodeksą nėra.'
         if holidays:
-            dates_and_names = '. '.join(f'{readable(day)} – {name}' for day, name in holidays.items())
-            month_answer = f'{year} m. {gen} mėnesį šventinių dienų pagal Darbo kodeksą – {stat}. {dates_and_names}.'
+            dates_and_names = ' · '.join(f'{readable(day)} – {name}' for day, name in holidays.items())
+            month_answer = f'Pagal Darbo kodeksą šventinės dienos šį mėnesį: {dates_and_names}.' if stat > 1 else f'Vienintelė šventinė diena pagal Darbo kodeksą: {dates_and_names}.'
         metrics=f'<dl class="mh-metrics"><div><dt>Šventinės dienos</dt><dd>{stat}<span>pagal DK 123 str.</span></dd></div><div><dt>Atmintinų dienų įrašai</dt><dd>{comm}<span>pagal įstatymą</span></dd></div><div><dt>Kitos patikrintos datos</dt><dd>{other}<span>tradicijos ir tarptautinės dienos</span></dd></div></dl>'
         filters='<div class="mh-filters" role="group" aria-label="Datos pagal kategoriją"><button type="button" data-category-filter="all" disabled aria-pressed="true">Visos datos</button>'+''.join(f'<button type="button" data-category-filter="{c}" disabled aria-pressed="false">{icon(CATS[c][2])}{CATS[c][0]}</button>' for c in cats)+'</div>'
         controls=f'<div class="mh-controls" data-enhance>{filters}<div class="mh-search-row"><label for="mh-search">Ieškoti šio mėnesio datų<input id="mh-search" disabled type="search" placeholder="Diena, pavadinimas ar tema…" autocomplete="off"></label><button type="button" data-reset disabled>{icon("reset")}Išvalyti filtrus</button></div><p class="mh-results" role="status" aria-live="polite" aria-atomic="true">Rodoma įrašų: {len(events)}.</p></div>'
@@ -214,13 +239,13 @@ def render_year(year, engine, links, festivals):
 <div class="mh-calendar-column"><div class="mh-calendar-shell">{nav}{day_calendar(m,events,engine,year,happening)}<div class="mh-legend">{''.join(f'<span><i class="mh-mark mh-mark--{c}" aria-hidden="true"></i>{SHORT[c]}</span>' for c in cats)}{festival_legend}</div><p id="mh-day-info" class="mh-day-info" tabindex="-1" aria-live="polite">Pasirinkite datą. Nepažymėtoms dienoms šiame sąraše įrašų nėra.</p><a class="mh-next" href="#data-{first}" data-next-date>{icon('arrow')}<span>Pirmoji pažymėta data: {readable(first)}</span></a></div><aside class="mh-work-note"><strong>Ar tai laisva diena?</strong><p>DK 123 str. šventinėmis dienomis paprastai nedirbama. Atmintinos dienos ir tradicijos papildomos nedarbo dienos savaime nesuteikia.</p>{link(work_path,work_label+' '+icon('arrow'))}</aside></div>
 <div class="mh-events-list" role="region" aria-label="Patikrintos mėnesio datos">{groups}<p class="mh-empty" hidden>Datų pagal pasirinktus filtrus nerasta. Pakeiskite paiešką arba išvalykite filtrus.</p></div></section>
 <section class="mh-focus" aria-labelledby="mh-focus-title"><div class="mh-section-head"><div><p class="eyebrow">Mėnesio akcentai</p><h2 id="mh-focus-title">Svarbiausios {gen} datos</h2></div></div><div class="mh-focus-grid">{focus}</div></section>
-{festival_section}{informal}\n<section class="mh-planning"><div><p class="eyebrow">Iš kalendoriaus – į jūsų planus</p><h2>Atsisiųskite arba atsispausdinkite</h2><p>{print_note} Sveikinimų datas rasite {link(f'/vardadieniai/{slug}/', f'{gen} vardadienių sąraše')}.</p></div><div class="mh-actions">{link(print_path,icon('download')+print_label,'button primary')}{link(f'/assets/holiday-guides-ics/{year}-{slug}.ics',icon('calendar')+'Viso mėnesio datos · ICS','button')}<button type="button" data-print>{icon('print')}Spausdinti šį gidą</button></div></section>
+{festival_section}{informal}\n<section class="mh-planning"><div><p class="eyebrow">Kalendorius namams ir darbui</p><h2>Atsisiųskite arba atsispausdinkite</h2><p>{print_note} Sveikinimų datas rasite {link(f'/vardadieniai/{slug}/', f'{gen} vardadienių sąraše')}.</p></div><div class="mh-actions">{link(print_path,icon('download')+print_label,'button primary')}{link(f'/assets/holiday-guides-ics/{year}-{slug}.ics',icon('calendar')+'Viso mėnesio datos · ICS','button')}<button type="button" data-print>{icon('print')}Spausdinti šį gidą</button></div></section>
 {example}
-<section class="mh-faq" aria-labelledby="mh-question-title"><h2 id="mh-question-title">Dažnas klausimas</h2><details><summary>{E(q)}</summary><p>{E(a)}</p></details></section>
-<section class="mh-sources" aria-labelledby="mh-sources-title"><h2 id="mh-sources-title">Šaltiniai ir metodika</h2><p>Duomenys patikrinti <time datetime="2026-11-20">2026 m. lapkričio 20 d.</time> Remtasi paskelbta Darbo kodekso redakcija, numatyta nuo 2027-01-01, ir Atmintinų dienų įstatymo redakcija nuo 2027-01-01. Vėliau priimti pakeitimai gali turėti įtakos.</p><details><summary>Kaip atrinktos ir patikrintos datos?</summary><p>Pateikiami šiame gide naudojamos redakcijos atmintinų dienų įstatymo įrašai, DK 123 str. šventinės dienos ir atrinktos šaltiniais pagrįstos tradicijos bei tarptautinės dienos. Keli minėjimai viename įstatymo punkte išlaikomi kartu. Kilnojamosios datos apskaičiuotos {year} metams; Velykoms taikomas vakarietiškasis Grigaliaus kalendorius. Renginių programos neprilyginamos kalendorinėms datoms. Tekstas parengtas ir peržiūrėtas pasitelkiant dirbtinį intelektą. Nepriklausoma gimtakalbio redaktoriaus ar teisininko peržiūra neatlikta.</p><p>Pastebėjote netikslumą? {link('/privatumas/#controller','Susisiekimo duomenys ir pastabų pateikimas')}.</p></details><ul>{sources}</ul></section>
+<section class="mh-faq" aria-labelledby="mh-question-title"><h2 id="mh-question-title">Apie {gen} datas</h2><details><summary>{E(q)}</summary><p>{E(a)}</p></details></section>
+<section class="mh-sources" aria-labelledby="mh-sources-title"><h2 id="mh-sources-title">Šaltiniai ir metodika</h2><p>Teisės aktų redakcijos nuo <time datetime="2027-01-01">2027 m. sausio 1 d.</time> tikrintos <time datetime="2026-11-20">2026 m. lapkričio 20 d.</time> Vėlesni pakeitimai gali turėti įtakos datoms.</p><details><summary>Kaip atrinktos ir patikrintos datos?</summary><p>Atskirai žymime šventines dienas, įstatyme nurodytus minėjimus ir pasirinktas tradicijas. Vieno įstatymo punkto minėjimai rodomi kartu. Kilnojamąsias datas skaičiavome {year} metams, Velykas pagal Grigaliaus kalendorių. Tekstas parengtas ir peržiūrėtas pasitelkiant dirbtinį intelektą. Nepriklausoma gimtakalbio redaktoriaus ar teisininko peržiūra neatlikta.</p><p>Pastebėjote netikslumą? {link('/privatumas/#controller','Susisiekimo duomenys ir pastabų pateikimas')}.</p></details><ul>{sources}</ul></section>
 {month_selector(year, m)}<nav class="mh-related" aria-label="Susiję kalendoriai">{link('/sventes/','Visos Lietuvos šventės')}{link('/renginiai/','Renginių ir festivalių kalendorius')}{link(f'/sventes/{year}/',f'{year} m. šventinės dienos')}{link(f'/{year}/',f'{year} m. spausdinami kalendoriai')}{season_link}</nav>
 </article>'''
-        graph={'@context':'https://schema.org','@type':'CollectionPage','@id':'https://kalendorius365.lt'+url(m, year)+'#gidas','name':title,'description':intro,'url':'https://kalendorius365.lt'+url(m, year),'inLanguage':'lt-LT','dateModified':DATA['reviewed'],'image':'https://kalendorius365.lt'+media['src'],'mainEntity':{'@type':'ItemList','numberOfItems':len(events),'itemListElement':[{'@type':'ListItem','position':i,'name':e['title'],'url':'https://kalendorius365.lt'+guide_href(e['links'][0][1],year)} for i,e in enumerate(events,1)]}}
+        graph={'@context':'https://schema.org','@type':'CollectionPage','@id':'https://kalendorius365.lt'+url(m, year)+'#gidas','name':title,'description':intro,'url':'https://kalendorius365.lt'+url(m, year),'inLanguage':'lt-LT','dateModified':'2026-12-12','image':'https://kalendorius365.lt'+media['src'],'mainEntity':{'@type':'ItemList','numberOfItems':len(events),'itemListElement':[{'@type':'ListItem','position':i,'name':e['title'],'url':'https://kalendorius365.lt'+guide_href(e['links'][0][1],year)} for i,e in enumerate(events,1)]}}
         html+='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False).replace('</','<\\/')+'</script>'
         meta={'title':title,'description':META_DESCRIPTIONS[m-1] if year == 2027 else intro,'monthly_holidays':True,'breadcrumb_month':name,'holiday_year':year,'og_image':media['src'].replace('-hero.svg','-og.png'),'og_image_alt':f'{year} m. {gen} švenčių gidas. '+media['alt']}
         p=ROOT/f'site/sventes/{year}/{slug}/index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text('---\n'+'\n'.join(k+': '+json.dumps(v,ensure_ascii=False) for k,v in meta.items())+'\n---\n'+html+'\n')

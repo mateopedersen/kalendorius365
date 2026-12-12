@@ -31,12 +31,9 @@ const validISODate = (value) => {
   const date = new Date(Date.UTC(y, m - 1, d));
   return date.toISOString().slice(0, 10) === value;
 };
-const hasShiftPlanner = Boolean($("#shift-planner"));
-const CALENDAR_DATA = hasShiftPlanner ? await fetch("/assets/data/calendar.json").then((r) => {
-  if (!r.ok) throw Error("Kalendoriaus dienų rinkinio nepavyko įkelti.");
-  return r.json();
-}).catch(() => ({ holidays: [] })) : { holidays: [] };
-const REST_RULES = hasShiftPlanner ? await fetch("/assets/data/lt/work-rest-rules.json").then((r) => r.ok ? r.json() : null).catch(() => null) : null;
+const { calendar: CALENDAR_DATA, rest: REST_RULES } = $("#shift-planner")
+  ? JSON.parse($("#calendar-tool-data").textContent)
+  : {};
 
 function readLocal(key, fallback) {
   try {

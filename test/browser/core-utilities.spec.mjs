@@ -109,7 +109,8 @@ test('weather city changes reuse recent readings and ignore an older response', 
  await expect(page.locator('#weather-content')).toHaveAttribute('aria-busy', 'true');
  await expect(page.locator('.weather-loading')).toContainText('Kaunas');
  await expect(temperature).toBeHidden();
- expect((await weatherFrame.boundingBox()).height).toBe(originalHeight);
+ // Firefox reports the same layout height as e.g. 148 and 147.999969 CSS px.
+ expect((await weatherFrame.boundingBox()).height).toBeCloseTo(originalHeight, 3);
  await select('Klaipėda');
  await expect(temperature).toHaveText('9 °C');
  expect(await weatherFrame.evaluate(node => node === document.querySelector('#weather-temp'))).toBe(true);

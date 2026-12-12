@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 require_relative '../lib/calendar'
+require_relative '../lib/print_guides'
 require_relative '../lib/month_calendar_art'
 require_relative 'days_off_pages'
 require 'fileutils'
@@ -11,6 +12,7 @@ module Pages
  ROOT=File.expand_path('..',__dir__)
  DATA=Kalendorius::DATA
  HOLIDAY_YEARS=JSON.parse(File.read("#{ROOT}/data/holiday-years.json")).freeze
+ PRINT_GUIDES=PrintGuides.load_notes(HOLIDAY_YEARS)
  WEEKDAY_NAMES=%w[pirmadienis antradienis trečiadienis ketvirtadienis penktadienis šeštadienis sekmadienis].freeze
  MANIFEST=JSON.parse(File.read("#{ROOT}/site/assets/data/manifest.json"))['assets']
  EDITORIAL=JSON.parse(File.read("#{ROOT}/data/holiday-editorial.json"))
@@ -96,7 +98,7 @@ module Pages
  def title(y,m);"#{y} m. #{DATA['months'][m-1][2]} kalendorius";end
  def month_url(y,m);"/#{y}/#{DATA['months'][m-1][0]}/";end
  def source
-  "<div class=\"source-note\">Teisės aktų duomenys sutikrinti 2026-10-16. 2026 m. iki spalio 31 d. taikytas tuo metu galiojęs DK 123 str.; 2027–2030 m. datos apskaičiuotos su nuo 2027-01-01 numatyta galioti suvestine redakcija. <a href=\"#{esc(EDITORIAL['sources']['labour-code-2027']['url'])}\" rel=\"noopener\">Darbo kodekso 123 straipsnis nuo 2027-01-01</a>. Savaitgalį pasitaikanti šventė automatiškai neperkeliama į pirmadienį. Atmintinos dienos pateikiamos atskirai ir savaime nesuteikia nedarbo dienos statuso.</div>"
+  %(<div class="source-note">Šventinės dienos nustatytos pagal <a href="#{esc(EDITORIAL['sources']['labour-code-2027']['url'])}" rel="noopener">Darbo kodekso 123 straipsnį</a>. Savaitgalį tenkanti šventė automatiškai neperkeliama į pirmadienį. Vien atmintinos dienos statusas nesuteikia laisvadienio.</div>)
  end
  def static_month(y,m,day_plans: false)
   month=Kalendorius.month(y,m);html='<table class="static-month"><caption class="visually-hidden">'+title(y,m)+'</caption><thead><tr><th scope="col">Sav.</th>'+DATA['weekdays'].map { |d|"<th scope=\"col\">#{d}</th>" }.join+'</tr></thead><tbody>'
@@ -274,7 +276,11 @@ module Pages
    imported=e['filenameStem']
    alt=imported ? e['alt'] : e['kind']=='monthly' ? "#{title(e['year'],e['month'])}: #{e['name']}, spausdinamas A4 maketas" : "#{e['year']} #{e['name']} – spausdinamas kalendorius"
    id=e['design'];smallw=e['landscape'] ? 680 : 481;smallh=e['landscape'] ? 481 : 680
-   description=imported ? e['description'] : e['kind']=='monthly' ? 'Mėnesio kalendoriaus dizainas spausdinimui.' : e['kind']=='annual' ? 'Visi 12 mėnesių viename A4 lape. ISO savaičių numeriai ir šventinių dienų žymėjimas.' : "Nedatuotas planuoklis#{e['rows'] ? ", #{e['rows']} eilutės" : ''}. #{e['category']=='day' ? 'Skirtas vienai dienai.' : e['sunday'] ? 'Pradžia sekmadienį.' : 'Pradžia pirmadienį.'}"
+   description=if imported
+    %w[annual monthly].include?(e['kind']) ? PrintGuides.caption(e) : e['description']
+   else
+    e['kind']=='monthly' ? 'Mėnesio kalendoriaus dizainas spausdinimui.' : e['kind']=='annual' ? 'Visi 12 mėnesių viename A4 lape. ISO savaičių numeriai ir šventinių dienų žymėjimas.' : "Nedatuotas planuoklis#{e['rows'] ? ", #{e['rows']} eilutės" : ''}. #{e['category']=='day' ? 'Skirtas vienai dienai.' : e['sunday'] ? 'Pradžia sekmadienį.' : 'Pradžia pirmadienį.'}"
+   end
    layout=e['layout'];paper=e['paper']||'A4';holiday=imported && e['holidayInformation'] ? 'true' : 'false'
    pdf_name=File.basename(e['pdf']);webp_name=File.basename(e['webp'])
    detail_srcset=PrintPreviewDetails.srcset(e)
@@ -403,23 +409,43 @@ module Pages
     preview="<section class=\"large-preview panel\" id=\"perziura\"><div class=\"panel-title\"><h2 id=\"preview-title\">#{first['name']}</h2><span id=\"preview-format\">#{first['paper']} · #{first['landscape'] ? 'Gulsčias' : 'Stačias'}</span></div><a id=\"preview-full\" href=\"#{download_href(first,'webp')}\" target=\"_blank\" rel=\"noopener\">#{selected_calendar_image(first)}</a></section>"
     first_weekday=WEEKDAY_NAMES[mo['days'].first['weekday']-1]
     last_weekday=WEEKDAY_NAMES[mo['days'].last['weekday']-1]
-    iso_weeks=mo['days'].map { |d|d['isoWeek'] }.uniq.join(', ')
+    iso_weeks=(1..mo['length']).map { |day|
+      date=Date.new(y,m,day)
+      date.cwyear==y ? date.cweek.to_s : "#{date.cwyear} m. #{date.cweek}"
+    }.uniq.join(', ')
     options=items.map { |e| "<option value=\"#{e['stem']}\" #{e['stem']==first['stem'] ? 'selected' : ''}>#{e['design']}. #{e['name']}</option>" }.join
     actions="<aside class=\"download-panel panel\"><h2>Atsisiuntimo parinktys</h2><label>Dizainas<select id=\"design-picker\" data-tools-readiness inert aria-busy=\"true\">#{options}</select></label><p>Lietuviškos datos · A3 · PDF ir 600 PPI raiškos vaizdai.</p><div class=\"download-actions\"><a class=\"button primary full-width\" id=\"selected-pdf\" href=\"#{download_href(first,'pdf')}\" download=\"#{esc(File.basename(first['pdf']))}\">Atsisiųsti PDF</a><a class=\"button full-width\" id=\"selected-webp\" href=\"#{download_href(first,'webp')}\" download=\"#{esc(File.basename(first['webp']))}\">Atsisiųsti vaizdą</a><a class=\"button full-width\" id=\"selected-print\" href=\"#{download_href(first,'pdf')}\" target=\"_blank\" rel=\"noopener\">Atidaryti PDF spausdinimui ↗</a></div><small>PDF spausdinkite pasirinkę A3 formatą ir 100 % dydį. Individualias datas kurkite <a href=\"/kurti-kalendoriu/\">kalendoriaus kūrimo įrankyje</a>.</small><h2>#{DATA['months'][m-1][1]}: datos</h2><p>Mėnesio trukmė – #{mo['length']} d. Pirmoji mėnesio diena – #{first_weekday}; paskutinė – #{last_weekday}. ISO savaitės: #{iso_weeks}.</p></aside>"
     filters='<div class="design-filters segmented" role="group" aria-label="Kalendoriaus išdėstymas">'+[['all','Visi dizainai'],['portrait','Vertikalūs'],['landscape','Horizontalūs'],['holidays','Su pažymėtomis šventėmis']].map { |v,l|"<button data-design-filter=\"#{v}\" aria-pressed=\"#{v=='all'}\">#{l}</button>" }.join+'</div>'
-    guidance="Mėnesio trukmė – #{mo['length']} d.; kalendoriaus tinklelyje – #{mo['weeks']} eilutės. Pirmoji mėnesio diena – #{first_weekday}; paskutinė – #{last_weekday}. Pagal įprastą penkių darbo dienų savaitę: darbo dienų – #{work['days']}, apskaičiuota darbo trukmė – #{work['hours']} val.#{work['shortened'].any? ? ' Sutrumpintos darbo dienos: '+work['shortened'].join(', ')+'.' : ' Prieššventinių darbo dienų trumpinimų nėra.'}"
     planning_2030 = y==2030 ? screen_month_planning(mo,work) : ''
     statutory_dates = y==2030 ? planning_2030 : "<h2>Šventinės dienos</h2>#{holiday_table(y,m)}"
-    month_answer="#{y} m. #{DATA['months'][m-1][2]} mėnesio kalendorinių dienų skaičius – #{mo['length']}, darbo dienų – #{work['days']} pagal penkių dienų savaitę. Spausdinimui paruošti 10 A3 dizainų."
-    content='<div class="print-layout">'+monthnav+'<div class="month-heading">'+calendar_period_intro(title(y,m),month_answer,link.call(prev,'‹ Ankstesnis')+link.call(nxt,'Kitas ›')+'<a class="button" href="#menesio-datos">Peržiūrėti mėnesio datas</a>',"month-calendars/#{y}-#{DATA['months'][m-1][0]}")+stats+'</div>'+preview+actions+'<section class="monthly-collection"><h2>10 kalendoriaus dizainų</h2>'+filters+gallery(items,true)+"<h2>Mėnesio planavimas</h2><p>#{guidance}</p><p>Rinkitės vertikalų arba horizontalų maketą. Kiekvieno dizaino kortelėje nurodyta, ar jame pažymėtos šventinės dienos.</p>#{month_context(y,m)}<section class=\"month-overview\" id=\"menesio-datos\"><h2>Mėnesio datos</h2>#{calendar_date_help}#{static_month(y,m,day_plans: true)}</section>#{statutory_dates}"+commemoration_table(y,m)+source+"<nav class=\"adjacent\" aria-label=\"Susiję kalendoriai\">#{link.call(prev,'‹ Ankstesnis mėnuo')}<a href=\"/#{y}/\">#{y} metų kalendorius</a><a href=\"#{month_url(y==2027 ? 2028 : 2027,m)}\">Tas pats mėnuo #{y==2027 ? 2028 : 2027} metais</a>#{link.call(nxt,'Kitas mėnuo ›')}<a href=\"/sventes/\">Lietuvos šventės ir atmintinos dienos</a><a href=\"/tuscias-kalendorius/\">Tušti kalendoriai</a></nav></section></div>"
+    month_answer=esc(PRINT_GUIDES.fetch([y,m]).lead)+" Galite atsisiųsti 10 A3 maketų (PDF ir WebP)."
+    annotation=mo['days'].any? { |day|day['holidays'].any? } ? 'Šventės pažymėtos pirmame makete. Likusius devynis galite pildyti savo nuožiūra.' : 'Šį mėnesį Lietuvoje nėra įstatymu nustatytų šventinių dienų. Pirmame makete taip pat matysite tik įprastą datų tinklelį.'
+    content='<div class="print-layout">'+monthnav+'<div class="month-heading">'+calendar_period_intro(title(y,m),month_answer,link.call(prev,'‹ Ankstesnis')+link.call(nxt,'Kitas ›')+'<a class="button" href="#menesio-datos">Peržiūrėti mėnesio datas</a>',"month-calendars/#{y}-#{DATA['months'][m-1][0]}")+stats+'</div>'+preview+actions+'<section class="monthly-collection"><h2>10 kalendoriaus dizainų</h2><p>'+annotation+'</p>'+filters+gallery(items,true)+"#{print_guide(y,m,items)}#{month_context(y,m)}<section class=\"month-overview\" id=\"menesio-datos\"><h2>Mėnesio datos</h2>#{calendar_date_help}#{static_month(y,m,day_plans: true)}</section>#{statutory_dates}"+commemoration_table(y,m)+source+"<nav class=\"adjacent\" aria-label=\"Susiję kalendoriai\">#{link.call(prev,'‹ Ankstesnis mėnuo')}<a href=\"/#{y}/\">#{y} metų kalendorius</a><a href=\"#{month_url(y==2027 ? 2028 : 2027,m)}\">Tas pats mėnuo #{y==2027 ? 2028 : 2027} metais</a>#{link.call(nxt,'Kitas mėnuo ›')}<a href=\"/sventes/\">Lietuvos šventės ir atmintinos dienos</a><a href=\"/tuscias-kalendorius/\">Tušti kalendoriai</a></nav></section></div>"
     page("#{y}/#{DATA['months'][m-1][0]}",title(y,m)+' – PDF ir vaizdai',"#{title(y,m)} su Lietuvos šventėmis. Mėnesio trukmė – #{mo['length']} d., darbo dienų – #{work['days']}. Dešimt A3 dizainų, PDF ir 600 PPI raiškos vaizdai.",content,true)
    end
   end
  end
+ def print_guide(year, month, items)
+  note=PRINT_GUIDES.fetch([year,month])
+  asset=items.find { |item| item.fetch('design') == note.design }
+  raise "Missing recommended layout: #{year}/#{month}/#{note.design}" unless asset
+  date=note.date
+  label="#{DATA['months'][date.month-1][2]} #{date.day} d."
+  <<~HTML
+   <section aria-labelledby="print-case" data-print-guide="#{date.iso8601}">
+     <h2 id="print-case">#{esc(note.question)}</h2>
+     <p>#{esc(note.answer)}</p>
+     <nav class="guide-actions" aria-label="Plano pavyzdys">
+       <a href="/mano-diena/?data=#{date.iso8601}">Planuoti #{esc(label)}</a>
+       <a class="select-design" href="#{download_href(asset,'webp')}" data-stem="#{esc(asset['stem'])}">Peržiūrėti maketą „#{esc(asset['name'])}“</a>
+     </nav>
+   </section>
+  HTML
+ end
  def month_context(year, month)
   slug=DATA['months'][month-1][0]
   genitive=DATA['months'][month-1][2]
-  %(<p>Prieš planuodami datas pasitikrinkite <a href="/sventes/#{year}/#{slug}/">#{genitive} švenčių ir minėjimų gide</a>. Sveikinimams pravers <a href="/vardadieniai/#{slug}/">#{genitive} vardadieniai</a>, o dangaus stebėjimams – <a href="/menulio-kalendorius/#{year}/#{slug}/">#{genitive} Mėnulio kalendorius</a>. Darbo dienų ir valandų įverčius rasite <a href="/darbo-dienos/#{year}/">#{year} m. darbo kalendoriuje</a>.</p>)
+  %(<nav class="guide-actions" aria-label="Susiję kalendoriai pagal temą"><a href="/sventes/#{year}/#{slug}/">#{genitive.capitalize} šventės ir minėjimai</a><a href="/vardadieniai/#{slug}/">#{genitive.capitalize} vardadieniai</a><a href="/menulio-kalendorius/#{year}/#{slug}/">#{genitive.capitalize} Mėnulio kalendorius</a><a href="/darbo-dienos/#{year}/">#{year} m. darbo dienos ir valandos</a></nav>)
  end
  def calendar_period_intro(title, description, links, image)
   art=%(<img class="calendar-period-art" src="/assets/visuals/#{image}.svg" width="86" height="86" decoding="async" alt="" aria-hidden="true">)
@@ -519,7 +545,7 @@ module Pages
   first=items.find { |entry|entry['design']==(y==2027 ? '06' : '01') }||items.first
   days=Date.gregorian_leap?(y) ? '366 dienos, vasaris turi 29 dienas' : '365 dienos'
   workdays = (1..12).sum { |m| Kalendorius.work_month(y, m).fetch('days') }
-  heading=calendar_year_header(y, "#{days}. Pagal penkių dienų savaitę darbo dienų – #{workdays}. Žemiau rasite 12 mėnesių datas ir metinius PDF šablonus.")
+  heading=calendar_year_header(y, "#{esc(PRINT_GUIDES.fetch([y,0]).lead)} Iš viso #{days}. Dirbant penkias dienas per savaitę darbo dienų bus #{workdays}.")
   featured=<<~HTML
    <section class="annual-templates" id="metiniai-sablonai" aria-labelledby="annual-templates-title">
      <header class="annual-templates__header">
@@ -534,8 +560,39 @@ module Pages
   overview=calendar_year_overview(y,months)
   overview+=screen_year_planning(y) if y==2030
   dates=%(<h2>Lietuvos šventinės dienos</h2>#{holiday_table(y)}#{commemoration_table(y)}#{source}#{year_context(y)}<nav class="guide-actions" aria-label="#{y} m. datos"><a href="/darbo-dienos/#{y}/">Darbo dienos ir valandos</a><a href="/nedarbo-dienos/#{y}/">Nedarbo dienos #{y} m.</a><a href="/sventes/">Lietuvos šventės</a></nav>)
-  html=%(<div class="year-workspace annual-workspace">#{calendar_sidebar(y)}<div>#{heading}#{featured}#{overview}#{dates}</div></div>)
+  html=%(<div class="year-workspace annual-workspace">#{calendar_sidebar(y)}<div>#{heading}#{featured}#{print_guide(y,0,items)}#{overview}#{dates}</div></div>)
   page(y.to_s,"#{y} metų kalendorius – atsisiųsti ir spausdinti","#{y} metų kalendorius su visais 12 mėnesių, Lietuvos šventėmis ir ISO savaitėmis. Mėnesių kolekcijos ir metiniai A3 PDF bei vaizdo failai.",html,true)
+ end
+ # The anchors point to the exact calendar date, including all its observances.
+ HOLIDAY_JOURNEYS = {
+  2027 => [
+   'Kodėl per Velykas verta atsiversti du mėnesius?',
+   'Verbų sekmadienis bus kovo 21 d. Savaitę po jo, kovo 28 d., prasidės Velykos. Pirmadienį, kovo 29 d., kartu su antrąja Velykų diena minima Lietuvos įstojimo į NATO diena. Vaikų Velykėlėms skiriamas dar kitas sekmadienis, jau balandį.',
+   [[3, 29, 'Abu kovo 29 d. įrašai'], [4, 4, 'Balandžio 4 d. Atvelykis']]
+  ],
+  2028 => [
+   'Ką šiemet keičia papildoma vasario diena?',
+   '2028 m. vasario 29 d. antradienį bus Užgavėnės. Pelenų trečiadieniui kalendoriuje reikės jau kovo lapo. Jei Užgavėnėms nustatysite kasmetinį priminimą vasario 29 d., kitąmet jis nepadės. 2029 m. jos bus vasario 13 d.',
+   [[2, 29, 'Užgavėnių antradienis'], [3, 1, 'Pirmoji gavėnios diena']]
+  ],
+  2029 => [
+   'Ar gegužės 1 ir 9 dienomis vienodai keičiasi darbo savaitė?',
+   'Gegužės 1 d., antradienį, minimos Lietuvos narystės Europos Sąjungoje 25-osios metinės. Tą dieną paprastai nedirbama dėl Tarptautinės darbo dienos. Europos dieną, gegužės 9 d., pagal įprastą penkių dienų darbo grafiką teks dirbti.',
+   [[5, 1, 'Darbo diena ir narystės ES sukaktis'], [5, 9, 'Europos diena']]
+  ],
+  2030 => [
+   'Ką rinktis šeimos susitikimui birželį?',
+   'Tėvo diena birželio 2 d. sutampa su Šeštinėmis. Jei norite ilgiau paviešėti, apsvarstykite ir ketvirtąjį birželio savaitgalį. Birželio 23 d. bus Devintinės ir Joninių išvakarės. Pirmadienį, birželio 24 d., pagal įprastą penkių dienų grafiką dirbti nereikės.',
+   [[6, 2, 'Pirmasis birželio sekmadienis'], [6, 23, 'Kas minima Joninių išvakarėse?']]
+  ]
+ }.freeze
+ def holiday_journey(y)
+  heading, summary, dates = HOLIDAY_JOURNEYS.fetch(y)
+  links = dates.map do |m,d,label|
+   day = Date.new(y,m,d)
+   %(<a href="/sventes#{month_url(y,m)}#data-#{day.iso8601}">#{label}</a>)
+  end
+  %(<section aria-labelledby="day-case"><h2 id="day-case">#{heading}</h2><p>#{summary}</p><nav class="guide-actions" aria-label="#{y} m. minėjimai pagal datą">#{links.join}</nav></section>)
  end
  def generate_holidays(y)
   annual=MANIFEST.find { |e|e['kind']=='annual' && e['year']==y }
@@ -543,13 +600,13 @@ module Pages
   weekday_count = statutory.count { |holiday| Date.iso8601(holiday.fetch('date')).cwday <= 5 }
   intro="#{y} m. Lietuvos šventinių dienų – #{statutory.length}, iš jų pirmadienį–penktadienį – #{weekday_count}. Pagal Darbo kodeksą švenčių dienomis paprastai nedirbama, tačiau taikomos įstatyme numatytos išimtys."
   html=calendar_period_intro("#{y} metų šventinės dienos Lietuvoje",intro,yearlinks('sventes/', current: y),"shell/year-#{y}")
-  html+=%(<p id="next-holiday" class="source-note" data-holiday-year="#{y}" hidden></p>)+holiday_table(y,nil,true)+commemoration_table(y,nil,true)+source
+  html+=%(<p id="next-holiday" class="source-note" data-holiday-year="#{y}" hidden></p>)+holiday_table(y,nil,true)+holiday_journey(y)+commemoration_table(y,nil,true)+source
   html+=%(<p class="source-note">2030 m. datos apskaičiuotos pagal paskelbtą švenčių tvarką. Iki 2030 m. ji gali pasikeisti.</p>) if y==2030
   html+=%(<p>Darbo ir poilsio laiką palyginkite <a href="/darbo-dienos/#{y}/">#{y} m. darbo dienų lentelėje</a>, o mėnesių tinklelius rasite <a href="/#{y}/">#{y} metų kalendoriuje</a>.</p>)
   html+=%(<p><a href="/nedarbo-dienos/#{y}/">Laisvos dienos #{y} m. ir ilgieji savaitgaliai</a></p>)
   html+='<p><a href="/sventes/">Visų švenčių ir atmintinų dienų paaiškinimai</a></p>'
   html+="<h2>Šventės spausdinamame kalendoriuje</h2><p>Metiniame lape šventinės dienos išskirtos raudonai, o pilnas jų sąrašas pateiktas aukščiau.</p><a class=\"button\" href=\"#{download_href(annual,'pdf')}\" download>Metų PDF su šventėmis</a> <a class=\"button\" href=\"#{download_href(annual,'webp')}\" download>Metų kalendoriaus vaizdas</a>" if annual
-  page("sventes/#{y}","#{y} metų šventinės dienos Lietuvoje","Lietuvos šventinės dienos #{y} metais: tikslios datos, savaitės dienos, Velykos, Motinos ir Tėvo diena bei oficialūs teisės šaltiniai.",html,true)
+  page("sventes/#{y}","#{y} metų šventinės dienos Lietuvoje","#{y} m. Lietuvoje iš #{statutory.length} šventinių dienų darbo savaitei tenka #{weekday_count} (nuo pirmadienio iki penktadienio). #{HOLIDAY_JOURNEYS.fetch(y).first}",html,true)
  end
  def generate_work(y)
   tables=[false,true].map do |six|

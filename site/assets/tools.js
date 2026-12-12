@@ -3,7 +3,7 @@ import { Store, download } from "./storage.js";
 import { notice } from "./notice.js";
 const $ = (s) => document.querySelector(s);
 const needsCalendar = $("#workday-check-form, #iso-date, #next-holiday, #calculator, #year-comparison-form, #generator");
-const data = needsCalendar ? await fetch("/assets/data/calendar.json").then((response) => response.json()) : null;
+const data = needsCalendar ? JSON.parse($("#calendar-tool-data").textContent).calendar : null;
 const escape = (s) =>
   String(s).replace(
     /[&<>"']/g,

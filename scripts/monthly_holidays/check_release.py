@@ -13,11 +13,11 @@ from monthly_holidays.holiday_catalog import EVENTS, REGISTRY, YEARS, calendar_y
 
 # This exception is deliberately tied to one reviewed editorial release.  It
 # does not permit future content changes or changes to factual/rights fields.
-EDITORIAL_REVIEW_VERSION = '2026-10-17-lt-editorial-v1'
+EDITORIAL_REVIEW_VERSION = '2026-12-12-lt-editorial-v2'
 EDITORIAL_REVIEW_PATH = 'site/assets/data/holiday-editorial.json'
 EDITORIAL_REVIEW_BEFORE_SHA256 = '2390de90d277539c22ec2ec15114d5e3eb1941ff019498b119e28352741a4a34'
-EDITORIAL_REVIEW_AFTER_SHA256 = 'e8708d8fc7f5a102df01168dc9816a6a57a6cf0a72382d13cdabe5171925c744'
-EDITORIAL_REVIEW_MANIFEST = 'docs/language-audit/2026-10-17/holiday-editorial-v1.json'
+EDITORIAL_REVIEW_AFTER_SHA256 = '27ef6423d9552d09ae709b7f168a7a7fdbf3c791f6bb965bc532312d68951243'
+EDITORIAL_REVIEW_MANIFEST = 'docs/language-audit/2026-12-12/holiday-editorial-v2.json'
 EDITORIAL_REVIEW_TEXT_PATHS = frozenset({
  ('commemorations',0,'context_sections',1,1),
  ('articles',0,'history'),('articles',0,'traditions'),('articles',0,'practical'),
@@ -28,6 +28,10 @@ EDITORIAL_REVIEW_TEXT_PATHS = frozenset({
  ('articles',11,'traditions'),('articles',12,'what'),
  ('articles',12,'context_sections',1,1),
  ('articles',13,'title'),('articles',13,'history'),
+ ('commemorations',1,'traditions'),('commemorations',1,'meta_description'),
+ ('articles',1,'context_sections',1,1),('articles',2,'context_sections',1,1),
+ ('articles',5,'faq',0,1),
+ *[('articles',i,'meta_description') for i in range(14)],
 })
 PRINT_LEGEND_TRANSITION = 'docs/language-audit/2026-10-17/annual-monochrome-legend-v2.json'
 PRINT_LEGEND_TRANSITION_SHA256 = 'c9fb55864d9afc0ae1d77b6c70ca893b1c6d3689404599ce6d7d19ceb0bec4d0'
@@ -238,7 +242,7 @@ def reviewed_editorial_update(current, baseline_sha256, manifest):
  """Verify exact bytes and reconstruct/hash the original from explicit text edits.
 
  The original asset was compact UTF-8 JSON without a trailing newline.  Replacing
- the 17 listed text values must reproduce its exact baseline bytes.  This proves
+ the 35 listed text values must reproduce its exact baseline bytes.  This proves
  every unlisted field is unchanged without shipping another copy of the dataset.
  """
  try:
@@ -253,7 +257,7 @@ def reviewed_editorial_update(current, baseline_sha256, manifest):
    raise ValueError('editorial review manifest identity/hash mismatch')
   edits=manifest['changes'];paths=[tuple(edit['path']) for edit in edits]
   if len(paths)!=len(EDITORIAL_REVIEW_TEXT_PATHS) or set(paths)!=EDITORIAL_REVIEW_TEXT_PATHS:
-   raise ValueError('editorial review must contain exactly the 17 approved text paths')
+   raise ValueError('editorial review must contain exactly the 35 approved text paths')
   after=json.loads(current);before=copy.deepcopy(after)
   for edit,path in zip(edits,paths):
    if not isinstance(edit['before'],str) or not isinstance(edit['after'],str) or edit['before']==edit['after']:

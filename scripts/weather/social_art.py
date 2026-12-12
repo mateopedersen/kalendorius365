@@ -1,5 +1,6 @@
 """Build the compact atlas and the verified city photo cards used by Pages."""
 from base64 import b64encode
+import hashlib
 import json
 import zlib
 from pathlib import Path
@@ -118,7 +119,58 @@ def city_cards():
         im.save(OUT / f"{slug}-v1.jpg", quality=88, optimize=True)
 
 
-if __name__ == "__main__":
+MANIFEST = ROOT / "data/weather-share-checksums.json"
+
+
+def checksum(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def render_inputs():
+    """Bind the approved images to their actual sources and drawing logic."""
+    image_list = SITE / "_data/weather_city_images.json"
+    sources = [
+        Path(__file__).resolve(), ROOT / "data/lithuania-social-map.json",
+        SITE / "assets/fonts/Lato-Bold.ttf", SITE / "assets/fonts/Lato-Regular.ttf",
+        SITE / "assets/data/weather-places.json", image_list,
+    ]
+    for photo in json.loads(image_list.read_text()).values():
+        sources.append(SITE / photo["src"].lstrip("/"))
+    return {str(p.relative_to(ROOT)): checksum(p) for p in sources}
+
+
+def rendered_files():
+    registry = json.loads((SITE / "assets/data/weather-places.json").read_text())
+    places = {row[0] for row in registry["places"]}
+    photo_keys = json.loads((SITE / "_data/weather_city_images.json").read_text())
+    return [OUT / "atlas-v1.bin", OUT / "atlas-v1.json"] + [
+        OUT / f"{slug}-v1.jpg" for slug in sorted(photo_keys) if slug in places
+    ]
+
+
+def verified(manifest, sources, files):
+    # Never trust only a filename, a stored version number or a partial set.
+    return (
+        manifest.get("sources") == sources
+        and all(f.is_file() for f in files)
+        and {f.name: checksum(f) for f in files} == manifest.get("images")
+    )
+
+
+def main():
+    # Different FreeType and JPEG builds can render identical inputs differently.
+    # Keep the reviewed bytes across macOS, CI and Pages until an input changes.
+    sources, files = render_inputs(), rendered_files()
+    previous = json.loads(MANIFEST.read_text()) if MANIFEST.is_file() else {}
+    if verified(previous, sources, files):
+        print(f"Weather share: {len(files)} matching files")
+        return
     OUT.mkdir(parents=True, exist_ok=True)
     atlas()
     city_cards()
+    current = {"sources": sources, "images": {f.name: checksum(f) for f in files}}
+    MANIFEST.write_text(json.dumps(current, sort_keys=True, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

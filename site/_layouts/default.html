@@ -175,5 +175,8 @@
 {% endif %}
 </div>
 <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+{% if content contains 'id="workday-check-form"' or content contains 'id="iso-date"' or content contains 'id="next-holiday"' or content contains 'id="calculator"' or content contains 'id="year-comparison-form"' or content contains 'id="generator"' or content contains 'id="shift-planner"' %}
+<script type="application/json" id="calendar-tool-data">{{ site.data.calendar | inline_calendar_data: page.phase_module }}</script>
+{% endif %}
 {{ initial_modules }}
 </body></html>

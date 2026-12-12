@@ -1,0 +1,36 @@
+{
+  "images": {
+    "alytus-v1.jpg": "82fcdefd1dd8db6caeb5fef7b267700616f9f5eaff3d2f03cf6aaef6f9452c07",
+    "atlas-v1.bin": "695c4e8bb65f3088aee85fdecf669b82850b108526441eecc0ce1355a438ac7a",
+    "atlas-v1.json": "23173b6856d8f10a09ffe92e5c4ab1e677ceac3195e9ee086f78784f3e31107c",
+    "kaunas-v1.jpg": "8559808f387c67237c27e00f51fd7987c33ba58aaf58c9f7dac06c91149ddb34",
+    "klaipeda-v1.jpg": "799ba223d7686f8fd2f4c02b22cbc3b10e48936f6a923225df245657906b7955",
+    "marijampole-v1.jpg": "81fa3f4f2da7a6b2653cd27595cfd0044ec0668edbdce82aa59a938df19515ac",
+    "panevezys-v1.jpg": "824cabeb3fdf617f9a5b45e45542d42500df332c0ebd48470d73cf394c102a64",
+    "siauliai-v1.jpg": "319cf977c59673163dcf5682343680f3dd8d1df81c9f3edb0b5618c824d59c02",
+    "taurage-v1.jpg": "df1e7fcde915cf982927559095b98dfc776a505409dfd0661f073c32bd827483",
+    "telsiai-v1.jpg": "b0c0b95fa01bbad9e58b5576f5e4ffc1fbcb6d5c6d8bf3265c16d39c5c4687b9",
+    "utena-v1.jpg": "de8e31de4246cce64cefb6a1a4d514061c03f2ee4d10a9fc3cd1042bdd56fc02",
+    "vilnius-v1.jpg": "f5af94d9907dd1caf640ba0fa6b87d631a640c38e5fe97b6a044544cae76b594",
+    "visaginas-v1.jpg": "a1b30872c5927f5466de27d797f273985b2db194302be38dfef10decc21feb1f"
+  },
+  "sources": {
+    "data/lithuania-social-map.json": "c70b10276ba7539cc78f8bffe39c66b73a6b0a537de0403d9e4c6f24c0bebb05",
+    "scripts/weather/social_art.py": "1a503d548b049d9bbcc485a836548b3a83034cf65469a50bbb6ff2d5150e2cad",
+    "site/_data/weather_city_images.json": "cbd721bcaa519b7ebcafc07b74cb60cf2a447bd112b6834107b55d55e9c97dc4",
+    "site/assets/data/weather-places.json": "9a0acd932224f8f60e905a5dc530a4948922abee7c7e706f79b196851d90ba3e",
+    "site/assets/fonts/Lato-Bold.ttf": "f0b168bf34febc8a34cbbc96fbde80f58a59996f3be9ed47f4a47cf7f2959cb3",
+    "site/assets/fonts/Lato-Regular.ttf": "d259e6e3be4c315c64b412a6082bedcd15d7f30b9e49be41b4cd823e069dca08",
+    "site/assets/visuals/weather-city-alytus.webp": "f47a7da0b7c105375bda56736714eacaa38a36a8534fd97d32045877aeb12f27",
+    "site/assets/visuals/weather-city-kaunas.webp": "adcf0595cc22c667512a5e9663f36d85db8cbf35a4cd1398f1d87f02c91aa58d",
+    "site/assets/visuals/weather-city-klaipeda.webp": "f3ef4484d01ee634965e63e1bb61abe9c8d75b75e247eb86009b467eb7c76105",
+    "site/assets/visuals/weather-city-marijampole.webp": "05565e319d319e2c0f2229d27341344d49e9afbfdafde9fe8745f8f85b79730c",
+    "site/assets/visuals/weather-city-panevezys.webp": "ba55289a72f3c7ad54e5dacb875b4eb0ad1f47ab16576a0251faa1734189bc09",
+    "site/assets/visuals/weather-city-siauliai.webp": "6d1025efe880043d082b09f934bbdaa6d6a26985b2c290d238b70401d0addb6a",
+    "site/assets/visuals/weather-city-taurage.webp": "333a5fe945b7a4665ad29005f61aa0893e12c8e53c44b1f5caf8e631e1d21044",
+    "site/assets/visuals/weather-city-telsiai-centre.webp": "dce347f50952108a16fca7a68d017545e112ea1a01dee366693b0e3a2665b712",
+    "site/assets/visuals/weather-city-utena.webp": "4e4f160c56c359661521c54047c5db104517b695a62a981a808c9d0e3bb06c40",
+    "site/assets/visuals/weather-city-vilnius-day.webp": "30067c9ab53a32682bbdda0eb37b8e63e886e427ef5a48dd600157169c5e77b6",
+    "site/assets/visuals/weather-city-visaginas.webp": "b7ffa4955614b6df0632160e6be01c1c631879224a24d39233a24c12956e9ec7"
+  }
+}

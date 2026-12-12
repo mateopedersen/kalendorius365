@@ -16,7 +16,7 @@ Ką tai reiškia praktiškai? Kalendorius tilps, tačiau sumažės ir dienų lan
 
 Pabandykite atverti vieną mėnesio PDF ir spausdinimo peržiūroje palyginti du variantus: tikrą dydį bei pritaikymą prie lapo. Jei pasirinkus tikrą dydį dešinė kalendoriaus pusė išeina už popieriaus ribų, dokumento turinys nėra sugadintas. Nesutampa pasirinktas popierius ir dokumento dydis. Pakeiskite nuostatą ir dar kartą patikrinkite visas keturias kraštines.
 
-Bandomajame lape įrašykite kelis savo įprasto ilgio žodžius. Šis mažas bandymas atsako į klausimą, kurio ekrano peržiūra neatsako: ar jums bus patogu pildyti kalendorių kasdien? Straipsnio nuotrauka tik iliustruoja spausdintuvo paruošimą. Tikras Kalendorius365 PDF ir jo popieriaus formatas nurodyti prie atitinkamo dizaino atsisiuntimo mygtuko; nuotraukos spausdinti nereikia.
+Į bandomąjį lapą įrašykite ilgiausią savaitės susitikimą su pradžios laiku. Jei prireikė antros eilutės, tame pačiame langelyje pabandykite įrašyti dar ir vakaro planą. Kai dvi eilutės jau netelpa, [mėnesio lapą](/2027/sausis/) spausdinkite A3 formatu arba A4 lape palikite tik savaitę. Didesnė failo raiška pagerins smulkių raidžių kontūrus, bet vietos rašyti nepadaugės.
 
 @@ iso-savaiciu-numeriai
 ## Metų sandūros bandymas: 2027 metų sausio pirmoji
@@ -58,7 +58,7 @@ Tarkime, ruošiate metų kalendorių šeimai. Abi dienas galite pažymėti ir ap
 
 Istorinio minėjimo aprašymas taip pat nėra konkretaus šių metų renginio programa. Jei norite dalyvauti koncerte, eisenoje ar edukacijoje, tikslų laiką bei vietą tikrinkite organizatoriaus pranešime. Bendras dienos gidas gali paaiškinti prasmę ir papročius, bet neturėtų išgalvoti dar nepaskelbtos programos. Atskirai patikrinkite registraciją, bilietus ir galimus eismo ribojimus.
 
-Kalendorius365 prie švenčių pateikia atskiras 2027–2029 metų datas ir savaitės dienas. Jos naudingos ilgalaikiam planui, tačiau prieš svarbų susitarimą įvertinkite, ar taisyklės nepasikeitė. Straipsnio trispalvės nuotrauka suteikia teminį kontekstą. Faktinius statuso teiginius pagrindžia prie teksto pateiktos teisės aktų nuorodos, o ne pati fotografija ar dekoratyvus datos žymėjimas.
+Pažiūrėkite, kaip skirtumas atsispindi 2027 m. darbo savaitėje. Sausio 13 d. yra trečiadienis. Minėjimą galima įrašyti kelioms valandoms, paliekant kitus dienos darbus. [Vasario 16 d.](/sventes/vasario-16-oji/) yra antradienis, tad dirbant nuo pirmadienio iki penktadienio tarp savaitgalio ir šventės lieka viena darbo diena. Norint tą pirmadienį ilsėtis, reikės atskiro susitarimo.
 
 @@ savaites-planas-be-perkrovos
 ## Pabandykite suplanuoti vieną realistišką trečiadienį
@@ -88,7 +88,7 @@ Jei norite išbandyti atkūrimą, naudokite atskirą tuščią naršyklės aplin
 
 Palyginkite bent kelis skirtingus įrašus: vieną įvykį su laiku, vieną visos dienos datą, užduotį ir užrašą, jeigu juos turėjote. Vien teisingai parodytas pirmas gimtadienis neįrodo, kad persikėlė visi duomenų tipai. Patikrinkite ir pasikartojimą. Jei trūksta informacijos, grįžkite prie pradinio failo ir įrankio importo paaiškinimo, o ne iškart valykite seną saugyklą.
 
-Laikykite bent vieną kopiją atskirai nuo naudojamo įrenginio, jūsų pasirinktoje privačioje vietoje. Tiksli saugojimo priemonė priklauso nuo jūsų aplinkybių. Straipsnio atviro disko fotografija yra tik duomenų temos iliustracija: jokios įrangos ardyti nereikia. Svetainės leidėjas nemato jūsų vietinių įrašų, todėl negali jų patikrinti už jus arba nuotoliniu būdu atkurti iš savo serverio.
+Prieš keisdami kompiuterį, atverkite kalendorių atskirame naršyklės profilyje. Patikrinkite, ar jame nėra svarbių įrašų, ir ten išbandykite atkūrimą. Jei kopijoje trūksta ką tik pridėto įvykio, grįžkite į senąjį profilį ir eksportuokite duomenis iš naujo. Senesnę kopiją laikykite privačiai, kol patikrinsite naująją. Ištrynus vienintelį vietinį įrašą, svetainės leidėjas neturi serverio kopijos, kurią galėtų atsiųsti.
 
 @@ ics-importas-ir-laiko-juostos
 ## Viena valanda gali būti užrašyta trimis būdais
@@ -98,7 +98,7 @@ Pavyzdžiui, 2028 metų sausį 09:00 Lietuvos laiku atitinka 07:00 UTC, o liepą
 
 Importavę bandomąjį failą pasirinkite vieną žiemos ir vieną vasaros įvykį. Palyginkite datą, pradžią ir pabaigą abiejose programose. Visos dienos gimtadienį tikrinkite kaip datą, ne kaip vidurnakčio susitikimą. Klaida, dėl kurios jis pasislenka į ankstesnę dieną, dažnai susijusi su netinkamu datos pavertimu konkrečiu UTC momentu. Šis skirtumas svarbesnis už tai, kokią spalvą importuotas įvykis gavo.
 
-Jei importavimo priemonė rodo išankstinę peržiūrą, perskaitykite ją prieš patvirtindami. Pakartotinis to paties failo importas gali sukurti dublikatus, jeigu gavėjo programa nesusieja įvykių pagal jų identifikatorius. Išsaugokite pradinį failą, patikrinkite kelis pavyzdžius ir tik tada tęskite su didesniu rinkiniu. Laiko juostų sieninių laikrodžių nuotrauka iliustruoja temą; joje rodomos valandos nėra dabartinių poslinkių duomenų šaltinis.
+Išbandykite dvi datas. Sausio 20 d. 10:00 UTC Lietuvoje atitinka 12:00, o liepos 20 d. tas pats UTC laikas atitinka 13:00 pagal 2027 m. laiko keitimo tvarką. Jei abu susitikimai turi prasidėti vietos laiku lygiai vidurdienį, liepos įrašą patikrinkite ypač atidžiai. Prieš kartodami importą įsitikinkite, kad pirmasis bandymas nepaliko dublikatų.
 
 @@ kaip-pasirinkti-tuscia-kalendoriu
 ## Pasirinkimą patikrinkite su penkiais įrašais
@@ -108,7 +108,7 @@ Jei jums svarbiausias susitikimų laikas, rinkitės dienos laiko juostą. Jei sv
 
 Pildydami pavyzdį nenaudokite vien dviejų raidžių trumpinių, jei kasdien rašysite ilgesnius žodžius. Tikras įrašo ilgis padeda pajusti, ar langelio plotis tinkamas. Taip pat patikrinkite, ar savaitgalio skiltys nėra mažesnės už jums reikalingą vietą. Pamainomis dirbančiam žmogui šeštadienis gali būti tokia pat užimta diena kaip antradienis.
 
-Pirmą lapą galima spausdinti taupant rašalą ir vieną savaitę išbandyti praktiškai. Vėliau pakeiskite tai, kas trukdė: orientaciją, dienų skaičių arba maketą. Nedatuotas šablonas nėra klaidingas kalendorius be skaičių; jo privalumas tas, kad laikotarpį pasirenkate pats. Straipsnio nuotraukoje matoma užrašinė nėra atsisiunčiamas svetainės failas. Tikrieji PDF bei WebP variantai pateikiami tuščių kalendorių kataloge.
+Tuščio mėnesio lapo eilučių skaičių patogu patikrinti prieš spausdinant visą rinkinį. 2027 m. vasaris prasideda pirmadienį, tad 28 dienoms pakanka keturių eilučių. Tų pačių metų gegužė prasideda šeštadienį, o 31 d. jau tenka šeštai eilutei. Jei [tuščią kalendorių](/tuscias-kalendorius/) norėsite naudoti abiem mėnesiams, pirmiausia išbandykite gegužę.
 
 @@ pamainu-ciklo-planavimas
 ## Keturių dienų ciklą patikrinkite per mėnesio ribą
@@ -118,7 +118,7 @@ Tai naudinga patikrinti prieš planuojant ilgesnį laikotarpį. Dažna klaida yr
 
 Šis pavyzdys nenustato pamainos ilgio. Jį atskirai įrašote pamainos apraše kartu su pradžia, pabaiga ir nemokama pertrauka. Tarkime, 07:00–19:00 intervalas be pertraukos yra dvylika valandų. Pridėjus neapmokamą pertrauką darbo valandų įvertis pasikeis. Tai dar nėra darbo užmokesčio, viršvalandžių arba visų teisinių reikalavimų vertinimas.
 
-Vienos dienos išimtį naudokite tada, kai pasikeičia tik konkreti data, pavyzdžiui, vieną pamainą pakeičia poilsis. Patikrinkite, kad po jos likusi ciklo seka tebėra ten, kur turi būti. Prieš išvalydami naršyklės duomenis atsisiųskite būtent pamainų planuoklio JSON kopiją. Kitų svetainės įrankių kopijos nėra bendras visų vietinių saugyklų archyvas, o straipsnio stalo nuotrauka nėra patvirtinto grafiko įrodymas.
+Pasikeitus tik vienai pamainai, įrašykite tos dienos išimtį. Po pakeitimo palyginkite dviejų artimiausių pamainų pradžią su ankstesniu grafiku. Jei pasislinko ir jos, tikriausiai pakeitėte ciklo pradžią. Prieš išvalydami naršyklės duomenis atsisiųskite būtent [pamainų planuoklio](/pamainu-grafikas/) JSON kopiją. Kitų svetainės įrankių kopijose šio grafiko gali nebūti.
 
 @@ mokiniu-atostogu-seimos-planas
 ## Atskirai susirašykite mokyklos ir šeimos sprendimus
@@ -128,7 +128,7 @@ Jei šeimoje du skirtingo amžiaus vaikai, patikrinkite kiekvieno ugdymo etapą 
 
 Viešame Kalendorius365 įrankyje nepaskelbtų būsimų mokslo metų atostogų nelaikome žinomais faktais. Jei reikiamų metų dar nėra, į savo privatų planą galite įsirašyti laikiną pastabą „datos tikslinamos“. Ji aiškiai skiriasi nuo patvirtinto bilieto ar poilsio prašymo. Vėliau, atsiradus oficialiam dokumentui, pakeiskite pastabą konkrečiu laikotarpiu ir dar kartą sutikrinkite darbo grafikus.
 
-Galiausiai paskirkite, kas ir iki kada pasirūpins kiekvienu veiksmu. Vien įrašas „atostogos“ nepasako, kas pateiks prašymą darbe arba kas užregistruos vaiką į užsiėmimą. Bendrame lape palikite tiek informacijos, kiek reikia susitarimui, o asmens kodų, sveikatos dokumentų ir kitų jautrių duomenų ten nerašykite. Mokyklinio stalo nuotrauka šiame gide tik iliustruoja temą ir nepakeičia jokio atostogų įsakymo.
+Prie kiekvienos atostogų dienos užrašykite, kas pasitinka vaiką ryte ir kas perima priežiūrą po pietų. Jei vienas iš suaugusiųjų darbą baigia 15:00, o iš stovyklos vaiką reikia paimti 15:15, įvertinkite dar ir kelionę. Jei ji trunka 45 minutes, dar prieš užsakydami stovyklą susitarkite, kas tuo pusvalandžiu pasirūpins vaiku. Bendrame lape užtenka vardo ir laiko, o asmens duomenis palikite privačiai.
 
 @@ kaip-planuoti-ilgaji-savaitgali
 ## Viena atostogų diena ir keturios laisvos datos
@@ -138,7 +138,7 @@ Lietuvai tinkamas konkretus pavyzdys: 2027 metų kovo 11-oji yra ketvirtadienis.
 
 Prieš rezervuodami kelionę patvirtinkite penktadienio laisvę su darboviete. Tada įvertinkite išvykimo ir grįžimo laikus: keturios kalendorinės datos dar nereiškia keturių pilnų dienų kelionės vietoje. Jei išvykstate ketvirtadienio vakare, o grįžtate sekmadienio rytą, tikras naudojamas laikas trumpesnis. Palikite ir grįžimo atsargą, kad poilsis nevirstų skubėjimu prieš pirmadienį.
 
-Atostogų planuoklyje patikrinkite savo darbo savaitę, laikotarpį ir reikalingą atostogų dienų skaičių. Pasiūlymą laikykite pasirinkimo pagalba, ne garantuotu leidimu neatvykti. Šio straipsnio Joninių fotografija rodo tikrą šventės renginį Nidoje. Ji nepatvirtina būsimo renginio programos ir nėra pažadas, kad kitais metais koncertas vyks tuo pačiu laiku ar toje pačioje vietoje.
+Palyginimui atsiverskite [2027 m. birželio lapą](/2027/birzelis/). Joninės taip pat bus ketvirtadienį. Susitarę dėl atostogų birželio 25 d., turėsite keturias poilsio dienas nuo 24 iki 27 d. Jei išvažiuosite ketvirtadienio rytą ir grįšite sekmadienį vakare, užsakant nakvynę reikės trijų naktų. Šis skirtumas svarbus lyginant viešbučio kainą su viso savaitgalio pasiūlymu.
 
 @@ datos-skirtumas-ir-abi-ribos
 ## Tas pats laikotarpis: dvi paros arba trys datos
@@ -148,7 +148,7 @@ Dabar pasirinkite vienodas ribas, pavyzdžiui, 2028-03-01 ir 2028-03-01. Atstuma
 
 Darbo dienos šiame įrankyje skaičiuojamos atskirai, pagal pirmadienio–penktadienio savaitę ir Lietuvos šventes. Abiejų kalendorinių ribų jungiklis nepaverčia darbo dienų skaičiavimo kita darbo savaite. Ruošdami rezultatą kitam žmogui užrašykite pradžią, pabaigą, ribų pasirinkimą ir tai, ar kalbate apie darbo, ar kalendorines dienas. Vien skaičius „3“ šios informacijos neperduoda.
 
-Jei skaičiuojate teisinį terminą, sustokite ties atitinkamo dokumento taisykle. Joje gali būti kitaip apibrėžta pradžia, nedarbo dienos arba termino pabaigos perkėlimas. Bendroji aritmetinė skaičiuoklė tokių konkretaus dokumento sąlygų nenustato. Jos užduotis – skaidriai parodyti pasirinktą intervalą. Svarbų terminą tikrinkite su jį nustatančiu šaltiniu, o kalendoriaus nuotrauką vertinkite tik kaip temos iliustraciją.
+Teisiniam terminui gali būti svarbu, nuo kada jis pradedamas skaičiuoti ir kas vyksta paskutinei dienai sutapus su švente. Tai tikrinkite pagal dokumentą, kuriame terminas nustatytas. Kelionės trukmei pakanka paprastesnės patikros. Atvykus penktadienį ir išvykus pirmadienį, nakvynės užsakomos trims naktims, o automobilio stovėjimo mokestis, jei jis taikomas už kiekvieną pradėtą kalendorinę dieną, gali būti skaičiuojamas už keturias dienas.
 
 @@ menesio-ar-metu-kalendorius
 ## Kai vieno lapo neužtenka vienai paskirčiai
@@ -158,7 +158,7 @@ Kad jie nesusipainiotų, vieną vietą pasirinkite galutiniams laikams. Metų la
 
 Spausdinamam variantui svarbus ir žiūrėjimo atstumas. Ant darbo stalo gulintį lapą skaitote iš arčiau nei bendrą šeimos kalendorių virtuvėje. Metų apžvalgos mažiems langeliams ilgi tekstai netiks net tada, kai pati iliustracija labai graži. Jei jums reikia rašyti daug, mėnesio maketas su aiškia užrašų erdve gali būti praktiškesnis už dekoratyvų visų metų plakatą.
 
-Prieš pasirinkdami atsiverkite tikrą PDF ir palyginkite dvi datas bei savaitės pavadinimus. Vien kortelės miniatiūra neleidžia patikimai įvertinti galutinio šrifto dydžio. Galerija padeda atrasti dizainą, bet kasdienio naudojimo patogumą geriausiai parodo vienas bandomasis lapas ir keli įprasto ilgio įrašai. Straipsnio darbo stalo fotografija nėra konkretus atsisiunčiamas metų ar mėnesio maketas.
+Jei spausdinate šeimos planą, padėkite abu lapus ten, kur jie kabės. Iš įprasto atstumo raskite pirmąjį atostogų penktadienį ir paskutinį laisvą sekmadienį. Jeigu datas lengva rasti metiniame lape, bet sunku įrašyti išvykimo laiką, metiniame nuspalvinkite tik kelionės laikotarpį. Bilietų laikus ir susitikimo vietą perkelkite į mėnesio langelius.
 
 @@ menulio-faziu-kalendoriaus-skaitymas
 ## Kodėl vasario dešimtosios langelis ir fazės lentelė skiriasi?
@@ -168,7 +168,7 @@ Apšviesta disko dalis prie to momento gali būti suapvalinta iki 100 procentų,
 
 Stebėjimui dar reikės įvertinti, ar Mėnulis tuo metu yra virš vietos horizonto ir ar jo neužstoja debesys. Pilnaties momentas savaime nėra pažadas, kad tą minutę jį matysite iš savo lango. Šiame gide taip pat nemodeliuojama konkretaus stebėtojo vietinė disko orientacija. Šiaurę viršuje rodantis vaizdas nėra asmeninė teleskopinė nuotrauka.
 
-Palygindami kitą šaltinį patikrinkite, ar jo valanda pateikta UTC, ar Lietuvos laiku. Vasario mėnesį taikomas žiemos poslinkis, vasarą jis kitoks. Straipsnio tikra Mėnulio fotografija skirta temai iliustruoti. Ji nepriskiriama pasirinktai 2028 metų datai ir nėra naudojama apskaičiuotai apšviestai disko daliai nustatyti; šią informaciją teikia aiškiai atskirti duomenys bei modelis.
+Kita užduotis tame pačiame [2028 m. vasario kalendoriuje](/menulio-kalendorius/2028/vasaris/) yra rasti jaunatį. JAV observatorijos lentelėje vasario 25 d. nurodyta 10:37 UTC. Vilniuje tądien bus 12:37. Dienos paveikslas atitinka 37 minutėmis ankstesnį momentą. Net jei suapvalintas apšviestumas rodo nulį procentų, vien iš tokio skaičiaus nustatyti tikslios jaunaties minutės nepavyks.
 
 @@ metu-laiku-pradzios
 ## Vienos datos gali pakakti kalendoriui, bet ne astronominei akimirkai
@@ -178,7 +178,7 @@ Meteorologinis skirstymas atsako į kitą klausimą. Jo vasara apima birželį, 
 
 Jei ruošiate edukacinį kalendorių, prie datos užrašykite „astronominė vasaros pradžia“. Jei planuojate sezoninį namų darbų sąrašą, galite naudoti mėnesius ir vietines sąlygas. Svarbiausia nepristatyti kalendoriaus datos kaip orų prognozės. Saulėgrįžos akimirka nepasako, kuri diena bus karščiausia, sausiausia ar tinkamiausia lauko renginiui.
 
-Pažiūrėkite ir į pasirinktą pusrutulį. Lietuvoje birželio saulėgrįža siejama su vasara, Pietų pusrutulyje tuo metu prasideda astronominė žiema. Straipsnio rytinės pievos fotografija iš Nyderlandų yra tik sezoninio peizažo pavyzdys. Ji nevaizduoja nurodytos ateities saulėgrįžos ir nėra Lietuvos meteorologinių sąlygų įrodymas. Konkrečias datas pagrindžia šaltinių lentelė, o vietos sąlygas tikrinkite pagal savo planą.
+Tikslus 2028 m. birželio saulėgrįžos laikas yra 20:02 UTC. [Lietuvos vasaros laiku](/vasaros-saulegriza/) tai 23:02 birželio 20 d. Tuo pačiu momentu vietovėje, kur taikomas UTC+5 laikas, bus 01:02 birželio 21 d. Todėl skirtingų šalių kalendoriuose galima rasti abi datas. Prieš įrašydami vieną jų, pasižiūrėkite, kuriai vietovei sudaryta lentelė.
 
 @@ sauletekis-ir-dienos-ilgumas
 ## Palyginkite vieną datą dviejuose Lietuvos miestuose
@@ -188,7 +188,7 @@ Pirmiausia palyginkite saulėtekį, paskui saulėlydį ir tik tada bendrą trukm
 
 Rinkdamiesi pasivaikščiojimo laiką nepradėkite maršruto taip, kad jo numatoma pabaiga sutaptų su paskutine saulėlydžio minute. Miesto centro koordinatės neaprašo konkretaus miško tako, kalvos ar užstatyto kiemo. Debesys ir vietos horizontas taip pat keičia regimą apšvietimą. Lentelė padeda orientuotis, tačiau saugų praktinį intervalą rinkitės pagal tikras sąlygas ir savo judėjimo trukmę.
 
-Laikrodžių persukimo savaitę palyginkite dvi gretimas datas. Valanda laikrodyje gali pasislinkti staigiai, o astronominė šviesos trukmė kinta nuosekliai. Tai padeda atskirti laiko juostos taisyklę nuo Saulės judėjimo aprašymo. Fotografijoje matomas Durbanas, Pietų Afrika, nėra Lietuvos saulėtekio dokumentacija: tai teminė nuotrauka. Lietuvos miestų rezultatai apskaičiuojami atskirai pagal jų koordinates ir pasirinktas datas.
+[Vilniaus saulėtekio kalendoriuje](/saule/vilnius/) palyginkite 2027 m. kovo 27 ir 28 d. Sekmadienį laikrodžiai bus pasukti į priekį. Jei įprastai einate pasivaikščioti tuo pačiu metu, sekmadienio rytą gali būti tamsiau, nors diena jau ilgesnė. Norėdami pasitikrinti, kiek šviesos prisidėjo per parą, lyginkite dienos trukmę, o išėjimo laiką derinkite pagal saulėtekį.
 
 @@ dienos-planas-trys-svarbus-darbai
 ## Trijų darbų sąrašą paverskite trimis aiškiais veiksmais
@@ -198,7 +198,7 @@ Dabar prie kiekvieno veiksmo įvertinkite reikalingą laiką. Jei pirmam reikia 
 
 Jei dienos viduryje atsiranda skubi užduotis, nuspręskite, ką ji pakeičia. Vien pridėti ketvirtą ryškų prioritetą reiškia paslėpti tikrą pasirinkimą. Galbūt vieną veiksmą perkeliate, kitą sumažinate arba atsisakote smulkaus neprivalomo darbo. Užrašykite šį sprendimą, kad vakare nevertintumėte savęs pagal jau nebegaliojantį rytinį planą.
 
-Dienos planuoklyje pasirinkite prioritetų maketą, įrašykite tik demonstracinius arba savo privačius duomenis ir pažiūrėkite į spausdinimo peržiūrą. Jei užduotis netelpa, trumpinkite pavadinimą neprarasdami veiksmo prasmės. Visą paaiškinimą galima laikyti pastabose. Straipsnio nuotraukoje matomos priemonės nėra konkretaus lankytojo darbo stalas; viešuose ekrano pavyzdžiuose taip pat nėra tikrų lankytojų įrašų. Savo užpildytą lapą saugokite pagal jame esančios informacijos jautrumą.
+Pasiimkite užpildytą lapą ir uždenkite viską, išskyrus ryto darbus. Ar iš pirmos eilutės aišku, nuo ko pradėti? Vietoje „ataskaita“ galite įrašyti „iki 10:30 patikrinti tris sąskaitas“. Jeigu sąskaitų dar negavote, pirmasis darbas bus paprašyti jų kopijų. Ataskaitos rengimui palikite atskirą laiką po atsakymo.
 
 @@ baltijos-kelias-rugpjucio-23
 ## 2027 m. rugpjūčio minėjimų pavyzdys

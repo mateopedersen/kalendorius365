@@ -6,6 +6,7 @@ from hashlib import sha256
 from collections import defaultdict
 from cover_art import annual_cover, collection_cover, monthly_cover
 from observations import annual_observation, load_observations, monthly_observation
+from pairs import examples, render_pair
 from core import ROOT,MONTHS,GENITIVE,SLUGS,WEEKDAYS,PRIMARY,STAGES,SOCIAL_IMAGE,load_data
 
 D=load_data()
@@ -13,6 +14,7 @@ D['records'].extend(json.loads((ROOT/'data/lunar/calendar-2030.json').read_text(
 YEARS=tuple(sorted({int(row['date_local'][:4]) for row in D['records']}))
 A=json.loads((ROOT/'data/lunar/assets.json').read_text())['assets']
 A.extend(json.loads((ROOT/'data/lunar/print-2030.json').read_text())['assets'])
+PAIRS=examples(YEARS,D)
 E=html.escape
 DAY_IMAGES=sorted((ROOT/'site/assets/lunar/days').glob('*.webp'))
 PHASE_ICONS='/assets/visuals/astronomy/moon-phases-pia14011'
@@ -52,8 +54,17 @@ def heading(title, description, artwork, navigation=''):
 
 
 def methodology(year=None):
+    if year:
+        audit = '/downloads/lunar/2030/print-verification.csv' if year == 2030 else '/downloads/lunar/asset-manifest.csv'
+        return f'''<section class="lunar-method" aria-labelledby="lunar-method-title">
+<h2 id="lunar-method-title">Kaip skaityti laiką ir vaizdus?</h2>
+<p><a href="https://aa.usno.navy.mil/data/MoonPhases">USNO fazių laikai</a> perskaičiuoti pagal Vilniaus laiko juostą. Diskai rodo vidurdienį, šiaurė viršuje. Patekėjimo laikas ir vietos horizontas gali skirtis.</p>
+<p>Paviršiaus žemėlapis – <a href="https://svs.gsfc.nasa.gov/4720/">NASA SVS, Ernie Wright, LRO/LROC</a>. Piktogramų nuotrauka – <a href="/nuotrauku-licencijos/#menulio-fotografija">NASA / GSFC / Arizona State University</a>. Apšvietimą ir maketus parengė „Kalendorius365“. NASA šios svetainės neremia.</p>
+<nav class="guide-actions" aria-label="Mėnulio duomenys"><a href="/menulio-kalendorius/#lunar-method-title">Skaičiavimai ir jų ribos</a><a href="/blogas/menulio-faziu-kalendoriaus-skaitymas/">Fazės ir vietos laikas</a><a href="{audit}" download>Maketų patikra (CSV)</a></nav>
+</section>'''
+
     print_proof = '<p><a href="/downloads/lunar/2030/print-verification.csv" download>2030 m. spaudinių sąrašas ir patikrų duomenys (CSV)</a></p>' if year in (None, 2030) else ''
-    registry_title = '2027–2029 m. spaudinių sąrašas ir patikrų duomenys (CSV)' if print_proof else 'Visų spaudinių failų sąrašas ir patikrų duomenys (CSV)'
+    registry_title = '2027–2029 m. spaudinių sąrašas ir patikrų duomenys (CSV)'
     return '''<section class="lunar-method" aria-labelledby="lunar-method-title"><p class="lunar-eyebrow">Skaičiavimai ir šaltiniai</p><h2 id="lunar-method-title">Kaip apskaičiuojamos fazės ir Mėnulio vaizdas?</h2><div class="lunar-method-grid"><div><h3>Ką rodo dienos diskas?</h3><p>Spausdinamas ir kalendoriaus langelyje pateiktas Mėnulio vaizdas apskaičiuotas 12:00 Lietuvos laiku. Pagrindinės fazės momentas gali būti kitu paros laiku, todėl vidurdienio vaizdas ne visada tiksliai ją atitinka. Interaktyvus šiandienos vaizdas skaičiuojamas dabartiniam momentui.</p><p>Vizualizacijoje šiaurė yra viršuje: augančio Mėnulio apšviesta dešinė, dylančio – kairė. Vietinis disko posūkis, libracija ir reljefo metami šešėliai nemodeliuojami. Tamsiajai pusei suteiktas vos pastebimas meninis pašviesinimas. Tai iliustracija, o ne konkretaus stebėtojo teleskopinis vaizdas.</p></div><div><h3>Iš kur gaunami duomenys?</h3><p>Pagrindinių fazių momentai pateikti pagal <a href="https://aa.usno.navy.mil/data/MoonPhases" rel="noopener">JAV karinio jūrų laivyno observatorijos (USNO) lenteles</a>, minutės tikslumu. UTC konvertuojamas į Lietuvos laiką pagal Europe/Vilnius laiko juostą, įskaitant vasaros laiką.</p><p>Kiekvienos dienos Mėnulio padėtis apskaičiuojama <a href="https://github.com/cosinekitty/astronomy" rel="noopener">atvirojo kodo astronominių skaičiavimų biblioteka</a> ir nepriklausomai palyginta su JPL DE440s efemeride. Paviršiaus žemėlapis: <a href="https://svs.gsfc.nasa.gov/4720/" rel="noopener">NASA mokslinės vizualizacijos studija, Ernie Wright; LRO / LROC</a>. Fazių piktogramų fotografija: <a href="/nuotrauku-licencijos/#menulio-fotografija">NASA / GSFC / Arizona State University LROC mozaika</a>. Apšvietimą ir maketus sukūrė Kalendorius365. NASA šios svetainės neremia.</p></div></div><p>Fazių lentelėse „priešpilnis“ ir „delčia“ žymi tikslias ketvirčių akimirkas. Dienos būsenų iliustracijos skirstomos į aštuonias 45° elongacijos sritis, todėl prie jų nurodomas atitinkamos fazės laikotarpis, o ne tikslus jos momentas. Tarpiniai vaizdai vadinami augančiu arba dylančiu pjautuvu ir išgaubtu Mėnuliu. Terminijos atrama – <a href="https://www.vle.lt/straipsnis/menulio-faze/" rel="noopener">Visuotinė lietuvių enciklopedija</a>. Kalendorius neteikia astrologinių, sveikatos ar žemdirbystės rekomendacijų.</p><p><a href="/downloads/lunar/asset-manifest.csv" download>''' + registry_title + '''</a></p>''' + print_proof + '</section>'
 
 def related(year=None,month=None):
@@ -165,21 +176,19 @@ def month_page(year,month,observations):
             label=f"{year} m. {GENITIVE[month-1]} {day} d., {WEEKDAYS[r['weekday']].lower()}. {r['phase_label_lt']}. Apšviesta {light} %."
             if event:label+=f" Pagrindinė fazė: {event['label_lt']}, {event['local_time']} Lietuvos laiku."
             marker='<span class="lunar-day-dot" aria-hidden="true"></span>' if event else ''
-            cells.append(f'<td><button class="lunar-day{" lunar-day--event" if event else ""}" data-lunar-date="{r["date_local"]}" aria-labelledby="lunar-number-{r["date_local"]} lunar-light-{r["date_local"]}" aria-describedby="lunar-info-{r["date_local"]}" aria-pressed="{"true" if day==1 else "false"}" tabindex="{"0" if day==1 else -1}"><span id="lunar-number-{r["date_local"]}" class="lunar-day-number">{day}</span> <img src="{day_image_url(r["date_local"])}" width="128" height="128" alt="" aria-hidden="true" loading="lazy" decoding="async"><span id="lunar-light-{r["date_local"]}" class="lunar-day-light">{light} %</span><span id="lunar-info-{r["date_local"]}" class="visually-hidden">{E(label)}</span>{marker}</button></td>')
+            cells.append(f'<td><button class="lunar-day{" lunar-day--event" if event else ""}" data-lunar-date="{r["date_local"]}" data-noon-pct="{pct(r["illumination_fraction"])}" data-stage="{E(r["phase_label_lt"])}" aria-labelledby="lunar-number-{r["date_local"]} lunar-light-{r["date_local"]}" aria-describedby="lunar-info-{r["date_local"]}" aria-pressed="{"true" if day==1 else "false"}" tabindex="{"0" if day==1 else -1}"><span id="lunar-number-{r["date_local"]}" class="lunar-day-number">{day}</span> <img src="{day_image_url(r["date_local"])}" width="128" height="128" alt="" aria-hidden="true" loading="lazy" decoding="async"><span id="lunar-light-{r["date_local"]}" class="lunar-day-light">{light} %</span><span id="lunar-info-{r["date_local"]}" class="visually-hidden">{E(label)}</span>{marker}</button></td>')
         trs.append('<tr>'+''.join(cells)+'</tr>')
     table='<table class="lunar-month-table"><caption class="visually-hidden">'+title+'; dienos vaizdas 12:00 Lietuvos laiku</caption><thead><tr>'+''.join(f'<th scope="col"><abbr title="{d}">{s}</abbr></th>' for d,s in zip(WEEKDAYS,['Pr','An','Tr','Kt','Pn','Št','Sk']))+'</tr></thead><tbody>'+''.join(trs)+'</tbody></table>'
-    brightest=max(rows,key=lambda r:r['illumination_fraction']);new_count=sum(e['phase']=='new' for e in events);full_count=sum(e['phase']=='full' for e in events)
     has_print_assets = any(a['year']==year and a['month']==month for a in A)
     print_note = ' ir du originalūs spausdinami maketai' if has_print_assets else ''
     print_root = '' if has_print_assets else ' data-print-root="calendar"'
     artwork=monthly_cover(year, month, MONTHS[month-1], rows)
     phases = f"Pilnatis – {phase_dates(events, 'full')}. Jaunatis – {phase_dates(events, 'new')}."
     hero=heading(title, f'{phases} Laikai pateikti Lietuvos laiku. Žemiau – kasdienis Mėnulio vaizdas{print_note}.', artwork, years(year, SLUGS[month-1]))
-    grid=f'<section class="lunar-month-section"{print_root}><div class="lunar-panel lunar-calendar-panel"><div class="lunar-section-heading"><h2>{MONTHS[month-1]} {year}</h2><span>Vaizdas 12:00</span></div>{table}<p class="lunar-fine">Pasirinkite dieną. Klaviatūra judėkite rodyklėmis. Auksinis taškas žymi pagrindinės fazės dieną.</p></div><aside class="lunar-panel lunar-selected" aria-labelledby="lunar-selected-title"><p class="lunar-eyebrow">Pasirinktos dienos vaizdas</p><h2 id="lunar-selected-title">{year} m. {GENITIVE[month-1]} 1 d.</h2><canvas data-selected-moon width="512" height="512" role="img" aria-label="Pasirinktos dienos Mėnulio vizualizacija"></canvas><div data-selected-details aria-live="polite"><strong>{rows[0]["phase_label_lt"]}</strong><p>Apšviesta {pct(rows[0]["illumination_fraction"])} % disko.</p></div><label>Kita šio mėnesio diena<input type="date" data-selected-date value="{year}-{month:02}-01" min="{year}-{month:02}-01" max="{rows[-1]["date_local"]}"></label><p class="lunar-fine">Lietuvos vietos laikas: 12:00. Tai geometrinė, šiaurę viršuje rodanti vizualizacija.</p></aside></section>'
-    reading_guide = ''
-    if year == 2030:
-        reading_guide = '<p>Kaip lyginti vietos laiką, UTC ir dienos langelį, paaiškinta <a href="/blogas/menulio-faziu-kalendoriaus-skaitymas/">Mėnulio fazių skaitymo gide</a>.</p>'
-    insight=f'<section class="lunar-insight"><h2>Šio mėnesio fazių apžvalga</h2><p>Jaunaties momentų: {new_count}; pilnaties momentų: {full_count}. Didžiausia šio mėnesio apšviesta disko dalis apskaičiuota {GENITIVE[month-1]} {int(brightest["date_local"][-2:])} d. vidurdieniui ({pct(brightest["illumination_fraction"])} %). Tikslus pilnaties momentas nurodytas fazių lentelėje ir nebūtinai sutampa su šiuo vidurdienio vaizdu.</p>{reading_guide}</section>'
+    peak=max(rows,key=lambda day:day['illumination_fraction'])
+    peak_note=f"Didžiausia apšviesta dalis tarp šio mėnesio vidurdienių – {pct(peak['illumination_fraction'])} % ({GENITIVE[month-1]} {int(peak['date_local'][-2:])} d.)."
+    grid=f'<section class="lunar-month-section"{print_root}><div class="lunar-panel lunar-calendar-panel"><div class="lunar-section-heading"><h2>{MONTHS[month-1]} {year}</h2><span>Vaizdas 12:00</span></div>{table}<p class="lunar-fine">Pasirinkite dieną. Klaviatūra judėkite rodyklėmis. Auksinis taškas žymi pagrindinės fazės dieną. {peak_note}</p></div><aside class="lunar-panel lunar-selected" aria-labelledby="lunar-selected-title"><p class="lunar-eyebrow">Pasirinktos dienos vaizdas</p><h2 id="lunar-selected-title">{year} m. {GENITIVE[month-1]} 1 d.</h2><canvas data-selected-moon width="512" height="512" role="img" aria-label="Pasirinktos dienos Mėnulio vizualizacija"></canvas><div data-selected-details aria-live="polite"><strong>{rows[0]["phase_label_lt"]}</strong><p>Apšviesta {pct(rows[0]["illumination_fraction"])} % disko.</p></div><label>Kita šio mėnesio diena<input type="date" data-selected-date value="{year}-{month:02}-01" min="{year}-{month:02}-01" max="{rows[-1]["date_local"]}"></label><p class="lunar-fine">Lietuvos vietos laikas: 12:00. Tai geometrinė, šiaurę viršuje rodanti vizualizacija.</p></aside></section>'
+    insight=render_pair(PAIRS[year,month],month,day_image_url,pct)
     if has_print_assets:
         prints='<section class="lunar-print-section"><p class="lunar-eyebrow">Kalendorius jūsų erdvei</p><h2>Du skirtingi mėnesio maketai</h2><div class="lunar-print-gallery">'+''.join(asset_card(a) for a in A if a['year']==year and a['month']==month)+'</div></section>'
         description='Kasdienis apšviestumas, du A4 kalendoriaus maketai PDF ir 600 PPI vaizdo formatu.'
@@ -213,7 +222,7 @@ def main():
         body=heading(f'{year} metų Mėnulio kalendorius', intro, annual_cover(year, year_rows), years(year))+f'<div class="lunar-year-stats"><div><strong>{days}</strong><span>Kalendorinės dienos</span></div><div><strong>{sum(e["phase"]=="new" for e in events)}</strong><span>Jaunaties momentai</span></div><div><strong>{sum(e["phase"]=="full" for e in events)}</strong><span>Pilnaties momentai</span></div><div><strong>{print_count or 12}</strong><span>{print_label}</span></div></div>'
         if year in posters:
             body+=f'<section class="lunar-annual"><p class="lunar-eyebrow">Visi mėnesiai viename lape</p><h2>{year} metų Mėnulio plakatas</h2>'+asset_card(posters[year],True,True)+'</section>'
-        body+=f'<section><div class="lunar-section-heading"><h2>Pasirinkite mėnesį</h2><a href="/menulio-kalendorius/">Visi metai ↗</a></div>{month_cards(year)}</section>'+annual_observation(year, [groups[(year, month)] for month in range(1, 13)])+event_table(events,'Visų metų pagrindinės fazės')+methodology(year)+related(year)+event_data(events)
+        body+=f'<section><div class="lunar-section-heading"><h2>Pasirinkite mėnesį</h2><a href="/menulio-kalendorius/">Visi metai ↗</a></div>{month_cards(year)}</section>'+render_pair(PAIRS[year,0],0,day_image_url,pct)+annual_observation(year, [groups[(year, month)] for month in range(1, 13)])+event_table(events,'Visų metų pagrindinės fazės')+methodology(year)+related(year)+event_data(events)
         format_note = '24 mėnesio maketai ir metų plakatas' if year == 2030 else '12 mėnesių ir 24 spausdinami maketai'
         page(f'menulio-kalendorius/{year}',f'{year} metų Mėnulio kalendorius Lietuvoje',f'{year} metų Mėnulio kalendorius: visų {days} dienų fazės, jaunaties ir pilnaties momentai Lietuvos laiku, {format_note}.',body)
     cycle='<section class="lunar-cycle"><h2>Kaip skaityti Mėnulio kaitą?</h2><div>'+''.join(f'<article><canvas data-benchmark="{i*45}" width="160" height="160" role="img" aria-label="{s}"></canvas><h3>{s}</h3></article>' for i,s in enumerate(STAGES))+'</div><p>Pagrindinių fazių momentai pateikiami atskirai nuo kasdienių vaizdų. Dienos iliustracija rodo vidurdienio būseną, o ne visos paros nekintantį vaizdą.</p></section>'

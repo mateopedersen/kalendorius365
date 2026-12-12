@@ -1532,14 +1532,20 @@ body.homepage-app .dashboard-main {
   .homepage-app .calendar-legend .calendar-legend__date-help { display: block; flex-basis: 100%; }
 }
 @media (max-width: 420px) {
-  .site-header .brand-wordmark { font-size: 20px; }
-  .site-header .masthead__inner { gap: 5px; }
   .inner-calendar .year-grid,.inner-directory .tool-directory-group .resource-grid { grid-template-columns: minmax(0,1fr); }
 }
-@media (max-width: 360px) {
-  .site-header .brand-wordmark { font-size: 17px; }
-  .site-header .brand-tile { width: 33px; height: 33px; }
-  .site-header .brand-tile img { width: 31px; height: 31px; }
+/* The menu and search keep their touch targets, even with a wider fallback font. */
+@media (max-width: 520px) {
+  .site-header .masthead__inner { gap: 5px; }
+  .site-header .brand { flex: 1 1 auto; min-width: 0; min-height: 44px; }
+  .site-header .brand-wordmark {
+    min-width: 0; white-space: normal; overflow-wrap: anywhere;
+    font-size: clamp(16px,calc(7vw - 9px),23px); line-height: 1.15;
+  }
+}
+@media (max-width: 359px) {
+  .site-header .brand-tile { display: none; }
+  .site-header .brand-wordmark { font-size: clamp(15px,5vw,17px); }
 }
 @media print {
   .home-heading,.calendar-toolbar__quick,.calendar-toolbar__actions,.calendar-toolbar__title,.calendar-legend__actions,.dashboard-extras,.dashboard .holidays-panel,.home-guides,.home-discovery,.horoscope-teaser,.month-sidebar { display: none !important; }
