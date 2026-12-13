@@ -1,5 +1,5 @@
 {
-  "pages": 1773,
+  "pages": 1785,
   "method": "Full-route CSS with runtime classes and print rules; no hidden content",
   "results": [
     {
@@ -4179,6 +4179,12 @@
       "stylesheet_requests_removed": 6
     },
     {
+      "path": "horoskopai/avinas/2026-12-14/v-dba3ece6691686f8/index.html",
+      "source_bytes": 362840,
+      "route_bytes": 128143,
+      "stylesheet_requests_removed": 6
+    },
+    {
       "path": "horoskopai/avinas/index.html",
       "source_bytes": 413440,
       "route_bytes": 164760,
@@ -4504,6 +4510,12 @@
     },
     {
       "path": "horoskopai/dvyniai/2026-12-13/v-b6fcfdcbc5513406/index.html",
+      "source_bytes": 362840,
+      "route_bytes": 128143,
+      "stylesheet_requests_removed": 6
+    },
+    {
+      "path": "horoskopai/dvyniai/2026-12-14/v-dba3ece6691686f8/index.html",
       "source_bytes": 362840,
       "route_bytes": 128143,
       "stylesheet_requests_removed": 6
@@ -4851,6 +4863,12 @@
       "stylesheet_requests_removed": 6
     },
     {
+      "path": "horoskopai/jautis/2026-12-14/v-dba3ece6691686f8/index.html",
+      "source_bytes": 362840,
+      "route_bytes": 128143,
+      "stylesheet_requests_removed": 6
+    },
+    {
       "path": "horoskopai/jautis/index.html",
       "source_bytes": 413440,
       "route_bytes": 164684,
@@ -5176,6 +5194,12 @@
     },
     {
       "path": "horoskopai/liutas/2026-12-13/v-b6fcfdcbc5513406/index.html",
+      "source_bytes": 362840,
+      "route_bytes": 128143,
+      "stylesheet_requests_removed": 6
+    },
+    {
+      "path": "horoskopai/liutas/2026-12-14/v-dba3ece6691686f8/index.html",
       "source_bytes": 362840,
       "route_bytes": 128143,
       "stylesheet_requests_removed": 6
@@ -5511,6 +5535,12 @@
       "stylesheet_requests_removed": 6
     },
     {
+      "path": "horoskopai/mergele/2026-12-14/v-dba3ece6691686f8/index.html",
+      "source_bytes": 362840,
+      "route_bytes": 128143,
+      "stylesheet_requests_removed": 6
+    },
+    {
       "path": "horoskopai/mergele/index.html",
       "source_bytes": 413440,
       "route_bytes": 164684,
@@ -5836,6 +5866,12 @@
     },
     {
       "path": "horoskopai/oziaragis/2026-12-13/v-b6fcfdcbc5513406/index.html",
+      "source_bytes": 362840,
+      "route_bytes": 128143,
+      "stylesheet_requests_removed": 6
+    },
+    {
+      "path": "horoskopai/oziaragis/2026-12-14/v-dba3ece6691686f8/index.html",
       "source_bytes": 362840,
       "route_bytes": 128143,
       "stylesheet_requests_removed": 6
@@ -6171,6 +6207,12 @@
       "stylesheet_requests_removed": 6
     },
     {
+      "path": "horoskopai/saulys/2026-12-14/v-dba3ece6691686f8/index.html",
+      "source_bytes": 362840,
+      "route_bytes": 128143,
+      "stylesheet_requests_removed": 6
+    },
+    {
       "path": "horoskopai/saulys/index.html",
       "source_bytes": 413440,
       "route_bytes": 164760,
@@ -6496,6 +6538,12 @@
     },
     {
       "path": "horoskopai/skorpionas/2026-12-13/v-b6fcfdcbc5513406/index.html",
+      "source_bytes": 362840,
+      "route_bytes": 128143,
+      "stylesheet_requests_removed": 6
+    },
+    {
+      "path": "horoskopai/skorpionas/2026-12-14/v-dba3ece6691686f8/index.html",
       "source_bytes": 362840,
       "route_bytes": 128143,
       "stylesheet_requests_removed": 6
@@ -6831,6 +6879,12 @@
       "stylesheet_requests_removed": 6
     },
     {
+      "path": "horoskopai/svarstykles/2026-12-14/v-dba3ece6691686f8/index.html",
+      "source_bytes": 362840,
+      "route_bytes": 128143,
+      "stylesheet_requests_removed": 6
+    },
+    {
       "path": "horoskopai/svarstykles/index.html",
       "source_bytes": 413440,
       "route_bytes": 164759,
@@ -7156,6 +7210,12 @@
     },
     {
       "path": "horoskopai/vandenis/2026-12-13/v-b6fcfdcbc5513406/index.html",
+      "source_bytes": 362840,
+      "route_bytes": 128143,
+      "stylesheet_requests_removed": 6
+    },
+    {
+      "path": "horoskopai/vandenis/2026-12-14/v-dba3ece6691686f8/index.html",
       "source_bytes": 362840,
       "route_bytes": 128143,
       "stylesheet_requests_removed": 6
@@ -7491,6 +7551,12 @@
       "stylesheet_requests_removed": 6
     },
     {
+      "path": "horoskopai/vezys/2026-12-14/v-dba3ece6691686f8/index.html",
+      "source_bytes": 362840,
+      "route_bytes": 128143,
+      "stylesheet_requests_removed": 6
+    },
+    {
       "path": "horoskopai/vezys/index.html",
       "source_bytes": 413440,
       "route_bytes": 164761,
@@ -7816,6 +7882,12 @@
     },
     {
       "path": "horoskopai/zuvys/2026-12-13/v-b6fcfdcbc5513406/index.html",
+      "source_bytes": 362840,
+      "route_bytes": 128143,
+      "stylesheet_requests_removed": 6
+    },
+    {
+      "path": "horoskopai/zuvys/2026-12-14/v-dba3ece6691686f8/index.html",
       "source_bytes": 362840,
       "route_bytes": 128143,
       "stylesheet_requests_removed": 6
