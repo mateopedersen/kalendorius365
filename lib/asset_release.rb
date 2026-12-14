@@ -12,7 +12,10 @@ module AssetRelease
   RETAIN_RELEASES = 3
   # Keep the client code for a few more open tabs without duplicating the
   # 1,200+ individually loaded share records in each historical snapshot.
-  RUNTIME_FILE_BUDGET = 650
+  # A Pages build can have its own fingerprint between daily Git builds.
+  # Reserve one additional compact slot for those already-served files.
+  RETAIN_RUNTIMES = RETAIN_RELEASES + 1
+  RUNTIME_FILE_BUDGET = 850
   RELEASE_MANIFEST = 'assets/release-manifest.json'
 
   def fingerprint_paths(public_dir)
@@ -34,7 +37,8 @@ module AssetRelease
   def previous_revisions(public_dir, key = 'retained_revisions')
     path = File.join(public_dir, RELEASE_MANIFEST)
     return [] unless File.file?(path)
-    Array(JSON.parse(File.read(path))[key]).grep(/\A[0-9a-f]{20}\z/).uniq.first(RETAIN_RELEASES)
+    limit = key == 'runtime_revisions' ? RETAIN_RUNTIMES : RETAIN_RELEASES
+    Array(JSON.parse(File.read(path))[key]).grep(/\A[0-9a-f]{20}\z/).uniq.first(limit)
   rescue JSON::ParserError
     []
   end
@@ -43,7 +47,7 @@ module AssetRelease
   # may produce the same current revision; discarding one here would lose an
   # older release on every unchanged build. publish applies the final limit.
   def stash_previous_releases(public_dir, stash_dir, previous)
-    Array(previous).grep(/\A[0-9a-f]{20}\z/).first(RETAIN_RELEASES).each do |revision|
+    Array(previous).grep(/\A[0-9a-f]{20}\z/).uniq.first(RETAIN_RUNTIMES).each do |revision|
       source = File.join(public_dir, 'assets', 'releases', revision)
       FileUtils.cp_r(source, File.join(stash_dir, revision)) if File.directory?(source)
     end
@@ -81,7 +85,7 @@ module AssetRelease
     remaining = [RUNTIME_FILE_BUDGET, 20_000 - 200 - published].min
     candidates = Array(history).grep(/\A[0-9a-f]{20}\z/).uniq - active
     candidates.each do |revision|
-      break if archived.length >= RETAIN_RELEASES || remaining <= 0
+      break if archived.length >= RETAIN_RUNTIMES || remaining <= 0
       source = File.join(stash_dir, revision)
       next unless File.directory?(source) && complete_module_tree?(source, public_dir)
 

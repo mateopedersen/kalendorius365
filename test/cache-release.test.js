@@ -144,11 +144,11 @@ test('retired browser runtimes keep their own modules, styles, data and fonts wi
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'k365-runtime-'));
  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
  const dir=path.join(tmp,'public'),stash=path.join(tmp,'old');
- const [live,old,broken,hardcoded,stale,older,expired]='abcdef0'.split('').map(c=>c.repeat(20));
+ const [live,old,broken,hardcoded,stale,older,edge,expired]='abcdef01'.split('').map(c=>c.repeat(20));
  const runtime=id=>path.join(dir,'assets/releases',id);
  const write=(file,content)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,content)};
  write(path.join(runtime(live),'app.js'),'// active');
- for(const id of [live,old,broken,hardcoded,stale,older,expired]){
+ for(const id of [live,old,broken,hardcoded,stale,older,edge,expired]){
   const copy=(p,v)=>write(path.join(stash,id,p),v);
   copy('app.js','import "./helper.js";');
   if(id!==broken)copy('helper.js','export default "'+id+'";');
@@ -161,12 +161,17 @@ test('retired browser runtimes keep their own modules, styles, data and fonts wi
  const source=`dir,stash,active,*versions=ARGV
   manifest={'retained_revisions'=>[active]}
   AssetRelease.keep_older_runtimes(dir,stash,versions,manifest)
-  puts JSON.generate(AssetRelease.previous_revisions(dir,'runtime_revisions'))`;
- const res=spawnSync(ruby,['-r',path.join(root,'lib/asset_release.rb'),'-e',source,dir,stash,live,live,old,old,broken,hardcoded,stale,older,expired,'../unknown'],{encoding:'utf8'});
+  retained=AssetRelease.previous_revisions(dir,'runtime_revisions')
+  backup=File.join(dir,'backup')
+  FileUtils.mkdir_p(backup)
+  AssetRelease.stash_previous_releases(dir,backup,retained)
+  puts JSON.generate([retained,Dir.children(backup).sort])`;
+ const res=spawnSync(ruby,['-r',path.join(root,'lib/asset_release.rb'),'-e',source,dir,stash,live,live,old,old,broken,hardcoded,stale,older,edge,expired,'../unknown'],{encoding:'utf8'});
  assert.equal(res.status,0,res.stderr);
- assert.deepEqual(JSON.parse(res.stdout),[old,stale,older]);
+ const retained=[old,stale,older,edge];
+ assert.deepEqual(JSON.parse(res.stdout),[retained,[...retained].sort()]);
  assert.equal(fs.readFileSync(path.join(runtime(live),'app.js'),'utf8'),'// active');
- for(const id of [old,stale,older]){
+ for(const id of retained){
   for(const p of ['app.js','helper.js','app.css','fonts/Lato.woff2','data/calendar.json']){
    assert.deepEqual(fs.readFileSync(path.join(runtime(id),p)),fs.readFileSync(path.join(stash,id,p)));
   }
