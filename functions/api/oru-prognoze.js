@@ -15,7 +15,7 @@ async function publicWeatherFetch(url, options) {
   const started = Date.now();
   try {
     const result = await fetch(url, options);
-    if (![502, 504, 520, 521, 522, 523, 524].includes(result.status) ||
+    if (![500, 502, 504, 520, 521, 522, 523, 524].includes(result.status) ||
         result.headers.has("Retry-After") || Date.now() - started > 1000) return result;
     await result.body?.cancel().catch(() => {});
   } catch (error) {
@@ -24,7 +24,13 @@ async function publicWeatherFetch(url, options) {
   options.signal?.throwIfAborted();
   await new Promise(resolve => setTimeout(resolve, 200));
   options.signal?.throwIfAborted();
-  return fetch(url, options);
+  // The smaller MET response uses the same coordinates, forecast model and
+  // validation. A cached gateway failure on the full feed need not affect it.
+  const retry = new URL(url);
+  if (retry.origin === "https://api.met.no" && retry.pathname === "/weatherapi/locationforecast/2.0/complete") {
+    retry.pathname = "/weatherapi/locationforecast/2.0/compact";
+  }
+  return fetch(retry, options);
 }
 
 function responseHeaders(seconds) {

@@ -100,6 +100,35 @@ test("a single gateway retry recovers a point but explicit backoff is respected"
   assert.equal(app.calls, 4);
 });
 
+test("a brief MET failure retries only the same point with the compact feed and the original deadline", async t => {
+  service(t);
+  const calls = [];
+  globalThis.fetch = async (input, options) => {
+    calls.push({ url: new URL(input), signal: options.signal });
+    return calls.length === 1 ? new Response(null, {status: 500}) : met(at);
+  };
+  const result = await request();
+  assert.equal(result.status, 200);
+  assert.equal((await result.json()).source, "MET Norway");
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].url.pathname, "/weatherapi/locationforecast/2.0/complete");
+  assert.equal(calls[1].url.href, calls[0].url.href.replace("/complete?", "/compact?"));
+  assert.equal(calls[0].signal, calls[1].signal);
+});
+
+test("the compact fallback cannot serve a neighbour or extend a provider outage", async t => {
+  const app = service(t);
+  app.handler = () => app.calls === 1 ? new Response(null, {status: 502}) : met(at);
+  assert.equal((await request("forecast", "dalgu-12980")).status, 503);
+  assert.equal(app.calls, 2);
+  app.handler = () => new Response(null, {status: 500, headers: {"Retry-After": "60"}});
+  assert.equal((await request()).status, 503);
+  assert.equal(app.calls, 3);
+  app.handler = () => new Response(null, {status: 503});
+  assert.equal((await request()).status, 503);
+  assert.equal(app.calls, 4);
+});
+
 test("rain alone can recover the current hour of a combined public forecast for the same point", async t => {
   const app = service(t);
   assert.equal((await request()).status, 200);
