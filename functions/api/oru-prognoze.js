@@ -1,10 +1,56 @@
 import { weatherPlaces } from "../../lib/weather-places.mjs";
 import { getPrecipitationOutlook } from "../../lib/precipitation-outlook.mjs";
 import { getAirConditions } from "../../lib/air-conditions.mjs";
-import { getOpenForecast, weatherDate } from "../../lib/weather-forecast.mjs";
+import { getOpenForecast, localHour, weatherDate } from "../../lib/weather-forecast.mjs";
 
 const inFlight = new Map();
 const outlooks = { krituliai: getPrecipitationOutlook, aplinka: getAirConditions };
+const hour = 3600000;
+const freshHeader = "X-Weather-Fresh-Until";
+const savedHeader = "X-Weather-Saved-At";
+
+function responseHeaders(seconds) {
+  return {
+    "Cache-Control": seconds > 0 ? "public, max-age=" + seconds : "no-store",
+    "Content-Type": "application/json",
+    "X-Content-Type-Options": "nosniff",
+  };
+}
+
+function lifetime(segment, at, ttl) {
+  const [h, m] = localHour.format(at).split(":").map(Number);
+  // All lifetimes are short. Bound them to the local midnight or CAMS hour.
+  const boundary = ((segment === "aplinka" ? 1 : 24 - h) * 60 - m) * 60 - at.getUTCSeconds();
+  return Math.max(0, Math.floor(Math.min(ttl, boundary - 1)));
+}
+
+// Never reuse another place, model date or observation hour. Only a public
+// response that still covers this hour can bridge a transient provider outage.
+async function recover(cached, segment, now) {
+  if (!cached?.ok) return null;
+  const saved = Number(cached.headers.get(savedHeader));
+  if (!saved || saved > +now || +now - saved >= 2 * hour) return null;
+  const data = await cached.json().catch(() => null);
+  if (!data || data.stale) return null;
+  const current = Math.floor(+now / hour) * hour;
+  const coversHour = slots => Array.isArray(slots) && slots.some(s => s.time === current && Number.isFinite(s.mm));
+  if (segment === "aplinka") {
+    if (data.source !== "CAMS" || saved < current ||
+        ![data.air, data.pollen].some(rows => rows?.some(row => row.time === current))) return null;
+  } else {
+    const today = weatherDate(now);
+    if (weatherDate(new Date(saved)) !== today) return null;
+    if (segment === "krituliai") {
+      if (data.source !== "MET Norway" || !coversHour(data.slots)) return null;
+    } else {
+      const day = data.days?.[0];
+      if (!["MET Norway", "LHMT / Meteo LT"].includes(data.source) || day?.datetime !== today ||
+          !day.hours?.some(s => s.datetimeEpoch * 1000 === current && Number.isFinite(s.temp))) return null;
+      if (data.rain && !coversHour(data.rain.slots)) delete data.rain;
+    }
+  }
+  return Response.json({ ...data, stale: true, cacheSeconds: 60 }, { headers: responseHeaders(0) });
+}
 
 export async function onRequestGet(context) {
   const url = new URL(context.request.url);
@@ -22,7 +68,12 @@ export async function onRequestGet(context) {
   const key = new Request(cacheUrl);
   const cache = globalThis.caches?.default;
   const cached = await cache?.match(key).catch(() => null);
-  if (cached) return cached;
+  if (cached?.ok) {
+    // Old cache entries already have a short TTL and contain no backup data.
+    if (!cached.headers.has(freshHeader)) return cached;
+    const left = Math.floor((Number(cached.headers.get(freshHeader)) - Date.now()) / 1000);
+    if (left > 0) return new Response(cached.body, { headers: responseHeaders(left) });
+  }
   let job = inFlight.get(key.url);
   if (!job) {
     const upstream = Object.hasOwn(outlooks, segment) ?
@@ -30,22 +81,31 @@ export async function onRequestGet(context) {
     job = upstream.finally(() => inFlight.delete(key.url));
     inFlight.set(key.url, job);
   }
+  let data;
   try {
-    const data = await job;
-    const ttl = data.cacheSeconds ?? (segment === "forecast" ? (data.source === "LHMT / Meteo LT" ? 300 : 1200) : 21600);
-    const cacheable = data.complete !== false;
-    const response = Response.json(data, {
-      headers: { "Cache-Control": cacheable ? `public, max-age=${ttl}` : "no-store", "X-Content-Type-Options": "nosniff" },
-    });
-    if (cache && cacheable) {
-      const writing = cache.put(key, response.clone()).catch(() => {});
-      if (context.waitUntil) context.waitUntil(writing);
-      else await writing;
-    }
-    return response;
+    data = await job;
   } catch {
+    const previous = await recover(cached, segment, new Date()).catch(() => null);
+    if (previous) return previous;
     return Response.json({ error: "Orų duomenys šiuo metu nepasiekiami." }, {
-      status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "300" },
+      status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "60" },
     });
   }
+  const seconds = data.cacheSeconds ?? (segment === "forecast" ? (data.source === "LHMT / Meteo LT" ? 300 : 1200) : 21600);
+  const ttl = data.complete === false ? 0 : lifetime(segment, requestedAt, Math.min(seconds, 3600));
+  const until = +requestedAt + ttl * 1000;
+  const remaining = Math.max(0, Math.floor((until - Date.now()) / 1000));
+  const response = Response.json(data, { headers: responseHeaders(remaining) });
+  if (cache && remaining) {
+    // One cache entry serves both fresh and emergency reads. Do not expose the
+    // longer internal retention period to browsers or intermediate caches.
+    const entry = response.clone();
+    entry.headers.set(freshHeader, String(until));
+    entry.headers.set(savedHeader, String(+requestedAt));
+    entry.headers.set("Cache-Control", "public, max-age=" + (remaining + 3600));
+    const writing = cache.put(key, entry).catch(() => {});
+    if (context.waitUntil) context.waitUntil(writing);
+    else await writing;
+  }
+  return response;
 }

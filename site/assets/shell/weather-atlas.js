@@ -62,6 +62,8 @@ function setup(root) {
   let forecast;
   let weekend = 0;
   let forecastUnavailable = false;
+  const forecastStatus = node("forecast-status");
+  const originalStatus = forecastStatus.textContent;
 
   const html = (tag, text, className) => {
     const result = document.createElement(tag);
@@ -101,24 +103,42 @@ function setup(root) {
     if (segment) query.set("dalis", segment);
     const entry = { expires: Infinity };
     const timeout = endpoint === "oru-prognoze" && !segment ? 22_000 : 13_000;
-    entry.promise = fetch("/api/" + endpoint + "?" + query, { cache: "no-cache", signal: AbortSignal.timeout(timeout) })
-      .then(async response => {
-        if (!response.ok) {
-          const seconds = Number(response.headers.get("Retry-After")) || 180;
-          retryAfter.set(key, Date.now() + seconds * 1000);
-          throw Error("Duomenys nepasiekiami");
+    entry.promise = (async () => {
+      // The open forecast already contains the hourly rain at this point.
+      // Older releases and alternative providers may still need a separate request.
+      if (endpoint === "oru-prognoze" && segment === "krituliai" && !retry) {
+        const base = requestCache.get(requestKey(endpoint));
+        if (base?.expires > Date.now()) {
+          const combined = await base.promise.catch(() => null);
+          if (combined?.rain?.slots?.length && base.expires > Date.now()) {
+            entry.expires = base.expires;
+            retryAfter.delete(key);
+            return { ...combined.rain, stale: Boolean(combined.stale) };
+          }
         }
-        const data = await response.json();
-        const cacheSeconds = Number(response.headers.get("Cache-Control")?.match(/\bmax-age=(\d+)/)?.[1]);
-        const defaultSeconds = data.cacheSeconds ?? (segment ? 21600 : endpoint === "keliu-orai" ? 180 : 1200);
-        entry.expires = Date.now() + 1000 * Math.max(30, Number.isFinite(cacheSeconds) ? cacheSeconds : defaultSeconds);
-        retryAfter.delete(key);
-        return data;
-      }).catch(error => {
-        requestCache.delete(key);
-        if (!retryAfter.has(key)) retryAfter.set(key, Date.now() + 180_000);
-        throw error;
+      }
+      const response = await fetch("/api/" + endpoint + "?" + query, {
+        cache: retry ? "reload" : "default", signal: AbortSignal.timeout(timeout),
       });
+      if (!response.ok) {
+        const seconds = Number(response.headers.get("Retry-After")) || 180;
+        retryAfter.set(key, Date.now() + seconds * 1000);
+        throw Error("Duomenys nepasiekiami");
+      }
+      const data = await response.json();
+      const cacheSeconds = Number(response.headers.get("Cache-Control")?.match(/\bmax-age=(\d+)/)?.[1]);
+      const defaultSeconds = data.cacheSeconds ?? (segment ? 21600 : endpoint === "keliu-orai" ? 180 : 1200);
+      const seconds = Number.isFinite(cacheSeconds) ? cacheSeconds : defaultSeconds;
+      const sent = Date.parse(response.headers.get("Date"));
+      const age = Number.isFinite(sent) ? Math.max(0, (Date.now() - sent) / 1000) : 0;
+      entry.expires = Date.now() + 1000 * Math.max(1, Math.min(seconds - age, seconds));
+      retryAfter.delete(key);
+      return data;
+    })().catch(error => {
+      requestCache.delete(key);
+      if (!retryAfter.has(key)) retryAfter.set(key, Date.now() + 180_000);
+      throw error;
+    });
     requestCache.set(key, entry);
     return entry.promise;
   }
@@ -634,7 +654,7 @@ function setup(root) {
       if (date !== currentDate()) return;
       if (!Array.isArray(data.slots)) throw Error("No hourly periods");
       rainData = data;
-      rainRefreshFailed = false;
+      rainRefreshFailed = Boolean(data.stale);
       updateTrip();
     } catch {
       if (date !== currentDate()) return;
@@ -707,7 +727,7 @@ function setup(root) {
         throw new Error("Missing CAMS forecast");
       }
       environmentData = data;
-      status.textContent = "";
+      status.textContent = data.stale ? "Rodomi paskutiniai šios valandos CAMS duomenys." : "";
     } catch {
       if (date !== currentDate()) return;
       if (!environmentData) {
@@ -756,7 +776,7 @@ function setup(root) {
     node("days-link").hidden = period <= 15;
   }
 
-  async function loadForecast(background = false) {
+  async function loadForecast(background = false, force = false) {
     const date = currentDate();
     const retry = root.querySelector('[data-wx-retry="forecast"]');
     retry.hidden = true;
@@ -765,13 +785,20 @@ function setup(root) {
       if (!hasPageDays()) node("forecast-status").textContent = "Įkeliama prognozė…";
     }
     try {
-      const data = await request("oru-prognoze");
+      const data = await request("oru-prognoze", "", force);
       if (date !== currentDate()) return;
       forecast = data;
-      forecastUnavailable = false;
-      writeCurrent();
+      forecastUnavailable = Boolean(data.stale);
+      writeCurrent(forecastUnavailable);
       renderWeekend();
       setForecastPeriod();
+      if (forecastUnavailable) {
+        forecastStatus.hidden = false;
+        forecastStatus.textContent = "Rodoma paskutinė gauta prognozė. Atnaujinti šiuo metu nepavyko.";
+      } else if (hasPageDays()) {
+        forecastStatus.textContent = originalStatus;
+        forecastStatus.hidden = !originalStatus;
+      }
       showRoadHours();
     } catch {
       if (date !== currentDate()) return;
@@ -849,7 +876,7 @@ function setup(root) {
   }
 
   let lastStations;
-  async function loadRoads(background = false) {
+  async function loadRoads(background = false, force = false) {
     const date = currentDate();
     const status = node("road-status");
     const retry = root.querySelector('[data-wx-retry="roads"]');
@@ -860,7 +887,7 @@ function setup(root) {
     }
     retry.hidden = true;
     try {
-      const { stations, radiusKm } = await request("keliu-orai");
+      const { stations, radiusKm } = await request("keliu-orai", "", force);
       if (date !== currentDate()) return;
       lastStations = stations;
       status.removeAttribute("data-initial");
@@ -896,8 +923,8 @@ function setup(root) {
       renderWeekend();
     });
   }
-  root.querySelector('[data-wx-retry="forecast"]').addEventListener("click", () => { void loadForecast(); });
-  root.querySelector('[data-wx-retry="roads"]').addEventListener("click", () => { void loadRoads(); });
+  root.querySelector('[data-wx-retry="forecast"]').addEventListener("click", () => { void loadForecast(false, true); });
+  root.querySelector('[data-wx-retry="roads"]').addEventListener("click", () => { void loadRoads(false, true); });
   enableSearch(root.querySelector(".wx-search"));
   setForecastPeriod();
   renderWeekend();
@@ -907,11 +934,11 @@ function setup(root) {
   function refreshReadings() {
     if (document.hidden) return;
     updateTrip();
+    if (refreshDue("oru-prognoze")) void loadForecast(true);
     if (refreshDue("oru-prognoze", "krituliai")) void loadRain();
     else if (rainData && rainHour !== Math.floor(Date.now() / hourMs) * hourMs) renderRain();
     if (environmentActive && refreshDue("oru-prognoze", "aplinka")) void loadEnvironment();
     else if (environmentData && environmentHour !== Math.floor(Date.now() / hourMs) * hourMs) renderEnvironment();
-    if (refreshDue("oru-prognoze")) void loadForecast(true);
     if (refreshDue("keliu-orai")) void loadRoads(true);
   }
   setInterval(refreshReadings, 30_000);

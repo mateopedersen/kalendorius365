@@ -1,0 +1,143 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { onRequestGet } from "../functions/api/oru-prognoze.js";
+import { weatherPlaces } from "../lib/weather-places.mjs";
+import { getDisplayForecast } from "../lib/weather-display-forecast.mjs";
+import { weatherDate } from "../lib/weather-forecast.mjs";
+
+const hour = 3600000;
+const at = Date.parse("2026-12-14T12:05:00Z");
+const key = "gilvyciu-14886";
+const point = weatherPlaces.get(key);
+const request = (part = "forecast", slug = key) => onRequestGet({
+  request: new Request("https://kalendorius365.lt/api/oru-prognoze?vieta=" + slug + "&dalis=" + part),
+});
+
+function met(time, rain = true) {
+  const start = Math.floor(time / hour) * hour;
+  return Response.json({
+    geometry: {coordinates: [point.longitude, point.latitude]},
+    properties: {
+      meta: {updated_at: new Date(start).toISOString()},
+      timeseries: Array.from({length: 7}, (_, index) => ({
+        time: new Date(start + index * hour).toISOString(),
+        data: {
+          instant: {details: {air_temperature: index + 1}},
+          next_1_hours: { details: rain ? {precipitation_amount: index / 10} : {} },
+        },
+      })),
+    },
+  }, {headers: {expires: new Date(time + 120000).toUTCString()}});
+}
+
+function service(t, now = at) {
+  t.mock.timers.enable({apis: ["Date"], now});
+  const store = new Map(), saved = globalThis.caches;
+  t.after(() => { if (saved) globalThis.caches = saved; else delete globalThis.caches; });
+  globalThis.caches = {default: {
+    async match(k) { return store.get(k.url)?.clone(); },
+    async put(k, v) { store.set(k.url, v.clone()); },
+  }};
+  const state = {store, calls: 0, handler: () => met(now)};
+  t.mock.method(globalThis, "fetch", async () => { state.calls++; return state.handler(); });
+  return state;
+}
+
+test("temperature and hourly rain come from one public fetch, with separate internal retention", async t => {
+  const app = service(t);
+  const result = await request();
+  assert.equal(result.status, 200);
+  const data = await result.json();
+  assert.equal(data.rain.source, "MET Norway");
+  assert.equal(data.rain.slots[1].mm, 0.1);
+  assert.equal(data.days[0].hours[1].precip, 0.1);
+  assert.equal(result.headers.get("cache-control"), "public, max-age=120");
+  t.mock.timers.tick(45000);
+  const second = await request();
+  assert.equal(second.headers.get("cache-control"), "public, max-age=75");
+  assert.equal(second.headers.get("X-Weather-Fresh-Until"), null);
+  assert.equal(app.calls, 1);
+  assert.equal(app.store.size, 1);
+  assert.deepEqual(await second.json(), data);
+});
+
+test("an incomplete provider response never invents a rain field", async t => {
+  const app = service(t);
+  app.handler = () => met(at, false);
+  const response = await request();
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).rain, undefined);
+});
+
+test("during an outage use only a saved forecast covering the same hour, station and day", async t => {
+  const app = service(t);
+  const original = await (await request()).json();
+  assert.equal((await request("krituliai")).status, 200);
+  app.handler = () => new Response(null, {status: 503});
+  t.mock.timers.tick(3 * 60000);
+  const result = await request();
+  assert.equal(result.status, 200);
+  assert.equal(result.headers.get("cache-control"), "no-store");
+  const saved = await result.json();
+  assert.equal(saved.stale, true);
+  assert.equal(saved.fetchedAt, original.fetchedAt);
+  assert.deepEqual(saved.days, original.days);
+  assert.equal((await (await request("krituliai")).json()).stale, true);
+  assert.equal((await request("forecast", "dalgu-12980")).status, 503);
+  assert.equal((await request("forecast", "made-up-location")).status, 404);
+  t.mock.timers.tick(2 * hour);
+  assert.equal((await request()).status, 503);
+});
+
+test("a Vilnius midnight changes the daily key even when the model would allow longer caching", async t => {
+  const app = service(t, Date.parse("2026-12-14T21:59:40Z"));
+  const response = await request();
+  assert.equal(response.headers.get("cache-control"), "public, max-age=19");
+  t.mock.timers.tick(21000);
+  app.handler = () => new Response(null, {status: 503});
+  assert.equal((await request()).status, 503);
+  assert.equal(app.calls, 2);
+});
+
+test("air quality may fall back within a single CAMS hour, never into the next hour", async t => {
+  const app = service(t);
+  const grid = x => (Math.floor(x * 10) + 0.5) / 10;
+  app.handler = () => Response.json({Probes: [{
+    Name: "composition_europe_pm10_forecast_surface",
+    "Grid point latitude": grid(point.latitude), "Grid point longitude": grid(point.longitude),
+    Value: {Data: 12.5, Unit: "µg/m3"},
+  }]});
+  const air = await request("aplinka");
+  assert.equal(air.status, 200);
+  t.mock.timers.tick(6 * 60000);
+  app.handler = () => new Response(null, {status: 503});
+  assert.equal((await (await request("aplinka")).json()).stale, true);
+  t.mock.timers.tick(hour);
+  assert.equal((await request("aplinka")).status, 503);
+});
+
+test("the public endpoint cannot recover private or out-of-window weather from an invalid backup", async t => {
+  const app = service(t);
+  await request();
+  const id = [...app.store.keys()][0];
+  app.handler = () => { throw Error("unavailable"); };
+  t.mock.timers.tick(3 * 60000);
+  for (const [source,stamp] of [["Visual Crossing Weather", at], ["MET Norway", at - 4 * hour]]) {
+    const cached = app.store.get(id);
+    const hours = [{datetimeEpoch: Math.floor(stamp / hour) * 3600, temp: 2}];
+    app.store.set(id, Response.json({source,days:[{datetime: "2026-12-14",hours}]},{headers:cached.headers}));
+    assert.equal((await request()).status, 503);
+  }
+});
+
+test("the server's compact forecast keeps every daily result and the exact local eight-hour window", async () => {
+  const days=Array.from({length: 15}, (_, i)=>({
+    datetime: weatherDate(new Date(at), i), source: "fcst",tempmin: 0,tempmax: 10,
+    hours: Array.from({length:24},(_,h)=>({datetimeEpoch: (Date.parse(weatherDate(new Date(at),i)+"T00:00Z")/1000)+(h-2)*3600,temp:h})),
+  }));
+  const http = async () => Response.json({latitude:point.latitude,longitude:point.longitude,timezone:"Europe/Vilnius",days});
+  const full = await getDisplayForecast(point,new Date(at),http);
+  const compact = await getDisplayForecast(point,new Date(at),http,8*hour);
+  assert.deepEqual(compact.days,full.days.map(d=>({...d,hours:d.hours.filter(x=>Math.abs(x.datetimeEpoch*1000-at)<=8*hour)})));
+  assert.equal(compact.days.length,15);
+});
