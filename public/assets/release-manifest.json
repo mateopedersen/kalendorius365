@@ -5918,5 +5918,9 @@
       "url": "/assets/releases/240ac29b8d1f00e9754f/zodiac.js",
       "sha256": "97560f162c470eec10cf2553df9e0ab1add825400c529381683bfb31c80f2d2b"
     }
-  }
+  },
+  "runtime_revisions": [
+    "ba1a23308e45b1b1fe48",
+    "2740ddbcd2eb6eee82ee"
+  ]
 }

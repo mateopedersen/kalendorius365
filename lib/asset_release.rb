@@ -10,6 +10,9 @@ require 'json'
 module AssetRelease
   extend self
   RETAIN_RELEASES = 3
+  # Keep the client code for a few more open tabs without duplicating the
+  # 1,200+ individually loaded share records in each historical snapshot.
+  RUNTIME_FILE_BUDGET = 650
   RELEASE_MANIFEST = 'assets/release-manifest.json'
 
   def fingerprint_paths(public_dir)
@@ -28,10 +31,10 @@ module AssetRelease
     digest.hexdigest[0, 20]
   end
 
-  def previous_revisions(public_dir)
+  def previous_revisions(public_dir, key = 'retained_revisions')
     path = File.join(public_dir, RELEASE_MANIFEST)
     return [] unless File.file?(path)
-    Array(JSON.parse(File.read(path))['retained_revisions']).select { |value| value.match?(/\A[0-9a-f]{20}\z/) }
+    Array(JSON.parse(File.read(path))[key]).grep(/\A[0-9a-f]{20}\z/).uniq.first(RETAIN_RELEASES)
   rescue JSON::ParserError
     []
   end
@@ -63,6 +66,47 @@ module AssetRelease
       restored << revision
     end
     restored
+  end
+
+  # A release can age out while a browser is still loading its fonts and
+  # deferred modules. Never substitute today's code at an immutable old URL.
+  # The share loader calls /assets/sharing/records/ directly, so the unreferenced
+  # record copies are the only files omitted from these extra runtime trees.
+  def keep_older_runtimes(public_dir, stash_dir, history, manifest)
+    active = manifest.fetch('retained_revisions')
+    archived = []
+    # The full release has priority as the site grows. Reserve space for
+    # sitemaps, headers and other files written after this step.
+    published = Dir.glob(File.join(public_dir, '**/*')).count { |path| File.file?(path) }
+    remaining = [RUNTIME_FILE_BUDGET, 20_000 - 200 - published].min
+    candidates = Array(history).grep(/\A[0-9a-f]{20}\z/).uniq - active
+    candidates.each do |revision|
+      break if archived.length >= RETAIN_RELEASES || remaining <= 0
+      source = File.join(stash_dir, revision)
+      next unless File.directory?(source) && complete_module_tree?(source, public_dir)
+
+      files = Dir.glob('**/*', base: source).select do |file|
+        File.file?(File.join(source, file)) && !file.start_with?('sharing/records/')
+      end
+      next if files.empty? || files.length > remaining
+      next if files.any? { |file| File.symlink?(File.join(source, file)) }
+
+      # Skip whole snapshots if a future client starts referencing records
+      # through a versioned path. Partial module graphs are not safe to serve.
+      next if files.grep(/\.(js|css|json)\z/).any? do |file|
+        File.binread(File.join(source, file)).include?("/assets/releases/#{revision}/sharing/records/")
+      end
+
+      dest = File.join(public_dir, 'assets/releases', revision)
+      files.each do |file|
+        FileUtils.mkdir_p(File.dirname(File.join(dest, file)))
+        FileUtils.cp(File.join(source, file), File.join(dest, file))
+      end
+      remaining -= files.size
+      archived << revision
+    end
+    manifest['runtime_revisions'] = archived
+    File.write(File.join(public_dir, RELEASE_MANIFEST), JSON.pretty_generate(manifest) + "\n")
   end
 
   # A retained immutable release is useful only when its module graph is whole.
