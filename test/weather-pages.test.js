@@ -58,6 +58,31 @@ test("weather page copy, social metadata and breadcrumbs describe the same city 
   assert.equal(schema[1].itemListElement.at(-1).item, schema[0].url);
 });
 
+test("the shared shell retains styles without mixing cities, deployments or visitor content", async t => {
+  t.mock.method(globalThis, "fetch", async () => new Response(null, {status: 503}));
+  const body = async (city, marker, tag, other = {}, origin = home) => {
+    const source = shell.replace("<main>", '<style>.city{--name:"žodis"}</style><main>') + marker;
+    const response = await onRequestGet({
+      request: new Request(origin + city + "/"),
+      env: {ASSETS: {fetch: () => new Response(source, {headers: {ETag: tag, ...other}})}},
+    });
+    assert.equal(response.status, 200);
+    const page = await response.text();
+    assert.ok(page.includes('<style>.city{--name:"žodis"}</style>'));
+    assert.ok(page.includes('rel="canonical" href="' + home + city + '/"'));
+    assert.equal(response.headers.get("x-robots-tag"), "noindex");
+    return page;
+  };
+  assert.ok((await body("kaunas", "first", '"r1"')).endsWith("first"));
+  assert.ok((await body("vilnius", "first", '"r1"')).endsWith("first"));
+  assert.ok((await body("kaunas", "new", '"r2"')).endsWith("new"));
+  assert.ok((await body("kaunas", "private", '"r2"', {"Cache-Control":"private"})).endsWith("private"));
+  assert.ok((await body("kaunas", "session", '"r2"', {"Set-Cookie":"id=1"})).endsWith("session"));
+  assert.ok((await body("kaunas", "weak", 'W/"r2"')).endsWith("weak"));
+  assert.ok((await body("vilnius", "new", '"r2"')).endsWith("new"));
+  assert.ok((await body("kaunas", "other", '"r2"', {}, "https://preview.invalid/orai/")).endsWith("other"));
+});
+
 test("weather HTTP routes preserve the canonical URL, preview robots and temporary error status", async t => {
   t.mock.method(globalThis, "fetch", async () => new Response(null, {status: 503}));
   const context = (path, asset) => ({

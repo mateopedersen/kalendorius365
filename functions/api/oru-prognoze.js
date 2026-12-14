@@ -9,6 +9,24 @@ const hour = 3600000;
 const freshHeader = "X-Weather-Fresh-Until";
 const savedHeader = "X-Weather-Saved-At";
 
+// Allow one short retry for a broken connection or gateway. Never repeat a
+// rate-limited request, a maintenance response or an expired operation.
+async function publicWeatherFetch(url, options) {
+  const started = Date.now();
+  try {
+    const result = await fetch(url, options);
+    if (![502, 504, 520, 521, 522, 523, 524].includes(result.status) ||
+        result.headers.has("Retry-After") || Date.now() - started > 1000) return result;
+    await result.body?.cancel().catch(() => {});
+  } catch (error) {
+    if (!(error instanceof TypeError) || Date.now() - started > 1000) throw error;
+  }
+  options.signal?.throwIfAborted();
+  await new Promise(resolve => setTimeout(resolve, 200));
+  options.signal?.throwIfAborted();
+  return fetch(url, options);
+}
+
 function responseHeaders(seconds) {
   return {
     "Cache-Control": seconds > 0 ? "public, max-age=" + seconds : "no-store",
@@ -76,8 +94,8 @@ export async function onRequestGet(context) {
   }
   let job = inFlight.get(key.url);
   if (!job) {
-    const upstream = Object.hasOwn(outlooks, segment) ?
-      outlooks[segment](place, requestedAt) : getOpenForecast(place, requestedAt);
+    const load = segment === "forecast" ? getOpenForecast : outlooks[segment];
+    const upstream = load(place, requestedAt, publicWeatherFetch, context.readMet);
     job = upstream.finally(() => inFlight.delete(key.url));
     inFlight.set(key.url, job);
   }
@@ -85,8 +103,19 @@ export async function onRequestGet(context) {
   try {
     data = await job;
   } catch {
-    const previous = await recover(cached, segment, new Date()).catch(() => null);
+    const now = new Date();
+    const previous = await recover(cached, segment, now).catch(() => null);
     if (previous) return previous;
+    if (segment === "krituliai" && cache) {
+      // The combined public forecast may have current hourly rain, even if
+      // this location has never been requested through the rain-only route.
+      cacheUrl.searchParams.set("dalis", "forecast");
+      const backup = await cache.match(new Request(cacheUrl)).catch(() => null);
+      const result = await recover(backup, "forecast", now).catch(() => null);
+      const data = await result?.json();
+      if (data?.source === "MET Norway" && data.rain?.source === "MET Norway")
+        return Response.json({ ...data.rain, stale: true, cacheSeconds: 60 }, { headers: responseHeaders(0) });
+    }
     return Response.json({ error: "Orų duomenys šiuo metu nepasiekiami." }, {
       status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "60" },
     });

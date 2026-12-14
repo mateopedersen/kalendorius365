@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { onRequestGet } from "../functions/api/oru-prognoze.js";
+import { onRequestGet as roadRequest } from "../functions/api/keliu-orai.js";
 import { weatherPlaces } from "../lib/weather-places.mjs";
 import { getDisplayForecast } from "../lib/weather-display-forecast.mjs";
 import { weatherDate } from "../lib/weather-forecast.mjs";
+import { pageReadings } from "../lib/weather-page-readings.mjs";
 
 const hour = 3600000;
 const at = Date.parse("2026-12-14T12:05:00Z");
@@ -42,6 +44,79 @@ function service(t, now = at) {
   t.mock.method(globalThis, "fetch", async () => { state.calls++; return state.handler(); });
   return state;
 }
+
+test("edge station data keeps the original expiry and is filtered per location", async t => {
+  const app = service(t);
+  const testStation = (name, place) => ({
+    id: name, irenginys: name, lat: place.latitude, lng: place.longitude,
+    surinkimo_data_unix: at / 1000, oro_temperatura: 3,
+  });
+  const vilnius = weatherPlaces.get("vilnius"), kaunas = weatherPlaces.get("kaunas");
+  const stations = [testStation("A", vilnius), testStation("B", kaunas)];
+  app.store.set("https://kalendorius365.lt/api/keliu-orai?vidinis=stotys-v1",
+    Response.json(stations, { headers: {"X-Road-Stations-Until": String(at + 1000)} }));
+  const get = async place => (await (await roadRequest({
+    request: new Request("https://kalendorius365.lt/api/keliu-orai?vieta=" + place.slug),
+  })).json()).stations.map(row => row.name);
+  assert.deepEqual(await get(vilnius), ["A"]);
+  app.store.clear();
+  assert.deepEqual(await get(kaunas), ["B"]);
+  assert.equal(app.calls, 0);
+  t.mock.timers.tick(1100);
+  app.handler = () => Response.json([testStation("C", kaunas)]);
+  assert.deepEqual(await get(kaunas), ["C"]);
+  assert.equal(app.calls, 1);
+});
+
+test("one validated model run supplies both fallback forecast and rain during one HTML render", async t => {
+  const app = service(t);
+  let runs = 0;
+  globalThis.fetch = async input => {
+    if (new URL(input).hostname !== "api.met.no") return new Response(null, {status: 503});
+    runs++;
+    return met(at);
+  };
+  const writes = [];
+  const context = {request: new Request("https://kalendorius365.lt/orai/" + key + "/"),
+    waitUntil: task => writes.push(task)};
+  const readings = await pageReadings(context, point, {now: at});
+  await Promise.all(writes);
+  assert.equal(runs, 1);
+  assert.equal(readings.forecast.value.source, "MET Norway");
+  assert.equal(readings.rain.value.slots[1].mm, 0.1);
+  assert.equal(app.store.size, 2);
+});
+
+test("a single gateway retry recovers a point but explicit backoff is respected", async t => {
+  const app = service(t);
+  app.handler = () => app.calls === 1 ? new Response(null, {status: 502}) : met(at);
+  assert.equal((await request()).status, 200);
+  assert.equal(app.calls, 2);
+  app.handler = () => new Response(null, {status: 502, headers: {"Retry-After": "300"}});
+  assert.equal((await request("forecast", "dalgu-12980")).status, 503);
+  assert.equal(app.calls, 3);
+  app.handler = () => new Response(null, {status: 429});
+  assert.equal((await request("forecast", "dalgu-12980")).status, 503);
+  assert.equal(app.calls, 4);
+});
+
+test("rain alone can recover the current hour of a combined public forecast for the same point", async t => {
+  const app = service(t);
+  assert.equal((await request()).status, 200);
+  app.handler = () => new Response(null, {status: 503});
+  t.mock.timers.tick(3 * 60000);
+  const result = await request("krituliai");
+  assert.equal(result.status, 200);
+  assert.equal(result.headers.get("cache-control"), "no-store");
+  const data = await result.json();
+  assert.equal(data.source, "MET Norway");
+  assert.equal(data.slots[1].mm, 0.1);
+  assert.equal(data.stale, true);
+  assert.equal(data.days, undefined);
+  assert.equal((await request("krituliai", "dalgu-12980")).status, 503);
+  t.mock.timers.tick(2 * hour);
+  assert.equal((await request("krituliai")).status, 503);
+});
 
 test("temperature and hourly rain come from one public fetch, with separate internal retention", async t => {
   const app = service(t);
