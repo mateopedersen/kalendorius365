@@ -13,21 +13,26 @@ const savedHeader = "X-Weather-Saved-At";
 // rate-limited request, a maintenance response or an expired operation.
 async function publicWeatherFetch(url, options) {
   const started = Date.now();
+  const retry = new URL(url);
+  const compact = retry.origin === "https://api.met.no" &&
+    retry.pathname === "/weatherapi/locationforecast/2.0/complete";
+  // MET's 6.5 s signal is shared. Leave at least 2.3 s for its smaller feed
+  // after the 200 ms pause. Other providers keep their one-second window.
+  const retryWithin = compact ? 4000 : 1000;
   try {
     const result = await fetch(url, options);
     if (![500, 502, 504, 520, 521, 522, 523, 524].includes(result.status) ||
-        result.headers.has("Retry-After") || Date.now() - started > 1000) return result;
+        result.headers.has("Retry-After") || Date.now() - started > retryWithin) return result;
     await result.body?.cancel().catch(() => {});
   } catch (error) {
-    if (!(error instanceof TypeError) || Date.now() - started > 1000) throw error;
+    if (!(error instanceof TypeError) || Date.now() - started > retryWithin) throw error;
   }
   options.signal?.throwIfAborted();
   await new Promise(resolve => setTimeout(resolve, 200));
   options.signal?.throwIfAborted();
   // The smaller MET response uses the same coordinates, forecast model and
   // validation. A cached gateway failure on the full feed need not affect it.
-  const retry = new URL(url);
-  if (retry.origin === "https://api.met.no" && retry.pathname === "/weatherapi/locationforecast/2.0/complete") {
+  if (compact) {
     retry.pathname = "/weatherapi/locationforecast/2.0/compact";
   }
   return fetch(retry, options);

@@ -132,6 +132,49 @@ test("a brief MET failure retries only the same point with the compact feed and 
   assert.equal(calls[0].signal, calls[1].signal);
 });
 
+test("a delayed MET gateway failure can still use the same point before the deadline", async t => {
+  const app = service(t);
+  const place = weatherPlaces.get("kurkliskiu-18811");
+  const calls = [];
+  globalThis.fetch = async (input, { signal }) => {
+    calls.push({ url: new URL(input), signal });
+    if (calls.length === 1) {
+      t.mock.timers.tick(3200);
+      return new Response(null, { status: 504 });
+    }
+    const data = await met(at).json();
+    data.geometry.coordinates = [place.longitude, place.latitude];
+    return Response.json(data);
+  };
+  const result = await request("forecast", place.slug);
+  assert.equal(result.status, 200);
+  assert.equal((await result.json()).source, "MET Norway");
+  assert.equal(calls.length, 2);
+  assert.equal(calls[1].url.href, calls[0].url.href.replace("/complete?", "/compact?"));
+  assert.equal(calls[1].signal, calls[0].signal);
+  assert.equal(app.store.size, 1);
+});
+
+test("a slow MET failure near the deadline leaves no time for a second request", async t => {
+  const app = service(t);
+  app.handler = () => {
+    t.mock.timers.tick(6100);
+    return new Response(null, { status: 504 });
+  };
+  assert.equal((await request()).status, 503);
+  assert.equal(app.calls, 1);
+});
+
+test("the longer retry window does not apply to air quality requests", async t => {
+  const app = service(t);
+  app.handler = () => {
+    t.mock.timers.tick(3200);
+    return new Response(null, { status: 502 });
+  };
+  assert.equal((await request("aplinka")).status, 503);
+  assert.equal(app.calls, 1);
+});
+
 test("the compact fallback cannot serve a neighbour or extend a provider outage", async t => {
   const app = service(t);
   app.handler = () => app.calls === 1 ? new Response(null, {status: 502}) : met(at);
