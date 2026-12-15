@@ -192,10 +192,18 @@ for index, (slug, *_names) in enumerate(months, start=1):
     expected_redirects[f"/2026/{slug}/"] = f"/?data=2026-{index:02d}-01"
 expected_redirects["/assets/shopping/"] = "/juodasis-penktadienis/#sg-dates"
 assert 'id="sg-dates"' in (ROOT / "public/juodasis-penktadienis/index.html").read_text()
-assert redirect_map == expected_redirects and len(redirect_map) == 1586
+assert len(expected_redirects) == 1586
+for legacy in ("/downloads/2028-balandis-03.pdf", "/downloads/2029-kovas-02.pdf"):
+    target = expected_redirects[legacy]
+    original = unquote(target)
+    misread = quote(original.encode("utf-8").decode("cp1252"), safe="/")
+    assert misread != target and target not in redirect_map
+    assert (ROOT / "public" / original.lstrip("/")).is_file()
+    expected_redirects[misread] = target
+assert redirect_map == expected_redirects and len(redirect_map) == 1588
 
 tree = ET.parse(ROOT / "public/sitemap.xml")
 image_locations = [element.text for element in tree.iter() if element.tag.endswith("}loc") and element.text and "/downloads/" in element.text]
 assert len(image_locations) == len(assets) == 520
 assert set(image_locations) == {"https://kalendorius365.lt" + asset["webp"] for asset in assets}
-print("PASS: all 48 monthly and 4 annual pages expose ten A3 designs, localized downloads, responsive alt-text previews, working filters, 1,560 calendar redirects, two about-page redirects, 24 historical route recoveries, and 520 sitemap images.")
+print("PASS: all 48 monthly and 4 annual pages expose ten A3 designs, localized downloads, responsive alt-text previews, working filters, 1,560 calendar redirects, two PDF encoding recoveries, two about-page redirects, 24 historical route recoveries, and 520 sitemap images.")

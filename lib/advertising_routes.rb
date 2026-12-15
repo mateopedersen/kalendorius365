@@ -2,6 +2,7 @@
 require 'json'
 require 'pathname'
 require 'uri'
+require_relative 'pages_routes'
 module AdvertisingRoutes
   def self.generate(root:, output:, existing_routes: [])
     output = Pathname.new(output)
@@ -11,7 +12,6 @@ module AdvertisingRoutes
     end.uniq.sort
     File.write(File.join(root, 'functions/advertising-routes.js'), "// Generated from public HTML containing an advertising slot.\nexport default " + JSON.generate(paths) + ";\n")
     includes = (existing_routes + paths.map { |path| path == '/' ? '/' : '/' + path.split('/')[1].to_s + '*' }).uniq.sort
-    raise 'Cloudflare advertising route limit exceeded' if includes.size > 100
-    File.write(output.join('_routes.json'), JSON.generate({version: 1, include: includes, exclude: []}) + "\n")
+    PagesRoutes.write(output: output, includes: includes)
   end
 end
