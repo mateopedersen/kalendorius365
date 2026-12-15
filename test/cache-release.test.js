@@ -167,11 +167,11 @@ test('retired browser runtimes keep their own modules, styles, data and fonts wi
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'k365-runtime-'));
  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
  const dir=path.join(tmp,'public'),stash=path.join(tmp,'old');
- const [live,old,broken,hardcoded,stale,older,edge,expired]='abcdef01'.split('').map(c=>c.repeat(20));
+ const [live,old,broken,hardcoded,stale,older,edge,between,expired]='abcdef012'.split('').map(c=>c.repeat(20));
  const runtime=id=>path.join(dir,'assets/releases',id);
  const write=(file,content)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,content)};
  write(path.join(runtime(live),'app.js'),'// active');
- for(const id of [live,old,broken,hardcoded,stale,older,edge,expired]){
+ for(const id of [live,old,broken,hardcoded,stale,older,edge,between,expired]){
   const copy=(p,v)=>write(path.join(stash,id,p),v);
   copy('app.js','import "./helper.js";');
   if(id!==broken)copy('helper.js','export default "'+id+'";');
@@ -189,9 +189,9 @@ test('retired browser runtimes keep their own modules, styles, data and fonts wi
   FileUtils.mkdir_p(backup)
   AssetRelease.stash_previous_releases(dir,backup,retained)
   puts JSON.generate([retained,Dir.children(backup).sort])`;
- const res=spawnSync(ruby,['-r',path.join(root,'lib/asset_release.rb'),'-e',source,dir,stash,live,live,old,old,broken,hardcoded,stale,older,edge,expired,'../unknown'],{encoding:'utf8'});
+ const res=spawnSync(ruby,['-r',path.join(root,'lib/asset_release.rb'),'-e',source,dir,stash,live,live,old,old,broken,hardcoded,stale,older,edge,between,expired,'../unknown'],{encoding:'utf8'});
  assert.equal(res.status,0,res.stderr);
- const retained=[old,stale,older,edge];
+ const retained=[old,stale,older,edge,between];
  assert.deepEqual(JSON.parse(res.stdout),[retained,[...retained].sort()]);
  assert.equal(fs.readFileSync(path.join(runtime(live),'app.js'),'utf8'),'// active');
  for(const id of retained){

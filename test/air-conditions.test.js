@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getAirConditions } from "../lib/air-conditions.mjs";
+import { airTimeoutMs } from "../shared/weather-brief.js";
 
 const place = { latitude: 55.7304, longitude: 24.3506 };
 const now = new Date("2026-11-21T11:34:00Z");
@@ -92,7 +93,9 @@ test("unavailable hours, odd payloads, quota errors and timeouts never produce c
   await t.test("the upstream deadline also aborts a slow response body", async () => {
     const controller = new AbortController();
     const deadline = t.mock.method(AbortSignal, "timeout", ms => {
-      assert.ok(ms > 0 && ms < 13_000);
+      assert.equal(ms, airTimeoutMs.provider);
+      assert.ok(ms > 0 && ms + 2_000 <= airTimeoutMs.browser);
+      assert.ok(airTimeoutMs.browser <= 22_000);
       queueMicrotask(() => controller.abort(new DOMException("Timed out", "TimeoutError")));
       return controller.signal;
     });

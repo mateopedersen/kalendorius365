@@ -1,7 +1,7 @@
 import { journeyDefaults, journeyPlan, rainWindow, waterAmount } from "../data/local-outlook.js";
 import { solarFor } from "../phase-5-6-8-core.js";
 import { daylightMarkup, withLocalSun } from "../data/daylight-outlook.js";
-import { briefContents, condition, currentReading, dayAt, dayBrief, label, rainBrief, readingLight, readingSource, roadBrief, roadStationLabel } from "../data/weather-brief.js";
+import { airTimeoutMs, briefContents, condition, currentReading, dayAt, dayBrief, label, rainBrief, readingLight, readingSource, roadBrief, roadStationLabel } from "../data/weather-brief.js";
 let searchCatalogue;
 const atlas = document.querySelector(".weather-atlas[data-weather-place]");
 if (atlas) setup(atlas);
@@ -125,7 +125,8 @@ function setup(root) {
     const query = new URLSearchParams({ vieta: slug });
     if (segment) query.set("dalis", segment);
     const entry = { expires: Infinity };
-    const timeout = endpoint === "oru-prognoze" && !segment ? 22_000 : 13_000;
+    const timeout = segment === "aplinka" ? airTimeoutMs.browser :
+      endpoint === "oru-prognoze" && !segment ? 22_000 : 13_000;
     entry.promise = (async () => {
       // The open forecast already contains the hourly rain at this point.
       // Older releases and alternative providers may still need a separate request.
@@ -762,14 +763,17 @@ function setup(root) {
     renderEnvironment();
   }
 
-  if (environment) {
+  if (environment && typeof IntersectionObserver === "function") {
     const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      observer.disconnect();
-      environmentActive = true;
-      void loadEnvironment();
+      environmentActive = entries.at(-1)?.isIntersecting === true;
+      if (!environmentActive || document.hidden) return;
+      if (refreshDue("oru-prognoze", "aplinka")) void loadEnvironment();
+      else if (environmentData) renderEnvironment();
     }, { rootMargin: "280px" });
     observer.observe(environment);
+  } else if (environment) {
+    environmentActive = true;
+    if (!document.hidden) void loadEnvironment();
   }
 
   function setForecastPeriod() {

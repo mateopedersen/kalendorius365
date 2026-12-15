@@ -1,4 +1,7 @@
 const hour = 3600000;
+// All eleven CAMS layers come from one background request. Keep the
+// provider deadline inside the browser's window, including slow cold reads.
+export const airTimeoutMs = Object.freeze({ provider: 18_000, browser: 21_000 });
 const zone = "Europe/Vilnius";
 const date = new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" });
 const clock = new Intl.DateTimeFormat("lt-LT", { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });

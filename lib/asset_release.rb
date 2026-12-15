@@ -13,9 +13,10 @@ module AssetRelease
   # Keep the client code for a few more open tabs without duplicating the
   # 1,200+ individually loaded share records in each historical snapshot.
   # A Pages build can have its own fingerprint between daily Git builds.
-  # Reserve one additional compact slot for those already-served files.
-  RETAIN_RUNTIMES = RETAIN_RELEASES + 1
-  RUNTIME_FILE_BUDGET = 850
+  # Reserve room for the in-between Pages build as well as the next daily
+  # rotation. The absolute Pages limit and file headroom take priority.
+  RETAIN_RUNTIMES = RETAIN_RELEASES + 2
+  RUNTIME_FILE_BUDGET = 1_075
   RELEASE_MANIFEST = 'assets/release-manifest.json'
 
   def fingerprint_paths(public_dir)
