@@ -230,3 +230,35 @@ test('each current root and fingerprinted application asset matches exactly one 
   if(url.startsWith('/assets/data/'))assert.deepEqual(matches,['Cache-Control: public, no-cache, max-age=0, must-revalidate'],url);
  }
 });
+
+test('retired entry points retain their exact original modules through a release', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'k365-historical-'));
+  t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
+  const expected = {
+    'df2f6c56de91b8e2e31d/lunar/lunar-loader.js': '65494ac73ae156a28a2859d5fab0dcf09ef83556a88e38e1d417b845acf62cb6',
+    'df2f6c56de91b8e2e31d/lunar/lunar.js': 'd9c5a2d6be9593a6ebfbafce84ed174205a2b5bfd0c6835784837b237b2720d2',
+    'df2f6c56de91b8e2e31d/lunar/lunar-engine.js': '11911f149b374ed98e23ac6ca59d25cbf8f332550b95efad94b60394063e118e',
+    'df2f6c56de91b8e2e31d/lunar/astronomy-engine.js': '048b9173939be29b7e02c01e927754789cf36210d7eb2374a57c9ab444cdab15',
+    'a205ee4b81b9e5bee79e/shell/site-shell.js': 'ab10cf7380bcceca9c1406b9f20c60f963bb8d0d4aba6c3c51a88b57f63c7e6f',
+  };
+  fs.mkdirSync(path.join(dir, 'assets'));
+  const original = path.join(root, 'public/assets/releases');
+  const copies = path.join(dir, 'assets/releases');
+  const check = (folder) => {
+    for (const [name, hash] of Object.entries(expected)) {
+      assert.equal(sha(fs.readFileSync(path.join(folder, name))), hash, name);
+    }
+  };
+  check(original);
+  const run = spawnSync(ruby, ['-r', path.join(root, 'lib/asset_release.rb'), '-e', [
+    "source, dir, stash = ARGV",
+    "AssetRelease.stash_previous_releases(source, stash, [])",
+    "manifest = AssetRelease.publish(dir)",
+    "AssetRelease.keep_older_runtimes(dir, stash, [], manifest)",
+    "AssetRelease::ARCHIVED_MODULES.map { |name| name.split('/').first }.uniq.each do |id|",
+    "  abort 'Broken archive' unless AssetRelease.complete_module_tree?(File.join(dir, 'assets/releases', id), dir)",
+    "end"
+  ].join('\n'), path.join(root, 'public'), dir, path.join(dir, 'stash')], {encoding:'utf8'});
+  assert.equal(run.status, 0, run.stderr);
+  check(copies);
+});

@@ -19,6 +19,32 @@ module AssetRelease
   RUNTIME_FILE_BUDGET = 1_075
   RELEASE_MANIFEST = 'assets/release-manifest.json'
 
+  # These two old entry points are still requested. Keep their original
+  # bytes and the complete relative import chain, outside the rolling window.
+  # Sources: bc21ebeb (lunar) and 8b04ada2 (shell).
+  ARCHIVED_MODULES = %w[
+    df2f6c56de91b8e2e31d/lunar/lunar-loader.js
+    df2f6c56de91b8e2e31d/lunar/lunar.js
+    df2f6c56de91b8e2e31d/lunar/lunar-engine.js
+    df2f6c56de91b8e2e31d/lunar/astronomy-engine.js
+    a205ee4b81b9e5bee79e/shell/site-shell.js
+  ].freeze
+
+  def copy_archived_modules(source, destination)
+    ARCHIVED_MODULES.each do |name|
+      input = File.join(source, name)
+      next unless File.file?(input)
+
+      output = File.join(destination, name)
+      if File.exist?(output)
+        raise "Conflicting immutable module: #{name}" unless FileUtils.compare_file(input, output)
+        next
+      end
+      FileUtils.mkdir_p(File.dirname(output))
+      FileUtils.cp(input, output)
+    end
+  end
+
   def fingerprint_paths(public_dir)
     Dir.glob(File.join(public_dir, 'assets/**/*')).select do |path|
       # The share loader revalidates each record at its stable URL. Cloning
@@ -51,6 +77,7 @@ module AssetRelease
   # may produce the same current revision; discarding one here would lose an
   # older release on every unchanged build. publish applies the final limit.
   def stash_previous_releases(public_dir, stash_dir, previous)
+    copy_archived_modules(File.join(public_dir, 'assets/releases'), File.join(stash_dir, 'archived'))
     Array(previous).grep(/\A[0-9a-f]{20}\z/).uniq.first(RETAIN_RUNTIMES).each do |revision|
       source = File.join(public_dir, 'assets', 'releases', revision)
       FileUtils.cp_r(source, File.join(stash_dir, revision)) if File.directory?(source)
@@ -81,6 +108,7 @@ module AssetRelease
   # The share loader calls /assets/sharing/records/ directly, so the unreferenced
   # record copies are the only files omitted from these extra runtime trees.
   def keep_older_runtimes(public_dir, stash_dir, history, manifest)
+    copy_archived_modules(File.join(stash_dir, 'archived'), File.join(public_dir, 'assets/releases'))
     active = manifest.fetch('retained_revisions')
     archived = []
     # The full release has priority as the site grows. Reserve space for

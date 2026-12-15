@@ -8,12 +8,16 @@ import datetime as dt
 import json
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
+from itertools import islice
 from pathlib import Path
 
 DEFAULT_BASE = "https://kalendorius365.lt"
@@ -22,6 +26,8 @@ SITEMAP_LIMIT = 50_000
 PAGE_LIMIT = 2 * 1024 * 1024
 LINK_LIMIT = 5_000
 MIN_REQUEST_INTERVAL = 0.25
+MAX_IN_FLIGHT = 4
+_request_lock = threading.Lock()
 SITE_DATA = Path(__file__).resolve().parents[1] / "site/assets/data"
 WEATHER_REGISTRY = SITE_DATA / "weather-places.json"
 WEATHER_SITEMAP_PATH = "/sitemap-orai.xml"
@@ -75,15 +81,22 @@ class PageParser(HTMLParser):
             self.h1.append(data)
 
 
-def fetch(url, *, limit=PAGE_LIMIT, headers=None, timeout=25):
+def wait_for_request_slot():
+    """Space request starts across all workers, including the daily probes."""
     global _last_request
-    elapsed = time.monotonic() - _last_request
-    if elapsed < MIN_REQUEST_INTERVAL:
-        time.sleep(MIN_REQUEST_INTERVAL - elapsed)
+    with _request_lock:
+        delay = MIN_REQUEST_INTERVAL - (time.monotonic() - _last_request)
+        if delay > 0:
+            time.sleep(delay)
+        _last_request = time.monotonic()
+
+
+def fetch(url, *, limit=PAGE_LIMIT, headers=None, timeout=25):
     request_headers = {"User-Agent": USER_AGENT, "Accept": "*/*"}
     if headers:
         request_headers.update(headers)
     request = urllib.request.Request(url, headers=request_headers)
+    wait_for_request_slot()
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             result = {
@@ -101,8 +114,53 @@ def fetch(url, *, limit=PAGE_LIMIT, headers=None, timeout=25):
         }
     except (urllib.error.URLError, TimeoutError, OSError) as error:
         result = {"status": 0, "final_url": url, "headers": {}, "body": b"", "error": str(error)}
-    _last_request = time.monotonic()
     return result
+
+
+def fetch_many(urls, **options):
+    """Overlap network waits, retaining at most one small window of bodies."""
+    remaining = iter(urls)
+    with ThreadPoolExecutor(max_workers=MAX_IN_FLIGHT) as pool:
+        pending = deque((url, pool.submit(fetch, url, **options))
+                        for url in islice(remaining, MAX_IN_FLIGHT))
+        while pending:
+            url, future = pending.popleft()
+            yield url, future.result()
+            next_url = next(remaining, None)
+            if next_url is not None:
+                pending.append((next_url, pool.submit(fetch, next_url, **options)))
+
+
+def link_result(url, response):
+    return {
+        "url": url,
+        "status": response["status"],
+        "final_url": response["final_url"],
+        "content_type": response["headers"].get("Content-Type", ""),
+    }
+
+
+def check_internal_links(report, targets, pages):
+    if len(targets) > LINK_LIMIT:
+        add_error(report, "internal links", f"{len(targets)} unique internal targets exceed safe limit {LINK_LIMIT}")
+        return
+
+    # A complete page GET already verifies the link. Reuse failures as well as
+    # successes so a second request cannot hide a broken sitemap URL.
+    results = {url: pages[url] for url in targets if url in pages}
+    report["reused_page_checks"] = len(results)
+    remaining = sorted(targets.difference(pages))
+    for index, (url, response) in enumerate(
+        fetch_many(remaining, limit=1, headers={"Range": "bytes=0-0"}), 1
+    ):
+        results[url] = link_result(url, response)
+        if index % 250 == 0:
+            print(f"link_progress {len(results)}/{len(targets)}", flush=True)
+
+    report["internal_link_results"] = [results[url] for url in sorted(targets)]
+    for check in report["internal_link_results"]:
+        if not 200 <= check["status"] < 400:
+            add_error(report, "internal links", f"HTTP {check['status']} for {check['url']}")
 
 
 def add_error(report, check, message):
@@ -356,8 +414,9 @@ def run_audit(scope, base):
     checked_links = set()
     samples = {}
     skipped_query = 0
-    for index, url in enumerate(sitemap, 1):
-        response = fetch(url, limit=PAGE_LIMIT)
+    pages = {}
+    for index, (url, response) in enumerate(fetch_many(sitemap, limit=PAGE_LIMIT), 1):
+        pages[url] = link_result(url, response)
         response_check(report, f"sitemap page {index}", response)
         if response["status"] != 200:
             continue
@@ -403,22 +462,7 @@ def run_audit(scope, base):
         if normalized:
             checked_links.add(normalized)
 
-    if len(checked_links) > LINK_LIMIT:
-        add_error(report, "internal links", f"{len(checked_links)} unique internal targets exceed safe limit {LINK_LIMIT}")
-    else:
-        for index, url in enumerate(sorted(checked_links), 1):
-            response = fetch(url, limit=1, headers={"Range": "bytes=0-0"})
-            check = {
-                "url": url,
-                "status": response["status"],
-                "final_url": response["final_url"],
-                "content_type": response["headers"].get("Content-Type", ""),
-            }
-            report.setdefault("internal_link_results", []).append(check)
-            if not 200 <= response["status"] < 400:
-                add_error(report, "internal links", f"HTTP {response['status']} for {url}")
-            if index % 250 == 0:
-                print(f"link_progress {index}/{len(checked_links)}", flush=True)
+    check_internal_links(report, checked_links, pages)
 
     for kind, url in samples.items():
         response = fetch(url, limit=8192, headers={"Range": "bytes=0-8191"})

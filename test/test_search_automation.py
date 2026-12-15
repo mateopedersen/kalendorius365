@@ -12,6 +12,50 @@ import search_health
 
 
 class SearchHealthTests(unittest.TestCase):
+    def test_request_spacing_counts_network_time_towards_the_shared_interval(self):
+        with patch.object(search_health, "_last_request", 100.0), \
+             patch.object(search_health.time, "monotonic", side_effect=[100.125, 100.25, 101.0, 101.0]), \
+             patch.object(search_health.time, "sleep") as pause:
+            search_health.wait_for_request_slot()
+            search_health.wait_for_request_slot()
+            pause.assert_called_once_with(0.125)
+
+    def test_fetch_many_is_bounded_and_ordered(self):
+        requested = []
+
+        def inputs():
+            for number in range(17):
+                requested.append(number)
+                yield str(number)
+
+        with patch.object(search_health, "fetch", side_effect=lambda url: url):
+            stream = search_health.fetch_many(inputs())
+            self.assertEqual(next(stream), ("0", "0"))
+            self.assertEqual(len(requested), search_health.MAX_IN_FLIGHT)
+            self.assertEqual(list(stream), [(str(i), str(i)) for i in range(1, 17)])
+            self.assertEqual(list(search_health.fetch_many([])), [])
+
+    def test_link_report_reuses_page_results_including_errors_and_probes_other_targets(self):
+        def result(url, status):
+            return {"status": status, "final_url": url, "headers": {"Content-Type": "text/html"}}
+
+        pages = {url: search_health.link_result(url, result(url, status))
+                 for url, status in [("/unused/", 200), ("/ok/", 200), ("/bad/", 404)]}
+        report = {"errors": []}
+        with patch.object(search_health, "fetch", return_value=result("/image", 206)) as get:
+            search_health.check_internal_links(report, {"/ok/", "/image", "/bad/"}, pages)
+            get.assert_called_once_with("/image", limit=1, headers={"Range": "bytes=0-0"})
+        self.assertEqual([r["url"] for r in report["internal_link_results"]], ["/bad/", "/image", "/ok/"])
+        self.assertEqual(report["reused_page_checks"], 2)
+        self.assertEqual(report["errors"], [{"check": "internal links", "message": "HTTP 404 for /bad/"}])
+
+    def test_link_budget_also_counts_reused_pages(self):
+        report = {"errors": []}
+        with patch.object(search_health, "LINK_LIMIT", 1), patch.object(search_health, "fetch") as get:
+            search_health.check_internal_links(report, {"/a/", "/b/"}, {"/a/": {}})
+            get.assert_not_called()
+        self.assertIn("exceed safe limit", report["errors"][0]["message"])
+
     def test_sitemap_coverage_rejects_missing_unexpected_and_duplicate_urls(self):
         report = {"errors": []}
         search_health.check_sitemap_coverage(report, "main sitemap", {"/", "/new/"}, ["/", "/", "/old/"])
