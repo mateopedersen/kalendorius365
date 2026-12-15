@@ -66,6 +66,18 @@ test("edge station data keeps the original expiry and is filtered per location",
   app.handler = () => Response.json([testStation("C", kaunas)]);
   assert.deepEqual(await get(kaunas), ["C"]);
   assert.equal(app.calls, 1);
+  app.handler = () => new Response(null, {status: 503});
+  t.mock.timers.tick(301000);
+  const roadAt = slug => roadRequest({request: new Request("https://kalendorius365.lt/api/keliu-orai?vieta=" + slug)});
+  const retained = await roadAt("kaunas");
+  assert.equal(retained.headers.get("cache-control"), "no-store");
+  const prior = await retained.json();
+  assert.equal(prior.stale, true);
+  assert.equal(prior.stations[0].stale, true);
+  assert.equal(prior.stations[0].name, "C");
+  assert.equal((await roadAt("vilnius")).status, 503);
+  t.mock.timers.tick(600000);
+  assert.equal((await roadAt("kaunas")).status, 503);
 });
 
 test("one validated model run supplies both fallback forecast and rain during one HTML render", async t => {
@@ -83,6 +95,10 @@ test("one validated model run supplies both fallback forecast and rain during on
   await Promise.all(writes);
   assert.equal(runs, 1);
   assert.equal(readings.forecast.value.source, "MET Norway");
+  assert.equal(readings.forecast.initial.data.source, "MET Norway");
+  assert.equal(readings.forecast.initial.data.days[0].hours[0].temp, 1);
+  assert.equal(readings.forecast.initial.data.rain.slots[1].mm, 0.1);
+  assert.equal(readings.forecast.initial.expires, at + 120000);
   assert.equal(readings.rain.value.slots[1].mm, 0.1);
   assert.equal(app.store.size, 2);
 });
@@ -213,9 +229,16 @@ test("air quality may fall back within a single CAMS hour, never into the next h
   }]});
   const air = await request("aplinka");
   assert.equal(air.status, 200);
+  const sameCell = [...weatherPlaces.values()].find(other => other !== point &&
+    grid(other.latitude) === grid(point.latitude) && grid(other.longitude) === grid(point.longitude));
+  assert.ok(sameCell);
+  const other = await request("aplinka", sameCell.slug);
+  assert.deepEqual(await other.json(), await air.json());
+  assert.equal(app.calls, 1);
   t.mock.timers.tick(6 * 60000);
   app.handler = () => new Response(null, {status: 503});
   assert.equal((await (await request("aplinka")).json()).stale, true);
+  assert.equal((await request("aplinka", "vilnius")).status, 503);
   t.mock.timers.tick(hour);
   assert.equal((await request("aplinka")).status, 503);
 });

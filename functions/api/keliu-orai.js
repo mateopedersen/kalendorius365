@@ -4,6 +4,7 @@ import { nearbyRoadReadings, roadSource } from "../../lib/road-weather.mjs";
 let pending;
 let recent;
 const ttl = 300_000;
+const fallbackWindow = 600_000;
 const expiryHeader = "X-Road-Stations-Until";
 
 async function readStations(context, requestUrl) {
@@ -12,16 +13,16 @@ async function readStations(context, requestUrl) {
   const key = new Request(new URL("/api/keliu-orai?vidinis=stotys-v1", requestUrl));
   const cached = await cache?.match(key).catch(() => null);
   if (cached?.ok) {
-    const rows = await cached.json();
+    const rows = await cached.json().catch(() => null);
     const expires = Number(cached.headers.get(expiryHeader));
     const now = Date.now();
     // Parsing the full national station feed for each village is expensive.
     // Retain it only until its original expiry, never for a second full TTL.
     if (Array.isArray(rows)) {
       if (!cached.headers.has(expiryHeader)) return rows;
-      if (expires > now && expires <= now + ttl) {
+      if (expires > now - fallbackWindow && expires <= now + ttl) {
         recent = { rows, expires };
-        return rows;
+        if (expires > now) return rows;
       }
     }
   }
@@ -36,7 +37,7 @@ async function readStations(context, requestUrl) {
     recent = { rows, expires: Date.now() + ttl };
     if (cache) {
       const write = cache.put(key, Response.json(rows, { headers: {
-        "Cache-Control": "public, max-age=300", [expiryHeader]: String(recent.expires),
+        "Cache-Control": "public, max-age=" + (ttl + fallbackWindow) / 1000, [expiryHeader]: String(recent.expires),
       } })).catch(() => {});
       if (context.waitUntil) context.waitUntil(write);
       else await write;
@@ -56,6 +57,14 @@ export async function onRequestGet(context) {
       headers: { "Cache-Control": "public, max-age=180" },
     });
   } catch {
+    // Only bridge a short provider outage. Recheck distance and timestamps
+    // against this town, explicitly marking each retained reading as older.
+    if (recent && recent.expires <= Date.now() && recent.expires + fallbackWindow > Date.now()) {
+      const stations = nearbyRoadReadings(recent.rows, place).map(row => ({ ...row, stale: true }));
+      if (stations.length) return Response.json({
+        stations, source: "Via Lietuva", radiusKm: 45, stale: true, cacheSeconds: 0,
+      }, { headers: { "Cache-Control": "no-store" } });
+    }
     return Response.json({ error: "Stotelių duomenys šiuo metu nepasiekiami." }, {
       status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "300" },
     });

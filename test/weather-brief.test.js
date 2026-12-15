@@ -106,6 +106,7 @@ test("snapshot fallback handles freshness, expiry, and provider outages independ
   })[kind]);
   const result = await pageReadings(context, place, {cache});
   assert.equal(result.forecast.previous, false);
+  assert.equal(result.forecast.initial, undefined);
   assert.equal(result.rain.previous, true);
   assert.equal(result.road, null);
 });

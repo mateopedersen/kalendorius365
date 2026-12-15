@@ -95,6 +95,29 @@ function setup(root) {
   const currentDate = () => localDay.format(new Date());
   const requestKey = (endpoint, segment = "") => `${endpoint}/${segment}/${currentDate()}`;
 
+  // A public model run can arrive with the page. Do not restart its TTL,
+  // reuse a different town's data or carry the forecast across midnight.
+  const seed = document.getElementById("wx-public-readings");
+  if (seed) {
+    try {
+      const initial = JSON.parse(seed.textContent);
+      if (initial.slug === slug) {
+        const prime = (endpoint, entry) => {
+          if (!entry?.data || entry.data.stale || !Number.isFinite(entry.expires) || entry.expires <= Date.now()) return;
+          requestCache.set(requestKey(endpoint), { expires: entry.expires, promise: Promise.resolve(entry.data) });
+        };
+        const forecast = initial.forecast?.data;
+        if (forecastSources.has(forecast?.source) && forecast.days?.[0]?.datetime === currentDate())
+          prime("oru-prognoze", initial.forecast);
+        if (initial.road?.data?.source === "Via Lietuva" && Array.isArray(initial.road.data.stations))
+          prime("keliu-orai", initial.road);
+      }
+    } catch {
+      // Missing or truncated data falls back to the normal public requests.
+    }
+    seed.remove();
+  }
+
   function request(endpoint, segment, retry = false) {
     const key = requestKey(endpoint, segment);
     const cached = requestCache.get(key);

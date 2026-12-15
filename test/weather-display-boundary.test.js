@@ -75,6 +75,8 @@ test("private HTML data retains 15 forecast dates and fetches just the selected 
   const read = () => pageReadings(context, place, {now: +now, view, budget: 500});
   for (const result of await Promise.all([read(), read()])) {
     assert.equal(result.forecast.value.days.length, 15);
+    assert.equal(result.forecast.initial, undefined, "display-only provider data stays out of public JSON");
+    assert.equal(result.climate.initial, undefined);
     assert.equal(result.forecast.value.days.at(-1).windgust, 23);
     assert.equal(result.climate.value.days.length, 31);
     assert.equal(result.climate.value.days.at(-1).datetime, "2027-01-31");

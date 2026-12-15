@@ -10,6 +10,29 @@ const root=path.resolve(import.meta.dirname,'..');
 const ruby=process.env.K365_RUBY || 'ruby';
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 
+test('share records keep their original URLs without a second copy in each runtime', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'k365-share-cache-'));
+  t.after(() => fs.rmSync(dir, {recursive: true, force: true}));
+  const folder = path.join(dir, 'assets/sharing/records');
+  fs.mkdirSync(folder, {recursive: true});
+  const record = '/assets/sharing/records/horoscope-test.json';
+  fs.writeFileSync(path.join(dir, 'assets/sharing/loader.js'), 'fetch("' + record + '")');
+  fs.writeFileSync(path.join(dir, 'assets/sharing/catalog.json'), '{}');
+  const revisions = ['first', 'next'].map(day => {
+    fs.writeFileSync(path.join(dir,record), JSON.stringify({day}));
+    const run = spawnSync(ruby, ['-r',path.join(root,'lib/asset_release.rb'),'-e',
+      'puts JSON.generate(AssetRelease.publish(ARGV.fetch(0)))',dir], {encoding:'utf8'});
+    assert.equal(run.status,0,run.stderr);
+    const m = JSON.parse(run.stdout);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(dir,record))).day, day);
+    assert.equal(m.assets[record], undefined);
+    assert.ok(m.assets['/assets/sharing/catalog.json']);
+    assert.equal(fs.readFileSync(path.join(dir,m.assets['/assets/sharing/loader.js'].url),'utf8'), 'fetch("' + record + '")');
+    return m.revision;
+  });
+  assert.equal(revisions[0], revisions[1]);
+});
+
 test('asset revisions change for data-only edits and preserve module/data paths without deleting user storage',()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'k365-cache-'));
  try {

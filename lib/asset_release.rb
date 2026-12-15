@@ -20,7 +20,10 @@ module AssetRelease
 
   def fingerprint_paths(public_dir)
     Dir.glob(File.join(public_dir, 'assets/**/*')).select do |path|
+      # The share loader revalidates each record at its stable URL. Cloning
+      # the entire growing daily archive into each bundle exhausts Pages.
       File.file?(path) && !path.include?('/assets/releases/') &&
+        !path.start_with?(File.join(public_dir, 'assets/sharing/records/')) &&
         path.delete_prefix(public_dir + '/') != RELEASE_MANIFEST &&
         path.end_with?('.js', '.css', '.woff2', '.ttf', '.json')
     end.sort

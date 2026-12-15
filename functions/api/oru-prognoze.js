@@ -1,6 +1,6 @@
 import { weatherPlaces } from "../../lib/weather-places.mjs";
 import { getPrecipitationOutlook } from "../../lib/precipitation-outlook.mjs";
-import { getAirConditions } from "../../lib/air-conditions.mjs";
+import { airCell, getAirConditions } from "../../lib/air-conditions.mjs";
 import { getOpenForecast, localHour, weatherDate } from "../../lib/weather-forecast.mjs";
 
 const inFlight = new Map();
@@ -85,9 +85,11 @@ export async function onRequestGet(context) {
 
   const requestedAt = new Date();
   const cacheUrl = new URL("/api/oru-prognoze", url);
+  const air = segment === "aplinka";
+  const point = air ? airCell(place) : place;
   cacheUrl.search = new URLSearchParams({
-    rinkinys: segment === "aplinka" ? "cams-v1" : "atviri-v2", vieta: place.slug, dalis: segment,
-    diena: segment === "aplinka" ? requestedAt.toISOString().slice(0, 13) : weatherDate(requestedAt), taskas: `${place.latitude},${place.longitude}`,
+    rinkinys: air ? "cams-v1" : "atviri-v2", vieta: air ? "grid" : place.slug, dalis: segment,
+    diena: air ? requestedAt.toISOString().slice(0, 13) : weatherDate(requestedAt), taskas: `${point.latitude},${point.longitude}`,
   });
   const key = new Request(cacheUrl);
   const cache = globalThis.caches?.default;

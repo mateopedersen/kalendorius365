@@ -45,6 +45,12 @@ async function weatherPage(context, includeReadings) {
     const [source, readings] = await Promise.all([shellText(shell, url.origin),
       place && includeReadings ? pageReadings(context, place, { view, now: +now }) : {}]);
     const parts = weatherParts(source, route, readings, +now, view, true);
+    const forecast = readings.forecast?.initial;
+    const road = readings.road?.initial;
+    if (place && (forecast || road)) {
+      const data = JSON.stringify({ slug: place.slug, forecast, road }).replaceAll("<", "\\u003c");
+      parts.splice(-1, 0, '<script type="application/json" id="wx-public-readings">' + data + '</script>');
+    }
     const contains = text => parts.some(part => typeof part === "string" && part.includes(text));
     if (!contains(`<link rel="canonical" href="${weatherSite}${url.pathname}">`)) return unavailable();
     const headers = new Headers(shell.headers);
