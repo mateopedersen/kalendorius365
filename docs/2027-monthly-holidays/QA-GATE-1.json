@@ -7377,12 +7377,12 @@
       }
     },
     {
-      "version": "2026-10-17-lt-editorial-v1",
+      "version": "2026-12-12-lt-editorial-v2",
       "path": "site/assets/data/holiday-editorial.json",
       "before_sha256": "2390de90d277539c22ec2ec15114d5e3eb1941ff019498b119e28352741a4a34",
-      "sha256": "e8708d8fc7f5a102df01168dc9816a6a57a6cf0a72382d13cdabe5171925c744",
-      "review_manifest": "docs/language-audit/2026-10-17/holiday-editorial-v1.json",
-      "reviewed_text_paths": 17,
+      "sha256": "27ef6423d9552d09ae709b7f168a7a7fdbf3c791f6bb965bc532312d68951243",
+      "review_manifest": "docs/language-audit/2026-12-12/holiday-editorial-v2.json",
+      "reviewed_text_paths": 35,
       "reason": "Reviewed Lithuanian prose only; reconstructed baseline hash and full JSON structural diff verified"
     },
     {
@@ -7415,7 +7415,7 @@
     }
   },
   "failures": [],
-  "checked_at": "2026-11-27",
+  "checked_at": "2026-12-16",
   "limits": [
     "No independent native-human language or legal certification is claimed.",
     "Browser interaction, rendered geometry, contrast and live HTTP are a separate gate."

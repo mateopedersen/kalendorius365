@@ -1,4 +1,5 @@
 ---
+robots: "noindex, follow"
 title: "Nuotraukos, licencijos ir duomenys"
 description: "Kalendorius365 nuotraukų autoriai, originalūs šaltiniai ir licencijos. Orų prognozių, oro kokybės, vietovių ir kelių būklės duomenų teikėjai."
 hero_share: true
@@ -12,10 +13,18 @@ hero_share: true
     <a href="/oru-saltiniai/#vakaro-nuotraukos">Miestų vakaro vaizdai</a>
     <a href="#photo-credits-title">Kitos svetainės nuotraukos</a>
     <a href="#guide-attribution-title">Kaip nurodyti autorių</a>
+    <a href="#date-stories-title">Kalendoriaus pavyzdžių nuotraukos</a>
     <a href="#blogo-nuotraukos">Tinklaraščio nuotraukos</a>
   </nav>
   {% include weather-data-sources.html %}
 </div>
+<section class="photo-credit-list" aria-labelledby="date-stories-title">
+  <h2 id="date-stories-title">Kalendoriaus pavyzdžių nuotraukos</h2>
+  {% for item in site.data.date_photos %}
+    {% assign photo = item[1] %}
+    {% include photo-credit.html photo=photo id=photo.id url=photo.page %}
+  {% endfor %}
+</section>
 <section id="menulio-fotografija" class="photo-credit-list" aria-labelledby="moon-photo-credit-title">
   <h2 id="moon-photo-credit-title">Mėnulio fazių piktogramų fotografija</h2>
   <p>Šaltinis ir autoriai <a href="https://science.nasa.gov/photojournal/nearside-spectacular/">NASA / GSFC / Arizona State University, LROC mozaika PIA14011</a>. Mėnulio diskas apkirptas, sumažintas, pašviesintas ir SVG formatu užtamsintas pagal fazę.</p>

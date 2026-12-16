@@ -530,5 +530,57 @@
       "observation": "Tolumoje Vilniaus pastatai ir bokštai, apniukusi padangė, apačioje žalias šlaitas.",
       "scope": "Photo, date, location, attribution and historical context"
     }
+  },
+  {
+    "slug": "vilniaus-knygu-muge-2027-lankytojo-planas",
+    "source_file": "data/blog/source-media/vilniaus-knygu-muge-2027-lankytojo-planas.jpg",
+    "source_file_sha256": "d08705394a44506e87f9680b45bbd3fff82ba631141b9c4763770b10b986de95",
+    "attribution": {
+      "author": "Augustas Didžgalvis",
+      "source": "https://commons.wikimedia.org/wiki/File:Litexpo_2023_by_Augustas_Didzgalvis.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "original_sha256": "d08705394a44506e87f9680b45bbd3fff82ba631141b9c4763770b10b986de95",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Litexpo_2023_by_Augustas_Didzgalvis.jpg",
+      "input_kind": "original"
+    },
+    "alt": "LITEXPO parodų rūmai Vilniuje iš paukščio skrydžio. Greta salių matyti aikštelės ir medžiai.",
+    "caption": "Vilniaus parodų centras LITEXPO 2023 m. liepą. 2027 metų salių išdėstymą tikrinkite mugės plane.",
+    "crop_center": [
+      0.5,
+      0.5
+    ],
+    "review": {
+      "method": "Source preview, original SHA-1 and SHA-256, article framing",
+      "reviewed_at": "2026-12-16",
+      "observation": "Matyti skirtingo dydžio pastatai, baltos stoginės, laiptai ir automobilių stovėjimo aikštelė.",
+      "scope": "Photograph, authorship, license and context"
+    }
+  },
+  {
+    "slug": "kada-seti-pomidorus-atskaiciuokite-savaites",
+    "source_file": "data/blog/source-media/kada-seti-pomidorus-atskaiciuokite-savaites.jpg",
+    "source_file_sha256": "e650517d04b7f6062bdf6bf02b01daf92e6a5654fb0733fe4361d16879c6180f",
+    "attribution": {
+      "author": "Amanda Slater from Coventry, West Midlands, UK",
+      "source": "https://commons.wikimedia.org/wiki/File:Eighteen_Little_Tomato_Plants_(49768370166).jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "original_sha256": "e650517d04b7f6062bdf6bf02b01daf92e6a5654fb0733fe4361d16879c6180f",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Eighteen_Little_Tomato_Plants_%2849768370166%29.jpg",
+      "input_kind": "original"
+    },
+    "alt": "Pomidorų daigai juodos daigyklos langeliuose. Vieni jau išskleidę skilčialapius, kiti dar tik dygsta.",
+    "caption": "Pomidorai sudygsta ne visi tą pačią dieną. Atskiruose langeliuose lengva pamatyti, kurie daigai auga sparčiausiai.",
+    "crop_center": [
+      0.5,
+      0.5
+    ],
+    "review": {
+      "method": "Source preview, original SHA-1 and SHA-256, article framing",
+      "reviewed_at": "2026-12-16",
+      "observation": "Daigykla fotografuota iš viršaus. Matomi tamsūs žemės kvadratėliai ir žali skirtingo dydžio skilčialapiai.",
+      "scope": "Photograph, authorship, license and context"
+    }
   }
 ]

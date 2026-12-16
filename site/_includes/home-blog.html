@@ -1,0 +1,18 @@
+<section class="home-stories" aria-labelledby="home-stories-heading">
+  <div class="home-stories__head">
+    <h2 id="home-stories-heading">Naujausi tinklaraščio įrašai</h2>
+  </div>
+  <div class="home-stories__list">
+    {% for post in site.data.blog limit:2 %}
+      <article>
+        <a class="home-stories__story" href="{{ post.url }}">
+          <img src="{{ post.photo.small }}" srcset="{{ post.photo.srcset }}" sizes="(max-width: 540px) 94vw, 240px" alt="{{ post.alt | escape }}" width="480" height="252" loading="lazy" decoding="async">
+          <div>
+            <small>{{ post.category | escape }} · {{ post.minutes }} min. skaitymo</small>
+            <h3>{{ post.title | escape }}</h3>
+          </div>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+</section>

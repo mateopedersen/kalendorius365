@@ -1,0 +1,25 @@
+.date-story {
+  display: grid;
+  grid-template-columns: minmax(0, min(32%, 385px)) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 40px);
+  align-items: center;
+  margin: 18px auto;
+  padding: clamp(12px, 2vw, 24px);
+  border-radius: 16px;
+  background: #fffef9;
+  border: 1px solid #c7dbce;
+  line-height: 1.55;
+  color: #29483c;
+}
+.date-story img { display: block; width: 100%; height: auto; max-height: 286px; object-fit: contain; border-radius: 10px; }
+.date-story h2 { font-size: clamp(1.22rem, 1.9vw, 1.6rem); line-height: 1.25; margin: 0; color: #113c2b; }
+.date-story figcaption { max-width: 72ch; min-width: 0; overflow-wrap: anywhere; }
+.date-story p { margin: 8px 0; }
+.date-story a { font-weight: 700; color: #0a533a; text-decoration: underline; text-underline-offset: .18em; }
+.date-story a:hover { color: #763c07; }
+.date-story small { display: block; margin-top: 12px; font-size: .875rem; color: #465e54; }
+@media (max-width: 680px) {
+  .date-story { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .date-story img { max-height: 245px; }
+}
+@media print { .date-story { display: none; } }

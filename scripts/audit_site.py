@@ -262,7 +262,8 @@ if '--release' in __import__('sys').argv:
  for path,p in pages.items():
   relative='/'+str(path.relative_to(PUBLIC)).removesuffix('index.html')
   share_archive=is_share_archive(relative)
-  assert p.meta.get('robots')==('noindex, follow' if path.name=='404.html' or share_archive else 'index, follow'),path
+  license_listing=path.relative_to(PUBLIC).as_posix() in {'nuotrauku-licencijos/index.html','oru-saltiniai/index.html'}
+  assert p.meta.get('robots')==('noindex, follow' if path.name=='404.html' or share_archive or license_listing else 'index, follow'),path
  headers=(PUBLIC/'_headers').read_text();assert 'X-Robots-Tag: noindex' not in headers
  ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','i':'http://www.google.com/schemas/sitemap-image/1.1'}
  sitemap_path=PUBLIC/'sitemap.xml';root=ET.parse(sitemap_path).getroot()

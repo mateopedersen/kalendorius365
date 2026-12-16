@@ -1354,3 +1354,25 @@ body.homepage-app #primary-nav > a[aria-current="page"] > .icon{
 .homepage-app :is(#kalendoriaus-planai,#orai-siandien,#artimiausios-datos,#jusu-kalendorius) {
   scroll-margin-block-start: 16px;
 }
+
+/* Photo links to the latest articles, below the planning tools. */
+.home-stories { margin: 22px 0 10px; color: #153c2e; }
+.home-stories__head { display: flex; align-items: center; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap; margin-bottom: 12px; }
+.home-stories__head h2 { margin: 0; font-size: clamp(1.45rem, 2.1vw, 2rem); line-height: 1.2; }
+.home-stories__head a { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; font-weight: 700; color: #14543e; }
+.home-stories__head svg { width: 18px; height: 18px; }
+.home-stories__list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.home-stories__list article { min-width: 0; display: grid; }
+.home-stories__story { display: grid; grid-template-columns: 36% minmax(0,1fr); align-items: center; background: #fff; color: #143e30; text-decoration: none; border: 1px solid #cfdfd3; border-radius: 15px; overflow: hidden; }
+.home-stories__story img { width: 100%; height: 100%; min-height: 144px; object-fit: cover; }
+.home-stories__story div { padding: clamp(14px,1.4vw,24px); }
+.home-stories__story small { color: #436255; font-size: .825rem; font-weight: 700; }
+.home-stories__story h3 { color: #143e30; margin: 6px 0 0; font-size: clamp(1.08rem,1.45vw,1.38rem); line-height: 1.28; overflow-wrap: anywhere; }
+.home-stories__story:is(:hover,:focus-visible) { border-color: #326c55; text-decoration: none; }
+.home-stories__story:is(:hover,:focus-visible) h3 { text-decoration: underline; text-underline-offset: .16em; }
+@media (max-width: 990px) { .home-stories__list { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 540px) {
+  .home-stories__story { grid-template-columns: minmax(0,1fr); }
+  .home-stories__story img { height: auto; min-height: 0; aspect-ratio: 1200/630; }
+}
+@media print { .home-stories { display: none; } }

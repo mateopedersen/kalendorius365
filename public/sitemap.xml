@@ -1885,6 +1885,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://kalendorius365.lt/blogas/kada-seti-pomidorus-atskaiciuokite-savaites/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/blog/photos/kada-seti-pomidorus-atskaiciuokite-savaites-8725abe3a8d3b722-1200.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://kalendorius365.lt/blogas/kaip-pasirinkti-tuscia-kalendoriu/</loc>
     <image:image>
       <image:loc>https://kalendorius365.lt/assets/blog/photos/kaip-pasirinkti-tuscia-kalendoriu-6f6f2abc8f3e621b-1200.webp</image:loc>
@@ -1990,6 +1996,12 @@
     <loc>https://kalendorius365.lt/blogas/veliniu-lapkricio-kalendorius/</loc>
     <image:image>
       <image:loc>https://kalendorius365.lt/assets/blog/photos/veliniu-lapkricio-kalendorius-977d8b7abcecbd7e-1200.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kalendorius365.lt/blogas/vilniaus-knygu-muge-2027-lankytojo-planas/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/blog/photos/vilniaus-knygu-muge-2027-lankytojo-planas-4f48300c873f0bb3-1200.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -2305,16 +2317,10 @@
     <loc>https://kalendorius365.lt/nedarbo-dienos/2030/</loc>
   </url>
   <url>
-    <loc>https://kalendorius365.lt/nuotrauku-licencijos/</loc>
-  </url>
-  <url>
     <loc>https://kalendorius365.lt/orai/</loc>
     <image:image>
       <image:loc>https://kalendorius365.lt/assets/sharing/og/dcb06ab8e32d4aec50acd252.jpg</image:loc>
     </image:image>
-  </url>
-  <url>
-    <loc>https://kalendorius365.lt/oru-saltiniai/</loc>
   </url>
   <url>
     <loc>https://kalendorius365.lt/paieska/</loc>
@@ -2915,6 +2921,9 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/adventas/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/adventas.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/agronomu-diena/</loc>
@@ -2945,6 +2954,9 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/baltramiejaus-diena/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/baltramiejaus-diena.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/baltu-vienybes-diena/</loc>
@@ -2981,6 +2993,9 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/dagotuves/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/dagotuves.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/derliaus-diena/</loc>
@@ -2990,15 +3005,27 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/devintines/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/devintines.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/didysis-ketvirtadienis/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/didysis-ketvirtadienis.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/didysis-penktadienis/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/didysis-penktadienis.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/didysis-sestadienis/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/didysis-sestadienis.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/durbe-musio-diena/</loc>
@@ -3026,6 +3053,9 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/gandrines/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/gandrines.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/gedulo-ir-vilties-diena/</loc>
@@ -3050,6 +3080,9 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/grabnycios/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/grabnycios.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/jaunimo-darbuotoju-diena/</loc>
@@ -3062,6 +3095,9 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/jurgines/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/jurgines.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/juros-diena/</loc>
@@ -3080,6 +3116,9 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/keturiasdesimties-pauksciu-diena/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/keturiasdesimties-pauksciu-diena.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/klaipedos-krasto-diena/</loc>
@@ -3275,9 +3314,15 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/onines/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/onines.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/ozio-diena/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/ozio-diena.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/padekos-savanoriams-diena/</loc>
@@ -3437,12 +3482,21 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/pelenai/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/pelenai.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/pempes-diena/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/pempes-diena.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/petrines/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/petrines.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/pilietinio-pasipriesinimo-diena/</loc>
@@ -3458,6 +3512,9 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/pusiauziemis/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/pusiauziemis.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/reformacijos-diena/</loc>
@@ -3488,6 +3545,9 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/sekmines/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/sekmines.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/seneliu-diena/</loc>
@@ -3497,6 +3557,9 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/sestines/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/sestines.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/siline/</loc>
@@ -3536,15 +3599,27 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/sv-agotos-diena/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/sv-agotos-diena.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/sv-andriejaus-diena/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/sv-andriejaus-diena.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/sv-antano-diena/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/sv-antano-diena.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/sv-blaziejaus-diena/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/sv-blaziejaus-diena.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/sv-florijono-diena/</loc>
@@ -3563,6 +3638,9 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/sv-martyno-diena/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/sv-martyno-diena.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/tarptautine-darbo-diena/</loc>
@@ -3716,6 +3794,9 @@
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/vieversio-diena/</loc>
+    <image:image>
+      <image:loc>https://kalendorius365.lt/assets/visuals/holiday-research/vieversio-diena.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kalendorius365.lt/sventes/vilko-vaiku-atminimo-diena/</loc>

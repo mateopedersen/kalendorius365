@@ -349,6 +349,9 @@ def build():
     for route_name in pages:
         if not (ROOT/'site'/route_name.strip('/')/'index.html').is_file():
             raise ValueError(f'No source for {route_name}')
+    # Keep the explanatory notes on both rights pages without listing them in search.
+    rights_notes = {key: pages.pop(key) for key in ('/nuotrauku-licencijos/', '/oru-saltiniai/')}
+    (ROOT/'site/_data/rights_notes.json').write_text(compact(rights_notes)+'\n')
     (ROOT/'site/_data/decisions.json').write_text(compact(pages)+'\n')
     print(f'Local planning guides: {len(pages)}',Counter(p['kind'] for p in pages.values()))
 

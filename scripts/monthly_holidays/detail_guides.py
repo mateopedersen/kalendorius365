@@ -107,7 +107,7 @@ def year_window(dates, record, event, fold_ics, ics_escape, engines):
 
 def image_markup(photo, slug):
     if photo is None:
-        return ''
+        raise ValueError(f'Missing photo for {slug}')
     return f'''<figure class="hg-photo">
   <img src="{escape(photo['src'])}" srcset="{escape(photo['small'])} {photo['small_width']}w, {escape(photo['src'])} {photo['width']}w" sizes="(max-width: 670px) 90vw, 46vw" width="{photo['width']}" height="{photo['height']}" alt="{escape(photo['caption'])}" decoding="async" fetchpriority="high">
   <figcaption><p>{escape(photo['caption'])}</p><p>{anchor(photo['commons_url'], photo['author'])} · {anchor(photo['license_url'], photo['license'])} · {anchor('/nuotrauku-licencijos/#' + slug, 'Nuotraukos duomenys')}</p></figcaption>
@@ -118,7 +118,7 @@ def render_details(records, engines, links, fold_ics, ics_escape):
     notes = reading_notes(records)
     photo_path = ROOT / 'data/holiday-guide-photos.json'
     photos = json.loads(photo_path.read_text())
-    if photos.keys() != {record['slug'] for record in records if not record['event'].startswith('folk-')}:
+    if photos.keys() != {record['slug'] for record in records}:
         raise ValueError('Each new holiday guide requires an approved photo')
     for slug, photo in photos.items():
         for field, checksum in (('src', 'sha256'), ('small', 'small_sha256')):

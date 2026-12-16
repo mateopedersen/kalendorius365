@@ -1317,5 +1317,103 @@
       }
     ],
     "changes": "Apkirpta santykiu 1200:630, sumažinta ir paruošta WebP formatu; pašalinti EXIF metaduomenys."
+  },
+  "vilniaus-knygu-muge-2027-lankytojo-planas": {
+    "author": "Augustas Didžgalvis",
+    "source": "https://commons.wikimedia.org/wiki/File:Litexpo_2023_by_Augustas_Didzgalvis.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original_sha256": "d08705394a44506e87f9680b45bbd3fff82ba631141b9c4763770b10b986de95",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Litexpo_2023_by_Augustas_Didzgalvis.jpg",
+    "input_kind": "original",
+    "source_name": "Wikimedia Commons",
+    "input_sha256": "d08705394a44506e87f9680b45bbd3fff82ba631141b9c4763770b10b986de95",
+    "spec_sha256": "593e37b97cf38ba16ab636dca1e48e00bf847a0367e2342e02b87e57fbe04aae",
+    "input_dimensions": [
+      1800,
+      1199
+    ],
+    "alt": "LITEXPO parodų rūmai Vilniuje iš paukščio skrydžio. Greta salių matyti aikštelės ir medžiai.",
+    "caption": "Vilniaus parodų centras LITEXPO 2023 m. liepą. 2027 metų salių išdėstymą tikrinkite mugės plane.",
+    "review": {
+      "method": "Source preview, original SHA-1 and SHA-256, article framing",
+      "reviewed_at": "2026-12-16",
+      "observation": "Matyti skirtingo dydžio pastatai, baltos stoginės, laiptai ir automobilių stovėjimo aikštelė.",
+      "scope": "Photograph, authorship, license and context",
+      "input_sha256": "d08705394a44506e87f9680b45bbd3fff82ba631141b9c4763770b10b986de95"
+    },
+    "variants": [
+      {
+        "src": "/assets/blog/photos/vilniaus-knygu-muge-2027-lankytojo-planas-52cb23f98b11dea2-480.webp",
+        "width": 480,
+        "height": 252,
+        "bytes": 34994,
+        "sha256": "52cb23f98b11dea2f0c69225fe425adfa7e267aebc5f611b00969e12e92f4624"
+      },
+      {
+        "src": "/assets/blog/photos/vilniaus-knygu-muge-2027-lankytojo-planas-5566bc1277fc2b3c-800.webp",
+        "width": 800,
+        "height": 420,
+        "bytes": 88068,
+        "sha256": "5566bc1277fc2b3c1e67b513a0a0d41bcdfa47821ae00fd3f72c19ef9f9d1407"
+      },
+      {
+        "src": "/assets/blog/photos/vilniaus-knygu-muge-2027-lankytojo-planas-4f48300c873f0bb3-1200.webp",
+        "width": 1200,
+        "height": 630,
+        "bytes": 186116,
+        "sha256": "4f48300c873f0bb3c2586db2d84f26050bb2bb787d998a327689dabb76c45396"
+      }
+    ],
+    "changes": "Apkirpta santykiu 1200:630, sumažinta ir paruošta WebP formatu; pašalinti EXIF metaduomenys."
+  },
+  "kada-seti-pomidorus-atskaiciuokite-savaites": {
+    "author": "Amanda Slater from Coventry, West Midlands, UK",
+    "source": "https://commons.wikimedia.org/wiki/File:Eighteen_Little_Tomato_Plants_(49768370166).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "original_sha256": "e650517d04b7f6062bdf6bf02b01daf92e6a5654fb0733fe4361d16879c6180f",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Eighteen_Little_Tomato_Plants_%2849768370166%29.jpg",
+    "input_kind": "original",
+    "source_name": "Wikimedia Commons",
+    "input_sha256": "e650517d04b7f6062bdf6bf02b01daf92e6a5654fb0733fe4361d16879c6180f",
+    "spec_sha256": "f1b9c69e43483c3e24043cc6e75ceca71b519108ac877e1cfd921a4b2e98d5b8",
+    "input_dimensions": [
+      3648,
+      2493
+    ],
+    "alt": "Pomidorų daigai juodos daigyklos langeliuose. Vieni jau išskleidę skilčialapius, kiti dar tik dygsta.",
+    "caption": "Pomidorai sudygsta ne visi tą pačią dieną. Atskiruose langeliuose lengva pamatyti, kurie daigai auga sparčiausiai.",
+    "review": {
+      "method": "Source preview, original SHA-1 and SHA-256, article framing",
+      "reviewed_at": "2026-12-16",
+      "observation": "Daigykla fotografuota iš viršaus. Matomi tamsūs žemės kvadratėliai ir žali skirtingo dydžio skilčialapiai.",
+      "scope": "Photograph, authorship, license and context",
+      "input_sha256": "e650517d04b7f6062bdf6bf02b01daf92e6a5654fb0733fe4361d16879c6180f"
+    },
+    "variants": [
+      {
+        "src": "/assets/blog/photos/kada-seti-pomidorus-atskaiciuokite-savaites-28081fd798e6584c-480.webp",
+        "width": 480,
+        "height": 252,
+        "bytes": 28994,
+        "sha256": "28081fd798e6584c20cf1988a268a662a2485d0134edb4d94f3fce9f2a9c725e"
+      },
+      {
+        "src": "/assets/blog/photos/kada-seti-pomidorus-atskaiciuokite-savaites-5b51c551b4d5f431-800.webp",
+        "width": 800,
+        "height": 420,
+        "bytes": 66626,
+        "sha256": "5b51c551b4d5f43104b8799dc90f7ba3663888c584bfb3f8350e5cea8e18f9c6"
+      },
+      {
+        "src": "/assets/blog/photos/kada-seti-pomidorus-atskaiciuokite-savaites-8725abe3a8d3b722-1200.webp",
+        "width": 1200,
+        "height": 630,
+        "bytes": 126344,
+        "sha256": "8725abe3a8d3b7220d2a64d9b568bc6265afff224d37f185afb61c26f31266cf"
+      }
+    ],
+    "changes": "Apkirpta santykiu 1200:630, sumažinta ir paruošta WebP formatu; pašalinti EXIF metaduomenys."
   }
 }

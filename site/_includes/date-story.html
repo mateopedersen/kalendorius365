@@ -1,0 +1,13 @@
+{% assign photo_id = photo_note.photo %}
+{% assign picture = site.data.date_photos[photo_id] %}
+{% unless picture %}{% assign picture = site.data.photo_credits | where: 'id', photo_id | first %}{% endunless %}
+{% unless picture %}{% assign picture = site.data.holiday_research_credits | where: 'id', photo_id | first %}{% endunless %}
+<figure class="date-story">
+  <img src="{{ picture.small | default: picture.src }}" alt="{{ picture.caption | escape }}" width="480" height="313" loading="lazy" decoding="async">
+  <figcaption>
+    <h2>{{ photo_note.title | escape }}</h2>
+    <p>{{ photo_note.text | escape }}</p>
+    <a href="{{ photo_note.url }}">{{ photo_note.link | escape }}</a>
+    <small>{{ picture.caption | escape }} <a href="/nuotrauku-licencijos/#{{ picture.id }}">Autorius ir licencija</a></small>
+  </figcaption>
+</figure>

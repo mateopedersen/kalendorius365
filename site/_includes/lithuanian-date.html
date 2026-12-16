@@ -33,6 +33,7 @@
     <section class="panel"{% unless is_festival %} id="istorija"{% endunless %}>
       <h2>{% if is_festival %}Renginio istorija ir programa{% else %}Ką ši diena primena?{% endif %}</h2>
       <p>{{ entry.context | escape }}</p>
+      {% if entry.slug == 'vilniaus-knygu-muge' %}<p><a href="/blogas/vilniaus-knygu-muge-2027-lankytojo-planas/">Kaip išsirinkti mugės dieną, tarp salių palikti laiko ir spėti į traukinį</a></p>{% endif %}
 {% if entry.timeline %}
       <ol class="commemoration-timeline">
 {% for item in entry.timeline %}<li><time datetime="{{ item.date | escape }}">{{ item.label | escape }}</time><span>{{ item.note | escape }}</span></li>{% endfor %}

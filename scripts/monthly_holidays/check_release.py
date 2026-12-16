@@ -386,10 +386,10 @@ def run():
    check(all(f'{href}?metai={year}' in hrefs for event in expected for _, href in event['links']), route+' all detail links')
    check(all(month_path(month, other) in hrefs for other in YEARS), route+' year navigation')
  photos = json.loads((ROOT/'data/holiday-guide-photos.json').read_text())
- photo_guides = {item['slug'] for item in coverage if not item['event'].startswith('folk-')}
- check(set(photos) == photo_guides, 'retain every previously licensed image')
+ photo_guides = {item['slug'] for item in coverage}
+ check(set(photos) == photo_guides, 'all holiday and tradition guides have licensed images')
  for item in coverage:
-  if item['slug'] not in photo_guides:
+  if item['event'].startswith('folk-'):
    check(urlsplit(item['source']).hostname.endswith('.lt'), item['slug']+' Lithuanian primary source')
  for item in coverage:
   slug = item['slug']
