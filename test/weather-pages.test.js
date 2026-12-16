@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { renderWeatherPage } from "../lib/weather-pages.mjs";
+import { renderWeatherPage, weatherParts } from "../lib/weather-pages.mjs";
 import { byMunicipality, municipalities, weatherPlaces } from "../lib/weather-places.mjs";
 import { onRequestGet, onRequestHead } from "../functions/orai/[[route]].js";
 
@@ -56,6 +56,27 @@ test("weather page copy, social metadata and breadcrumbs describe the same city 
   assert.equal(schema[0].about.name, "Kaunas");
   assert.equal(schema[0].primaryImageOfPage.contentUrl, "https://kalendorius365.lt/assets/visuals/weather-city-kaunas.webp");
   assert.equal(schema[1].itemListElement.at(-1).item, schema[0].url);
+});
+
+test("shared navigation retains independent city metadata, coordinates and breadcrumbs", async () => {
+  const layout = shell.replace("<main>", '<body><header>Vietovės</header><main>');
+  const now = Date.parse("2026-12-16T06:00:00Z");
+  const render = city => weatherParts(layout, city, {}, now, {}, true);
+  const first = render("vilnius");
+  const second = render("kaunas");
+  const nav = first.find(chunk => chunk instanceof Blob);
+  assert.ok(nav && second.includes(nav));
+  assert.equal(await nav.text(), '<body><header>Vietovės</header><main>');
+  for (const [city, parts] of [["vilnius", first], ["kaunas", second]]) {
+    const html = await new Blob(parts).text();
+    assert.equal(html, renderWeatherPage(layout, city, {}, now));
+    const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(match => JSON.parse(match[1]));
+    assert.equal(schemas[0].url, home + city + "/");
+    assert.equal(schemas[0].about.geo.latitude, weatherPlaces.get(city).latitude);
+    assert.equal(schemas[1].itemListElement.at(-1).item, schemas[0].url);
+    assert.ok(html.includes('<span aria-current="page">' + weatherPlaces.get(city).name + '</span>'));
+  }
 });
 
 test("the shared shell retains styles without mixing cities, deployments or visitor content", async t => {

@@ -52,6 +52,34 @@ test("the open forecast uses the village point without requesting a display-only
   assert.deepEqual(result.days[1].hours, []);
 });
 
+test("hourly fields retain measured zeroes and six-hour points affect only daily summaries", async () => {
+  const series = [
+    {time: day + "T08:00:00Z", data: {
+      instant: {details: {air_temperature: 0, apparent_air_temperature: -2, dew_point_temperature: 0,
+        relative_humidity: 88, wind_speed: 0, wind_from_direction: 0, air_pressure_at_sea_level: 1015,
+        cloud_area_fraction: 0, wind_speed_of_gust: null}},
+      next_1_hours: {summary: {symbol_code: "clearsky_day"}, details: {precipitation_amount: 0, probability_of_precipitation: 0}},
+    }},
+    {time: day + "T12:00:00Z", data: {
+      instant: {details: {air_temperature: 4, wind_speed_of_gust: 5}},
+      next_6_hours: {summary: {symbol_code: "rain"}, details: {precipitation_amount: 6}},
+    }},
+  ];
+  const result = await getOpenForecast(place, at, async () => Response.json({
+    geometry: {coordinates: [place.longitude, place.latitude]}, properties: {timeseries: series},
+  }));
+  const [today] = result.days;
+  assert.equal(today.tempmin, 0);
+  assert.equal(today.tempmax, 4);
+  assert.equal(today.icon, "rain");
+  assert.equal(today.windgust, 18);
+  assert.equal(today.precip, undefined);
+  assert.deepEqual(today.hours, [{
+    datetime: "10:00", datetimeEpoch: epoch(series[0].time), source: "fcst", icon: "clear-day", temp: 0,
+    feelslike: -2, dew: 0, humidity: 88, windspeed: 0, winddir: 0, pressure: 1015, cloudcover: 0, precip: 0, precipprob: 0,
+  }]);
+});
+
 test("climate periods cover each Vilnius calendar day and mark gaps as partial", async () => {
   const date = new Date("2026-12-31T22:05:00Z");
   for (const [first, last] of [[15, 30], [31, 58], [59, 61]]) {
