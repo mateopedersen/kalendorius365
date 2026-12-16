@@ -112,5 +112,24 @@
     "original_title": "Early tomatoes (5673784575).jpg",
     "source_sha256": "06879747b8534de5b1fc6df31fff9f5d7fba3e8c60db56a30a273eedc1d786ae",
     "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Early_tomatoes_%285673784575%29.jpg"
+  },
+  "pavyzdys-vasario-29": {
+    "id": "pavyzdys-vasario-29",
+    "page": "/keliamieji-metai/",
+    "src": "/assets/visuals/date-stories/vasario-29.webp",
+    "small": "/assets/visuals/date-stories/vasario-29-480.webp",
+    "width": 1000,
+    "height": 667,
+    "small_width": 480,
+    "sha256": "243fc110ea173f18a0fccc0519fb830073373466f3950fa04aef9e9178443caf",
+    "small_sha256": "d53de86168a37a68187d7af49245668afb0685135bfceb1eacd38aa69daaa297",
+    "caption": "Atversta darbo knygelės savaitė su vasario 29-ąja ir pirmosiomis kovo dienomis.",
+    "credit": "Fluff · CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Calendar-leapyeardate.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Sumažinta ir pateikta WebP formatu. Šiai versijai taikoma ta pati licencija.",
+    "original_title": "Calendar-leapyeardate.jpg",
+    "source_sha256": "60028d1009e01495350c7e7d2e9962cf240b02b5458b2f76614c6dbaee7247af",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Calendar-leapyeardate.jpg"
   }
 }

@@ -20,10 +20,10 @@ hero_share: true
 </div>
 <section class="photo-credit-list" aria-labelledby="date-stories-title">
   <h2 id="date-stories-title">Kalendoriaus pavyzdžių nuotraukos</h2>
-  {% for item in site.data.date_photos %}
-    {% assign photo = item[1] %}
-    {% include photo-credit.html photo=photo id=photo.id url=photo.page %}
-  {% endfor %}
+{% for item in site.data.date_photos %}
+{% assign photo = item[1] %}
+{% include photo-credit.html photo=photo id=photo.id url=photo.page %}
+{% endfor %}
 </section>
 <section id="menulio-fotografija" class="photo-credit-list" aria-labelledby="moon-photo-credit-title">
   <h2 id="moon-photo-credit-title">Mėnulio fazių piktogramų fotografija</h2>
