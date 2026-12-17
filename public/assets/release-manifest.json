@@ -1,845 +1,845 @@
 {
-  "revision": "4a16906691ddf498755e",
+  "revision": "0e09acb196cc6662f29c",
   "retained_revisions": [
+    "0e09acb196cc6662f29c",
     "4a16906691ddf498755e",
-    "3c570cbf63d3e2fe9ab5",
-    "3077fa2e97b91d8a193d"
+    "3c570cbf63d3e2fe9ab5"
   ],
   "assets": {
     "/assets/about-us.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/about-us.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/about-us.css",
       "sha256": "da649c9a6e9ebdebc2926818dd40930d065dfdb08e043027a21ac07e49b4477f"
     },
     "/assets/advertising/ad-policy.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/advertising/ad-policy.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/advertising/ad-policy.js",
       "sha256": "232bfb807c97e667e4586d44347c76c27797c06d1f64344018172040b9f4a411"
     },
     "/assets/advertising/advertising.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/advertising/advertising.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/advertising/advertising.css",
       "sha256": "1da82be93d926a0f516b0826ba54f7f727baa9fe4016ca67c313557058086356"
     },
     "/assets/advertising/advertising.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/advertising/advertising.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/advertising/advertising.js",
       "sha256": "e0b5b65b2cb7207d3f3d541ebf52a47292348d5db0b77ca9d099246b6a6f289f"
     },
     "/assets/advertising/display-runtime.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/advertising/display-runtime.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/advertising/display-runtime.js",
       "sha256": "bad83c86eff81a46254c2c6e8553e414c086fb2024acf8719451ee4cce900160"
     },
     "/assets/app.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/app.js",
-      "sha256": "42ee33a774e6c9b2994a46183430d11935b1dffc5e8b759497328528f5bee972"
+      "url": "/assets/releases/0e09acb196cc6662f29c/app.js",
+      "sha256": "c5db0efbaf6a36a4f95c0f5a5e06e75ec06dbaf534db44e828a9fe3bab0c8745"
     },
     "/assets/ascendant-calculator.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/ascendant-calculator.js",
-      "sha256": "3eb4759acf49235e66be2385a0388ba263576ee02d22e62c8c39c6800df4616c"
+      "url": "/assets/releases/0e09acb196cc6662f29c/ascendant-calculator.js",
+      "sha256": "b403cbe6415fcf550bffcce40062c230ce3fba9bd810b18f5ecbef2dab255bf0"
     },
     "/assets/ascendant-loader.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/ascendant-loader.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/ascendant-loader.js",
       "sha256": "902b33ffee02065466892aaba83309b9416e5b50b6fb32bbbbff5a6707b14b58"
     },
     "/assets/astronomy-agenda-core.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/astronomy-agenda-core.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/astronomy-agenda-core.js",
       "sha256": "2a820a8d2dc192a6cfe3b93af0895c4792e5b4a432273111ccd04d106764bb2d"
     },
     "/assets/astronomy-agenda.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/astronomy-agenda.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/astronomy-agenda.css",
       "sha256": "3779eedd7a5f2a048e0ca4a1adca7fc3f0667b8e1a52211f77801e3ac310c092"
     },
     "/assets/astronomy-agenda.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/astronomy-agenda.js",
-      "sha256": "14586123b5fde6ca771ea373ca4bce3afce762f9976fb26f89ccd4e4fd84b03a"
+      "url": "/assets/releases/0e09acb196cc6662f29c/astronomy-agenda.js",
+      "sha256": "1cddadd9b754c6bd82d18c5ca7ce60b8f39d8a3667222b860163457efbd95d2e"
     },
     "/assets/blog.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/blog.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/blog.css",
       "sha256": "80e54de09104be33e670fc993465a46b2b1c181269977c86684298f31ba32b76"
     },
     "/assets/calendar-downloads.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-downloads.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-downloads.js",
       "sha256": "eccf0d6c1ef2c9507f3c63367f1180e5936f89b69520be0b7141bc74fcb5f38b"
     },
-    "/assets/calendar-editor-release-007609c4bd7d/data.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor-release-007609c4bd7d/data.json",
+    "/assets/calendar-editor-release-a7aa0f44f082/data.json": {
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor-release-a7aa0f44f082/data.json",
       "sha256": "6a869746dd70d6a7b62fe5be3dbc0d7376843dd33abc9ab01b7d17b2153c2ec4"
     },
-    "/assets/calendar-editor-release-007609c4bd7d/editor.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor-release-007609c4bd7d/editor.css",
-      "sha256": "58193f708b2e681e9877ecc960af58a4c856c9c7469e0fd48160a50215b7f4b5"
+    "/assets/calendar-editor-release-a7aa0f44f082/editor.css": {
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor-release-a7aa0f44f082/editor.css",
+      "sha256": "c2cb2fcea29a81392bfa842c0a59d554bdf16ddec558e466d06506e62aed4c45"
     },
-    "/assets/calendar-editor-release-007609c4bd7d/editor.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor-release-007609c4bd7d/editor.js",
-      "sha256": "463584587563a9d926f04c92a2a7f21d8f96a60deab8f593c042570c42db66bf"
+    "/assets/calendar-editor-release-a7aa0f44f082/editor.js": {
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor-release-a7aa0f44f082/editor.js",
+      "sha256": "3089f3a1145b76b324b253bac93524dfd11d64fa39f32ace2a19cc9eba6577a1"
     },
-    "/assets/calendar-editor-release-007609c4bd7d/export.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor-release-007609c4bd7d/export.js",
-      "sha256": "aacea9fbf1ad462a9af10ada89530760923928f852899586e12ff31da3c1cf41"
+    "/assets/calendar-editor-release-a7aa0f44f082/export.js": {
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor-release-a7aa0f44f082/export.js",
+      "sha256": "f95b8e0f4f1a615767c84be329f72a0f8165b6ed1b2f547b16c7d1403cc2caf2"
     },
-    "/assets/calendar-editor-release-007609c4bd7d/filters.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor-release-007609c4bd7d/filters.js",
+    "/assets/calendar-editor-release-a7aa0f44f082/filters.js": {
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor-release-a7aa0f44f082/filters.js",
       "sha256": "5cbd0c10d7c4a616842c370fdc94f59a8bd90de3c8f386046149510ef13bff3f"
     },
-    "/assets/calendar-editor-release-007609c4bd7d/lt.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor-release-007609c4bd7d/lt.js",
+    "/assets/calendar-editor-release-a7aa0f44f082/lt.js": {
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor-release-a7aa0f44f082/lt.js",
       "sha256": "2fb68e259e290d8eb40f89f1f34f1b1d109f8b29375b0dac4a6f0e8e1efd8f84"
     },
-    "/assets/calendar-editor-release-007609c4bd7d/model.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor-release-007609c4bd7d/model.js",
+    "/assets/calendar-editor-release-a7aa0f44f082/model.js": {
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor-release-a7aa0f44f082/model.js",
       "sha256": "bb3e5c555aab51c184b5eef07b6554e17f14f5ebf4b2fab40b228ffe69eddb34"
     },
-    "/assets/calendar-editor-release-007609c4bd7d/photo-worker.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor-release-007609c4bd7d/photo-worker.js",
+    "/assets/calendar-editor-release-a7aa0f44f082/photo-worker.js": {
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor-release-a7aa0f44f082/photo-worker.js",
       "sha256": "e6b490f028fb1ff270ed9b83b4b589ed1cb87aa18260f72969e2aab8650601c4"
     },
-    "/assets/calendar-editor-release-007609c4bd7d/photos.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor-release-007609c4bd7d/photos.js",
+    "/assets/calendar-editor-release-a7aa0f44f082/photos.js": {
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor-release-a7aa0f44f082/photos.js",
       "sha256": "0d1cad607b3481928e8413ffa667ac872c40316f7c1533a94ba09d925d7b0204"
     },
-    "/assets/calendar-editor-release-007609c4bd7d/scene.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor-release-007609c4bd7d/scene.js",
+    "/assets/calendar-editor-release-a7aa0f44f082/scene.js": {
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor-release-a7aa0f44f082/scene.js",
       "sha256": "91c0126039441ab1d6eb80a30179911170159b09194f8107852fd3a0d3da4509"
     },
-    "/assets/calendar-editor-release-007609c4bd7d/storage.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor-release-007609c4bd7d/storage.js",
+    "/assets/calendar-editor-release-a7aa0f44f082/storage.js": {
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor-release-a7aa0f44f082/storage.js",
       "sha256": "c530c1d80ed8f3b77d4e44c00a78a0eb9dafc5d955defd39f58251fdf74c77d9"
     },
-    "/assets/calendar-editor-release-007609c4bd7d/vendor/jspdf-4.2.1.umd.min.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor-release-007609c4bd7d/vendor/jspdf-4.2.1.umd.min.js",
+    "/assets/calendar-editor-release-a7aa0f44f082/vendor/jspdf-4.2.1.umd.min.js": {
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor-release-a7aa0f44f082/vendor/jspdf-4.2.1.umd.min.js",
       "sha256": "e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54"
     },
     "/assets/calendar-editor/data.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor/data.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor/data.json",
       "sha256": "6a869746dd70d6a7b62fe5be3dbc0d7376843dd33abc9ab01b7d17b2153c2ec4"
     },
     "/assets/calendar-editor/editor.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor/editor.css",
-      "sha256": "58193f708b2e681e9877ecc960af58a4c856c9c7469e0fd48160a50215b7f4b5"
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor/editor.css",
+      "sha256": "c2cb2fcea29a81392bfa842c0a59d554bdf16ddec558e466d06506e62aed4c45"
     },
     "/assets/calendar-editor/editor.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor/editor.js",
-      "sha256": "463584587563a9d926f04c92a2a7f21d8f96a60deab8f593c042570c42db66bf"
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor/editor.js",
+      "sha256": "3089f3a1145b76b324b253bac93524dfd11d64fa39f32ace2a19cc9eba6577a1"
     },
     "/assets/calendar-editor/export.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor/export.js",
-      "sha256": "aacea9fbf1ad462a9af10ada89530760923928f852899586e12ff31da3c1cf41"
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor/export.js",
+      "sha256": "f95b8e0f4f1a615767c84be329f72a0f8165b6ed1b2f547b16c7d1403cc2caf2"
     },
     "/assets/calendar-editor/filters.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor/filters.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor/filters.js",
       "sha256": "5cbd0c10d7c4a616842c370fdc94f59a8bd90de3c8f386046149510ef13bff3f"
     },
     "/assets/calendar-editor/lt.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor/lt.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor/lt.js",
       "sha256": "2fb68e259e290d8eb40f89f1f34f1b1d109f8b29375b0dac4a6f0e8e1efd8f84"
     },
     "/assets/calendar-editor/model.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor/model.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor/model.js",
       "sha256": "bb3e5c555aab51c184b5eef07b6554e17f14f5ebf4b2fab40b228ffe69eddb34"
     },
     "/assets/calendar-editor/photo-worker.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor/photo-worker.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor/photo-worker.js",
       "sha256": "e6b490f028fb1ff270ed9b83b4b589ed1cb87aa18260f72969e2aab8650601c4"
     },
     "/assets/calendar-editor/photos.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor/photos.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor/photos.js",
       "sha256": "0d1cad607b3481928e8413ffa667ac872c40316f7c1533a94ba09d925d7b0204"
     },
     "/assets/calendar-editor/scene.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor/scene.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor/scene.js",
       "sha256": "91c0126039441ab1d6eb80a30179911170159b09194f8107852fd3a0d3da4509"
     },
     "/assets/calendar-editor/storage.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor/storage.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor/storage.js",
       "sha256": "c530c1d80ed8f3b77d4e44c00a78a0eb9dafc5d955defd39f58251fdf74c77d9"
     },
     "/assets/calendar-editor/vendor/jspdf-4.2.1.umd.min.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-editor/vendor/jspdf-4.2.1.umd.min.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-editor/vendor/jspdf-4.2.1.umd.min.js",
       "sha256": "e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54"
     },
     "/assets/calendar-note-tools.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar-note-tools.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar-note-tools.js",
       "sha256": "c30494015926b5ab091b60d028e6dbee2131b2c1095f33c9104433d7e1aee84d"
     },
     "/assets/calendar.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/calendar.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/calendar.js",
       "sha256": "0ec6164dcd5fa8da3305a0edeacf4c698f4fd71fece0f4e4b60a1d370c327f6e"
     },
     "/assets/common.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/common.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/common.js",
       "sha256": "f00f486547f91a94e34ff91cb6d9a9b9eee5061e214928adf4c4adcd55de08f0"
     },
     "/assets/contact.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/contact.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/contact.css",
       "sha256": "2c1371a9161ec371691c18ae253606635054b0aadeeff895961381017acc8740"
     },
     "/assets/contact.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/contact.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/contact.js",
       "sha256": "9f9449442dd1c73a5b2237167edf1b90f2e00f712e0d60cd2234ea3bf615c872"
     },
     "/assets/cookie-notice.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/cookie-notice.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/cookie-notice.js",
       "sha256": "31b8fd0b020d47d7b07701a219eda6dc3ed7fd14da16b502d6ab50696b5e9f26"
     },
     "/assets/data/astronomy/cities.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/astronomy/cities.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/astronomy/cities.json",
       "sha256": "2e0949eb82e7538c93ff77e171045ee509d46a336f85107532e821924608aeab"
     },
     "/assets/data/astronomy/moon-phases-extended-utc.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/astronomy/moon-phases-extended-utc.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/astronomy/moon-phases-extended-utc.json",
       "sha256": "cc18578d85952e670dbaaeaa2873de8c9626c91b76eb1868d239fe4055baa502"
     },
     "/assets/data/astronomy/moon-phases-utc.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/astronomy/moon-phases-utc.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/astronomy/moon-phases-utc.json",
       "sha256": "8e2eabe998c25b128503f10bd36e6d624b5863dab0f71fad147b6aaffc15f96a"
     },
     "/assets/data/astronomy/seasons-extended-utc.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/astronomy/seasons-extended-utc.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/astronomy/seasons-extended-utc.json",
       "sha256": "cd2355d90e537f2b91b0e1f1f4872eecb63c46c2be6854a12e33dcbeff902983"
     },
     "/assets/data/astronomy/seasons-utc.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/astronomy/seasons-utc.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/astronomy/seasons-utc.json",
       "sha256": "8f297af9abb2a94d56dd1c5fe07a13d211474691f5332bf967cdb0d544ab4a4d"
     },
     "/assets/data/birth-cities.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/birth-cities.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/birth-cities.js",
       "sha256": "b3805cd38620f241115677b8526ef42c8660232a13eb5ca0c13b54dc2c338b5e"
     },
     "/assets/data/calendar.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/calendar.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/calendar.json",
       "sha256": "d2f3d4db84c065b4078fd55fd00cdaa090fb4f1db179cd871acec5cb83e84359"
     },
     "/assets/data/city-photo-controller.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/city-photo-controller.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/city-photo-controller.js",
       "sha256": "94de4d68e3e245c36dcc0cc997a6839906c1c33bdd8103fad9ddfbc8bb27815d"
     },
     "/assets/data/daylight-outlook.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/daylight-outlook.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/daylight-outlook.js",
       "sha256": "3c29298ad5675b897bdd1f52204e0a3774ac6f65924eeea8cf8880b9c64348bc"
     },
     "/assets/data/holiday-editorial.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/holiday-editorial.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/holiday-editorial.json",
       "sha256": "27ef6423d9552d09ae709b7f168a7a7fdbf3c791f6bb965bc532312d68951243"
     },
     "/assets/data/home-holiday-data.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/home-holiday-data.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/home-holiday-data.json",
       "sha256": "233e7ce861c2f9e1523a89a399157b880645224ecb8bf8995035d8746aabd005"
     },
     "/assets/data/local-outlook.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/local-outlook.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/local-outlook.js",
       "sha256": "1f336d568ab37f4d8924bfeb1e3f4c8bb1d2874ab9a1fd5b4d72956c417130a4"
     },
     "/assets/data/lt/work-rest-rules.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/lt/work-rest-rules.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/lt/work-rest-rules.json",
       "sha256": "5618dd1bec18d3abcc0358391da0cb818366efeba458d8ac1b7e0dc7d850e19a"
     },
     "/assets/data/lunar/assets.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/lunar/assets.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/lunar/assets.json",
       "sha256": "6c13b8cd551e22f35c6df3981e8516ed592e55b4f547855b4647656dd9ed371e"
     },
     "/assets/data/lunar/calendar.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/lunar/calendar.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/lunar/calendar.json",
       "sha256": "1777fec375b780da1ae2ed68a5667f4981803363927dbe02e9eb1d959dcf910c"
     },
     "/assets/data/namedays/calendar.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/namedays/calendar.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/namedays/calendar.json",
       "sha256": "f4659877c19baed6bef0798639a8ce2617b032de3a0af95630f306684fc7096a"
     },
     "/assets/data/namedays/cc-by-sa-4.0.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/namedays/cc-by-sa-4.0.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/namedays/cc-by-sa-4.0.json",
       "sha256": "be264a6a2161e95c98f4a005903a2592f33524234e08991ee4094b9bee143748"
     },
     "/assets/data/print-catalog.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/print-catalog.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/print-catalog.json",
       "sha256": "73bd18f9eaf74fce322a094bd7ca82ec2e4cea8e7c567252c33907d7b963b208"
     },
     "/assets/data/search.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/search.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/search.json",
       "sha256": "8a21727cb5a85a5fe422ea2dbc098f51f891b87f55ba51184d4340a6fb190a94"
     },
     "/assets/data/seasons.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/seasons.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/seasons.json",
       "sha256": "9cd58d52f0421c987e20894cc1aee9ddcda500da2fd532fa3cbae486d98290ae"
     },
     "/assets/data/upcoming-2026.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/upcoming-2026.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/upcoming-2026.json",
       "sha256": "8fc6722eb3a1bfa17bad07f21ff9222dc08b8d1e9175ae78f5ba726e7fa56e30"
     },
     "/assets/data/upcoming-2027.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/upcoming-2027.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/upcoming-2027.json",
       "sha256": "6ff763da47acc53bbcef9bcccc76fc925b7386cfeefaaf8ab859115892ce91b0"
     },
     "/assets/data/upcoming-2028.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/upcoming-2028.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/upcoming-2028.json",
       "sha256": "22e5134cc86d0138459e1ed97a9ff5cc9e900902fb18e1b087a09325bafbcd33"
     },
     "/assets/data/upcoming-2029.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/upcoming-2029.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/upcoming-2029.json",
       "sha256": "433584df6e93dd49d6382ea6c1fa3ade47ff24ef09daea378739674de5d0a43d"
     },
     "/assets/data/upcoming-2030.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/upcoming-2030.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/upcoming-2030.json",
       "sha256": "da5a1ceff4f61d889513ab89cc23c216b998a653a0968a97345640a806dc3de6"
     },
     "/assets/data/weather-backgrounds.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/weather-backgrounds.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/weather-backgrounds.js",
       "sha256": "f614c94ad7f2d7ff49d813429ebfedbd7a2d589fdd6390da57233d30f72758af"
     },
     "/assets/data/weather-brief.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/weather-brief.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/weather-brief.js",
       "sha256": "2a9d7c80e48610c1b3fc4dd1ece8e3240ddd66e8895b3ece36343579cc2b0317"
     },
     "/assets/data/weather-cities.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/weather-cities.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/weather-cities.js",
       "sha256": "b1135d8f391f991c246064704203e224915458036b0a8b97a6f51fbc243ba27b"
     },
     "/assets/data/weather-city-photo.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/weather-city-photo.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/weather-city-photo.js",
       "sha256": "6b64bbf6ec662be1ba805f5754aac0223b2d7a8ef924ed7ce0c219a67e95b07a"
     },
     "/assets/data/weather-night-backgrounds.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/weather-night-backgrounds.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/weather-night-backgrounds.js",
       "sha256": "9ce7daa65a2ccc977695e3af97454f29dc159be0727e700c09bb4b36a95fe81e"
     },
     "/assets/data/weather-places.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/weather-places.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/weather-places.json",
       "sha256": "9a0acd932224f8f60e905a5dc530a4948922abee7c7e706f79b196851d90ba3e"
     },
     "/assets/data/year-print-assets.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/year-print-assets.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/year-print-assets.json",
       "sha256": "d1b3115517664299d687d717de70dfb324e4706f32da24d4fe013e3bc66ceb37"
     },
     "/assets/data/zodiac.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/data/zodiac.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/data/zodiac.json",
       "sha256": "87bb16483997c9a4004893fe2100a50844ff00fb93f711ebc795d5d8b8491470"
     },
     "/assets/days-off.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/days-off.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/days-off.css",
       "sha256": "f3f386a5078afea9d10cb18bf0e73c653d252bbb68e2d2d8113cc0b16ea08741"
     },
     "/assets/design-system.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/design-system.css",
-      "sha256": "245de945d39603b1d7807e541c9ad130222b114987e36d7f03058a389bf5d29a"
+      "url": "/assets/releases/0e09acb196cc6662f29c/design-system.css",
+      "sha256": "161b20b5a4c88507fd689e2d683666748002684884acee96dafd758a6d5b7098"
     },
     "/assets/discovery-core.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/discovery-core.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/discovery-core.js",
       "sha256": "066ce5f8abacf168876511e7ca10577f6ca09adddafca84411d2232fd1a78da6"
     },
     "/assets/discovery.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/discovery.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/discovery.css",
       "sha256": "7392a1a2e548f697590caeed89a897f3513e167283a0d3dd4eb99acf57ede4ed"
     },
     "/assets/discovery.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/discovery.js",
-      "sha256": "d9b55eddfac6c81f332cafa698bb06ec3551071f4c1e01a5c5cf5922a688ba1f"
+      "url": "/assets/releases/0e09acb196cc6662f29c/discovery.js",
+      "sha256": "c472409e5b25277dfb6f34c9fe641d2ee4109cdc8992075211d212ea059f0d2e"
     },
     "/assets/fonts/Inter-Bold-web.woff2": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/Inter-Bold-web.woff2",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/Inter-Bold-web.woff2",
       "sha256": "45aae87d96259379d936bc921a9ab1bd9c9fb8bf24e7dcf99552f18e8e5f88f4"
     },
     "/assets/fonts/Inter-Bold.ttf": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/Inter-Bold.ttf",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/Inter-Bold.ttf",
       "sha256": "436f1b41f95171d1e4d8aeed25f693d60dc657ac08036e7b42b08f538cc59a3d"
     },
     "/assets/fonts/Inter-Regular-web.woff2": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/Inter-Regular-web.woff2",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/Inter-Regular-web.woff2",
       "sha256": "bcbeebd42959db2525e77e128008ecd36ea2bdf7f53b3324a7d9fac4dac31fe9"
     },
     "/assets/fonts/Inter-Regular.ttf": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/Inter-Regular.ttf",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/Inter-Regular.ttf",
       "sha256": "0b59f6b6fc9e8a9ad8032802d1797c4237d9288a3e7b7661517070627b577060"
     },
     "/assets/fonts/Inter-Regular.woff2": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/Inter-Regular.woff2",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/Inter-Regular.woff2",
       "sha256": "cfe8757b551c4c9b8cabadc09d5de70819829aec8981da30697bd6f5b06aa59e"
     },
     "/assets/fonts/Lato-Black-latin-lt.woff2": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/Lato-Black-latin-lt.woff2",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/Lato-Black-latin-lt.woff2",
       "sha256": "7aeb43d2c52268e80a875d1dc07d23e0dc5bb3886e8ddafd8da37a2279cb8f90"
     },
     "/assets/fonts/Lato-Black.woff2": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/Lato-Black.woff2",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/Lato-Black.woff2",
       "sha256": "6b5486e4bbb685b026ec8e7d0c212e2d80fffb6a9baaf18b3802b97e8041f7d4"
     },
     "/assets/fonts/Lato-Bold-latin-lt.woff2": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/Lato-Bold-latin-lt.woff2",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/Lato-Bold-latin-lt.woff2",
       "sha256": "9136e9af7d2cdc9d1e7f5726c07abe4b00aa5ee40c1609533d0d2a5d730fe282"
     },
     "/assets/fonts/Lato-Bold.ttf": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/Lato-Bold.ttf",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/Lato-Bold.ttf",
       "sha256": "f0b168bf34febc8a34cbbc96fbde80f58a59996f3be9ed47f4a47cf7f2959cb3"
     },
     "/assets/fonts/Lato-Bold.woff2": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/Lato-Bold.woff2",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/Lato-Bold.woff2",
       "sha256": "94b1e33bd87f2a6b6549fb50874c3553a6fd5b2954baddc303a980cf961299c4"
     },
     "/assets/fonts/Lato-Regular-latin-lt.woff2": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/Lato-Regular-latin-lt.woff2",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/Lato-Regular-latin-lt.woff2",
       "sha256": "130290c9370eb11148bd6ae8609bf41058bcdd9f1f519bbd54a5aff17c3fe0ec"
     },
     "/assets/fonts/Lato-Regular.ttf": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/Lato-Regular.ttf",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/Lato-Regular.ttf",
       "sha256": "d259e6e3be4c315c64b412a6082bedcd15d7f30b9e49be41b4cd823e069dca08"
     },
     "/assets/fonts/Lato-Regular.woff2": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/Lato-Regular.woff2",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/Lato-Regular.woff2",
       "sha256": "9bd23c13b68e2468193aad4e871cd619b8e3c9add577820035291c4eb3dc76a0"
     },
     "/assets/fonts/lato-latin-400-normal.woff2": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/lato-latin-400-normal.woff2",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/lato-latin-400-normal.woff2",
       "sha256": "918b7dc3e2e2d015c16ce08b57bcb64d2253bafc1707658f361e72865498e537"
     },
     "/assets/fonts/lato-latin-700-normal.woff2": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/lato-latin-700-normal.woff2",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/lato-latin-700-normal.woff2",
       "sha256": "c447dd7677b419db7b21dbdfc6277c7816a913ffda76fd2e52702df538de0e49"
     },
     "/assets/fonts/lato-latin-ext-400-normal.woff2": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/lato-latin-ext-400-normal.woff2",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/lato-latin-ext-400-normal.woff2",
       "sha256": "8b9fc9737043f88c1a9a7195c27a239bd329cc33d928ffb67736c61ae7a1dbbd"
     },
     "/assets/fonts/lato-latin-ext-700-normal.woff2": {
-      "url": "/assets/releases/4a16906691ddf498755e/fonts/lato-latin-ext-700-normal.woff2",
+      "url": "/assets/releases/0e09acb196cc6662f29c/fonts/lato-latin-ext-700-normal.woff2",
       "sha256": "3a5797f440bc67b59830cad81e59a71011e35cb45ed7f747b61a69b0a9b0d6ae"
     },
     "/assets/holiday-editorial.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/holiday-editorial.js",
-      "sha256": "5ce1c4cb49bc31e3bfd5c6243527d698fe1022e9334a30f008d6bc4a846b5b5a"
+      "url": "/assets/releases/0e09acb196cc6662f29c/holiday-editorial.js",
+      "sha256": "a1d990174e89ceae62d32ebf71fee651f7f6e7ed82beeb692793ff6ef35a2f37"
     },
     "/assets/holiday-phase2.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/holiday-phase2.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/holiday-phase2.css",
       "sha256": "da85c4544cce0fc33893707f38eafb533b2ba5cbe0bf6d48829ed494be463f9b"
     },
     "/assets/holiday-phase2.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/holiday-phase2.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/holiday-phase2.js",
       "sha256": "6e234cddf720bdded5ade548d6742cf083df680818fbede7238ac2122e25f217"
     },
     "/assets/homepage-bundle.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/homepage-bundle.css",
-      "sha256": "de562ab56f03acf6419e15ef738177a9a125d8b9bd7b1c3de5117c51530bd75b"
+      "url": "/assets/releases/0e09acb196cc6662f29c/homepage-bundle.css",
+      "sha256": "565fc2e69967d47829316acb6be3b633e498d3d968903b9ffec4046aee124702"
     },
     "/assets/homepage.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/homepage.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/homepage.css",
       "sha256": "3e1776d12616146bc2d3e3e2518980133347f1462911ca40fbcf47428ee6cf66"
     },
     "/assets/horoscope-detail.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/horoscope-detail.css",
-      "sha256": "e48c34f630fd8a31385aeea1eb00eaa8dc93b52243380c357f0b028c1ca2af44"
+      "url": "/assets/releases/0e09acb196cc6662f29c/horoscope-detail.css",
+      "sha256": "54f6e5e09bac71c12678b5afcc7b62884d414fc5185497a9f7ed44587681c952"
     },
     "/assets/horoscope-hub.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/horoscope-hub.css",
-      "sha256": "408e0eba3a5fd3ed1eb6d6cf2e7d90c3a49e70475561f0b2a6cf384f6ccd306b"
+      "url": "/assets/releases/0e09acb196cc6662f29c/horoscope-hub.css",
+      "sha256": "bdfbff865665386709c38f4a9413d875506789d98d5f162ef251609bfdaf8286"
     },
     "/assets/horoscope.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/horoscope.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/horoscope.css",
       "sha256": "3d9c672a8ad0492c3af0c39afe3a7b8ddaaed3b782a305a37cac44970cd78622"
     },
     "/assets/icons.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/icons.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/icons.js",
       "sha256": "e5ec390eb3ce31a7dd1b2b556b5f908df16e6a452c5f8534a357b58536e47f4c"
     },
     "/assets/ics.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/ics.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/ics.js",
       "sha256": "592c157412f220970bebc140bfbdf0ae6f80f3fb1ed29e38bc908f6de996f1c2"
     },
     "/assets/leave-planner.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/leave-planner.js",
-      "sha256": "8ce33351c30206a68ed6ae7a6c8191cb2f68828981b97c8f87f61ffc6d8ebdf5"
+      "url": "/assets/releases/0e09acb196cc6662f29c/leave-planner.js",
+      "sha256": "d9b2ee0f1a82994d3ad130d6f00de18a80e5e92aa0dc87920d2cf8fd0483d691"
     },
     "/assets/lunar.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/lunar.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/lunar.css",
       "sha256": "c8d9f58f95d2c33aaadfdbb1fca8da37048732449b329b98e40d7ca0f3087ce0"
     },
     "/assets/lunar/astronomy-engine.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/lunar/astronomy-engine.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/lunar/astronomy-engine.js",
       "sha256": "048b9173939be29b7e02c01e927754789cf36210d7eb2374a57c9ab444cdab15"
     },
     "/assets/lunar/horizon-panel.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/lunar/horizon-panel.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/lunar/horizon-panel.js",
       "sha256": "60942cc162436d3044dcabbbf2535dcf280910ba4fbafbcae1dd631528a10bf8"
     },
     "/assets/lunar/horizon.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/lunar/horizon.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/lunar/horizon.js",
       "sha256": "4ba4964362285cd5341332c9b35ae2a64d563c4ebe2848e3284cd4ae5f2e512d"
     },
     "/assets/lunar/lunar-engine.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/lunar/lunar-engine.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/lunar/lunar-engine.js",
       "sha256": "11911f149b374ed98e23ac6ca59d25cbf8f332550b95efad94b60394063e118e"
     },
     "/assets/lunar/lunar-loader.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/lunar/lunar-loader.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/lunar/lunar-loader.js",
       "sha256": "c3d0a75a2440b46dbafd5a655c789d807ef33eb76cffbabdde25a494a7173c64"
     },
     "/assets/lunar/lunar.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/lunar/lunar.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/lunar/lunar.js",
       "sha256": "188ebb6a7cdb36e80dcda4e76576e8414fdf51f8ded6ac5b76a7178f14966e36"
     },
     "/assets/lunar/phase-picker.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/lunar/phase-picker.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/lunar/phase-picker.js",
       "sha256": "f9e13efae2856117cc367f580f1b45b88819552d429d944dc1cfd494db1c8861"
     },
     "/assets/monthly-holidays.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/monthly-holidays.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/monthly-holidays.css",
       "sha256": "287e14cd5132d9ed18be0e3dbe02d49c21ba6c66f52b264dfd580f3ba5d0b666"
     },
     "/assets/monthly-holidays.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/monthly-holidays.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/monthly-holidays.js",
       "sha256": "2e83ce7965f4cb47226b527628356cf3bd21bfa8b8ae03714bab1e7f162078d1"
     },
     "/assets/namedays-engine.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/namedays-engine.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/namedays-engine.js",
       "sha256": "12c5ae3da4df8558436938857bc8f28792ce1d28d186009f2e06413b3e73a33e"
     },
     "/assets/namedays.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/namedays.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/namedays.css",
       "sha256": "f76b36b638764f616fcf400ff9132cfc826df002eeedc2e45beaedbbf2ec7359"
     },
     "/assets/namedays.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/namedays.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/namedays.js",
       "sha256": "453bb6f97752b2fd33f22c850949eba5743dac43ae23e3d33f45bb3ad02e7143"
     },
     "/assets/notice.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/notice.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/notice.js",
       "sha256": "64e39ca3e45dd80ab2d1c36c6110d93549904b0bb33139b63d347b8ee1780674"
     },
     "/assets/phase-5-6-8-core.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/phase-5-6-8-core.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/phase-5-6-8-core.js",
       "sha256": "d0901cb3e2335d67662c376f97d70bc12ea9909846a6667ff7c662f006e271d7"
     },
     "/assets/phase-5-6-8.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/phase-5-6-8.js",
-      "sha256": "33b08bfe8fb19d0ab119084495824c52d0a99f755be3392d170598841e6bd62a"
+      "url": "/assets/releases/0e09acb196cc6662f29c/phase-5-6-8.js",
+      "sha256": "c492c16993894435ae3850d68df24315338705b84f237702859d9486ea2eb6f2"
     },
     "/assets/planner-studio-core.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/planner-studio-core.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/planner-studio-core.js",
       "sha256": "315c18d2b18d74cf2f6289492892d86807721dc19d9b28a2e2d086940e580668"
     },
     "/assets/planner-studio.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/planner-studio.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/planner-studio.css",
       "sha256": "b3f68a21f01a4799d12f68375eddf6179701cac769c94aa4c484468970dfed05"
     },
     "/assets/planner-studio.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/planner-studio.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/planner-studio.js",
       "sha256": "cac7127a30763e176dd00212865f6ec653f674e0795879fa9ca3bceb3500aed8"
     },
     "/assets/print.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/print.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/print.css",
       "sha256": "cbe5dc529d9261e782ddb648e4215ac8b4a93b8b3fbe81de1600523eaa62d480"
     },
     "/assets/search-catalogue.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/search-catalogue.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/search-catalogue.js",
       "sha256": "d9c5f1f3e5482d6ae3ae72fdad5748e0c64a5632c1c7d7de5b547134cf05d97b"
     },
     "/assets/search-engine.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/search-engine.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/search-engine.js",
       "sha256": "6fead1d3517c8c1ebb0f4f6c990a93c1de7260793c80504e823e01f34b3a316f"
     },
     "/assets/search-page.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/search-page.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/search-page.js",
       "sha256": "e62d55201c05c7c89a2a3642406e00d6271542070093505e7a2feb374ea628cc"
     },
     "/assets/seasons-core.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/seasons-core.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/seasons-core.js",
       "sha256": "e24a162916454a7da8bfb69880a49eb7697bccc688c5ba412b95375015a52c4f"
     },
     "/assets/seasons.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/seasons.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/seasons.css",
       "sha256": "a958858d3b54a748e736ade1662754357b2b4a1e796b5651fdab3408d118ac20"
     },
     "/assets/seasons.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/seasons.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/seasons.js",
       "sha256": "549ef59724c69a5ee5b580c843d098aa9e8dde20a4beca3c5cb5aba3c990b95d"
     },
     "/assets/sharing/base.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/sharing/base.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/sharing/base.css",
       "sha256": "5ef29997fb3d4e1b6b3f5df85ea4bc6ae8d4ff8050ac050ba655ab227315213c"
     },
     "/assets/sharing/brand-assets.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/sharing/brand-assets.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/sharing/brand-assets.js",
       "sha256": "c3898421d9d6e0f095c9d57eefee1819e54c819d645146c3977d8ea05c4f698a"
     },
     "/assets/sharing/brand-assets.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/sharing/brand-assets.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/sharing/brand-assets.json",
       "sha256": "297137ddaf461b713e148b3c8a0d6f1635c1f82c2de2bdb41d317a8ccbff9ab6"
     },
     "/assets/sharing/dialog.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/sharing/dialog.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/sharing/dialog.css",
       "sha256": "2f2c93f405363c81a6656af1b607badc132e2c7e6e552f525cc40ef2785a9522"
     },
     "/assets/sharing/dialog.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/sharing/dialog.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/sharing/dialog.js",
       "sha256": "7e76950df8cca0578710a4458ce4f7d356063dff4e3377d32eb315aa6a92fd63"
     },
     "/assets/sharing/i18n.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/sharing/i18n.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/sharing/i18n.js",
       "sha256": "325486acbdaafc42228bace5d7d5ab510ebc60b5412f5f8f2561a3befe40c7f2"
     },
     "/assets/sharing/loader.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/sharing/loader.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/sharing/loader.js",
       "sha256": "87197fc505369ffa18fadd9ddccaf95b0aad98f067f485bc8aa0040ec029e228"
     },
     "/assets/sharing/model.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/sharing/model.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/sharing/model.js",
       "sha256": "9bb69151611b23d40271029bf8d3c769c859ebbb62028907bec26a5a123f063a"
     },
     "/assets/sharing/platforms.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/sharing/platforms.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/sharing/platforms.js",
       "sha256": "f69158e27ec16f72d7c0d5262118f6bc80cf857da0bea22818cdcfdf0adbb0c4"
     },
     "/assets/sharing/renderer.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/sharing/renderer.js",
-      "sha256": "8907f987ca00c7303b9c3891777a87288b96bbe3a3a235f72dcf4270faad811a"
+      "url": "/assets/releases/0e09acb196cc6662f29c/sharing/renderer.js",
+      "sha256": "851c3465835eb02cc8aacbf370c8abcc20ce163e8cd54ab48a31674d6a9b4e74"
     },
     "/assets/shell/archive.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/archive.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/archive.css",
       "sha256": "9f7f44d7b2eac3fca86d09d92369a016d26933ed4590cff445c56500b79fe5ec"
     },
     "/assets/shell/calendar-reminders.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/calendar-reminders.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/calendar-reminders.js",
       "sha256": "742e3cab85bf609fe19c4e835dbdc6fc69eb399b12736a193060518e1ee8a8d3"
     },
     "/assets/shell/catalog-finders.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/catalog-finders.js",
-      "sha256": "df7a5a4a7667aa096578bd79298940817efdf51286f423846468d8e9bbe0065b"
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/catalog-finders.js",
+      "sha256": "ee04934259b7daf475ffb52fcb006cfd46eff94a059d9513722f1c98df8ac6ae"
     },
     "/assets/shell/civic.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/civic.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/civic.css",
       "sha256": "27d4a1b08b523bf777970ee1dd758db4618e1861fef932815846bec346ab4f8b"
     },
     "/assets/shell/civic.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/civic.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/civic.js",
       "sha256": "ae688af307f21940d973fdf5a2f183bb54d45d4c70ea4b78b72c9c325cc3fb68"
     },
     "/assets/shell/date-guides.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/date-guides.js",
-      "sha256": "cb24b3892f2f1fd419370d249db9c598c902a936769fe0f85dec18c6e75e0074"
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/date-guides.js",
+      "sha256": "8b566fcd02dcaf3ab9ce49dbe20675c09b2af5ad40fcf01aa80255c9028488be"
     },
     "/assets/shell/date-story.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/date-story.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/date-story.css",
       "sha256": "696b97f8cd124eb8fa83c60c91f5a241fb12ba64921c5d453347039b1b088d9f"
     },
     "/assets/shell/education-calendar.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/education-calendar.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/education-calendar.css",
       "sha256": "626f9d804d45357eb16d6a35025d78fb0682ff418a79ca86c81852f987d387e5"
     },
     "/assets/shell/education-calendar.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/education-calendar.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/education-calendar.js",
       "sha256": "3117b8318b053a534d020b06e45e4516ee8a4177df531a75e9283f53f2fc4026"
     },
     "/assets/shell/event-editor.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/event-editor.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/event-editor.js",
       "sha256": "160cc674f450788b7f41c5fd3ff74a6fe36159a52558b58d969429c18382e739"
     },
     "/assets/shell/family-planner.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/family-planner.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/family-planner.css",
       "sha256": "f9a5331f3aaeb9171c1349bad4d3eb8b077d65244cc7e8d9cfcdd8c3090ad51b"
     },
     "/assets/shell/garden.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/garden.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/garden.css",
       "sha256": "a61f8e03cf0faccd35e860ba869601d9528a54ef9a852477ec3d6766ce50aae7"
     },
     "/assets/shell/garden.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/garden.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/garden.js",
       "sha256": "0116a91ad617d635f2405c7a3a2ef923f0a8bb3153767f67df7f14d389090463"
     },
     "/assets/shell/holiday-hub.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/holiday-hub.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/holiday-hub.css",
       "sha256": "deced8381ff2b346bbd180af087250a76952535410a4622d4ec1d2869850bd2e"
     },
     "/assets/shell/holiday-hub.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/holiday-hub.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/holiday-hub.js",
       "sha256": "1e9d1bf73a2ecd1244c7f051d11514a2fbd896b7c8dccf7b3d6e11860f1035e3"
     },
     "/assets/shell/holiday-research.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/holiday-research.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/holiday-research.css",
       "sha256": "f444c0682e65a0e9dfeb8b627f47535c5f828dd7d88afdc0e485646633e1be49"
     },
     "/assets/shell/holiday-research.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/holiday-research.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/holiday-research.js",
       "sha256": "d5b0429c118eb98fbad6748d9bd304dfb0775d6853700663d90081aa4150b4fa"
     },
     "/assets/shell/home-upcoming.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/home-upcoming.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/home-upcoming.js",
       "sha256": "7d364020e396ed2b248c6b51525a032dbf2f3405cbbf946bdfee2ba1bbb55cac"
     },
     "/assets/shell/lesson-templates.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/lesson-templates.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/lesson-templates.css",
       "sha256": "8919e28366ac6f758fae595bc2de1ca34069948d07adcd36c7698aca84e5a246"
     },
     "/assets/shell/lesson-templates.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/lesson-templates.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/lesson-templates.js",
       "sha256": "baaba84862dcc9a7c203b317d7f78c90fdd7439f9365882dbc1985c0d00c7d7e"
     },
     "/assets/shell/occasion-calendar.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/occasion-calendar.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/occasion-calendar.css",
       "sha256": "b9b721ae554bfb9495c700f921b98f471d4ec8f41cdcb2e0450aa718745ad178"
     },
     "/assets/shell/occasion-calendar.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/occasion-calendar.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/occasion-calendar.js",
       "sha256": "0a420a5121e931997851a2a627001f39ef300377b9e929e91e009d9c077f36ba"
     },
     "/assets/shell/occasion-reading.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/occasion-reading.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/occasion-reading.css",
       "sha256": "ec3384bf7c5a6407ebd97c6efcb8b164b5c59e1fda1f39f102a49eb517abe102"
     },
     "/assets/shell/personal-planner.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/personal-planner.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/personal-planner.css",
       "sha256": "1689b3c3383c158317d8ec2bc815d3c28e10018fdc5f3cb67c31dee0d5b116eb"
     },
     "/assets/shell/personal-planner.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/personal-planner.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/personal-planner.js",
       "sha256": "3829d07fe368ce81344746a456e7ae3bfa72b1de341c1a2e74753e1181cdcd51"
     },
     "/assets/shell/planner-reminders.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/planner-reminders.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/planner-reminders.js",
       "sha256": "27c1b0772ca87b52a7524842e56721a501ca4c1084ffae75b719bb9d8277d0b2"
     },
     "/assets/shell/purpose-core.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/purpose-core.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/purpose-core.js",
       "sha256": "2d00ec110f16fa86df1e76ee0695225bfda90a8c1a0b8227b83a942ecdc359f6"
     },
     "/assets/shell/purpose.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/purpose.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/purpose.css",
       "sha256": "7fed5b5ea36daf4f8630081c8202e3632b4247c54526f851094e203b24fdfe63"
     },
     "/assets/shell/purpose.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/purpose.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/purpose.js",
       "sha256": "c452903ce18796e8db20ab286fc3e2b8cdd21c2e3b500eed59f21f2b22ddbe47"
     },
     "/assets/shell/school-planner.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/school-planner.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/school-planner.css",
       "sha256": "45eed25e6fd6383a8e81b31ac10f35466e5df73e14217005a627d0198ac50b00"
     },
     "/assets/shell/shopping-appearance.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/shopping-appearance.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/shopping-appearance.css",
       "sha256": "b5fd5319f38b336686ace501acf3b4ce6d015619ba5cb7e3ba0c57e879a64ff4"
     },
     "/assets/shell/site-shell.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/site-shell.css",
-      "sha256": "a59b014b169b82e6f23100ff26bbd1c2f4a2386280fe3341578453406fdd271e"
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/site-shell.css",
+      "sha256": "20680d7ecb5620f4eb0090e42745bfb1de7cacada41e15bc81f657500f69816c"
     },
     "/assets/shell/site-shell.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/site-shell.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/site-shell.js",
       "sha256": "ab10cf7380bcceca9c1406b9f20c60f963bb8d0d4aba6c3c51a88b57f63c7e6f"
     },
     "/assets/shell/sunrise-scene.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/sunrise-scene.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/sunrise-scene.js",
       "sha256": "df3af32ccf3527d8b7c733c527473ec639e55029a4436b3c2fc015cc797bf88b"
     },
     "/assets/shell/sunrise.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/sunrise.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/sunrise.css",
       "sha256": "7f84c053c8235b6c48673670c3a4c28af84dc05d213871a2bef9c72e592c3cc0"
     },
     "/assets/shell/template-actions.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/template-actions.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/template-actions.css",
       "sha256": "2d02d2aa3f0a9f013371283d35f4ecb033087760d49823160246908afa5f990d"
     },
     "/assets/shell/weather-atlas.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/weather-atlas.css",
-      "sha256": "c87e70d9a53a66b02e3db73cd7c14f8b52000e227436120cf0c06593eae706b1"
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/weather-atlas.css",
+      "sha256": "20f47395ccee79ebb9614d6587263f44758d1edb561823f0ba971f545122c346"
     },
     "/assets/shell/weather-atlas.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/weather-atlas.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/weather-atlas.js",
       "sha256": "04d9bb6faf6ac9a9c2b14deb26d130c649b126fdaab75cd45d2c48940edf3b18"
     },
     "/assets/shell/weekend-guide.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shell/weekend-guide.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shell/weekend-guide.css",
       "sha256": "53f876e497e274a96c8f48f5dff6da50d4822e5605ebfdc3f7a4861316683f61"
     },
     "/assets/shift-exceptions.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shift-exceptions.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shift-exceptions.css",
       "sha256": "b521db42936725f250703dcd6b7b9b6ef3ff567f68b18703f526bb039bec2620"
     },
     "/assets/shopping/guide-d245d9bcf38b.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shopping/guide-d245d9bcf38b.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shopping/guide-d245d9bcf38b.js",
       "sha256": "5d5b2dc505a7445a1b9d786ffeab2fa1ed76ccbb1aaf39d63d514e921341d171"
     },
     "/assets/shopping/guide-ee9ad872239f.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/shopping/guide-ee9ad872239f.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shopping/guide-ee9ad872239f.js",
       "sha256": "4e37412e30b391023f9e9b093edc98e79efe0ae21c77bed5f72ab7666c3f3da5"
     },
     "/assets/shopping/guides-0358acb123fc.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/shopping/guides-0358acb123fc.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/shopping/guides-0358acb123fc.css",
       "sha256": "b44af600bf6d4815155d5906a806dc4ce54cf7b3d1c6739fe897cee052d9a258"
     },
     "/assets/storage.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/storage.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/storage.js",
       "sha256": "d47684f71112f08ed7e6c99efea5280f8228def9566a98f62f8266befe9aa21a"
     },
     "/assets/style.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/style.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/style.css",
       "sha256": "ff4518af619c04dcfd44686e1eff0624357656fac8d90f1decb08caa8713bfb9"
     },
     "/assets/sunrise-readings.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/sunrise-readings.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/sunrise-readings.js",
       "sha256": "5dfb8b101c6e123ca5a1c028825fa73f573f4e9021b85553400ac532299d03df"
     },
     "/assets/sunrise.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/sunrise.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/sunrise.js",
       "sha256": "7ee00bf540d4f1b9ad8ebc21c6a6fc38f9f70d46d59ef60d483834cd133da3f5"
     },
     "/assets/tool-directory-core.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/tool-directory-core.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/tool-directory-core.js",
       "sha256": "281f12d9344226749c40ebb19b5f50ee516e6c8e5af035cfe88f1e90cccf360f"
     },
     "/assets/tool-directory.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/tool-directory.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/tool-directory.js",
       "sha256": "e9521b2f6b95411414b9c1ece07c5dcd48d39316734520c0d8e7eb66cb3f346a"
     },
     "/assets/tools.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/tools.js",
-      "sha256": "93f5f7b24c7beab787e1bea4053fb4ebd267f323a280332af1a5f5f6b0c805ed"
+      "url": "/assets/releases/0e09acb196cc6662f29c/tools.js",
+      "sha256": "58e81f2166eab7c3a0339b302662d57698b1f2299e2d68af68b343eb10ac6fd6"
     },
     "/assets/visuals/weather-share/atlas-v1.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/visuals/weather-share/atlas-v1.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/visuals/weather-share/atlas-v1.json",
       "sha256": "23173b6856d8f10a09ffe92e5c4ab1e677ceac3195e9ee086f78784f3e31107c"
     },
     "/assets/visuals/zodiac/artwork-inventory.json": {
-      "url": "/assets/releases/4a16906691ddf498755e/visuals/zodiac/artwork-inventory.json",
+      "url": "/assets/releases/0e09acb196cc6662f29c/visuals/zodiac/artwork-inventory.json",
       "sha256": "dcc207211a49b20e6d85c3616216f939ff5bf7c95a7c12c59b70668acf5732ce"
     },
     "/assets/weather-search.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/weather-search.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/weather-search.js",
       "sha256": "b1285ae9d2e6022046672a19fce0ea6035d0b918edecf5b143fe17475282178b"
     },
     "/assets/weather.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/weather.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/weather.js",
       "sha256": "14be17b9b5ce90772f1294c46dcef958b6abf33e86948292fba29426977f10c8"
     },
     "/assets/workdays.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/workdays.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/workdays.css",
       "sha256": "8a999a67c1ce7ca785064cbff45d2af90eb2d87d0649263aad066cf44bf6ff0f"
     },
     "/assets/year-directory-core.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/year-directory-core.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/year-directory-core.js",
       "sha256": "36147a3dd17c51e19275ba521846ec66b12d62b0ca02d0600c6ba664969c5539"
     },
     "/assets/year-directory.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/year-directory.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/year-directory.css",
       "sha256": "46ff21e3152ad7d9ea9a4ee235018b90415b07d33861a01a0184915bbd8acd0b"
     },
     "/assets/year-directory.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/year-directory.js",
-      "sha256": "ef3d84e140e97faf6c42866786d59153f6e865af2f5ddf1513dc78c640dd0343"
+      "url": "/assets/releases/0e09acb196cc6662f29c/year-directory.js",
+      "sha256": "543c39c74e85f4f205d5a8aa678af861c011538e12ce109899eb00c60ae34fb2"
     },
     "/assets/zodiac-engine.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/zodiac-engine.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/zodiac-engine.js",
       "sha256": "a8c6ded38badc7fd174fc5fc5312911c0ea8b330935d064d29ae08ec9c265d3a"
     },
     "/assets/zodiac-guide.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/zodiac-guide.css",
-      "sha256": "3d29b923e66e18cfb85391c6a16f46a090d680aa7de87f0af53f4f6822bc78ca"
+      "url": "/assets/releases/0e09acb196cc6662f29c/zodiac-guide.css",
+      "sha256": "cd8ef9cb904aa534b9e2ea0a5e5d205a7bd7f62344b1520dc021c45ed1da5631"
     },
     "/assets/zodiac.css": {
-      "url": "/assets/releases/4a16906691ddf498755e/zodiac.css",
+      "url": "/assets/releases/0e09acb196cc6662f29c/zodiac.css",
       "sha256": "b3627b3ec222bd02f0a460280ec53ec38aae85ef2c26c9d807db09af1dcca40f"
     },
     "/assets/zodiac.js": {
-      "url": "/assets/releases/4a16906691ddf498755e/zodiac.js",
+      "url": "/assets/releases/0e09acb196cc6662f29c/zodiac.js",
       "sha256": "97560f162c470eec10cf2553df9e0ab1add825400c529381683bfb31c80f2d2b"
     }
   },
   "runtime_revisions": [
+    "3077fa2e97b91d8a193d",
     "f97183d36bd61f173a34",
     "240ac29b8d1f00e9754f",
     "a7e955180670f01771b2",
-    "c1c77d9c18c46d0d4915",
-    "376945b57d259a4672ff"
+    "c1c77d9c18c46d0d4915"
   ]
 }

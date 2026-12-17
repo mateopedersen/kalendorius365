@@ -352,20 +352,21 @@
   .wx-environment__grid { grid-template-columns: minmax(0,1fr); }
   .wx-exposure__hero { min-height: 95px; }
 }
+.weather-atlas :is(.wx-periods, .wx-guide-periods, .wx-climate__months) button { cursor: pointer; font-family: inherit; }
 .wx-periods {
   display: flex; flex-wrap: wrap; gap: 4px;
   padding: 4px; border: 1px solid var(--wx-line); background: #edf4eb; border-radius: 11px;
 }
-.wx-periods a {
+.wx-periods button {
   display: grid; place-items: center; text-align: center; text-decoration: none;
   flex: 1 0 44px; min-height: 42px; min-width: 0; padding: 3px; margin: 0; border: 1px solid transparent; border-radius: 7px;
   box-shadow: none; background: transparent; color: var(--wx-ink); font-size: .875rem; font-weight: 750; white-space: nowrap;
 }
-.wx-periods a:hover { background: #dceadf; }
-.wx-periods a[aria-current="page"] { background: #175641; color: #fff; }
-.wx-periods a:is([data-days="15"],[data-days="90"]):not([aria-current]) { background: #dcece2; color: #1b543e; }
-.wx-periods a[data-days="90"]:not([aria-current]) { background: #faf0cc; color: #69480e; }
-.wx-periods a:is([data-days="15"],[data-days="90"]):not([aria-current]):hover { filter: brightness(.94); }
+.wx-periods button:hover { background: #dceadf; }
+.wx-periods button[aria-current="page"] { background: #175641; color: #fff; }
+.wx-periods button:is([data-days="15"],[data-days="90"]):not([aria-current]) { background: #dcece2; color: #1b543e; }
+.wx-periods button[data-days="90"]:not([aria-current]) { background: #faf0cc; color: #69480e; }
+.wx-periods button:is([data-days="15"],[data-days="90"]):not([aria-current]):hover { filter: brightness(.94); }
 .wx-forecast-actions { display: flex; flex-wrap: wrap; gap: 7px; }
 .wx-forecast-actions:has(> :not([hidden])) { padding-bottom: 2px; }
 .wx-forecast-actions:not(:has(> :not([hidden]))) { display: none; }
@@ -395,14 +396,14 @@
 .wx-forecast-days { display: grid; gap: 8px; min-width: 0; }
 .wx-climate > p { font-size: .87rem; line-height: 1.45; color: var(--wx-muted); }
 .wx-climate__months { display: flex; flex-wrap: wrap; gap: 6px; }
-.weather-atlas .wx-climate__months a {
+.weather-atlas .wx-climate__months button {
   display: inline-flex; align-items: center; text-decoration: none;
   min-width: 44px; min-height: 44px; padding: 5px 10px; border: 1px solid #bbd0c5;
   border-radius: 9px; background: #fffefa; box-shadow: 0 2px #c4d6cb; color: #194d3e;
   font-size: .86rem; font-weight: 750;
 }
-.weather-atlas .wx-climate__months a[aria-current="page"] { background: #175641; border-color: #175641; color: #fff; }
-.weather-atlas .wx-climate__months a:hover:not([aria-current]) { background: #e5f1e8; }
+.weather-atlas .wx-climate__months button[aria-current="page"] { background: #175641; border-color: #175641; color: #fff; }
+.weather-atlas .wx-climate__months button:hover:not([aria-current]) { background: #e5f1e8; }
 .wx-climate .wx-climate__range { font-weight: 730; }
 .wx-climate > .wx-retry { justify-self: start; }
 .wx-roads { padding: 0; overflow: hidden; }
@@ -547,15 +548,15 @@
 }
 .wx-guide-periods { display: grid; gap: 7px; }
 .wx-guide-periods .wx-action__label { display: grid; gap: 3px; }
-.wx-guide-periods a strong { font-size: .92rem; }
-.wx-guide-periods a small { font-size: .78rem; color: #405c53; }
-.weather-atlas .wx-guide-periods a[data-period-shortcut="90"] {
+.wx-guide-periods button strong { font-size: .92rem; }
+.wx-guide-periods button small { font-size: .78rem; color: #405c53; }
+.weather-atlas .wx-guide-periods button[data-period-shortcut="90"] {
   --action-surface: #fff7e1;
   --action-hover: #fbedc6;
   --action-line: #e0cd99;
   --action-edge: #d8bd81;
 }
-.wx-guide-periods a[data-period-shortcut="90"] .wx-action__end {
+.wx-guide-periods button[data-period-shortcut="90"] .wx-action__end {
   background: linear-gradient(#fffcf1,#f2e1aa); border-color: #d8c586; color: #69480e;
 }
 .wx-guide-outing { display: grid; grid-template-rows: minmax(68px,1fr) auto; background: #edf5ee; overflow: hidden; }
@@ -871,7 +872,7 @@
 }
 @media (max-width: 640px) {
   .wx-periods { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-auto-rows: 1fr; }
-  .wx-periods a { min-width: 0; min-height: 44px; }
+  .wx-periods button { min-width: 0; min-height: 44px; }
 }
 @media (max-width: 560px) {
   .wx-live__data {

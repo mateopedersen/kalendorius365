@@ -159,7 +159,7 @@ hero_share: true
       {% include weather-radar-link.html %}
     </div>
     <noscript><p>Valandinėms lentelėms ir grafikams peržiūrėti įjunkite „JavaScript“.</p></noscript>
-    <nav class="wx-periods" aria-label="Prognozės laikotarpis"><!--wx-period-nav--><!--/wx-period-nav--></nav>
+    <form method="get" action="#oru-prognoze" class="wx-periods" aria-label="Prognozės laikotarpis"><!--wx-period-nav--><!--/wx-period-nav--></form>
     <div class="wx-forecast-actions">
         <a class="wx-action" id="wx-rain-shortcut" href="#krituliu-prognoze"><span class="wx-action__label">Kritulių prognozė</span><span class="wx-action__end">{% include weather-action-icon.html key='down' %}</span></a>
       <a class="wx-action" href="#savaitgalio-orai"><span class="wx-action__label">Savaitgalio orai</span><span class="wx-action__end">{% include weather-action-icon.html key='down' %}</span></a>

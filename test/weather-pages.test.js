@@ -44,7 +44,8 @@ test("weather page copy, social metadata and breadcrumbs describe the same city 
   assert.match(result, /Nemuno salą/);
   assert.match(result, /name="twitter:title" content="Orai Kaune šiandien/);
   assert.match(result, /href="https:\/\/kalendorius365\.lt\/orai\/kaunas\/"\s*>/);
-  assert.match(result, /\?dienos=15#oru-prognoze/);
+  assert.match(result, /<form method="get" action="#oru-prognoze" class="wx-periods"/);
+  assert.match(result, /name="dienos" value="15"/);
   assert.match(result, /name="robots" content="noindex, follow"/);
   assert.match(result, /og:image" content="https:\/\/kalendorius365\.lt\/assets\/visuals\/weather-share\/kaunas-v1\.jpg"/);
   assert.match(result, /twitter:image:alt" content="Orai Kaune\. Kauno pilies bokštas/);
@@ -190,7 +191,9 @@ test("city and village pages provide weekend, nearby and coordinate-specific lin
   assert.match(village, /id="wx-weekend-summary"[^>]*>Planuojate savaitgalį Žalgirio kaime\?/);
   for (const page of [city, village]) {
     assert.match(page, /href="https:\/\/www\.openstreetmap\.org\/\?mlat=[0-9.]+&amp;mlon=[0-9.]+#map=13\//);
-    assert.match(page, /\?dienos=90#oru-prognoze/);
+    assert.doesNotMatch(page, /href="[^"]*\?dienos=/);
+    assert.match(page, /name="dienos" value="90" class="wx-action/);
+    assert.deepEqual([...page.matchAll(/data-days="(\d+)"/g)].map(m => Number(m[1])), [1,3,5,7,10,15,30,45,90]);
   }
   const mapLink = page => page.match(/href="(https:\/\/www\.openstreetmap\.org[^"]+)"/)[1];
   assert.notEqual(mapLink(city), mapLink(village));
@@ -257,8 +260,10 @@ test("forecast periods and month switches are navigable HTML, including the year
   const readings = {forecast: {value: {source: "Visual Crossing Weather", days: rows.slice(0,15)}},
     climate: {value: {days: rows.slice(15)}}};
   const long = renderWeatherPage(shell, "kaunas", readings, now, {period: 90, month: "2027-01"});
-  assert.match(long, /href="\?dienos=90#oru-prognoze" data-days="90" aria-current="page"/);
-  assert.match(long, /href="\?dienos=90&amp;menuo=2027-01#wx-climate-title" aria-current="page"/);
+  assert.match(long, /name="dienos" value="90" data-days="90" aria-current="page"/);
+  assert.match(long, /action="#wx-climate-title"[^>]*><input type="hidden" name="dienos" value="90">/);
+  assert.match(long, /name="menuo" value="2027-01" aria-current="page"/);
+  assert.doesNotMatch(long, /href="[^"]*\?dienos=/);
   const climate = long.match(/class="wx-climate"[^>]*>[\s\S]*?<\/section>/)[0];
   assert.equal([...climate.matchAll(/class="wx-day"/g)].length,31);
   assert.match(climate, /datetime="2027-01-31"/);
