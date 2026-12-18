@@ -144,6 +144,14 @@
     margin-block: 0;
   }
 }</style>
+<style id="native-fields">@media screen {
+  #main :is(.daylight-form,.school-homework-form,.planner-studio__fields) input:is([type=date],[type=time]) {
+    min-width: 0;
+    padding-block: 7px;
+    box-sizing: border-box;
+  }
+  #main .planner-studio__fields :is(input:not([type=checkbox],[type=radio],[type=file],[type=hidden]),select) { min-height: 44px; }
+}</style>
 </head>
 <body id="page-top">
 <a class="skip" href="#main">Pereiti prie turinio</a>

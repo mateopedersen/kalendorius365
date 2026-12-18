@@ -125,6 +125,7 @@
 {% if decision.dataset %}{% capture initial_modules %}{{ initial_modules }}<script type="module" async src="/assets/shell/purpose.js?v={{ site.script_version }}"></script>{% endcapture %}{% endif %}
 {% endif %}
 {% if content contains 'ascendant-form' or content contains 'mh-search-row' or content contains 'personal-week-controls' or content contains 'personal-task-form' or content contains 'date-adjust__fields' or content contains 'date-inputs' or content contains 'school-homework-form' or content contains 'daylight-form' or content contains 'search-page__controls' or content contains 'discovery-filter-grid' or content contains 'week-year-tools' or content contains 'date-guide-form' or content contains 'iso-week-year' or content contains 'shift-exception-add' or content contains 'workday-checker__form' %}{% include field-rows.html %}{% endif %}
+{% if content contains 'planner-studio__fields' or content contains 'daylight-form' or content contains 'school-homework-form' %}{% include native-fields.html %}{% endif %}
 </head>
 <body id="page-top"{% if page.seasons %} class="seasons-app"{% elsif page.workdays %} class="tool-workdays"{% elsif page.app %} class="homepage-app"{% elsif page.horoscope %} class="horoscope-app"{% elsif page.monthly_holidays %} class="monthly-holidays-app"{% elsif page.holiday_phase2 or page.holiday_phase2_hub %} class="holiday-details-app"{% endif %}>
 <a class="skip" href="#main">Pereiti prie turinio</a>
