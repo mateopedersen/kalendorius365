@@ -93,14 +93,20 @@ hero_share: true
       <a href="https://eismoinfo.lt/"><img src="/assets/visuals/weather-skies/road.webp" width="600" height="340" alt="" aria-hidden="true" loading="lazy" decoding="async"><span><strong>Kelių būklė</strong><small>„Via Lietuva“</small></span><span class="wx-action__end">{% include weather-action-icon.html key='external' %}</span></a>
       <a href="/saule/"><img src="/assets/visuals/weather-city-visaginas-sunset.webp" width="600" height="340" alt="Saulėlydis virš Visagino ežero" loading="lazy" decoding="async"><span><strong>Saulėtekis ir saulėlydis</strong><small>Laikai pagal miestą</small></span><span class="wx-action__end">{% include weather-action-icon.html %}</span></a>
     </nav>
-    <nav class="wx-outing-plans" aria-label="Prognozės kelionei planuoti">
-      <a href="/orai/miestai/">Pasirinkti kelionės miestą</a>
-      <a href="/renginiai/">Renginiai Lietuvoje</a>
-      <a href="/ilgieji-savaitgaliai/">Ilgųjų savaitgalių kalendorius</a>
-      <a href="/orai/kaunas/?dienos=15#oru-prognoze">15 dienų orai Kaune</a>
-      <a href="/orai/kaunas/?dienos=90#oru-prognoze">90 dienų klimato apžvalga Kaune</a>
-      <a href="https://airindex.eea.europa.eu/AQI/">Oro kokybės žemėlapis</a>
-      <a href="https://pasyfo.eu/ziedadulkiu-prognozes">Žiedadulkių žemėlapis</a>
+    <nav class="wx-section__head wx-outing-plans" aria-label="Prognozės kelionei planuoti">
+      <div class="wx-jump">
+        <a href="/orai/miestai/">Pasirinkti kelionės miestą</a>
+        <a href="/renginiai/">Renginiai Lietuvoje</a>
+        <a href="/ilgieji-savaitgaliai/">Ilgųjų savaitgalių kalendorius</a>
+      </div>
+      <form class="wx-jump" method="get" action="/orai/kaunas/#oru-prognoze" aria-label="Kauno orų prognozė ir klimatas">
+        <button class="wx-action" type="submit" name="dienos" value="15"><span class="wx-action__label">15 dienų orai Kaune</span><span class="wx-action__end">{% include weather-action-icon.html %}</span></button>
+        <button class="wx-action" type="submit" name="dienos" value="90"><span class="wx-action__label">90 dienų klimato apžvalga Kaune</span><span class="wx-action__end">{% include weather-action-icon.html %}</span></button>
+      </form>
+      <div class="wx-jump">
+        <a href="https://airindex.eea.europa.eu/AQI/">Oro kokybės žemėlapis</a>
+        <a href="https://pasyfo.eu/ziedadulkiu-prognozes">Žiedadulkių žemėlapis</a>
+      </div>
     </nav>
   </section>
 {% assign atlas_share = site.data.sharing.pages['/orai/'] %}

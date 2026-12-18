@@ -23,6 +23,15 @@ const source = readFileSync(new URL("../site/orai/index.html", import.meta.url),
 const shell = metadata + '<main><nav class="breadcrumbs"></nav>' + source + "</main>";
 const description = html => html.match(/<meta name="description" content="([^"]+)"/)[1];
 
+test("the weather hub keeps both Kaunas ranges usable without links to query variants", () => {
+  const hub = source.split("<!--/wx-hub-->")[0];
+  assert.doesNotMatch(hub, /href="[^"]*[?&](?:amp;)?(?:dienos|menuo)=/);
+  const form = hub.match(/<form [^>]*method="get" action="\/orai\/kaunas\/#oru-prognoze"[^>]*>([\s\S]*?)<\/form>/);
+  assert.ok(form);
+  const ranges = [...form[1].matchAll(/<button [^>]*type="submit" name="dienos" value="(\d+)"/g)];
+  assert.deepEqual(ranges.map(m => m[1]), ["15", "90"]);
+});
+
 test("climate normals keep station attribution, local month and distinct temperature and rain units", () => {
   const now = Date.parse("2027-01-31T22:30:00Z");
   const location = renderWeatherPage(shell, "klaipeda", {}, now);
