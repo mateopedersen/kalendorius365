@@ -1,0 +1,21 @@
+<style id="interactive-fields">@media screen {
+  #main .lt-plan .lt-plan__controls > label:not([hidden]) {
+    justify-content: flex-end;
+    align-self: end;
+    min-width: 0;
+  }
+  #main .lt-plan .lt-plan__controls > label > select {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #main :is(.sun-shadow__fields,.wx-trip-controls,.wx-water-controls,.catalog-finder__fields,.lt-plan__controls) :is(select,input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range])) {
+    box-sizing: border-box;
+    min-height: 48px;
+    padding-block: 7px;
+    margin-block: 0;
+  }
+  #main .lt-plan .lt-plan__controls > button { min-height: 48px; }
+  #main :is(.sun-shadow__fields,.wx-trip-controls,.wx-water-controls,.catalog-finder__fields) { align-items: end; }
+}</style>
