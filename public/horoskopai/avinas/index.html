@@ -111,6 +111,40 @@
 <link rel="modulepreload" href="/assets/releases/3871621de151e520ddce/shell/purpose.js">
 <link rel="modulepreload" href="/assets/releases/3871621de151e520ddce/shell/site-shell.js">
 <link rel="modulepreload" href="/assets/releases/3871621de151e520ddce/storage.js">
+<style id="field-rows">@media screen {
+  main .ascendant-form > .ascendant-form__field {
+    align-self: start;
+    align-content: start;
+    margin-block: 0;
+  }
+  main .ascendant-form .ascendant-form__field > label {
+    margin-block: 0;
+    min-height: 1.5em;
+    line-height: 1.5;
+  }
+  main .mh-search-row { align-items: end; }
+  main .mh-search-row > button { white-space: nowrap; padding-inline: 12px; }
+  main .mh-search-row > input { min-width: 0; }
+  main :is(.personal-week-controls,.personal-task-form,.date-adjust__fields,.mh-search-row,.date-inputs,.daylight-form,.search-page__controls,.discovery-filter-grid,.week-year-tools) :is(select,input:not([type=checkbox],[type=radio],[type=hidden],[type=file]),button:not([hidden])) {
+    box-sizing: border-box;
+    min-height: 48px;
+    margin-block: 0;
+  }
+  main :is(.personal-week-controls,.date-inputs,.search-page__controls,.discovery-filter-grid,.school-homework-form,.daylight-form) { align-items: end; }
+  #main :is(.school-homework-form,.date-guide-form,.form-row:has(#iso-week-year),.form-row:has(#shift-exception-add)) :is(input:not([type=hidden],[type=checkbox],[type=radio]),select,button) {
+    box-sizing: border-box;
+    min-height: 48px;
+    margin-block: 0;
+  }
+  #main .date-guide-form label { align-content: end; }
+}
+@media screen {
+  #main .workday-checker__form :is(input[type=date],button.primary) {
+    box-sizing: border-box;
+    min-height: 48px;
+    margin-block: 0;
+  }
+}</style>
 </head>
 <body id="page-top" class="horoscope-app">
 <a class="skip" href="#main">Pereiti prie turinio</a>
