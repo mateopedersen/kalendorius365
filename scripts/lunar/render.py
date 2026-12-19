@@ -156,7 +156,7 @@ def annual(c,year):
     text(c,36,h-42,'KASDIENĖ MĖNULIO ŠVIESOS KAITA',11,'Bold','#a9c4cb')
     text(c,36,h-92,'Mėnulio kalendorius',39,'Black','#f6faf9')
     text(c,w-36,h-91,str(year),54,'Bold','#b9d8db','right')
-    text(c,36,h-118,'Dvylika mėnesių. 365 tikros datos. Vaizdas kiekvienos dienos vidurdienį.',12,color='#c7d9dd')
+    text(c,36,h-118,f'Dvylika mėnesių. {366 if calendar.isleap(year) else 365} tikros datos. Vaizdas kiekvienos dienos vidurdienį.',12,color='#c7d9dd')
     left=131;cw=(w-left-36)/31;rh=45;top=h-165
     eventmap={e['local_date']:e['phase'] for e in DATA['events'] if e['local_date'].startswith(str(year))}
     colors={'new':'#a5b2ce','first':'#d9bf7c','full':'#f8ecd0','last':'#8fced2'}

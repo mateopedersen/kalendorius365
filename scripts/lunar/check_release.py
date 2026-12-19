@@ -222,8 +222,33 @@ def verify_2030_print():
     print('Lunar 2030: 25 print pairs and responsive previews match their validation evidence.')
 
 
+def verify_annual_additions():
+    from calendar import isleap
+    posters = json.loads((ROOT/'data/lunar/annual-2028-2029.json').read_text())
+    assert posters['surface_sha256'] == sha(ROOT/'site/assets/lunar/albedo.png')
+    assert [a['year'] for a in posters['assets']] == [2028, 2029]
+    for a in posters['assets']:
+        year = a['year']
+        assert a['month'] is None and a['design'] == 'annual'
+        assert a['ephemeris_sha256'] == sha(ROOT/'data/lunar/calendar.json')
+        assert a['days'] == (366 if isleap(year) else 365)
+        assert a['pixel_width'] >= 9921 and a['pixel_height'] >= 7015
+        for ext in ('pdf', 'webp'):
+            assert a[ext] == f'/downloads/lunar/{year}/lunar-{year}-year-overview.{ext}'
+            for tree in ('site','public'):
+                p = ROOT/tree/a[ext].lstrip('/')
+                assert p.stat().st_size == a[ext+'_bytes'] < 25*1024*1024
+                assert sha(p) == a[ext+'_sha256'], p
+        assert [v['width'] for v in a['previews']] == [680, 1440, 2160, 3840]
+        for v in a['previews']:
+            p = v['url'].lstrip('/')
+            assert sha(ROOT/'site'/p) == sha(ROOT/'public'/p) == v['sha256'], p
+    print('Lunar 2028 and 2029 posters, source data, downloads and responsive previews checked.')
+
+
 def main():
     verify_2030_print()
+    verify_annual_additions()
     assets=json.loads((ROOT/'data/lunar/assets.json').read_text())['assets']
     assert len([a for a in assets if a['month'] is not None])==72
     annual=[a for a in assets if a['month'] is None];assert len(annual)==1 and annual[0]['year']==2027

@@ -46,8 +46,14 @@ def main():
             assert [a.get('data-slug') for t,a in elements if t=='option' and 'data-slug' in a]==SLUGS,route
         for t,a in elements:
             if t=='img':assert 'alt' in a,(route,a)
-        if route=='/menulio-kalendorius/2030/':
-            poster = '/downloads/lunar/2030/lunar-2030-year-overview'
+        annual = re.fullmatch(r'/menulio-kalendorius/(202[789]|2030)/', route)
+        if annual:
+            year = int(annual.group(1))
+            poster = f'/downloads/lunar/{year}/lunar-{year}-year-overview'
+            expected_days = 366 if calendar.isleap(year) else 365
+            assert f'visos {expected_days} dienos' in text, route
+            assert any(t=='img' and f'lunar-{year}-year-overview-' in a.get('src','') for t,a in elements),route
+            assert any(t=='button' and a.get('data-print-image','').split('?')[0]==poster+'.webp' for t,a in elements),route
             assert {a['href'].split('?')[0] for t,a in elements if t=='a' and 'download' in a and a['href'].startswith(poster)} == {poster+'.pdf',poster+'.webp'}
 
         row=requested.get(route)

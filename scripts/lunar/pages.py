@@ -15,6 +15,7 @@ D['records'].extend(json.loads((ROOT/'data/lunar/calendar-2030.json').read_text(
 YEARS=tuple(sorted({int(row['date_local'][:4]) for row in D['records']}))
 A=json.loads((ROOT/'data/lunar/assets.json').read_text())['assets']
 A.extend(json.loads((ROOT/'data/lunar/print-2030.json').read_text())['assets'])
+A.extend(json.loads((ROOT/'data/lunar/annual-2028-2029.json').read_text())['assets'])
 PAIRS=examples(YEARS,D)
 E=html.escape
 DAY_IMAGES=sorted((ROOT/'site/assets/lunar/days').glob('*.webp'))
@@ -138,7 +139,7 @@ def live():
 
 def asset_card(a,annual=False,priority=False):
     name=f"{a['year']} metų Mėnulio plakatas" if annual else ('Naktinis dangus' if a['design']=='night' else 'Šviesus stebėjimų lapas')
-    note='A3 · gulsčias · visos 365 dienos' if annual else ('A4 · stačias · sodrus tamsus fonas' if a['design']=='night' else 'A4 · gulsčias · mažiau rašalo')
+    note=f"A3 · gulsčias · visos {366 if calendar.isleap(a['year']) else 365} dienos" if annual else ('A4 · stačias · sodrus tamsus fonas' if a['design']=='night' else 'A4 · gulsčias · mažiau rašalo')
     alt=f'{name}: '+('dvylikos mėnesių kasdieniai Mėnulio vaizdai ir dienų numeriai.' if annual else f"{a['year']} m. {GENITIVE[a['month']-1]} kasdienės Mėnulio fazės, datos ir lietuviški paaiškinimai.")
     variants=a.get('previews',[])
     preview=min(variants,key=lambda r:r['width']) if variants else {'url':a['preview_small'],'width':680,'height':round(680*a['height_pt']/a['width_pt'])}
@@ -214,19 +215,19 @@ def main():
     for year, month in months:
         month_page(year, month, groups[(year, month)], fieldnotes[(year, month)])
     posters={a['year']: a for a in A if a['month'] is None}
+    assert set(posters) == set(YEARS), 'Missing annual lunar poster'
     for year in YEARS:
         events=[e for e in D['events'] if e['local_date'].startswith(str(year))]
         days=366 if calendar.isleap(year) else 365
-        intro={2027:'Metai vienu žvilgsniu: 365 dienos, dvylika mėnesių ir atskiras visų metų plakatas.',2028:'Keliamųjų metų ritmas: vasario 29-oji įtraukta ir į dienų vaizdus, ir į abu spausdinamus maketus.',2030:'Kasdieniai Mėnulio vaizdai, pagrindinių fazių laikas ir spausdinami visų metų bei mėnesių maketai.',2029:'Nuo sausio iki gruodžio: 365 dienų Mėnulio šviesos kaita ir kiekvieno mėnesio fazių momentai.'}[year]
+        intro={2027:'Metai vienu žvilgsniu: 365 dienos, dvylika mėnesių ir atskiras visų metų plakatas.',2028:'Vasario 29-ąją rasite ir abiejuose vasario maketuose, ir visų 366 dienų plakate.',2030:'Kasdieniai Mėnulio vaizdai, pagrindinių fazių laikas ir spausdinami visų metų bei mėnesių maketai.',2029:'Metų plakate matyti, kaip per 365 dienas kinta Mėnulio šviesa. Tikslius fazių laikus rasite mėnesių kalendoriuose.'}[year]
         intro += f" Pirmoji metų pilnatis – {phase_dates(events, 'full', first_only=True)}, pirmoji jaunatis – {phase_dates(events, 'new', first_only=True)}. Laikai pateikti Lietuvos laiku."
         print_count=sum(asset['year']==year and asset['month'] is not None for asset in A)
         print_label='Spausdinami mėnesio maketai' if print_count else 'Spausdinami mėnesiai'
         year_rows=[row for row in D['records'] if row['date_local'].startswith(str(year))]
         body=heading(f'{year} metų Mėnulio kalendorius', intro, annual_cover(year, year_rows), years(year))+f'<div class="lunar-year-stats"><div><strong>{days}</strong><span>Kalendorinės dienos</span></div><div><strong>{sum(e["phase"]=="new" for e in events)}</strong><span>Jaunaties momentai</span></div><div><strong>{sum(e["phase"]=="full" for e in events)}</strong><span>Pilnaties momentai</span></div><div><strong>{print_count or 12}</strong><span>{print_label}</span></div></div>'
-        if year in posters:
-            body+=f'<section class="lunar-annual"><p class="lunar-eyebrow">Visi mėnesiai viename lape</p><h2>{year} metų Mėnulio plakatas</h2>'+asset_card(posters[year],True,True)+'</section>'
+        body+=f'<section class="lunar-annual"><p class="lunar-eyebrow">Visi mėnesiai viename lape</p><h2>{year} metų Mėnulio plakatas</h2>'+asset_card(posters[year],True,True)+'</section>'
         body+=f'<section><div class="lunar-section-heading"><h2>Pasirinkite mėnesį</h2><a href="/menulio-kalendorius/">Visi metai ↗</a></div>{month_cards(year)}</section>'+render_pair(PAIRS[year,0],0,day_image_url,pct)+annual_observation(year, [groups[(year, month)] for month in range(1, 13)])+event_table(events,'Visų metų pagrindinės fazės')+methodology(year)+related(year)+event_data(events)
-        format_note = '24 mėnesio maketai ir metų plakatas' if year == 2030 else '12 mėnesių ir 24 spausdinami maketai'
+        format_note = '24 mėnesio maketai ir metų plakatas' if year != 2027 else '12 mėnesių ir 24 spausdinami maketai'
         page(f'menulio-kalendorius/{year}',f'{year} metų Mėnulio kalendorius Lietuvoje',f'{year} metų Mėnulio kalendorius: visų {days} dienų fazės, jaunaties ir pilnaties momentai Lietuvos laiku, {format_note}.',body)
     cycle='<section class="lunar-cycle"><h2>Kaip skaityti Mėnulio kaitą?</h2><div>'+''.join(f'<article><canvas data-benchmark="{i*45}" width="160" height="160" role="img" aria-label="{s}"></canvas><h3>{s}</h3></article>' for i,s in enumerate(STAGES))+'</div><p>Pagrindinių fazių momentai pateikiami atskirai nuo kasdienių vaizdų. Dienos iliustracija rodo vidurdienio būseną, o ne visos paros nekintantį vaizdą.</p></section>'
     body=heading('Mėnulio kalendorius', 'Kasdieniai Mėnulio fazių vaizdai, Lietuvos laiku pateikti momentai ir originalūs kalendoriai jūsų sienai.', collection_cover(D['records']), years())+live()+'<section class="lunar-annual"><p class="lunar-eyebrow">2027 metai viename lape</p><h2>2027 metų Mėnulio plakatas</h2>'+asset_card(posters[2027],True)+'</section>'
