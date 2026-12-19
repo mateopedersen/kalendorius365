@@ -47,8 +47,8 @@ def main():
         for t,a in elements:
             if t=='img':assert 'alt' in a,(route,a)
         annual = re.fullmatch(r'/menulio-kalendorius/(202[789]|2030)/', route)
-        if annual:
-            year = int(annual.group(1))
+        poster_years = range(2027, 2031) if route=='/menulio-kalendorius/' else ([int(annual.group(1))] if annual else [])
+        for year in poster_years:
             poster = f'/downloads/lunar/{year}/lunar-{year}-year-overview'
             expected_days = 366 if calendar.isleap(year) else 365
             assert f'visos {expected_days} dienos' in text, route
