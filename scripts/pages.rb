@@ -117,7 +117,7 @@ module Pages
      date=if date_target
       %(<a class="calendar-holiday-date" href="#{date_target[1]}" aria-label="#{esc(spoken_label)}" title="#{esc(labels.join(' · '))}">#{day_markup}<span class="calendar-day-marker" aria-hidden="true"></span></a>)
      elsif day_plans
-      %(<a class="calendar-plan-date" href="/mano-diena/?data=#{d['date']}" aria-label="#{d['date']}: dienos planas">#{day_markup}</a>)
+      %(<a class="calendar-plan-date" href="/mano-diena/?data=#{d['date']}" aria-label="#{d['day']} d., #{d['date']}: dienos planas">#{day_markup}</a>)
      else
       day_markup
      end

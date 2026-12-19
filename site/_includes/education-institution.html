@@ -46,6 +46,6 @@
   <div class="edu-card-links">
     <a data-edu-source class="edu-official-link" href="{{ entry.source | escape }}">{% if entry.kind == 'school' %}Mokyklos informacija{% elsif entry.mode == 'portal' %}Tikrinti įstaigos svetainėje{% else %}Oficialus kalendorius{% endif %}<span aria-hidden="true">↗</span></a>
     {% if entry.further %}<a href="{{ entry.further.url | escape }}">{{ entry.further.label | escape }}<span aria-hidden="true">↗</span></a>{% endif %}
-    {% if entry.logo_credit %}<a class="edu-brand-link" href="{{ entry.logo_credit | escape }}" aria-label="{{ entry.name | escape }} logotipo šaltinis">Logotipas</a>{% endif %}
+    {% if entry.logo_credit %}<a class="edu-brand-link" href="{{ entry.logo_credit | escape }}" aria-label="Logotipas – {{ entry.name | escape }}, šaltinis">Logotipas</a>{% endif %}
   </div>
 </article>

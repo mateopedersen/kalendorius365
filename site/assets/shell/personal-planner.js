@@ -201,7 +201,7 @@ function connectPlanner(root) {
       const count = calendar.countNoun(day.events.length, "įvykis", "įvykiai", "įvykių");
       const open = day.tasks.filter((task) => !task.done).length;
       const taskCount = calendar.countNoun(open, "neatlikta užduotis", "neatliktos užduotys", "neatliktų užduočių");
-      button.setAttribute("aria-label", [calendar.formatDate(day.date, { weekday: "long" }), count, taskCount, ...day.holidays.map((holiday) => holiday.name)].join(", "));
+      button.setAttribute("aria-description", [calendar.formatDate(day.date, { weekday: "long" }), count, taskCount, ...day.holidays.map((holiday) => holiday.name)].join(", "));
       button.append(element("span", data.weekdays[index]), element("strong", Number(day.date.slice(8))), element("small", count));
       if (day.holidays.length) button.classList.add("has-holiday");
       return button;

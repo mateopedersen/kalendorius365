@@ -2566,3 +2566,138 @@ body.homepage-app .dashboard-main {
 .planner-reminders li a { color: #205442; font-weight: 800; }
 .planner-reminders li time { color: #584921; font-size: .85rem; }
 @media print { .planner-reminders { display: none; } }
+
+/* Make each button a complete label, even inside a narrow tool column. */
+@media screen {
+  #main :is(.personal-note-footer,.planner-studio__task-head,.personal-card__heading,.discovery-tool-heading) {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #main :is(.personal-note-footer,.planner-studio__task-head,.personal-card__heading,.discovery-tool-heading) > :is(button,.personal-button) {
+    flex-shrink: 0; max-width: 100%; min-width: min-content; overflow-wrap: normal; word-break: normal;
+  }
+  #main .ce-template-grid > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 0; padding: 10px 5px; height: auto; text-align: center; }
+  #main .ce-template-grid > button > svg { display: block; margin: 0; flex: none; }
+  #main .shift-cycle-items { grid-template-columns: repeat(auto-fit,minmax(min(100%, 170px),1fr)); }
+  #main .shift-cycle-items > li > button:last-child { min-width: max-content; word-break: normal; white-space: nowrap; }
+  #main .calendar-utilities .utility-actions { grid-template-columns: repeat(auto-fit,minmax(min(100%, 155px),1fr)); }
+  #main .year-directory-card .year-card-top { grid-template-columns: minmax(4.5rem, 1fr) minmax(0, 71px); }
+  #main .year-directory-card .year-card-top .shell-art { max-width: 100%; }
+  #main .compact-gallery .design-card { display: flex; flex-direction: column; }
+  #main .compact-gallery .design-info { flex: 1; display: flex; flex-direction: column; }
+  #main .compact-gallery .design-info > .design-actions { margin-block-start: auto; }
+  #main .lesson-template .lesson-template__body { display: flex; flex-direction: column; }
+  #main .lesson-template .lesson-template__body > .design-actions { margin-block-start: auto; }
+  #main .lesson-template .lesson-template__links { min-height: 6.75rem; }
+}
+@media screen and (max-width: 760px) {
+  #main .garden-page .garden-table .garden-plant { grid-template-columns: minmax(0,1fr) auto; gap: 5px; }
+  #main .garden-plant > span:not(.garden-plant__toggle) { grid-column: 1 / -1; grid-row: 2; }
+  #main .garden-plant > .garden-plant__toggle { grid-area: 1 / 2; }
+}
+@media screen and (min-width: 731px) and (max-width: 1200px) {
+  #main .weather-atlas .wx-live__data { grid-template-columns: auto minmax(0,1fr); gap: 12px 20px; }
+  #main .weather-atlas .wx-live__place { grid-column: 1 / -1; }
+}
+@media screen {
+  #main .wx-reference-links { grid-template-columns: repeat(auto-fit,minmax(min(100%, 16rem),1fr)); }
+  #main .weather-atlas .wx-live h1 { font-size: clamp(1.35rem,2.2vw,2rem); text-wrap: balance; }
+}
+@media screen {
+  #main .calendar-utilities .utility-action { overflow-wrap: normal; }
+  #main .edu-university-grid .edu-card-links { align-content: start; min-height: 9.5rem; }
+  #main .edu-university-grid .edu-card-links .edu-brand-link { margin-block-start: auto; }
+  #main .z-wheel .z-wheel__button { overflow-wrap: normal; }
+}
+@media screen and (min-width: 731px) and (max-width: 960px) {
+  .homepage-app #main .day-cell { padding-inline: 2px; }
+  .homepage-app #main .day-cell > .holiday-label { width: 100%; padding-inline: 1px; text-align: center; }
+}
+@media screen and (max-width: 620px) {
+  #main .edu-university-grid .edu-card-links { min-height: auto; }
+}
+@media screen {
+  /* Keep each sign centered on its dial point when the pointer enters it. */
+  #main .z-wheel .z-wheel__button { transform: translate(-50%, -50%); }
+  #main .search-page__results-head .eyebrow { color: #e3f5e9; }
+  #main .day-cell .holiday-label.commemoration-label { --blue: #114f91; }
+}
+@container zodiac-wheel (min-width: 400px) {
+  #main .z-wheel .z-wheel__button {
+    width: 66px;
+    padding-inline: 1px;
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+/* Keep the three dates together on small screens. */
+@media screen and (max-width: 540px) {
+  #main .shop-guide .sg-dates .sg-table table {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+    font-size: clamp(13px, 3.6vw, 15px);
+    font-variant-numeric: tabular-nums;
+  }
+  #main .shop-guide .sg-dates .sg-table :is(th,td) {
+    padding: 12px 3px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  #main .shop-guide .sg-dates .sg-table thead th {
+    font-size: clamp(12px, 3.35vw, 13px);
+    line-height: 1.35;
+    hyphens: none;
+    overflow-wrap: normal;
+  }
+  #main .shop-guide .sg-dates .sg-table thead th:first-child { width: 20%; }
+  #main .shop-guide .sg-dates .sg-table time { white-space: nowrap; }
+}
+@media screen {
+  #main :is(.table-scroll, .leave-summary)[tabindex="0"]:focus-visible {
+    outline: 3px solid #147058;
+    outline-offset: 2px;
+  }
+}
+@media screen {
+  #main .hd-tool > .hd-section-heading { flex-wrap: wrap; }
+  #main .hd-tool > .hd-section-heading > div { flex: 1 1 min(100%, 24rem); min-width: 0; }
+}
+@media screen and (max-width: 540px) {
+  #main .hd-tool .hd-years {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 5px;
+  }
+  #main .hd-tool .hd-years a { min-width: 0; padding: 8px 2px; white-space: nowrap; }
+  #main .hd-tool .hd-years a:nth-child(5):last-child { grid-column: 1 / -1; }
+}
+@media screen {
+  #main .month-stats { grid-template-columns: repeat(auto-fit,minmax(min(100%, 132px),1fr)); }
+  #main .month-stats .badge { gap: 6px; padding: 9px; }
+  #main .month-stats .badge > span { overflow-wrap: normal; }
+  #main .calendar-records .calendar-record__weekday { white-space: nowrap; }
+}
+@media screen {
+  #main .contact-topic-links { grid-template-columns: repeat(auto-fit,minmax(min(100%, 170px),1fr)); }
+  #main .wx-county-picker .wx-county-options { grid-template-columns: repeat(auto-fit,minmax(min(100%, 168px),1fr)); }
+}
+@media screen {
+  #main .nd-app .nd-result-heading { flex-wrap: wrap; }
+  #main .nd-app .nd-result-heading strong { flex: 1 0 min(100%,8rem); overflow-wrap: break-word; }
+}
+@media screen and (max-width: 620px) {
+  #main .mh-month-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,198px),1fr)); }
+  #main .nd-app .nd-week { grid-template-columns: minmax(0,1fr); }
+}
+@media screen and (max-width: 400px) {
+  #main .nd-app .nd-month-card .nd-month-art > span { flex-wrap: wrap; }
+  #main .nd-app .nd-month-card strong { white-space: nowrap; font-size: 13px; }
+}
+@media screen {
+  #main .nd-app .nd-months { grid-template-columns: repeat(auto-fit,minmax(min(100%,146px),1fr)); }
+  #main .nd-month-art > span { flex-wrap: wrap; }
+}
+@media screen {
+  #main .nd-month-card > span { flex-wrap: wrap; }
+  #main .nd-month-card > span > strong { overflow-wrap: normal; }
+}

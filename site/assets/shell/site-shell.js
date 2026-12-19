@@ -1,3 +1,34 @@
+// Wide tables need keyboard scrolling only while their content overflows.
+function enableTableScrolling() {
+  const regions = [...document.querySelectorAll(
+    "#main :is(.table-scroll,.leave-summary):not([tabindex])"
+  )];
+  if (!regions.length) return;
+
+  function update() {
+    for (const region of regions) {
+      if (region.scrollWidth > region.clientWidth + 1) {
+        region.tabIndex = 0;
+      } else if (region.tabIndex === 0) {
+        region.removeAttribute("tabindex");
+      }
+    }
+  }
+
+  update();
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(update);
+    for (const region of regions) {
+      observer.observe(region);
+      const table = region.querySelector("table");
+      if (table) observer.observe(table);
+    }
+  } else {
+    window.addEventListener("resize", update);
+  }
+}
+enableTableScrolling();
+
 const dialog = document.querySelector("#tools-dialog");
 const opener = document.querySelector("#tools-open");
 const query = document.querySelector("#tools-query");

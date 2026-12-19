@@ -156,7 +156,7 @@ module HoroscopesPages
           <p class="horoscope-card__excerpt">#{escape(forecast['lead'])}</p>
         </div>
         <div class="horoscope-card__actions">
-          <a class="horoscope-card__link" href="/horoskopai/#{key}/" aria-label="Skaityti #{escape(sign['genitive'])} dienos horoskopą">
+          <a class="horoscope-card__link" href="/horoskopai/#{key}/" aria-label="Dienos horoskopas – #{escape(sign['name'])}">
             <span>Dienos horoskopas</span>#{hub_icon('arrow')}
           </a>
           <!-- horoscope-share-action -->
