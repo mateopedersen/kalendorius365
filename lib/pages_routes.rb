@@ -6,7 +6,8 @@ require 'uri'
 # Finalize the two routing files after the site has generated its download links.
 # Encoding aliases are static and should never be sent to Pages Functions.
 module PagesRoutes
-  MISREAD_PDFS = %w[/downloads/2028-balandis-03.pdf /downloads/2029-kovas-02.pdf].freeze
+  # Use the short legacy keys so every alias follows the verified PDF mapping.
+  MISREAD_PDFS = File.readlines(File.expand_path('../data/legacy-pdf-encoding-paths.txt', __dir__), chomp: true).freeze
 
   def self.write(output:, includes:)
     raise 'Cloudflare route limit exceeded' if includes.length > 100
@@ -28,9 +29,11 @@ module PagesRoutes
       misread = original.b.force_encoding('Windows-1252').encode('UTF-8')
       source = URI::DEFAULT_PARSER.escape(misread, /[^A-Za-z0-9\-._~\/]/)
       rule = "#{source} #{target} 301"
+      raise 'Cloudflare Pages redirect line too long' if rule.bytesize > 1000
       next if source == target || by_source[source] == rule
       raise "Conflicting PDF redirect: #{source}" if by_source.key?(source)
 
+      by_source[source] = rule
       rule
     end
     return if additions.empty?

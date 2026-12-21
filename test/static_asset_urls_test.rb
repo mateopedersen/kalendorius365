@@ -3,6 +3,7 @@ require 'tmpdir'
 require 'fileutils'
 require 'digest'
 require_relative '../lib/static_asset_urls'
+require_relative '../lib/asset_release'
 
 class StaticAssetUrlsTest < Minitest::Test
   def setup
@@ -25,6 +26,30 @@ class StaticAssetUrlsTest < Minitest::Test
 
   def teardown
     FileUtils.remove_entry(@root)
+  end
+
+  def test_local_pdf_href_uses_utf8_escapes_without_changing_filenames_or_versions
+    name = 'mėnesių-šventės.pdf'
+    pdf = File.join(@root, 'downloads', name)
+    File.binwrite(pdf, '%PDF-1.7')
+    version = Digest::SHA256.file(pdf).hexdigest[0, 16]
+    page = File.join(@root, 'index.html')
+    escaped = '/downloads/m%C4%97nesi%C5%B3-%C5%A1vent%C4%97s.pdf'
+    File.write(page, <<~HTML)
+      <a href="/downloads/#{name}" download="#{name}">Mėnuo</a>
+      <a href='/downloads/#{name}?t=A&v=old#page=1'>PDF</a>
+      <a href="#{escaped}?v=#{version}">Existing</a>
+      <a href="https://example.org/downloads/#{name}">External</a>
+    HTML
+    Kalendorius::StaticAssetUrls.rewrite!(@root)
+    AssetRelease.publish(@root)
+    output = File.read(page)
+    assert_includes output, %(<a href="#{escaped}?v=#{version}" download="#{name}">Mėnuo</a>)
+    assert_includes output, %(href='#{escaped}?t=A&v=#{version}#page=1')
+    assert_includes output, %(href="#{escaped}?v=#{version}">Existing)
+    assert_includes output, %(href="https://example.org/downloads/#{name}">External)
+    AssetRelease.publish(@root)
+    assert_equal output, File.read(page)
   end
 
   def test_export_font_templates_and_styles_change_version_with_font_bytes

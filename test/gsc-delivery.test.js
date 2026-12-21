@@ -16,6 +16,27 @@ test('download canonicals preserve PDF discovery and immutable caching within Pa
   assert.doesNotMatch(headers.split('/downloads/*\n')[1].split('\n/')[0], /noindex/);
 });
 
+test('misread PDF paths resolve once to the corresponding canonical file without a wildcard', () => {
+  const legacy = read('data/legacy-pdf-encoding-paths.txt').trim().split('\n');
+  const redirects = read('public/_redirects').trim().split('\n');
+  const bySource = new Map(redirects.map(line => line.split(' ')));
+  const targets = new Set(legacy.map(key => bySource.get(key)));
+  assert.equal(targets.size, 40);
+  assert.ok(redirects.length <= 2000);
+  for (const line of redirects) assert.ok(Buffer.byteLength(line) <= 1000);
+  const aliases = redirects.filter(rule => /^\/downloads\/\S*%/.test(rule));
+  assert.equal(aliases.length, targets.size);
+  for (const rule of aliases) {
+    const [source, target, code] = rule.split(' ');
+    assert.equal(code, '301');
+    assert.ok(targets.delete(target));
+    assert.ok(!bySource.has(target));
+    assert.doesNotMatch(source, /[*:]/);
+    assert.match(decodeURIComponent(target), /^\/downloads\/.*\.pdf$/);
+  }
+  assert.equal(targets.size, 0);
+});
+
 test('retired dataset links recover narrowly and historical months retain their actual dates', () => {
   const redirects = read('public/_redirects').trim().split('\n');
   const recovered = redirects.filter(line => line.startsWith('/assets/releases/'));

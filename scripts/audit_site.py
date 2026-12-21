@@ -1,6 +1,6 @@
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlsplit,unquote,urljoin
+from urllib.parse import quote,urlsplit,unquote,urljoin
 import struct
 import re
 import json
@@ -249,13 +249,14 @@ for y in range(2027, 2031):
   slug=json.loads((ROOT/'data/calendar.json').read_text())['months'][m-1][0];path=PUBLIC/str(y)/slug/'index.html';html=path.read_text();assert html.count('<article class="design-card')==10
   for e in manifest:
    if e['kind']=='monthly' and e['year']==y and e['month']==m:
-    assert f"{e['pdf']}?v={e['files']['pdf']['sha256'][:16]}" in html
+    assert f"{quote(e['pdf'])}?v={e['files']['pdf']['sha256'][:16]}" in html
     assert f"{e['webp']}?v={e['files']['webp']['sha256'][:16]}" in html
     assert e['preview'] in html
 all_local_links={url for page in pages.values() for url in page.links}
 for asset in manifest:
  for kind in ('pdf','webp'):
-  expected=f"{asset[kind]}?v={asset['files'][kind]['sha256'][:16]}"
+  download=quote(asset[kind]) if kind=='pdf' else asset[kind]
+  expected=f"{download}?v={asset['files'][kind]['sha256'][:16]}"
   assert expected in all_local_links,('unversioned or missing print download link',asset['stem'],kind,expected)
 print(f'PASS: {len(files)} HTML files (including 404), {len(files)-1} canonical landing pages; {links} local targets; 0 broken links; unique metadata, one H1, language, canonical, image attributes, Open Graph/Twitter image metadata, route-specific 1200x630 PNG/JPEG, JSON-LD and 480 monthly mappings.')
 if '--release' in __import__('sys').argv:

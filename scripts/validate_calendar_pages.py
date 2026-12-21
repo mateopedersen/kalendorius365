@@ -146,6 +146,7 @@ def check_page(route: str, assets: list[dict], expected_h1: str, print_asset: di
         pdf_links = [anchor for anchor in card["anchors"] if path_of(anchor.get("href", "")) == asset["pdf"] and anchor.get("download")]
         webp_links = [anchor for anchor in card["anchors"] if path_of(anchor.get("href", "")) == asset["webp"] and anchor.get("download")]
         assert len(pdf_links) == len(webp_links) == 1
+        assert urlsplit(pdf_links[0]["href"]).path == quote(asset["pdf"]), (route, stem, "encoded PDF path")
         assert pdf_links[0]["download"] == Path(asset["pdf"]).name
         assert webp_links[0]["download"] == Path(asset["webp"]).name
 
@@ -176,6 +177,7 @@ for year in PRINT_YEARS:
 redirects = (ROOT / "public/_redirects").read_text().splitlines()
 redirect_map = {}
 for line in redirects:
+    assert len(line.encode("utf-8")) <= 1000, "Cloudflare Pages redirect line too long"
     source, target, status = line.split()
     assert status == "301" and source not in redirect_map
     redirect_map[source] = target
@@ -193,17 +195,21 @@ for index, (slug, *_names) in enumerate(months, start=1):
 expected_redirects["/assets/shopping/"] = "/juodasis-penktadienis/#sg-dates"
 assert 'id="sg-dates"' in (ROOT / "public/juodasis-penktadienis/index.html").read_text()
 assert len(expected_redirects) == 1586
-for legacy in ("/downloads/2028-balandis-03.pdf", "/downloads/2029-kovas-02.pdf"):
+legacy_pdfs = (ROOT / "data/legacy-pdf-encoding-paths.txt").read_text().splitlines()
+assert len(legacy_pdfs) == len(set(legacy_pdfs)) == 40
+assert {"/downloads/2028-balandis-03.pdf", "/downloads/2029-kovas-02.pdf", "/downloads/2027-liepa-09.pdf"} <= set(legacy_pdfs)
+for legacy in legacy_pdfs:
     target = expected_redirects[legacy]
+    assert target.startswith("/downloads/") and target.endswith(".pdf")
     original = unquote(target)
     misread = quote(original.encode("utf-8").decode("cp1252"), safe="/")
-    assert misread != target and target not in redirect_map
+    assert misread != target and target not in redirect_map and misread not in expected_redirects
     assert (ROOT / "public" / original.lstrip("/")).is_file()
     expected_redirects[misread] = target
-assert redirect_map == expected_redirects and len(redirect_map) == 1588
+assert redirect_map == expected_redirects and len(redirect_map) == 1586 + len(legacy_pdfs) <= 2000
 
 tree = ET.parse(ROOT / "public/sitemap.xml")
 image_locations = [element.text for element in tree.iter() if element.tag.endswith("}loc") and element.text and "/downloads/" in element.text]
 assert len(image_locations) == len(assets) == 520
 assert set(image_locations) == {"https://kalendorius365.lt" + asset["webp"] for asset in assets}
-print("PASS: all 48 monthly and 4 annual pages expose ten A3 designs, localized downloads, responsive alt-text previews, working filters, 1,560 calendar redirects, two PDF encoding recoveries, two about-page redirects, 24 historical route recoveries, and 520 sitemap images.")
+print(f"PASS: all 48 monthly and 4 annual pages expose ten A3 designs, localized downloads, responsive alt-text previews, working filters, 1,560 calendar redirects, {len(legacy_pdfs)} PDF encoding recoveries, two about-page redirects, 24 historical route recoveries, and 520 sitemap images.")

@@ -3,6 +3,7 @@
 require 'digest'
 require 'fileutils'
 require 'json'
+require 'uri'
 
 # A revision is a directory, rather than a query parameter: it remains a distinct
 # cache key even if a zone cache rule ignores query strings. Keep the last two
@@ -179,6 +180,20 @@ module AssetRelease
     end
   end
 
+  # Encode only the local PDF path after matching the on-disk UTF-8 filename
+  # and computing its version. Some crawlers otherwise read ė as Ä—.
+  # Keep download filenames, visible text, existing escapes and queries intact.
+  def encode_pdf_links(html)
+    return html unless html.include?('/downloads/')
+
+    html.gsub(%r{(\shref=["'])(/downloads/[^"'<>\s?#]+\.pdf)(?=["'?#])}) do |match|
+      prefix, path = Regexp.last_match.captures
+      next match if path.ascii_only?
+
+      prefix + URI::DEFAULT_PARSER.escape(path, /[^\x00-\x7f]/)
+    end
+  end
+
   def publish(public_dir, previous: [])
     public_dir = File.expand_path(public_dir)
     paths = fingerprint_paths(public_dir)
@@ -210,7 +225,8 @@ module AssetRelease
     # stable, revalidating URL so crawled links outlive the retained JS graphs.
     html_urls = urls.reject { |original, _| original == '/assets/data/namedays/cc-by-sa-4.0.json' }
     Dir.glob(File.join(public_dir, '**/*.html')).each do |path|
-      File.write(path, rewrite_references(File.read(path), html_urls))
+      html = rewrite_references(File.read(path), html_urls)
+      File.write(path, encode_pdf_links(html))
     end
     # Compatibility endpoints are mutable and revalidate. Give their module
     # imports the same immutable destination as the current HTML.
