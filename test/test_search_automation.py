@@ -62,12 +62,28 @@ class SearchHealthTests(unittest.TestCase):
         self.assertIn("1 missing, 1 unexpected, 1 duplicate", report["errors"][0]["message"])
         self.assertIn("/new/", report["errors"][0]["message"])
 
+    def test_index_directives_cover_real_headers_without_blocking_image_preview_limits(self):
+        from email.message import Message
+        headers = Message()
+        headers["X-Robots-Tag"] = "max-image-preview: none, index"
+        headers["X-Robots-Tag"] = "otherbot: noindex"
+        page = search_health.parse_page(b'<meta name="robots" content="index,follow">')
+        self.assertFalse(search_health.blocks_indexing(page, headers))
+        headers["x-robots-tag"] = "Googlebot: NOINDEX, follow"
+        self.assertTrue(search_health.blocks_indexing(page, headers))
+        self.assertTrue(search_health.blocks_indexing(page, {"x-robots-tag": "none"}))
+        self.assertTrue(search_health.blocks_indexing(page, {"X-Robots-Tag": "noindex follow"}))
+        self.assertFalse(search_health.blocks_indexing(page, {"X-Robots-Tag": "max-image-preview: none, follow"}))
+        google = search_health.parse_page(b'<meta name="Googlebot" content="noindex,follow">')
+        self.assertTrue(search_health.blocks_indexing(google, {}))
+
     def test_weather_sitemap_checks_the_registry_robots_and_canonical_samples(self):
         base = "https://kalendorius365.lt"
-        main = [base + "/orai/", base + "/saule/kaunas/"]
+        main = [base + "/orai/", base + "/saule/kaunas/",
+                base + "/menulio-kalendorius/2030/balandis/", base + "/menulio-kalendorius/2030/rugpjutis/"]
         weather = [base + path for path in (
             "/orai/miestai/", "/orai/savivaldybes/", "/orai/savivaldybes/kauno-m/",
-            "/orai/kaunas/", "/orai/zalgirio-31593/",
+            "/orai/kaunas/", "/orai/makaravo-38800/", "/orai/zalgirio-31593/",
         )]
         robots = f"Sitemap: {base}/sitemap-orai.xml\n"
 
@@ -79,15 +95,15 @@ class SearchHealthTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as temporary:
             registry = Path(temporary) / "places.json"
-            registry.write_text('{"municipalities":{"1":["kauno-m"]},"places":[["kaunas"],["zalgirio-31593"]]}')
+            registry.write_text('{"municipalities":{"1":["kauno-m"]},"places":[["kaunas"],["makaravo-38800"],["zalgirio-31593"]]}')
             with patch.object(search_health, "WEATHER_REGISTRY", registry), \
                  patch.object(search_health, "fetch", side_effect=response), \
                  patch.object(search_health, "collect_sitemap", return_value=weather) as collect:
                 report = {"checks": [], "errors": []}
                 search_health.audit_weather_sitemap(report, base, robots, main)
                 self.assertEqual(report["errors"], [])
-                self.assertEqual(report["weather_sitemap_page_count"], 5)
-                self.assertEqual(len(report["checks"]), 6)
+                self.assertEqual(report["weather_sitemap_page_count"], 6)
+                self.assertEqual(len(report["checks"]), 9)
 
                 collect.return_value = weather[:-1]
                 report = {"checks": [], "errors": []}

@@ -81,7 +81,10 @@ async function recover(cached, segment, now) {
   return Response.json({ ...data, stale: true, cacheSeconds: 60 }, { headers: responseHeaders(0) });
 }
 
-export async function onRequestGet(context) {
+// Keep the public cache and provider validation identical for the API and HTML.
+// A new reading can be used directly by the renderer without cloning the
+// response stream and parsing the same hourly JSON back into objects.
+async function forecastResult(context, forPage) {
   const url = new URL(context.request.url);
   const place = weatherPlaces.get(url.searchParams.get("vieta"));
   const segment = url.searchParams.get("dalis") || "forecast";
@@ -137,17 +140,30 @@ export async function onRequestGet(context) {
   const ttl = data.complete === false ? 0 : lifetime(segment, requestedAt, Math.min(seconds, 3600));
   const until = +requestedAt + ttl * 1000;
   const remaining = Math.max(0, Math.floor((until - Date.now()) / 1000));
-  const response = Response.json(data, { headers: responseHeaders(remaining) });
-  if (cache && remaining) {
-    // One cache entry serves both fresh and emergency reads. Do not expose the
-    // longer internal retention period to browsers or intermediate caches.
-    const entry = response.clone();
-    entry.headers.set(freshHeader, String(until));
-    entry.headers.set(savedHeader, String(+requestedAt));
-    entry.headers.set("Cache-Control", "public, max-age=" + (remaining + 3600));
+  const store = cache && remaining > 0;
+  const json = store || !forPage ? JSON.stringify(data) : null;
+  if (store) {
+    // The longer retention period belongs only to the private backup entry.
+    const entry = new Response(json, { headers: {
+      ...responseHeaders(remaining + 3600), [freshHeader]: String(until), [savedHeader]: String(+requestedAt),
+    } });
     const writing = cache.put(key, entry).catch(() => {});
     if (context.waitUntil) context.waitUntil(writing);
     else await writing;
   }
-  return response;
+  if (forPage) return { payload: data, seconds: remaining };
+  return new Response(json, { headers: responseHeaders(remaining) });
+}
+
+export function onRequestGet(context) {
+  return forecastResult(context, false);
+}
+
+export async function pageForecast(context) {
+  const result = await forecastResult(context, true);
+  if (!(result instanceof Response)) return result;
+  // Cached and stale responses must keep their remaining TTL, including no-store.
+  if (!result.ok) return null;
+  const maxAge = result.headers.get("Cache-Control")?.match(/max-age=(\d+)/)?.[1];
+  return { payload: await result.json(), seconds: Number(maxAge || 0) };
 }

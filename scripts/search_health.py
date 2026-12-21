@@ -31,9 +31,11 @@ _request_lock = threading.Lock()
 SITE_DATA = Path(__file__).resolve().parents[1] / "site/assets/data"
 WEATHER_REGISTRY = SITE_DATA / "weather-places.json"
 WEATHER_SITEMAP_PATH = "/sitemap-orai.xml"
-WEATHER_SAMPLE_PATHS = (
+SITEMAP_SAMPLE_PATHS = (
     "/orai/", "/orai/miestai/", "/orai/savivaldybes/kauno-m/", "/orai/kaunas/",
     "/orai/zalgirio-31593/", "/saule/kaunas/",
+    # Search Console reported noindex for these submitted URLs.
+    "/orai/makaravo-38800/", "/menulio-kalendorius/2030/balandis/", "/menulio-kalendorius/2030/rugpjutis/",
 )
 _last_request = 0.0
 
@@ -58,7 +60,7 @@ class PageParser(HTMLParser):
             self.in_h1 = True
         elif tag == "meta":
             name = attrs.get("name", "").lower()
-            if name == "robots" and attrs.get("content"):
+            if name in ("robots", "googlebot") and attrs.get("content"):
                 self.robots.append(attrs["content"])
             elif name == "description" and attrs.get("content"):
                 self.description.append(attrs["content"])
@@ -308,6 +310,22 @@ def check_sitemap_coverage(report, name, expected, urls):
     return listed
 
 
+def blocks_indexing(page, headers):
+    """Check both HTML and repeated HTTP directives that apply to Google Search."""
+    values = list(page.robots)
+    for name, value in headers.items():
+        if name.lower() != "x-robots-tag":
+            continue
+        scope = ""
+        for part in value.lower().split(","):
+            agent, colon, rest = part.strip().partition(":")
+            if colon and agent not in {"max-image-preview", "max-video-preview", "max-snippet", "unavailable_after"}:
+                scope, part = agent.strip(), rest
+            if scope in ("", "*", "googlebot"):
+                values.append(part)
+    return any(re.search(r"(?:^|[,\s])noindex(?:[,\s]|$)|(?:^|,)\s*none\s*(?:,|$)", rule, re.I) for rule in values)
+
+
 def audit_weather_sitemap(report, base, robots_text, main_sitemap):
     weather_url = base + WEATHER_SITEMAP_PATH
     declarations = re.findall(r"^sitemap:\s*(\S+)\s*$", robots_text, re.IGNORECASE | re.MULTILINE)
@@ -325,20 +343,19 @@ def audit_weather_sitemap(report, base, robots_text, main_sitemap):
     if overlap := main & listed:
         add_error(report, "weather sitemap", f"{len(overlap)} weather URLs also appear in the main sitemap")
 
-    for path in WEATHER_SAMPLE_PATHS:
+    for path in SITEMAP_SAMPLE_PATHS:
         url = base + path
         sitemap = listed if url in expected else main
         if url not in sitemap:
             add_error(report, "sitemap coverage", f"Page absent from its sitemap: {url}")
             continue
         response = fetch(url)
-        response_check(report, f"weather sitemap sample {path}", response)
+        response_check(report, f"sitemap sample {path}", response)
         if response["status"] != 200:
             continue
         page = parse_page(response["body"])
-        robots = ",".join(page.robots + [response["headers"].get("X-Robots-Tag", "")])
-        if response["final_url"] != url or page.canonicals != [url] or "noindex" in robots.lower():
-            add_error(report, "weather sitemap sample", f"Page is redirected, noncanonical or noindex: {url}")
+        if response["final_url"] != url or page.canonicals != [url] or blocks_indexing(page, response["headers"]):
+            add_error(report, "sitemap sample", f"Page is redirected, noncanonical or noindex: {url}")
 
 
 def normalize_link(raw, page_url, base):
@@ -375,6 +392,8 @@ def run_audit(scope, base):
         if not home["headers"].get("Content-Type", "").lower().startswith("text/html"):
             add_error(report, "homepage", f"Expected HTML, got {home['headers'].get('Content-Type', '')}")
         head = parse_page(home["body"])
+        if blocks_indexing(head, home["headers"]):
+            add_error(report, "index policy", f"Homepage excludes Google indexing: {homepage_url}")
         if head.canonicals != [homepage_url]:
             add_error(report, "homepage", f"Expected one self canonical, got {head.canonicals}")
 
@@ -432,9 +451,7 @@ def run_audit(scope, base):
             add_error(report, "page metadata", f"{url} has no title")
         if not "".join(parser.h1).strip():
             add_error(report, "page metadata", f"{url} has no H1")
-        robots_values = ",".join(parser.robots).lower().replace(" ", "")
-        header_robots = response["headers"].get("X-Robots-Tag", "").lower()
-        if "noindex" in robots_values or "noindex" in header_robots:
+        if blocks_indexing(parser, response["headers"]):
             add_error(report, "index policy", f"Indexable sitemap page is marked noindex: {url}")
         for raw_link in parser.links:
             normalized, reason = normalize_link(raw_link, url, base)

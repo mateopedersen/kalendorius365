@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { onRequestGet } from "../functions/api/oru-prognoze.js";
+import { onRequestGet, pageForecast } from "../functions/api/oru-prognoze.js";
 import { onRequestGet as roadRequest } from "../functions/api/keliu-orai.js";
 import { weatherPlaces } from "../lib/weather-places.mjs";
 import { getDisplayForecast } from "../lib/weather-display-forecast.mjs";
@@ -222,6 +222,30 @@ test("temperature and hourly rain come from one public fetch, with separate inte
   assert.equal(app.calls, 1);
   assert.equal(app.store.size, 1);
   assert.deepEqual(await second.json(), data);
+});
+
+test("HTML and public forecast share the same readings without extending freshness", async t => {
+  const app = service(t);
+  const input = { request: new Request("https://kalendorius365.lt/api/oru-prognoze?vieta=" + key) };
+  const fresh = await pageForecast(input);
+  assert.equal(fresh.seconds, 120);
+  const publicResponse = await onRequestGet(input);
+  assert.equal(publicResponse.headers.get("content-type"), "application/json");
+  assert.equal(publicResponse.headers.get("x-weather-saved-at"), null);
+  const data = await publicResponse.json();
+  assert.deepEqual(data, JSON.parse(JSON.stringify(fresh.payload)));
+  t.mock.timers.tick(45_000);
+  const cached = await pageForecast(input);
+  assert.deepEqual(cached, {payload: data, seconds: 75});
+  assert.equal(app.calls, 1);
+  t.mock.timers.tick(76_000);
+  app.handler = () => new Response(null, {status: 503, headers: {"Retry-After": "120"}});
+  const stale = await pageForecast(input);
+  assert.equal(stale.payload.stale, true);
+  assert.equal(stale.seconds, 0);
+  assert.equal(await pageForecast({request: new Request(input.request.url + "-missing")}), null);
+  t.mock.timers.tick(2 * hour);
+  assert.equal(await pageForecast(input), null);
 });
 
 test("an incomplete provider response never invents a rain field", async t => {

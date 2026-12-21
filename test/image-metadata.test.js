@@ -6,6 +6,8 @@ import test from 'node:test';
 const roots = ['site', 'public'];
 const additionalPhotos = JSON.parse(await readFile(new URL('../data/holiday-guide-photos.json', import.meta.url), 'utf8'));
 
+const reviewedCreators = JSON.parse(await readFile(new URL('../scripts/monthly_holidays/photograph_creators.json', import.meta.url), 'utf8'));
+
 async function holidayImageObjects(root) {
   const pages = [];
   const directories = await readdir(path.join(root, 'sventes'), {withFileTypes: true});
@@ -51,6 +53,10 @@ test('holiday image metadata is complete in source and generated public pages', 
         assert.equal(image.license, photo.license_url, label);
         assert.equal(image.acquireLicensePage, photo.commons_url, label);
         assert.deepEqual([image.width, image.height], [photo.width, photo.height], label);
+        const reviewed = reviewedCreators[photo.commons_url];
+        if (reviewed?.credit === photo.author) {
+          assert.deepEqual(image.creator, reviewed.creator, `${label}: exact reviewed creator`);
+        }
         continue;
       }
       const creators = Array.isArray(image.creator) ? image.creator : [image.creator];
@@ -61,5 +67,16 @@ test('holiday image metadata is complete in source and generated public pages', 
       }
     }
     assert.equal(additions.size, 0, `${root}: missing image metadata for ${[...additions].join(', ')}`);
+  }
+});
+
+test('Search Console examples retain a source-matched image creator', () => {
+  for (const [slug, name] of Object.entries({
+    adventas: 'Kittelendan', pusiauziemis: 'Peter Trimming', sestines: 'Adriatikus',
+  })) {
+    const photo = additionalPhotos[slug];
+    const reviewed = reviewedCreators[photo.commons_url];
+    assert.equal(reviewed?.credit, photo.author, slug);
+    assert.deepEqual(reviewed?.creator, {'@type': 'Person', name}, slug);
   }
 });
