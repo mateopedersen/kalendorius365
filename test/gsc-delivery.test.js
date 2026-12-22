@@ -16,12 +16,12 @@ test('download canonicals preserve PDF discovery and immutable caching within Pa
   assert.doesNotMatch(headers.split('/downloads/*\n')[1].split('\n/')[0], /noindex/);
 });
 
-test('misread PDF paths resolve once to the corresponding canonical file without a wildcard', () => {
+test('misread PDF and preview paths resolve once to the corresponding canonical file without a wildcard', () => {
   const legacy = read('data/legacy-pdf-encoding-paths.txt').trim().split('\n');
   const redirects = read('public/_redirects').trim().split('\n');
   const bySource = new Map(redirects.map(line => line.split(' ')));
-  const targets = new Set(legacy.map(key => bySource.get(key)));
-  assert.equal(targets.size, 40);
+  const targets = new Set(legacy.flatMap(key => [bySource.get(key), bySource.get(key.replace(/\.pdf$/, ".webp"))]));
+  assert.equal(targets.size, 108);
   assert.ok(redirects.length <= 2000);
   for (const line of redirects) assert.ok(Buffer.byteLength(line) <= 1000);
   const aliases = redirects.filter(rule => /^\/downloads\/\S*%/.test(rule));
@@ -32,14 +32,14 @@ test('misread PDF paths resolve once to the corresponding canonical file without
     assert.ok(targets.delete(target));
     assert.ok(!bySource.has(target));
     assert.doesNotMatch(source, /[*:]/);
-    assert.match(decodeURIComponent(target), /^\/downloads\/.*\.pdf$/);
+    assert.match(decodeURIComponent(target), /^\/downloads\/.*\.(pdf|webp)$/);
   }
   assert.equal(targets.size, 0);
 });
 
 test('retired dataset links recover narrowly and historical months retain their actual dates', () => {
   const redirects = read('public/_redirects').trim().split('\n');
-  const recovered = redirects.filter(line => line.startsWith('/assets/releases/'));
+  const recovered = redirects.filter(line => line.startsWith('/assets/releases/') && line.includes('/namedays/'));
   assert.equal(recovered.length, 11);
   for (const rule of recovered) assert.match(rule, /^\/assets\/releases\/[0-9a-f]{20}\/data\/namedays\/cc-by-sa-4\.0\.json \/assets\/data\/namedays\/cc-by-sa-4\.0\.json 301$/);
   assert.equal(new Set(redirects.map(rule => rule.split(' ')[0])).size, redirects.length);
@@ -66,4 +66,18 @@ test('HTML dataset download remains durable while runtime JSON retains its immut
     const script = fs.readFileSync(path.join(dir, manifest.assets['/assets/app.js'].url), 'utf8');
     assert.ok(script.includes(manifest.assets['/assets/data/namedays/cc-by-sa-4.0.json'].url));
   } finally {fs.rmSync(dir, {recursive:true, force:true});}
+});
+
+test('superseded releases redirect only the known files without changing module names', () => {
+  const redirects = read('public/_redirects').trim().split('\n');
+  const retired = read('data/legacy-browser-assets.txt').trim().split('\n');
+  assert.equal(retired.length, 13);
+  for (const key of retired) {
+    const target = key.replace(/^\/assets\/releases\/[0-9a-f]{20}\//, '/assets/');
+    assert.notEqual(key, target);
+    assert.ok(fs.existsSync(path.join(root, 'public', target)));
+    assert.ok(redirects.includes(key + ' ' + target + ' 301'));
+    assert.ok(!redirects.some(r => r.startsWith(target + ' ')));
+  }
+  assert.ok(redirects.includes('/downloads/metiniai/2028/2028-met /2028/#metiniai-sablonai 301'));
 });

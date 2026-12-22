@@ -70,3 +70,30 @@ test("image endpoint serves public binary and HEAD responses, excludes previews 
   assert.equal(preview.headers.get("X-Robots-Tag"), "noindex");
   assert.equal((await onRequestGet(context(origin + imageRoot + "does-not-exist.png"))).status, 404);
 });
+
+test("a packed weather card is byte-identical and a request reads only its own bucket", async () => {
+  const {bucket, unpack} = await import("../lib/weather-card-pack.mjs");
+  const route = "kernaves-17745";
+  const atlas = await openAtlas(new Response(asset(assetRoot + "atlas-v1.bin")), new Response(asset(assetRoot + "atlas-v1.json")));
+  const png = Buffer.from(await (await renderWeatherPng(weatherSocial(route), atlas)).arrayBuffer());
+  const header = Buffer.from(JSON.stringify([[route, 0, png.length]]));
+  const size = Buffer.alloc(4);
+  size.writeUInt32BE(header.length);
+  const pack = Buffer.concat([size, header, png]);
+  assert.equal(unpack(pack, "vilnius"), null);
+  assert.equal(unpack(pack.subarray(0, -1), route), null);
+  assert.equal(unpack(Buffer.alloc(11), route), null);
+  const requests = [];
+  const response = await onRequestGet({
+    request: new Request(origin + imageRoot + route + ".png?utm_source=share"),
+    env: { ASSETS: { fetch: async url => {
+      requests.push(url.href);
+      return new Response(pack, {headers: {"Content-Type": "application/octet-stream"}});
+    } } },
+  });
+  assert.deepEqual(requests, [origin + bucket(route)]);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Content-Type"), "image/png");
+  assert.equal(response.headers.get("X-Robots-Tag"), null);
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), png);
+});

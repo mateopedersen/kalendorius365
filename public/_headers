@@ -85,3 +85,6 @@
   Cache-Control: public, max-age=31536000, immutable
 /assets/lunar/menulio-kalendorius-1200x630.png
   Cache-Control: public, max-age=31536000, immutable
+/weather-card-data/*
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate

@@ -265,7 +265,14 @@ if '--release' in __import__('sys').argv:
   share_archive=is_share_archive(relative)
   license_listing=path.relative_to(PUBLIC).as_posix() in {'nuotrauku-licencijos/index.html','oru-saltiniai/index.html'}
   assert p.meta.get('robots')==('noindex, follow' if path.name=='404.html' or share_archive or license_listing else 'index, follow'),path
- headers=(PUBLIC/'_headers').read_text();assert 'X-Robots-Tag: noindex' not in headers
+ headers=(PUBLIC/'_headers').read_text()
+ # Reject any release exclusion except the internal binary bucket route.
+ noindex_paths=[]
+ header_path=None
+ for line in headers.splitlines():
+  if line and not line[0].isspace(): header_path=line.strip()
+  elif line.strip().lower().startswith('x-robots-tag:') and 'noindex' in line.lower(): noindex_paths.append(header_path)
+ assert noindex_paths == ['/weather-card-data/*'], noindex_paths
  ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','i':'http://www.google.com/schemas/sitemap-image/1.1'}
  sitemap_path=PUBLIC/'sitemap.xml';root=ET.parse(sitemap_path).getroot()
  assert sitemap_path.stat().st_size<=50*1024*1024

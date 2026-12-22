@@ -1,3 +1,4 @@
+import { rememberSupplement } from "../../lib/weather-page-cache.mjs";
 import { weatherPlaces } from "../../lib/weather-places.mjs";
 import { nearbyRoadReadings, roadSource } from "../../lib/road-weather.mjs";
 
@@ -53,7 +54,9 @@ export async function onRequestGet(context) {
   if (!place) return Response.json({ error: "Vietovė nerasta." }, { status: 404 });
   try {
     const rows = await readStations(context, url);
-    return Response.json({ stations: nearbyRoadReadings(rows, place), source: "Via Lietuva", radiusKm: 45 }, {
+    const response = { stations: nearbyRoadReadings(rows, place), source: "Via Lietuva", radiusKm: 45 };
+    rememberSupplement(context, place, "road", response, 180);
+    return Response.json(response, {
       headers: { "Cache-Control": "public, max-age=180" },
     });
   } catch {

@@ -1,3 +1,4 @@
+import { bucket, unpack } from "../../../lib/weather-card-pack.mjs";
 import { assetRoot, imageRoot, openAtlas, renderWeatherPng, weatherSocial } from "../../../lib/weather-social.mjs";
 
 let atlas;
@@ -28,11 +29,21 @@ async function serve(context, head = false) {
   url.search = "";
   const cache = publicSite ? globalThis.caches?.default : null;
   try {
-    const hit = await cache?.match(url.href);
-    if (hit) return hit;
-    const result = await renderWeatherPng(image, await loadAtlas(context.env.ASSETS, url.origin));
+    const hit = await cache?.match(url.href).catch(() => null);
+    if (hit?.ok && hit.headers.get("Content-Type") === "image/png") return hit;
+    // Use deployment-local, pre-rendered bytes. Never cache a missing asset
+    // or a HTML fallback as a valid share image.
+    let result;
+    try {
+      const pack = await context.env.ASSETS.fetch(new URL(bucket(route), url.origin));
+      if (pack.ok && !pack.headers.get("Content-Type")?.includes("text/html"))
+        result = unpack(new Uint8Array(await pack.arrayBuffer()), route);
+    } catch {
+      // Older or incomplete releases can still use the original renderer.
+    }
+    result ??= await renderWeatherPng(image, await loadAtlas(context.env.ASSETS, url.origin));
     const response = new Response(result, { headers });
-    if (cache) context.waitUntil(cache.put(url.href, response.clone()).catch(() => {}));
+    if (cache) context.waitUntil?.(cache.put(url.href, response.clone()).catch(() => {}));
     return response;
   } catch (error) {
     console.error("Weather image rendering failed", error);

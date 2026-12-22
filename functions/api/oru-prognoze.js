@@ -1,3 +1,4 @@
+import { rememberSupplement } from "../../lib/weather-page-cache.mjs";
 import { weatherPlaces } from "../../lib/weather-places.mjs";
 import { getPrecipitationOutlook } from "../../lib/precipitation-outlook.mjs";
 import { airCell, getAirConditions } from "../../lib/air-conditions.mjs";
@@ -152,6 +153,9 @@ async function forecastResult(context, forPage) {
     else await writing;
   }
   if (forPage) return { payload: data, seconds: remaining };
+  if (segment !== "aplinka") {
+    rememberSupplement(context, place, "rain", segment === "krituliai" ? data : data.rain, remaining);
+  }
   return new Response(json, { headers: responseHeaders(remaining) });
 }
 

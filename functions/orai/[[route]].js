@@ -43,7 +43,8 @@ async function weatherPage(context, includeReadings) {
     const now = new Date();
     const view = weatherView(url.searchParams, now);
     const [source, readings] = await Promise.all([shellText(shell, url.origin),
-      place && includeReadings ? pageReadings(context, place, { view, now: +now }) : {}]);
+      place && includeReadings ? pageReadings(context, place, { view, now: +now, deferSupplements: true })
+        .catch(() => ({})) : {}]);
     const parts = weatherParts(source, route, readings, +now, view, true);
     const forecast = readings.forecast?.initial;
     const road = readings.road?.initial;

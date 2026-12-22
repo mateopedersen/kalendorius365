@@ -196,20 +196,33 @@ expected_redirects["/assets/shopping/"] = "/juodasis-penktadienis/#sg-dates"
 assert 'id="sg-dates"' in (ROOT / "public/juodasis-penktadienis/index.html").read_text()
 assert len(expected_redirects) == 1586
 legacy_pdfs = (ROOT / "data/legacy-pdf-encoding-paths.txt").read_text().splitlines()
-assert len(legacy_pdfs) == len(set(legacy_pdfs)) == 40
+assert len(legacy_pdfs) == len(set(legacy_pdfs)) == 54
 assert {"/downloads/2028-balandis-03.pdf", "/downloads/2029-kovas-02.pdf", "/downloads/2027-liepa-09.pdf"} <= set(legacy_pdfs)
-for legacy in legacy_pdfs:
+for legacy in legacy_pdfs + [name.removesuffix(".pdf") + ".webp" for name in legacy_pdfs]:
     target = expected_redirects[legacy]
-    assert target.startswith("/downloads/") and target.endswith(".pdf")
+    assert target.startswith("/downloads/") and target.endswith(Path(legacy).suffix)
     original = unquote(target)
     misread = quote(original.encode("utf-8").decode("cp1252"), safe="/")
     assert misread != target and target not in redirect_map and misread not in expected_redirects
     assert (ROOT / "public" / original.lstrip("/")).is_file()
     expected_redirects[misread] = target
-assert redirect_map == expected_redirects and len(redirect_map) == 1586 + len(legacy_pdfs) <= 2000
+old_assets = (ROOT / "data/legacy-browser-assets.txt").read_text().splitlines()
+assert len(set(old_assets)) == len(old_assets) == 13
+for source in old_assets:
+    target = "/assets/" + source.split("/", 4)[-1]
+    assert not (ROOT / "public" / source[1:]).exists()
+    assert (ROOT / "public" / target[1:]).is_file() and target not in redirect_map
+    expected_redirects[source] = target
+assert 'id="metiniai-sablonai"' in (ROOT / "public/2028/index.html").read_text()
+assert (ROOT / "public/pdf-kalendoriai/index.html").is_file()
+expected_redirects["/downloads/m"] = "/pdf-kalendoriai/"
+for stem in ["2028-met", "nemokamas-2028-met"]:
+    expected_redirects[f"/downloads/metiniai/2028/{stem}"] = "/2028/#metiniai-sablonai"
+assert redirect_map == expected_redirects
+assert len(redirect_map) == 1586 + 2 * len(legacy_pdfs) + len(old_assets) + 3 <= 2000
 
 tree = ET.parse(ROOT / "public/sitemap.xml")
 image_locations = [element.text for element in tree.iter() if element.tag.endswith("}loc") and element.text and "/downloads/" in element.text]
 assert len(image_locations) == len(assets) == 520
 assert set(image_locations) == {"https://kalendorius365.lt" + asset["webp"] for asset in assets}
-print(f"PASS: all 48 monthly and 4 annual pages expose ten A3 designs, localized downloads, responsive alt-text previews, working filters, 1,560 calendar redirects, {len(legacy_pdfs)} PDF encoding recoveries, two about-page redirects, 24 historical route recoveries, and 520 sitemap images.")
+print(f"PASS: all 48 monthly and 4 annual pages expose ten A3 designs, localized downloads, responsive alt-text previews, working filters, 1,560 calendar redirects, {len(legacy_pdfs)} PDF and WebP encoding pairs, two about-page redirects, 40 historical route recoveries, and 520 sitemap images.")

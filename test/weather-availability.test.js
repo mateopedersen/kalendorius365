@@ -335,3 +335,61 @@ test("the server's compact forecast keeps every daily result and the exact local
   assert.deepEqual(compact.days,full.days.map(d=>({...d,hours:d.hours.filter(x=>Math.abs(x.datetimeEpoch*1000-at)<=8*hour)})));
   assert.equal(compact.days.length,15);
 });
+
+test("cold HTML renders a forecast without fetching a second model or national road feed", async t => {
+  const app = service(t);
+  const calls = [];
+  t.mock.restoreAll();
+  t.mock.method(globalThis, "fetch", async url => {
+    calls.push(new URL(url).hostname);
+    if (new URL(url).hostname.includes("visualcrossing")) {
+      return Response.json({
+        latitude: point.latitude, longitude: point.longitude, timezone: "Europe/Vilnius",
+        days: [{datetime: weatherDate(new Date(at)), tempmin: 1, tempmax: 2, source: "fcst"}],
+      });
+    }
+    return new Response(null, {status: 503});
+  });
+  const context = {request: new Request("https://kalendorius365.lt/orai/" + key + "/")};
+  const result = await pageReadings(context, point, {now: at, deferSupplements: true});
+  assert.equal(result.forecast.value.days[0].tempmax, 2);
+  assert.equal(result.forecast.initial, undefined);
+  assert.equal(result.road, null);
+  assert.equal(result.rain, null);
+  assert.ok(calls.length > 0 && calls.every(host => ["weather.visualcrossing.com", "api.meteo.lt"].includes(host)));
+  assert.equal(app.store.size, 0);
+});
+
+test("supplement cache is isolated by coordinates and reuses only fresh validated public values", async t => {
+  const {rememberSupplement} = await import("../lib/weather-page-cache.mjs");
+  const app = service(t);
+  const entries = new Map(), writes = [];
+  const cache = {
+    async match(key) { return entries.get(key.url)?.clone(); },
+    async put(key, res) { entries.set(key.url, res.clone()); },
+  };
+  globalThis.caches.open = async name => {
+    assert.equal(name, "weather-html-v2");
+    return cache;
+  };
+  app.handler = () => new Response(null, {status: 503});
+  const ctx = {request: new Request("https://kalendorius365.lt/orai/" + key + "/"), waitUntil: job => writes.push(job)};
+  const rain = {source: "MET Norway", slots: [{time: at, mm: 0.2, symbol: "rain", privateField: 2}]};
+  rememberSupplement(ctx, point, "rain", {...rain, source: "Visual Crossing Weather"}, 123);
+  rememberSupplement(ctx, point, "rain", {...rain, stale: true}, 123);
+  assert.equal(writes.length, 0);
+  rememberSupplement(ctx, point, "rain", rain, 2);
+  rememberSupplement(ctx, point, "road", {source: "Via Lietuva", stations: []}, 2);
+  await Promise.all(writes);
+  assert.equal(entries.size, 2);
+  const state = (p, date) => pageReadings(ctx, p, {cache, now: date, deferSupplements: true});
+  const warm = await state(point, at);
+  assert.deepEqual(warm.rain.value.slots, [{time: at, mm: 0.2, symbol: "rain"}]);
+  assert.equal(warm.road.initial.expires, at + 2000);
+  const other = await state(weatherPlaces.get("dalgu-12980"), at);
+  assert.equal(other.rain, null);
+  assert.equal(other.road, null);
+  const expired = await state(point, at + 3000);
+  assert.equal(expired.road.initial, undefined);
+  assert.equal(expired.road.previous, true);
+});
