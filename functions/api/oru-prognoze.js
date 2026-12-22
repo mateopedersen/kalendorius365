@@ -20,13 +20,32 @@ async function publicWeatherFetch(url, options) {
   // MET's 6.5 s signal is shared. Leave at least 2.3 s for its smaller feed
   // after the 200 ms pause. Other providers keep their one-second window.
   const retryWithin = compact ? 4000 : 1000;
+  // Bound time to response headers, not the entire request. Cancel a
+  // stalled MET connection before trying compact under the original signal.
+  // Keep the same signal on normal gateway retries and on streamed bodies.
+  const first = compact ? new AbortController() : null;
+  const parent = options.signal;
+  let stalled = false, timer;
+  if (first) {
+    parent?.throwIfAborted();
+    parent?.addEventListener("abort", () => first.abort(parent.reason), { once: true });
+    timer = setTimeout(() => {
+      stalled = true;
+      first.abort();
+    }, 3700);
+    options = { ...options, signal: first.signal };
+  }
   try {
     const result = await fetch(url, options);
+    if (first) clearTimeout(timer);
     if (![500, 502, 504, 520, 521, 522, 523, 524].includes(result.status) ||
         result.headers.has("Retry-After") || Date.now() - started > retryWithin) return result;
     await result.body?.cancel().catch(() => {});
   } catch (error) {
-    if (!(error instanceof TypeError) || Date.now() - started > retryWithin) throw error;
+    if ((!stalled && !(error instanceof TypeError)) || Date.now() - started > retryWithin) throw error;
+    if (stalled) options = { ...options, signal: parent };
+  } finally {
+    if (first) clearTimeout(timer);
   }
   options.signal?.throwIfAborted();
   await new Promise(resolve => setTimeout(resolve, 200));

@@ -393,3 +393,25 @@ test("supplement cache is isolated by coordinates and reuses only fresh validate
   assert.equal(expired.road.initial, undefined);
   assert.equal(expired.road.previous, true);
 });
+
+test("stalled MET headers release the connection and leave time for same-point compact data", async t => {
+  service(t);
+  const calls = [];
+  globalThis.fetch = async (input, { signal }) => {
+    calls.push({ url: new URL(input), signal });
+    if (calls.length === 1) {
+      return new Promise((resolve, reject) => {
+        signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+        t.mock.timers.tick(3700);
+      });
+    }
+    assert.ok(calls[0].signal.aborted);
+    assert.ok(!signal.aborted);
+    return met(at);
+  };
+  const result = await request();
+  assert.equal(result.status, 200);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[1].url.href, calls[0].url.href.replace("/complete?", "/compact?"));
+  assert.equal((await result.json()).source, "MET Norway");
+});
