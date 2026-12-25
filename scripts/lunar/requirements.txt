@@ -3,7 +3,7 @@ skyfield==1.55
 numpy==2.5.4
 Pillow==13.0.0
 reportlab==4.4.9
-pypdf==6.21.4
+pypdf==7.4.2
 fonttools==4.67.0
 brotli==1.2.1
 pymupdf==1.28.2
