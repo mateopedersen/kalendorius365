@@ -71,7 +71,8 @@ test('HTML dataset download remains durable while runtime JSON retains its immut
 test('superseded releases redirect only the known files without changing module names', () => {
   const redirects = read('public/_redirects').trim().split('\n');
   const retired = read('data/legacy-browser-assets.txt').trim().split('\n');
-  assert.equal(retired.length, 13);
+  assert.equal(retired.length, 23);
+  assert.equal(new Set(retired).size, retired.length);
   for (const key of retired) {
     const target = key.replace(/^\/assets\/releases\/[0-9a-f]{20}\//, '/assets/');
     assert.notEqual(key, target);
@@ -80,4 +81,18 @@ test('superseded releases redirect only the known files without changing module 
     assert.ok(!redirects.some(r => r.startsWith(target + ' ')));
   }
   assert.ok(redirects.includes('/downloads/metiniai/2028/2028-met /2028/#metiniai-sablonai 301'));
+});
+
+test('the retired print index reaches the public catalogue without exposing internal build data', () => {
+  const redirects = read('public/_redirects').trim().split('\n');
+  assert.deepEqual(redirects.filter(r => r.startsWith('/assets/data/manifest.json ')),
+    ['/assets/data/manifest.json /assets/data/print-catalog.json 301']);
+  assert.ok(!redirects.some(r => r.startsWith('/assets/data/print-catalog.json ')));
+  assert.ok(!fs.existsSync(path.join(root, 'public/assets/data/manifest.json')));
+  const assets = Object.values(JSON.parse(read('public/assets/data/print-catalog.json'))).flat();
+  assert.equal(assets.length, 520);
+  for (const asset of assets) {
+    assert.ok(asset.pdf.endsWith('.pdf') && asset.webp.endsWith('.webp'));
+    assert.ok(!('verification' in asset));
+  }
 });

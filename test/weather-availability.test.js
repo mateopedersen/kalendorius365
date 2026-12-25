@@ -3,6 +3,7 @@ import test from "node:test";
 import { onRequestGet, pageForecast } from "../functions/api/oru-prognoze.js";
 import { onRequestGet as roadRequest } from "../functions/api/keliu-orai.js";
 import { weatherPlaces } from "../lib/weather-places.mjs";
+import { airCell } from "../lib/air-conditions.mjs";
 import { getDisplayForecast } from "../lib/weather-display-forecast.mjs";
 import { weatherDate } from "../lib/weather-forecast.mjs";
 import { pageReadings } from "../lib/weather-page-readings.mjs";
@@ -165,14 +166,90 @@ test("a slow MET failure near the deadline leaves no time for a second request",
   assert.equal(app.calls, 1);
 });
 
-test("the longer retry window does not apply to air quality requests", async t => {
+function camsAir(url, grid = airCell(point)) {
+  return Response.json({Probes: url.searchParams.get("query_layers").split(",").map(Name => ({
+    Name, "Grid point latitude": grid.latitude, "Grid point longitude": grid.longitude,
+    Value: {Data: 12.5, Unit: "µg/m3"},
+  }))});
+}
+
+test("a delayed CAMS gateway failure retries only the same cell and hour without pollen", async t => {
+  service(t);
+  const calls = [];
+  globalThis.fetch = async (input, {signal}) => {
+    const url = new URL(input);
+    calls.push({url, signal});
+    if (calls.length === 1) {
+      t.mock.timers.tick(3200);
+      return new Response(null, {status: 502});
+    }
+    return camsAir(url);
+  };
+  const result = await request("aplinka");
+  assert.equal(result.status, 200);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[1].signal, calls[0].signal);
+  const expected = new URL(calls[0].url);
+  for (const name of ["layers", "query_layers"]) {
+    const layers = expected.searchParams.get(name).split(",");
+    assert.equal(layers.length, 11);
+    expected.searchParams.set(name, layers.filter(layer => !layer.includes("_pol_")).join(","));
+  }
+  assert.equal(calls[1].url.href, expected.href);
+  const data = await result.json();
+  assert.equal(data.cacheSeconds, 300);
+  assert.deepEqual(data.pollen, []);
+  assert.deepEqual(data.air[0].values, {pm25: 12.5, pm10: 12.5, no2: 12.5, o3: 12.5, so2: 12.5});
+  assert.equal(data.air[0].time, Math.floor(at / hour) * hour);
+});
+
+test("a stalled CAMS connection releases its slot and retains the outer deadline", async t => {
+  service(t);
+  const schedule = globalThis.setTimeout;
+  t.mock.method(globalThis, "setTimeout", (run, delay, ...args) =>
+    schedule(run, delay === 12500 ? 5 : delay, ...args));
+  const calls = [];
+  globalThis.fetch = async (input, {signal}) => {
+    calls.push(signal);
+    if (calls.length === 1) return new Promise((_, reject) =>
+      signal.addEventListener("abort", () => reject(signal.reason), {once: true}));
+    return camsAir(new URL(input));
+  };
+  assert.equal((await request("aplinka")).status, 200);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].aborted, true);
+  assert.equal(calls[1].aborted, false);
+});
+
+test("a CAMS fallback must reject a neighbouring cell and cannot mask a second failure", async t => {
   const app = service(t);
+  globalThis.fetch = async input => {
+    app.calls++;
+    if (app.calls === 2) return camsAir(new URL(input), airCell(weatherPlaces.get("vilnius")));
+    return new Response(null, {status: 504});
+  };
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const result = await request("aplinka");
+    assert.equal(result.status, 503);
+    assert.equal(result.headers.get("retry-after"), "60");
+    assert.equal(app.calls, attempt * 2);
+    assert.equal(app.store.size, 0);
+  }
+});
+
+test("CAMS respects maintenance, rate limits, explicit backoff and the remaining budget", async t => {
+  const app = service(t);
+  for (const init of [{status: 429}, {status: 503}, {status: 502, headers: {"Retry-After": "60"}}]) {
+    app.handler = () => new Response(null, init);
+    assert.equal((await request("aplinka")).status, 503);
+  }
+  assert.equal(app.calls, 3);
   app.handler = () => {
-    t.mock.timers.tick(3200);
+    t.mock.timers.tick(14000);
     return new Response(null, { status: 502 });
   };
   assert.equal((await request("aplinka")).status, 503);
-  assert.equal(app.calls, 1);
+  assert.equal(app.calls, 4);
 });
 
 test("the compact fallback cannot serve a neighbour or extend a provider outage", async t => {

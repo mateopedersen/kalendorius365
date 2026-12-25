@@ -207,7 +207,7 @@ for legacy in legacy_pdfs + [name.removesuffix(".pdf") + ".webp" for name in leg
     assert (ROOT / "public" / original.lstrip("/")).is_file()
     expected_redirects[misread] = target
 old_assets = (ROOT / "data/legacy-browser-assets.txt").read_text().splitlines()
-assert len(set(old_assets)) == len(old_assets) == 13
+assert len(set(old_assets)) == len(old_assets) == 23
 for source in old_assets:
     target = "/assets/" + source.split("/", 4)[-1]
     assert not (ROOT / "public" / source[1:]).exists()
@@ -218,8 +218,11 @@ assert (ROOT / "public/pdf-kalendoriai/index.html").is_file()
 expected_redirects["/downloads/m"] = "/pdf-kalendoriai/"
 for stem in ["2028-met", "nemokamas-2028-met"]:
     expected_redirects[f"/downloads/metiniai/2028/{stem}"] = "/2028/#metiniai-sablonai"
+expected_redirects["/assets/data/manifest.json"] = "/assets/data/print-catalog.json"
+assert not (ROOT / "public/assets/data/manifest.json").exists()
+assert (ROOT / "public/assets/data/print-catalog.json").is_file()
 assert redirect_map == expected_redirects
-assert len(redirect_map) == 1586 + 2 * len(legacy_pdfs) + len(old_assets) + 3 <= 2000
+assert len(redirect_map) == 1586 + 2 * len(legacy_pdfs) + len(old_assets) + 4 <= 2000
 
 tree = ET.parse(ROOT / "public/sitemap.xml")
 image_locations = [element.text for element in tree.iter() if element.tag.endswith("}loc") and element.text and "/downloads/" in element.text]

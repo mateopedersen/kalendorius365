@@ -1,7 +1,7 @@
 import { rememberSupplement } from "../../lib/weather-page-cache.mjs";
 import { weatherPlaces } from "../../lib/weather-places.mjs";
 import { getPrecipitationOutlook } from "../../lib/precipitation-outlook.mjs";
-import { airCell, getAirConditions } from "../../lib/air-conditions.mjs";
+import { airCell, airQualityLayers, getAirConditions } from "../../lib/air-conditions.mjs";
 import { getOpenForecast, localHour, weatherDate } from "../../lib/weather-forecast.mjs";
 
 const inFlight = new Map();
@@ -17,13 +17,15 @@ async function publicWeatherFetch(url, options) {
   const retry = new URL(url);
   const compact = retry.origin === "https://api.met.no" &&
     retry.pathname === "/weatherapi/locationforecast/2.0/complete";
-  // MET's 6.5 s signal is shared. Leave at least 2.3 s for its smaller feed
-  // after the 200 ms pause. Other providers keep their one-second window.
-  const retryWithin = compact ? 4000 : 1000;
+  const cams = retry.origin === "https://eccharts.ecmwf.int" && retry.pathname === "/wms/" &&
+    retry.searchParams.get("request") === "GetFeatureInfo";
+  // The 6.5 s MET and 18 s CAMS deadlines include the second request.
+  // Reserve at least 2.3 s and 4.8 s respectively after the 200 ms pause.
+  const retryWithin = compact ? 4000 : cams ? 13000 : 1000;
   // Bound time to response headers, not the entire request. Cancel a
-  // stalled MET connection before trying compact under the original signal.
+  // stalled connection before trying a smaller feed under the original signal.
   // Keep the same signal on normal gateway retries and on streamed bodies.
-  const first = compact ? new AbortController() : null;
+  const first = compact || cams ? new AbortController() : null;
   const parent = options.signal;
   let stalled = false, timer;
   if (first) {
@@ -32,7 +34,7 @@ async function publicWeatherFetch(url, options) {
     timer = setTimeout(() => {
       stalled = true;
       first.abort();
-    }, 3700);
+    }, cams ? 12500 : 3700);
     options = { ...options, signal: first.signal };
   }
   try {
@@ -54,6 +56,11 @@ async function publicWeatherFetch(url, options) {
   // validation. A cached gateway failure on the full feed need not affect it.
   if (compact) {
     retry.pathname = "/weatherapi/locationforecast/2.0/compact";
+  } else if (cams) {
+    // Keep the grid and hour. Request the five pollutants without the six
+    // pollen layers. Missing pollen stays unavailable and expires in <= 5 min.
+    retry.searchParams.set("layers", airQualityLayers);
+    retry.searchParams.set("query_layers", airQualityLayers);
   }
   return fetch(retry, options);
 }
