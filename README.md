@@ -6,7 +6,7 @@ Lithuanian calendar and local-first planner. Existing Cloudflare Pages native Gi
 
 - Ruby **3.4.11**; Jekyll **4.4.1**, Bundler lockfile included.
 - Node **24** in release CI (22+ supported), native ES modules, no frontend framework. Pinned esbuild is a build dependency; no compiler is downloaded by visitors.
-- Print tooling: Python 3.12, `requirements-print.txt`, Poppler `pdftoppm` on PATH.
+- Print tooling: Python 3.12, `requirements-print.txt`, Poppler `pdftoppm` on PATH. Run pip from the project root with a C compiler and Python headers for the [Pillow security backport](scripts/pillow/README.md).
 
 ```sh
 bundle install
@@ -14,6 +14,7 @@ npm ci
 ruby scripts/prepare.rb
 python3 -m venv .venv
 .venv/bin/pip install -r requirements-print.txt
+.venv/bin/python scripts/pillow/verify.py
 K365_PYTHON=.venv/bin/python bundle exec ruby scripts/prints.rb samples
 # Visually inspect the two PDFs and actual 600-PPI proof PNGs, then:
 K365_PYTHON=.venv/bin/python bundle exec ruby scripts/prints.rb accept-samples

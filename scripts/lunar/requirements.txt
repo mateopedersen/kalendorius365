@@ -1,7 +1,8 @@
 astronomy-engine==2.1.19
 skyfield==1.55
 numpy==2.5.4
-Pillow==13.0.0
+# From the repository root: Pillow 13.0.0 with upstream GHSA-rr9w-vmjp-9cg9 fix.
+./scripts/pillow
 reportlab==4.4.9
 pypdf==7.4.2
 fonttools==4.67.0

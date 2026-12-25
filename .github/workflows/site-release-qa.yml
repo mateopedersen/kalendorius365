@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/site-release-qa.yml'
+      - 'requirements-print.txt'
       - 'package.json'
       - 'package-lock.json'
       - 'Gemfile'
@@ -42,7 +43,9 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
       - name: Install pinned Python release validators after Ruby setup
-        run: python3 -m pip install -r requirements-print.txt
+        run: |
+          python3 -m pip install -r requirements-print.txt
+          python3 scripts/pillow/verify.py --audit
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24.22.1'

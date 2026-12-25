@@ -33,7 +33,9 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
       - name: Install pinned Python validators used by the release build
-        run: python3 -m pip install -r requirements-print.txt
+        run: |
+          python3 -m pip install -r requirements-print.txt
+          python3 scripts/pillow/verify.py --audit
       - name: Install pinned module compiler
         run: npm ci --ignore-scripts
       - name: Build the current source before browser testing

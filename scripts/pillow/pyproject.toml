@@ -1,0 +1,9 @@
+[build-system]
+requires = ["packaging==26.4", "setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "backport"
+backend-path = ["."]
+
+[project]
+name = "pillow"
+version = "13.0.0+ghsa.rr9w.vmjp.9cg9"
+requires-python = ">=3.11"

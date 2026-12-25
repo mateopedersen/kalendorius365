@@ -46,7 +46,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install the pinned lunar image validator
-        run: python -m pip install --disable-pip-version-check Pillow==13.0.0
+        run: |
+          python3 -m pip install --disable-pip-version-check ./scripts/pillow
+          python3 scripts/pillow/verify.py --audit
       - name: Run offline source, content and atomic-publication tests
         run: python3 scripts/horoscopes/test_pipeline.py
       - name: Validate published data, workflow syntax and Ruby source
@@ -84,7 +86,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install the pinned lunar image validator
-        run: python -m pip install --disable-pip-version-check Pillow==13.0.0
+        run: |
+          python3 -m pip install --disable-pip-version-check ./scripts/pillow
+          python3 scripts/pillow/verify.py --audit
       - name: Determine whether today's Lithuanian set needs publication
         id: target
         run: python3 scripts/horoscopes/publish.py --check-date
