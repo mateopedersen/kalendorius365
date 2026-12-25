@@ -42,7 +42,7 @@ jobs:
         run: K365_LIGHTHOUSE_CLI="$RUNNER_TEMP/k365-lighthouse/node_modules/lighthouse/cli/index.js" node scripts/performance_audit.mjs
       - name: Preserve complete reports, traces and network logs
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: production-performance-${{ matrix.profile }}
           path: performance-results/
