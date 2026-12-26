@@ -956,7 +956,23 @@ function setup(root) {
   setForecastPeriod();
   renderWeekend();
   void loadForecast();
-  void loadRoads();
+  // The station feed is independent of today's forecast. Start near its
+  // panel or on explicit intent, including keyboard and fragment navigation.
+  const roads = root.querySelector("#orai-keliuose");
+  const roadLink = node("brief-road");
+  let roadsActive = !roads || typeof IntersectionObserver !== "function";
+  const ensureRoads = () => {
+    if (!document.hidden && refreshDue("keliu-orai")) void loadRoads();
+  };
+  if (!roadsActive) {
+    const observer = new IntersectionObserver(entries => {
+      roadsActive = entries.at(-1)?.isIntersecting === true;
+      if (roadsActive) ensureRoads();
+    }, { rootMargin: "480px 0px" });
+    observer.observe(roads);
+    for (const event of ["focus", "click", "pointerenter"]) roadLink.addEventListener(event, ensureRoads);
+  }
+  if (roadsActive || location.hash === "#orai-keliuose" || requestCache.has(requestKey("keliu-orai"))) void loadRoads();
   void loadRain();
   function refreshReadings() {
     if (document.hidden) return;
@@ -966,7 +982,7 @@ function setup(root) {
     else if (rainData && rainHour !== Math.floor(Date.now() / hourMs) * hourMs) renderRain();
     if (environmentActive && refreshDue("oru-prognoze", "aplinka")) void loadEnvironment();
     else if (environmentData && environmentHour !== Math.floor(Date.now() / hourMs) * hourMs) renderEnvironment();
-    if (refreshDue("keliu-orai")) void loadRoads(true);
+    if (roadsActive && refreshDue("keliu-orai")) void loadRoads(true);
   }
   setInterval(refreshReadings, 30_000);
   document.addEventListener("visibilitychange", refreshReadings);

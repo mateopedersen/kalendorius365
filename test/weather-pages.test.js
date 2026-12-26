@@ -352,3 +352,21 @@ test("rain equivalence includes two separate climate stations and an offline exa
     assert.ok(example.includes("bom.gov.au"));
   }
 });
+
+test("repeated weather pages reuse one immutable stylesheet and keep local comparisons in HTML", () => {
+  const built = readFileSync(new URL("../public/orai/index.html", import.meta.url), "utf8");
+  const shared = built.match(/<link rel="stylesheet" href="(\/assets\/releases\/[a-f0-9]+\/weather-atlas-shared\.css)"/)?.[1];
+  assert.ok(shared);
+  const css = readFileSync(new URL("../public" + shared, import.meta.url), "utf8");
+  for (const selector of [".wx-neighborhood", ".wx-place-links", ".wx-roads", ".wx-brief"]) assert.ok(css.includes(selector));
+  for (const route of ["akmeniu-10141", "trapikiskes-29335", "vilnius", "miestai", "savivaldybes"]) {
+    const page = renderWeatherPage(built, route, {}, Date.parse("2026-12-26T10:00:00Z"));
+    assert.ok(page.includes(shared));
+    assert.ok(!page.includes("<style data-route-css="));
+    if (route.includes("-")) {
+      assert.match(page, /Aukščių skirtumas skaičiuojamas/);
+      assert.match(page, /Apie -?\d+ m · (?:\d+ m (?:aukščiau|žemiau)|toks pat aukštis)/);
+      assert.match(page, /id="wx-brief-road"[^>]*>[\s\S]{0,90}Peržiūrėti artimiausių stotelių duomenis/);
+    }
+  }
+});

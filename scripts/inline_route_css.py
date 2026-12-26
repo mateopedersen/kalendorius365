@@ -83,6 +83,12 @@ def inline_page(path, css_cache, runtime_cache, prepared_cache=None, filtered_ca
  if '</style' in filtered.lower():raise ValueError('Unsafe HTML delimiter in CSS')
  sources=' '.join(context.styles)
  style='<style data-route-css="'+html.escape(sources,quote=True)+'">'+filtered+'</style>'
+ # One shell serves over 20,000 weather routes. Keep the filtered rules
+ # identical but let AssetRelease publish them once, under its immutable URL.
+ shared = path == PUBLIC/'orai/index.html'
+ if shared:
+  (PUBLIC/'assets/weather-atlas-shared.css').write_text(filtered)
+  style='<link rel="stylesheet" href="/assets/weather-atlas-shared.css">'
  inserted=False
  def replace_link(match):
   nonlocal inserted
@@ -96,7 +102,7 @@ def inline_page(path, css_cache, runtime_cache, prepared_cache=None, filtered_ca
  updated=re.sub(r'<link\b[^>]*>',replace_link,source,flags=re.I)
  if not inserted:raise ValueError('No stylesheet insertion point in '+str(path))
  path.write_text(updated)
- return {'path':path.relative_to(PUBLIC).as_posix(),'source_bytes':len(css.encode()),'route_bytes':len(filtered.encode()),'stylesheet_requests_removed':len(context.styles)}
+ return {'path':path.relative_to(PUBLIC).as_posix(),'source_bytes':len(css.encode()),'route_bytes':len(filtered.encode()),'stylesheet_requests_removed':len(context.styles)-int(shared)}
 
 def main():
  css_cache={p:p.read_text()for p in (PUBLIC/'assets').rglob('*.css')}
