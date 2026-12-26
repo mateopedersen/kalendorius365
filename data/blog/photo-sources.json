@@ -582,5 +582,41 @@
       "observation": "Daigykla fotografuota iš viršaus. Matomi tamsūs žemės kvadratėliai ir žali skirtingo dydžio skilčialapiai.",
       "scope": "Photograph, authorship, license and context"
     }
+  },
+  {
+    "slug": "zygiu-kalendorius-sestadieniais",
+    "id": 5933631,
+    "author": "Matthias Groeneveld",
+    "source": "https://www.pexels.com/photo/scenic-landscape-at-sunrise-5933631/",
+    "alt": "Saulės spinduliai krinta pro medžius į rūku padengtą pievą.",
+    "caption": "Rytas Dwingelo apylinkėse Nyderlanduose. Žygio nuotaiką iliustruojanti nuotrauka.",
+    "crop_center": [
+      0.5,
+      0.5
+    ],
+    "review": {
+      "method": "Direct pixel inspection of complete source contact sheet, then delivery crop inspection",
+      "reviewed_at": "2026-11-03",
+      "observation": "Saulės spinduliai krinta pro medžius į rūku padengtą pievą.",
+      "scope": "Visible subject and topic suitability; no depicted person endorsement or site ownership inferred."
+    }
+  },
+  {
+    "slug": "knygu-klubo-kalendorius",
+    "id": 5905436,
+    "author": "Katerina Holmes",
+    "source": "https://www.pexels.com/photo/school-desk-with-stationery-and-backpacks-on-chairs-5905436/",
+    "alt": "Sąsiuviniai ir knygos ant mokyklinio stalo, kuprinės ant kėdžių.",
+    "caption": "Knygos ir užrašai ant stalo. Susitikimo vietą galima pažymėti bendrame klubo kalendoriuje.",
+    "crop_center": [
+      0.5,
+      0.35
+    ],
+    "review": {
+      "method": "Direct pixel inspection of complete source contact sheet, then delivery crop inspection",
+      "reviewed_at": "2026-11-03",
+      "observation": "Sąsiuviniai ir knygos ant mokyklinio stalo, kuprinės ant kėdžių.",
+      "scope": "Visible subject and topic suitability; no depicted person endorsement or site ownership inferred."
+    }
   }
 ]

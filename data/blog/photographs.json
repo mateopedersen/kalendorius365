@@ -1415,5 +1415,103 @@
       }
     ],
     "changes": "Apkirpta santykiu 1200:630, sumažinta ir paruošta WebP formatu; pašalinti EXIF metaduomenys."
+  },
+  "zygiu-kalendorius-sestadieniais": {
+    "author": "Matthias Groeneveld",
+    "source": "https://www.pexels.com/photo/scenic-landscape-at-sunrise-5933631/",
+    "source_name": "Pexels",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "original_sha256": "98b18325b0a1cfc3a57b892e5807600877a049a0e93a481bfd410c166b7cfe9b",
+    "download_url": "https://images.pexels.com/photos/5933631/pexels-photo-5933631.jpeg?cs=srgb&fm=jpg&dl=pexels-photo-5933631.jpg",
+    "input_kind": "downloaded_original",
+    "input_sha256": "98b18325b0a1cfc3a57b892e5807600877a049a0e93a481bfd410c166b7cfe9b",
+    "spec_sha256": "cf01b23a0210e3244e90ae555168ec039e2ac723a45e9c84839e30457a46f09e",
+    "input_dimensions": [
+      5871,
+      3914
+    ],
+    "alt": "Saulės spinduliai krinta pro medžius į rūku padengtą pievą.",
+    "caption": "Rytas Dwingelo apylinkėse Nyderlanduose. Žygio nuotaiką iliustruojanti nuotrauka.",
+    "review": {
+      "method": "Direct pixel inspection of complete source contact sheet, then delivery crop inspection",
+      "reviewed_at": "2026-11-03",
+      "observation": "Saulės spinduliai krinta pro medžius į rūku padengtą pievą.",
+      "scope": "Visible subject and topic suitability; no depicted person endorsement or site ownership inferred.",
+      "input_sha256": "98b18325b0a1cfc3a57b892e5807600877a049a0e93a481bfd410c166b7cfe9b"
+    },
+    "variants": [
+      {
+        "src": "/assets/blog/photos/zygiu-kalendorius-sestadieniais-e3e0990dc17b1e1b-480.webp",
+        "width": 480,
+        "height": 252,
+        "bytes": 16744,
+        "sha256": "e3e0990dc17b1e1b7b4b94b531253b10d4d9b6ee50ce3cc1d097db0ebf69e2e5"
+      },
+      {
+        "src": "/assets/blog/photos/zygiu-kalendorius-sestadieniais-d55d0d0d9be05af7-800.webp",
+        "width": 800,
+        "height": 420,
+        "bytes": 44548,
+        "sha256": "d55d0d0d9be05af7b8144ab543314b0f150fe86edbbffaf1bfbfe78630d40799"
+      },
+      {
+        "src": "/assets/blog/photos/zygiu-kalendorius-sestadieniais-e1923cc33aff5e79-1200.webp",
+        "width": 1200,
+        "height": 630,
+        "bytes": 99080,
+        "sha256": "e1923cc33aff5e7928c0d21badcf5a1e2cd261583e8324264d5408b48c5a8c0e"
+      }
+    ],
+    "changes": "Apkirpta santykiu 1200:630, sumažinta ir paruošta WebP formatu; pašalinti EXIF metaduomenys."
+  },
+  "knygu-klubo-kalendorius": {
+    "author": "Katerina Holmes",
+    "source": "https://www.pexels.com/photo/school-desk-with-stationery-and-backpacks-on-chairs-5905436/",
+    "source_name": "Pexels",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "original_sha256": "2da74d4e706d4bcaaca01fea8a4bbe0638d0ae39d0906f7fdb4771377dad5602",
+    "download_url": "https://images.pexels.com/photos/5905436/pexels-photo-5905436.jpeg?cs=srgb&fm=jpg&dl=pexels-photo-5905436.jpg",
+    "input_kind": "downloaded_original",
+    "input_sha256": "2da74d4e706d4bcaaca01fea8a4bbe0638d0ae39d0906f7fdb4771377dad5602",
+    "spec_sha256": "4465bc3118228fd841ed8f15bbfd61db16c8239f8b57d1a5f6c918966c09795f",
+    "input_dimensions": [
+      4000,
+      6000
+    ],
+    "alt": "Sąsiuviniai ir knygos ant mokyklinio stalo, kuprinės ant kėdžių.",
+    "caption": "Knygos ir užrašai ant stalo. Susitikimo vietą galima pažymėti bendrame klubo kalendoriuje.",
+    "review": {
+      "method": "Direct pixel inspection of complete source contact sheet, then delivery crop inspection",
+      "reviewed_at": "2026-11-03",
+      "observation": "Sąsiuviniai ir knygos ant mokyklinio stalo, kuprinės ant kėdžių.",
+      "scope": "Visible subject and topic suitability; no depicted person endorsement or site ownership inferred.",
+      "input_sha256": "2da74d4e706d4bcaaca01fea8a4bbe0638d0ae39d0906f7fdb4771377dad5602"
+    },
+    "variants": [
+      {
+        "src": "/assets/blog/photos/knygu-klubo-kalendorius-ce0479838728b0db-480.webp",
+        "width": 480,
+        "height": 252,
+        "bytes": 18368,
+        "sha256": "ce0479838728b0db6497c0176e78d01caee1674a9305aabaac5ee742560f6b2d"
+      },
+      {
+        "src": "/assets/blog/photos/knygu-klubo-kalendorius-95a27ef3f54b9972-800.webp",
+        "width": 800,
+        "height": 420,
+        "bytes": 37674,
+        "sha256": "95a27ef3f54b9972a29f7c688b733f5d00228b037386fe962adf54b251724da4"
+      },
+      {
+        "src": "/assets/blog/photos/knygu-klubo-kalendorius-3d8cdc5641f662b1-1200.webp",
+        "width": 1200,
+        "height": 630,
+        "bytes": 75458,
+        "sha256": "3d8cdc5641f662b1bef6ff094c863833417f591e11203be2b2ed091e2a5f3a3f"
+      }
+    ],
+    "changes": "Apkirpta santykiu 1200:630, sumažinta ir paruošta WebP formatu; pašalinti EXIF metaduomenys."
   }
 }

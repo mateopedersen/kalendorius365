@@ -1,0 +1,1 @@
+import{filterPixels as s}from"/assets/releases/618144ad8025a222c946/calendar-editor-release-b65b5141f259/filters.js";self.onmessage=({data:f})=>{const e=new Uint8ClampedArray(f.buffer);s(e,f.photo),self.postMessage(e.buffer,[e.buffer])};

@@ -1,5 +1,5 @@
 {
-  "pages": 1931,
+  "pages": 1933,
   "method": "Full-route CSS with runtime classes and print rules; no hidden content",
   "results": [
     {
@@ -471,6 +471,12 @@
       "stylesheet_requests_removed": 7
     },
     {
+      "path": "blogas/knygu-klubo-kalendorius/index.html",
+      "source_bytes": 381444,
+      "route_bytes": 135965,
+      "stylesheet_requests_removed": 7
+    },
+    {
       "path": "blogas/menesio-ar-metu-kalendorius/index.html",
       "source_bytes": 381444,
       "route_bytes": 136824,
@@ -532,6 +538,12 @@
     },
     {
       "path": "blogas/vilniaus-knygu-muge-2027-lankytojo-planas/index.html",
+      "source_bytes": 381444,
+      "route_bytes": 136039,
+      "stylesheet_requests_removed": 7
+    },
+    {
+      "path": "blogas/zygiu-kalendorius-sestadieniais/index.html",
       "source_bytes": 381444,
       "route_bytes": 136039,
       "stylesheet_requests_removed": 7
