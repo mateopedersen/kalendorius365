@@ -83,13 +83,13 @@
     },
     {
       "path": "/assets/monthly-holidays.css",
-      "source_bytes": 27554,
-      "generated_bytes": 26746
+      "source_bytes": 30243,
+      "generated_bytes": 29382
     },
     {
       "path": "/assets/namedays.css",
-      "source_bytes": 15218,
-      "generated_bytes": 14487
+      "source_bytes": 16408,
+      "generated_bytes": 15640
     },
     {
       "path": "/assets/planner-studio.css",
@@ -123,8 +123,8 @@
     },
     {
       "path": "/assets/shell/civic.css",
-      "source_bytes": 12866,
-      "generated_bytes": 12311
+      "source_bytes": 13749,
+      "generated_bytes": 13211
     },
     {
       "path": "/assets/shell/date-story.css",
@@ -162,6 +162,11 @@
       "generated_bytes": 5951
     },
     {
+      "path": "/assets/shell/moon-visits.css",
+      "source_bytes": 1912,
+      "generated_bytes": 1911
+    },
+    {
       "path": "/assets/shell/occasion-calendar.css",
       "source_bytes": 5061,
       "generated_bytes": 4866
@@ -178,8 +183,8 @@
     },
     {
       "path": "/assets/shell/purpose.css",
-      "source_bytes": 14223,
-      "generated_bytes": 13725
+      "source_bytes": 17385,
+      "generated_bytes": 16796
     },
     {
       "path": "/assets/shell/school-planner.css",
@@ -208,8 +213,8 @@
     },
     {
       "path": "/assets/shell/weather-atlas.css",
-      "source_bytes": 65582,
-      "generated_bytes": 62440
+      "source_bytes": 69487,
+      "generated_bytes": 66277
     },
     {
       "path": "/assets/shell/weekend-guide.css",

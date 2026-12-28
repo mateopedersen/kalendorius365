@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kalendorius365//2027 Lietuvos datos//LT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2027 m. Lietuvių kalba iš namų į biblioteką
+BEGIN:VEVENT
+UID:2027-mother-language@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Tarptautinė gimtosios kalbos diena
+DESCRIPTION:Tarptautinė diena. UNESCO kalendorinė data skirta kalbų įva
+ irovei ir daugiakalbystei.
+URL:https://kalendorius365.lt/sventes/2027/vasaris/#ivykis-mother-language
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-book-carriers@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:Knygnešio diena
+DESCRIPTION:Kultūrinė ar religinė tradicija. Lietuvoje minima knygnešys
+ tės atminimo diena\; jos nelaikome įstatymo nustatyta nedarbo diena.
+URL:https://kalendorius365.lt/sventes/2027/kovas/#ivykis-book-carriers
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-world-book@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:Pasaulinė knygos ir autorių teisių diena
+DESCRIPTION:Tarptautinė diena. UNESCO diena\, skirta skaitymui\, knygoms i
+ r autorių teisėms.
+URL:https://kalendorius365.lt/sventes/2027/balandis/#ivykis-world-book
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-comm-037@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:Spaudos atgavimo\, kalbos ir knygos diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuviškai spaudai\, kalbai ir
+  knygai skirta diena.
+URL:https://kalendorius365.lt/sventes/2027/geguze/#ivykis-comm-037
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-comm-063@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270811
+SUMMARY:Lituanistinės mokyklos diena
+DESCRIPTION:Atmintina diena · įstatymas. Lituanistinei mokyklai skirta Li
+ etuvos atmintina diena.
+URL:https://kalendorius365.lt/sventes/2027/rugpjutis/#ivykis-comm-063
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

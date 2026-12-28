@@ -21,12 +21,29 @@
   </header>
 
   <nav class="civic-nav" aria-label="Šio puslapio skyriai">
+    {% if guide.transition %}<a href="#pakeitimai">2027 m. pokyčiai</a>{% endif %}
     {% if page.civic != 'hub' %}<a href="/ismokos/">Visos išmokos</a>{% endif %}
     {% if page.civic == 'hub' %}<a href="#mokejimai">Mokėjimų kalendorius</a><a href="#kita-parama">Kita parama</a><a href="#priminimas">Mano priminimas</a>
     {% elsif page.civic == 'tax' %}<a href="#skaiciuoti">Atlyginimas ir GPM</a><a href="#pvm">PVM</a>
     {% elsif page.civic == 'pension' %}<a href="#skaiciuoti">Pensijos data</a><a href="#mokejimai">Pensijų mokėjimas</a>{% endif %}
     <a href="#prasymas">Kaip kreiptis</a><a href="#klausimai">Dažniausi klausimai</a><a href="#saltiniai">Šaltiniai</a>
   </nav>
+
+  {% if guide.transition %}
+  {% assign change = guide.transition %}
+  {% assign origin = civic.sources[change.source] %}
+  <section class="civic-section civic-transition" id="pakeitimai" aria-labelledby="pokyciai-title">
+    <h2 id="pokyciai-title">{{ change.title | escape }}</h2>
+    <p>{{ change.lead | escape }}</p>
+    <table>
+      <caption>{{ change.caption | escape }}</caption>
+      <thead><tr>{% for label in change.labels %}<th scope="col">{{ label | escape }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in change.rows %}<tr><th scope="row">{{ row[0] | escape }}</th><td>{{ row[1] | escape }}</td></tr>{% endfor %}</tbody>
+    </table>
+    <p>{{ change.foot | escape }}</p>
+    <p>Pokyčiai patikrinti <time datetime="2026-12-28">2026 m. gruodžio 28 d.</time> pagal <a href="{{ origin[1] | escape }}">įstatymą Nr. XV-1330</a> ir <a href="{{ civic.sources.soc2027[1] | escape }}">ministerijos paaiškinimą</a>.</p>
+  </section>
+  {% endif %}
 
   {% if page.civic == 'hub' %}
   {% include civic/hub.html %}

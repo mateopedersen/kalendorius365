@@ -1,10 +1,12 @@
 import './calendar-downloads.js';
+import { setupPostcard } from './nameday-card.js';
 import { addDays, today, formatDate, weekday, monthLength, countNoun } from './calendar.js';
 import { buildIndex, searchNames, validOccurrence, nextOccurrence, nameDayEvent, weekDates, sanitizeFavoriteNames, favoriteNameDayEvents } from './namedays-engine.js';
 import { Store } from './storage.js';
 import { exportICS } from './ics.js';
 
 const root=document.querySelector('[data-namedays-source]');
+if (root) setupPostcard(root);
 const $=(s)=>root.querySelector(s);
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const monthNames=['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'];

@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kalendorius365//2028 Lietuvos datos//LT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2028 m. Penki susitikimai šeimos albumui
+BEGIN:VEVENT
+UID:2028-stat-mothers@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20280507
+DTEND;VALUE=DATE:20280508
+SUMMARY:Motinos diena
+DESCRIPTION:Šventinė diena · DK 123 str. Motinos diena Lietuvoje minima 
+ pirmąjį gegužės sekmadienį\; konkreti data priklauso nuo metų.
+URL:https://kalendorius365.lt/sventes/2028/geguze/#ivykis-stat-mothers
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-stat-fathers@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20280604
+DTEND;VALUE=DATE:20280605
+SUMMARY:Tėvo diena
+DESCRIPTION:Šventinė diena · DK 123 str. Tėvo diena Lietuvoje minima pi
+ rmąjį birželio sekmadienį\, todėl tiksli data kasmet keičiasi.
+URL:https://kalendorius365.lt/sventes/2028/birzelis/#ivykis-stat-fathers
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-comm-053@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20280701
+DTEND;VALUE=DATE:20280702
+SUMMARY:Giminių diena
+DESCRIPTION:Atmintina diena · įstatymas. Giminystės ryšiams skirta kiln
+ ojamoji data – pirmasis liepos šeštadienis.
+URL:https://kalendorius365.lt/sventes/2028/liepa/#ivykis-comm-053
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-comm-068@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20280903
+DTEND;VALUE=DATE:20280904
+SUMMARY:Senelių diena
+DESCRIPTION:Atmintina diena · įstatymas. Seneliams skirta kilnojamoji dat
+ a – pirmasis rugsėjo sekmadienis.
+URL:https://kalendorius365.lt/sventes/2028/rugsejis/#ivykis-comm-068
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-stat-christmas-eve@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20281224
+DTEND;VALUE=DATE:20281225
+SUMMARY:Kūčių diena
+DESCRIPTION:Šventinė diena · DK 123 str. Kūčios – gruodžio 24-osios
+  vakaro šeimos susibūrimas\, kurio kalendorinė diena Lietuvoje įtraukt
+ a į DK švenčių sąrašą.
+URL:https://kalendorius365.lt/sventes/2028/gruodis/#ivykis-stat-christmas-e
+ ve
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

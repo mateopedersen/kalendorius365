@@ -29,3 +29,7 @@ site/assets/namedays-ics/*.ics binary
 public/assets/namedays-ics/*.ics binary
 /site/assets/shopping/*.ics -text whitespace=cr-at-eol
 /public/assets/shopping/*.ics -text whitespace=cr-at-eol
+
+# Preserve UTF-8 line folds and CRLF in the observing calendar downloads.
+site/assets/menulio-stebejimai/*.ics binary
+public/assets/menulio-stebejimai/*.ics binary

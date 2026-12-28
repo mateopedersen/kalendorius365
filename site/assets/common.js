@@ -269,7 +269,9 @@ if (siteSearch && siteSearchResults && headerSearch) {
       if (!items.length) {
         const message = document.createElement("p");
         message.className = "header-search-empty";
-        message.textContent = "Rezultatų nėra. Bandykite kitą žodį arba datą.";
+        message.textContent = "Įprastoje paieškoje nerasta. Pabandykite ieškoti teksto ištraukose.";
+        allSearchResults.href += "&skiltis=readings";
+        allSearchResults.textContent = "Ieškoti skaitinių tekste";
         siteSearchResults.prepend(message);
       }
       if (catalogue.weatherUnavailable) {

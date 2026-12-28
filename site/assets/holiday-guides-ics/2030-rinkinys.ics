@@ -1,0 +1,66 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kalendorius365//2030 Lietuvos datos//LT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2030 m. Kaip skaityti valstybės dokumentus
+BEGIN:VEVENT
+UID:2030-stat-restoration@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300216
+DTEND;VALUE=DATE:20300217
+SUMMARY:Lietuvos valstybės atkūrimo diena
+DESCRIPTION:Šventinė diena · DK 123 str. Vasario 16-ąją minima Lietuvo
+ s valstybės atkūrimo diena ir 1918 m. Lietuvos Tarybos paskelbtas neprik
+ lausomos valstybės atkūrimo aktas.
+URL:https://kalendorius365.lt/sventes/2030/vasaris/#ivykis-stat-restoration
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-independence@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300311
+DTEND;VALUE=DATE:20300312
+SUMMARY:Lietuvos nepriklausomybės atkūrimo diena
+DESCRIPTION:Šventinė diena · DK 123 str. Kovo 11-ąją minima 1990 m. Li
+ etuvos Respublikos Aukščiausiosios Tarybos priimto nepriklausomybės atk
+ ūrimo akto sukaktis.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-stat-independence
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-042@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300515
+DTEND;VALUE=DATE:20300516
+SUMMARY:Steigiamojo Seimo susirinkimo diena\, Respublikos diena\, Tarptauti
+ nė šeimos diena
+DESCRIPTION:Atmintina diena · įstatymas. Vieną datą dalijasi Steigiamoj
+ o Seimo\, Respublikos ir šeimos dienų temos.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-042
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-un-membership@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300917
+DTEND;VALUE=DATE:20300918
+SUMMARY:Lietuvos įstojimo į Jungtines Tautas diena
+DESCRIPTION:Atmintina diena · įstatymas. Primena Lietuvos priėmimą į J
+ ungtines Tautas 1991 m. rugsėjo 17 d.
+URL:https://kalendorius365.lt/sventes/2030/rugsejis/#ivykis-comm-un-members
+ hip
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-086@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301025
+DTEND;VALUE=DATE:20301026
+SUMMARY:Konstitucijos diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos Konstitucijai skirta di
+ ena\; ji nėra papildoma nedarbo diena.
+URL:https://kalendorius365.lt/sventes/2030/spalis/#ivykis-comm-086
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

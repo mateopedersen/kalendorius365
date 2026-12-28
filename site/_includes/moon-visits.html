@@ -1,0 +1,43 @@
+{% if decision.visit %}
+  {% assign visit = decision.visit %}
+  <div class="sky-stop" id="stebejimas">
+    <svg viewBox="0 0 120 120" width="112" height="112" aria-hidden="true" focusable="false">
+      <circle cx="60" cy="60" r="44" stroke="#81a9ae" fill="#f7fbfb"/>
+      <circle cx="60" cy="60" r="29" stroke="#bbcfd0" fill="none" stroke-dasharray="3,3"/>
+      <path d="M60 16v88M16 60h88" stroke="#bfd2d4" fill="none"/>
+      <g fill="#254650" font-size="12" font-weight="700" text-anchor="middle">
+        <text x="60" y="12">Š</text><text x="112" y="64">R</text>
+        <text x="60" y="118">P</text><text x="8" y="64">V</text>
+      </g>
+      <g transform="rotate({{ visit.positions[0] }} 60 60)">
+        <path d="M60 60V23" stroke="#13514d" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="60" cy="23" r="6" stroke="#7d5212" stroke-width="1.6" fill="#ffd580"/>
+      </g>
+      <circle cx="60" cy="60" r="3.5" fill="#13514d"/>
+    </svg>
+    <div class="sky-stop__details">
+      <h3>{{ visit.name | escape }} · <time datetime="{{ visit.day }}">{{ visit.label }}</time></h3>
+      <p><strong>{{ visit.from }}–{{ visit.until }} Lietuvos laiku</strong> · pradžioje apšviesta apie {{ visit.lit }} % disko.</p>
+      <p>Pradžios kryptis {{ visit.positions[0] }}° nuo šiaurės pagal laikrodžio rodyklę. Aukštis virš horizonto {{ visit.positions[1] }}°.</p>
+      <p>Savarankiškam stebėjimui rinkitės atvirą vietą. Prieš išvykdami patikrinkite <a href="/orai/{{ visit.weather }}/">orus {{ visit.locative | escape }}</a>.</p>
+    </div>
+    <a class="sky-get" href="{{ visit.calendar }}" download>Į kalendorių (ICS)</a>
+  </div>
+{% elsif decision.visits %}
+  <div class="sky-selection" id="stebejimas">
+    <h3>Po pusvalandį po atviru dangumi kas mėnesį</h3>
+    <p>Pasirinkite miestą ir datą. Atsivers stebėjimo užduotis su Mėnulio kryptimi ir vietos prognozės nuoroda. Laikas nurodytas Lietuvoje.</p>
+    <ul>{% for visit in decision.visits %}
+      <li><a href="{{ visit.url }}#skaitytojui"><strong>{{ visit.name | escape }}</strong> <time datetime="{{ visit.day }}">{{ visit.day | slice: 5, 5 }} · {{ visit.from }}</time></a></li>
+    {% endfor %}</ul>
+    <a class="sky-get" href="{{ decision.visits_calendar }}" download>Atsisiųsti 12 stebėjimų (ICS)</a>
+  </div>
+{% elsif decision.visits_years %}
+  <div class="sky-selection" id="stebejimas">
+    <h3>48 miestai ir 48 stebėjimo užduotys</h3>
+    <p>Atverkite norimų metų planą ir išsirinkite vieną pusvalandį arba į savo kalendorių įsikelkite visus metų stebėjimus. Tai pasiūlymai individualiai išvykai.</p>
+    <ul>{% for pack in decision.visits_years %}
+      <li><a href="{{ pack.path }}#stebejimas">{{ pack.year }} m. planas</a> <a href="{{ pack.link }}" download>{{ pack.year }} m. (ICS)</a></li>
+    {% endfor %}</ul>
+  </div>
+{% endif %}

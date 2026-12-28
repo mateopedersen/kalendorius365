@@ -776,7 +776,7 @@
   {
     "route": "/horoskopai/istorija/",
     "added_words": 67,
-    "sha256": "520d18f236796e4063c657de1821bfabb61ce8f323b83472c3f67e3cb6a3a6f5",
+    "sha256": "ce90b834dcb96f00d417000977aa14c176009160ca12a5a0b1e81db2bc0137d1",
     "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
   },
   {
@@ -4398,6 +4398,78 @@
     "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
   },
   {
+    "route": "/horoskopai/avinas/2026-12-17/v-821c6aea431c9883/",
+    "added_words": 59,
+    "sha256": "69409bc447d46b5153c6efbaffd64bbd545efff74d95ba48f38e111b9e453c03",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/avinas/2026-12-18/v-29db759ab1723177/",
+    "added_words": 59,
+    "sha256": "c12c8477ad70adc535cd9320fb366fc29ab1c758d77819a748fe26d7d80cbc69",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/avinas/2026-12-19/v-ac0dce3457daf342/",
+    "added_words": 60,
+    "sha256": "894c3762d81423b9630d54f241150f489a70de79ee5fb8981ce2ff77fb4cf776",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/avinas/2026-12-20/v-362178f92e660727/",
+    "added_words": 59,
+    "sha256": "47945ff26408f0706ca37e3415b4a87d5183a7cda8a894ac63f72c74a303aedd",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/avinas/2026-12-21/v-49195ea5bb4851ce/",
+    "added_words": 59,
+    "sha256": "e136e4f4a8553288d93e81cd385e0710af78028237ca0e6dd08748178b98cf98",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/avinas/2026-12-22/v-886aa50d8556c48b/",
+    "added_words": 59,
+    "sha256": "32c96d40e5cda345ce8b768b46c497deb815ee62b7143fee96f7455a46a7e871",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/avinas/2026-12-23/v-211a2c14fabcb5fb/",
+    "added_words": 59,
+    "sha256": "c7d92159308a5ce9fc6896b0580d1d5b5dc54896d819ebf7b32c1d074c349eb9",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/avinas/2026-12-24/v-7f760b2b859e8b98/",
+    "added_words": 59,
+    "sha256": "f0c6e520f60af5c748e260c1b55399e31b52d4da607893a0225099d517f29950",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/avinas/2026-12-25/v-7f15439a52131827/",
+    "added_words": 59,
+    "sha256": "268a41cf0a686d7d85a00639e2abc40f440c8dc5fb8dbbb00735cd739f500713",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/avinas/2026-12-26/v-fa978c3eb69a5d46/",
+    "added_words": 60,
+    "sha256": "72a4a213c643011fbc09d274737ab5fbe21ab02f4db65dcabd384abd0b924bb4",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/avinas/2026-12-27/v-9d8b23f5a7513529/",
+    "added_words": 59,
+    "sha256": "63c6690390d0aa0d7de9e2560ce10d5053378741365eda47585674ba2fe752b9",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/avinas/2026-12-28/v-e0a9d0cf52633717/",
+    "added_words": 60,
+    "sha256": "0454b0981c649d506490c7a21f07d7b164921ff58d90b0a87bd41d22d17db6ca",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
     "route": "/horoskopai/dvyniai/2026-10-20/v-a7f7b518d5b98431/",
     "added_words": 60,
     "sha256": "37c50588583911805612831ce0e5c8a59fbf2cb415249b4093986849484496f7",
@@ -4737,6 +4809,78 @@
     "route": "/horoskopai/dvyniai/2026-12-16/v-14b593642c457eef/",
     "added_words": 59,
     "sha256": "2310028f175ef1b0c68498a98f3fc6d236e07d317d97a52e5265a692c72b3f70",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/dvyniai/2026-12-17/v-821c6aea431c9883/",
+    "added_words": 59,
+    "sha256": "1b8cf02a8223cf93fa9b12f8fd16d1b903abe08656c83313c487448334872a40",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/dvyniai/2026-12-18/v-29db759ab1723177/",
+    "added_words": 59,
+    "sha256": "68d438caec25980f39fd9e0b6aa9fa9685c379668955a3a31259f7c70e20e1e5",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/dvyniai/2026-12-19/v-ac0dce3457daf342/",
+    "added_words": 60,
+    "sha256": "eb187443e6f5df5990105b47f71d2728a70ae0f79bd7d94bb51faa73076bec00",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/dvyniai/2026-12-20/v-362178f92e660727/",
+    "added_words": 59,
+    "sha256": "e9ab2a1408e65f49b584b80684db238d2e67c9201a5f879378e7d0db5a66106d",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/dvyniai/2026-12-21/v-49195ea5bb4851ce/",
+    "added_words": 59,
+    "sha256": "27dc793c37e8e6364f607da463f90ee11b8898c66ee2e0b6f7cd3e7a64b9bed6",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/dvyniai/2026-12-22/v-886aa50d8556c48b/",
+    "added_words": 59,
+    "sha256": "0e2a6948ea39c4d9c62a6849c451c9b1332225af7e61c45a2f16daa90555255b",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/dvyniai/2026-12-23/v-211a2c14fabcb5fb/",
+    "added_words": 59,
+    "sha256": "9f5243b447b12362b955bd93251371d691bd714fcc2be52e6eacc9077d7a7691",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/dvyniai/2026-12-24/v-7f760b2b859e8b98/",
+    "added_words": 59,
+    "sha256": "6ba8eb28d1250fd9d13388e5c8181e125a466f29e4ed7c94d1674744187fbc1b",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/dvyniai/2026-12-25/v-7f15439a52131827/",
+    "added_words": 59,
+    "sha256": "a1abb34bbb5edc15aa9ca4f129d7ee4b729a556948c12470669662fe01cc19a8",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/dvyniai/2026-12-26/v-fa978c3eb69a5d46/",
+    "added_words": 60,
+    "sha256": "1fa7e4f604e74219acb683b1d95c3ad43b7e13ea80cf918dc1170778588795fa",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/dvyniai/2026-12-27/v-9d8b23f5a7513529/",
+    "added_words": 59,
+    "sha256": "adefe32e692093094404c2bc55a259027f064d9c8e4819605a0ec7dc847e018c",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/dvyniai/2026-12-28/v-e0a9d0cf52633717/",
+    "added_words": 60,
+    "sha256": "ed2d6ce97ec8b38840a42dba3b49e36115ec12d25090edefef5374494d065a9e",
     "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
   },
   {
@@ -5082,6 +5226,78 @@
     "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
   },
   {
+    "route": "/horoskopai/jautis/2026-12-17/v-821c6aea431c9883/",
+    "added_words": 59,
+    "sha256": "c8eb51f08bab8507ce200f184d88abd54e4667c186b8ea15c31739030fe7c72a",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/jautis/2026-12-18/v-29db759ab1723177/",
+    "added_words": 59,
+    "sha256": "70e9384781fc9bb82e0c430554f227cb7fa070eb3b97f55b42c345b5b2964af1",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/jautis/2026-12-19/v-ac0dce3457daf342/",
+    "added_words": 60,
+    "sha256": "dd2d45b8473f530ee19a3b696ebadabbd4d7f57400806751827f8e4dd2aab000",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/jautis/2026-12-20/v-362178f92e660727/",
+    "added_words": 59,
+    "sha256": "60af009bb61164e6f8573d68fb172bdc52abf2a041a19bcb843e80558d04bd89",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/jautis/2026-12-21/v-49195ea5bb4851ce/",
+    "added_words": 59,
+    "sha256": "00f9e4ec30dc4343db54b1161516e794e5bcd02842dea69fe0f75cfc60966b67",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/jautis/2026-12-22/v-886aa50d8556c48b/",
+    "added_words": 59,
+    "sha256": "1f897e9f4fd8157dbb2dcc79232ca254872e6112dbdd1b7bdbe3c95d5916d040",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/jautis/2026-12-23/v-211a2c14fabcb5fb/",
+    "added_words": 59,
+    "sha256": "ad06085ff88c8752690a581f5feb8c9f5ca2dfb1741685dc5c622b73495b0813",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/jautis/2026-12-24/v-7f760b2b859e8b98/",
+    "added_words": 59,
+    "sha256": "6452be0751ba32d097b271e6cc9e471a4dae4f40fa04432bd88ae6a59d0a711a",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/jautis/2026-12-25/v-7f15439a52131827/",
+    "added_words": 59,
+    "sha256": "81583fd91e2e495436dd38cfe5128aebe6dffb30ddcf0415b4ee0dc1e0846ce0",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/jautis/2026-12-26/v-fa978c3eb69a5d46/",
+    "added_words": 60,
+    "sha256": "d3cae7c528b683cd441f35ea5431e75baec9804bcf498818ab1d71b2ea15b2a1",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/jautis/2026-12-27/v-9d8b23f5a7513529/",
+    "added_words": 59,
+    "sha256": "af233be5c6f23429101f7e52e66fcef801836c23df2fa47ff897f3ad3fe49141",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/jautis/2026-12-28/v-e0a9d0cf52633717/",
+    "added_words": 60,
+    "sha256": "0d9426c559200ab0e92ac94efe340d6a1771c7d9554159f7e36d979d84b7657d",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
     "route": "/horoskopai/liutas/2026-10-20/v-a7f7b518d5b98431/",
     "added_words": 60,
     "sha256": "986c62c0f31be28227e3c3385558c8d4125c924319f3c982950153ce4e309e27",
@@ -5421,6 +5637,78 @@
     "route": "/horoskopai/liutas/2026-12-16/v-14b593642c457eef/",
     "added_words": 59,
     "sha256": "c9b3771ca7e308b1f2ea943313202510acb16e69cc53b7e3e7bd78739ac35c62",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/liutas/2026-12-17/v-821c6aea431c9883/",
+    "added_words": 59,
+    "sha256": "0e206f95799fbae7e96a1656b0967b255f9e5f8a16457b61d47e55b9d5b61a81",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/liutas/2026-12-18/v-29db759ab1723177/",
+    "added_words": 59,
+    "sha256": "46985f19396ae21afbf37513e0f6689335dc88d06356e016176c5da79df2044b",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/liutas/2026-12-19/v-ac0dce3457daf342/",
+    "added_words": 60,
+    "sha256": "799a0dd6ed16933af460b513c1f13ad6d99dd212edc46c9f9d412f5b2fb341a5",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/liutas/2026-12-20/v-362178f92e660727/",
+    "added_words": 59,
+    "sha256": "1ae1b940a9ebc33266d1e5f04d4b244da8af5e22c4373c19257c4858c2c8fd4d",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/liutas/2026-12-21/v-49195ea5bb4851ce/",
+    "added_words": 59,
+    "sha256": "e9c14008af8b1b06e3837f087292cbedc31d13bbd657ee50d46995584e751a97",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/liutas/2026-12-22/v-886aa50d8556c48b/",
+    "added_words": 59,
+    "sha256": "433b4b86b809679f77e406bfe987b217d5fd8fb4cc0123877ea51fcb433643db",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/liutas/2026-12-23/v-211a2c14fabcb5fb/",
+    "added_words": 59,
+    "sha256": "973fa2be52df2a02d90b42ba700b2420526eb65217bbf8d9cac8a47378116343",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/liutas/2026-12-24/v-7f760b2b859e8b98/",
+    "added_words": 59,
+    "sha256": "a2d211f4ab8b553f16ed2a69d6264db2f269830ac9b396f83c828782d415d1cf",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/liutas/2026-12-25/v-7f15439a52131827/",
+    "added_words": 59,
+    "sha256": "4e41effcc713a9f49b9e1b8d0232395a7e82ad54d617da4f1c4c0932af04623d",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/liutas/2026-12-26/v-fa978c3eb69a5d46/",
+    "added_words": 60,
+    "sha256": "62dfd3ba41e4a5e1b5cbde029a3184a833533fd8ce43a9d43a12178115b8fa6f",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/liutas/2026-12-27/v-9d8b23f5a7513529/",
+    "added_words": 59,
+    "sha256": "2f8f01d8158fad97d158f4df9c0095e690bebcffcdf665371ed785141f0d255a",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/liutas/2026-12-28/v-e0a9d0cf52633717/",
+    "added_words": 60,
+    "sha256": "ad7c6c7c73652ff28d981f5a08a2da95e56189649155da6a6c481b96b0231464",
     "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
   },
   {
@@ -5766,6 +6054,78 @@
     "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
   },
   {
+    "route": "/horoskopai/mergele/2026-12-17/v-821c6aea431c9883/",
+    "added_words": 59,
+    "sha256": "d5e46d4633e21be200953cb42b01b464d2bca53f1696fe1fd9d20f4d989ba5d3",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/mergele/2026-12-18/v-29db759ab1723177/",
+    "added_words": 59,
+    "sha256": "386c3214b90b5628bccab72c6a73338e4c93e4be00669ab1d9b2c3fa46bf0356",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/mergele/2026-12-19/v-ac0dce3457daf342/",
+    "added_words": 60,
+    "sha256": "f0db92dc7e324665cdf5be2cbb1ce006918af6d5f91e2b1f76ed0751ead8454b",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/mergele/2026-12-20/v-362178f92e660727/",
+    "added_words": 59,
+    "sha256": "aef44c58e0058c785ebb5d8ee0145968b9bddd2aa96de153772b7ea8486aa82b",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/mergele/2026-12-21/v-49195ea5bb4851ce/",
+    "added_words": 59,
+    "sha256": "2b88bb2a3ec7450e61e7f56a71be321593e2960d18ecf2a7ca25d90d901e91d0",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/mergele/2026-12-22/v-886aa50d8556c48b/",
+    "added_words": 59,
+    "sha256": "7a73adb267f7642daa916a25496e08df6f64667b5c2c2eb4290ef02fe1addde2",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/mergele/2026-12-23/v-211a2c14fabcb5fb/",
+    "added_words": 59,
+    "sha256": "044820972b1d3e013082fb22b62da8bdd3fb8ce7dee68a51d570feb4260af8b6",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/mergele/2026-12-24/v-7f760b2b859e8b98/",
+    "added_words": 59,
+    "sha256": "ec1a3bcdc4c55d5c3ddf1b3ba7a4c94e4c24abae40f93ecb27140062a421b301",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/mergele/2026-12-25/v-7f15439a52131827/",
+    "added_words": 59,
+    "sha256": "52804909d8a9d08429c0bbf333ba56b2a1c961310668ffe5d3f438dd8a68df7a",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/mergele/2026-12-26/v-fa978c3eb69a5d46/",
+    "added_words": 60,
+    "sha256": "307a5bc58804405107617455b040aa5ce2c09006c02499f447cee53f74094b54",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/mergele/2026-12-27/v-9d8b23f5a7513529/",
+    "added_words": 59,
+    "sha256": "088d193c896012db3575131c9f39f9868357e4b99a73da4dfc72ccc1f45ae6b8",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/mergele/2026-12-28/v-e0a9d0cf52633717/",
+    "added_words": 60,
+    "sha256": "940b6e7e56757cc30d07e81840d46549968b5cbe856972c87f56e0d4365be4a6",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
     "route": "/horoskopai/oziaragis/2026-10-20/v-a7f7b518d5b98431/",
     "added_words": 60,
     "sha256": "71f596e1f019569abe31dfb08cc3fdd8709625cb54b7555489c7331aeb822d46",
@@ -6105,6 +6465,78 @@
     "route": "/horoskopai/oziaragis/2026-12-16/v-14b593642c457eef/",
     "added_words": 59,
     "sha256": "4b1419830fbea8dcaeff8ff75bf09af296ff261cb855ad699b2d7fd2ec4429ed",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/oziaragis/2026-12-17/v-821c6aea431c9883/",
+    "added_words": 59,
+    "sha256": "70797a8aed6dedc9de238c029c1400113310825edec7b176667580d0172076a8",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/oziaragis/2026-12-18/v-29db759ab1723177/",
+    "added_words": 59,
+    "sha256": "6074f76d12d94e74df79106ea312e4bad3a739d90db066cebfcd9133cabca949",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/oziaragis/2026-12-19/v-ac0dce3457daf342/",
+    "added_words": 60,
+    "sha256": "562af340cb612ec71cdebbe9c8148407ba2d08f3b00d0eba911981ddc42add84",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/oziaragis/2026-12-20/v-362178f92e660727/",
+    "added_words": 59,
+    "sha256": "d2662204b78dd0bb3dffc5fb007bf28ecfa0adf29fc899793b2a762102d311aa",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/oziaragis/2026-12-21/v-49195ea5bb4851ce/",
+    "added_words": 59,
+    "sha256": "6d0424551b4c4d503f52e10e31bc25228bd9e9bd4bbe97296ec8fc86f802293a",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/oziaragis/2026-12-22/v-886aa50d8556c48b/",
+    "added_words": 59,
+    "sha256": "632dff8489d172d0acd485b364b5820563352fd6b81a191fd8884b458810c492",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/oziaragis/2026-12-23/v-211a2c14fabcb5fb/",
+    "added_words": 59,
+    "sha256": "c1fa512fb6fca1e42d2bb9c3f8bd52149c2f8bf1c51e40912cfbbdc1b063c622",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/oziaragis/2026-12-24/v-7f760b2b859e8b98/",
+    "added_words": 59,
+    "sha256": "edddf949d0e3af7bb63964e6c5cdd1e7c9add7153fc30f440a808b3d5e7d5a6e",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/oziaragis/2026-12-25/v-7f15439a52131827/",
+    "added_words": 59,
+    "sha256": "a0d566cf936ce27f625e408a6857887092ca102632e8d5067fd16d73b96f665e",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/oziaragis/2026-12-26/v-fa978c3eb69a5d46/",
+    "added_words": 60,
+    "sha256": "207f276cbb42d6ede335dd8c31761040beb5ad6738a540d3a590dc8f357e64f2",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/oziaragis/2026-12-27/v-9d8b23f5a7513529/",
+    "added_words": 59,
+    "sha256": "3b97a973f4969ec799967c4195a89561b88a30bcb7b770ed171c1718bdf691de",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/oziaragis/2026-12-28/v-e0a9d0cf52633717/",
+    "added_words": 60,
+    "sha256": "d6411a598e57325f8dbcf9bf1a0131faf25985c25e2e80aae9c182026b6a5351",
     "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
   },
   {
@@ -6450,6 +6882,78 @@
     "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
   },
   {
+    "route": "/horoskopai/saulys/2026-12-17/v-821c6aea431c9883/",
+    "added_words": 59,
+    "sha256": "5bae6f68c1c747308246c17a034595cbf03c2c67c449063677dc6df5dc3cc501",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/saulys/2026-12-18/v-29db759ab1723177/",
+    "added_words": 59,
+    "sha256": "3c79e42eb4d8b71b2cf805fc42a0a44f37ca4c317d39774597f1a286d43ba166",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/saulys/2026-12-19/v-ac0dce3457daf342/",
+    "added_words": 60,
+    "sha256": "67deb1c3c5361881036758dabb56d44a541faabdab24a5aca44247b4b390564a",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/saulys/2026-12-20/v-362178f92e660727/",
+    "added_words": 59,
+    "sha256": "3139d1f3088b561f48a3680a4b2011000494e0f8dd8fac29ae46491f27de2269",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/saulys/2026-12-21/v-49195ea5bb4851ce/",
+    "added_words": 59,
+    "sha256": "0d814a2340d0a3aecaf234d70c4c2aa5a700db50d492cb90b50f5006a2201cdf",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/saulys/2026-12-22/v-886aa50d8556c48b/",
+    "added_words": 59,
+    "sha256": "be9485852dc67e43e5dd196b4ba4c8b37b4d8bca93ce3aa05885d2fbb3d7294d",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/saulys/2026-12-23/v-211a2c14fabcb5fb/",
+    "added_words": 59,
+    "sha256": "19c80092b713a7efd3051bd7f9df406f2dc97f4f08b34f5da481c64b691f0d51",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/saulys/2026-12-24/v-7f760b2b859e8b98/",
+    "added_words": 59,
+    "sha256": "e0417c3acd8ea80ad18ff990911c1cc1c77ccc5d5483afb6709eda4b3ed3df48",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/saulys/2026-12-25/v-7f15439a52131827/",
+    "added_words": 59,
+    "sha256": "be25336f387b24bf80c0f913bb440b89a77d790bad004b70c3af531add3a8ace",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/saulys/2026-12-26/v-fa978c3eb69a5d46/",
+    "added_words": 60,
+    "sha256": "2c5baab8f2f80a1e6cdfbdbda30dce5eb8ed931d507f0c04680975710f7b31b3",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/saulys/2026-12-27/v-9d8b23f5a7513529/",
+    "added_words": 59,
+    "sha256": "c8448a15cdf410a03eb25c82b7fe507506af86779bff345e0e2a78364d4ad9cb",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/saulys/2026-12-28/v-e0a9d0cf52633717/",
+    "added_words": 60,
+    "sha256": "ce99e9f7fc6115d8ce53f386f46f1404c6ee58b9759c3084c46f647aa22aa0d8",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
     "route": "/horoskopai/skorpionas/2026-10-20/v-a7f7b518d5b98431/",
     "added_words": 60,
     "sha256": "2f986b93cac4723a238707c4768f9153c577ca4d973758f4bf51317d716e5889",
@@ -6789,6 +7293,78 @@
     "route": "/horoskopai/skorpionas/2026-12-16/v-14b593642c457eef/",
     "added_words": 59,
     "sha256": "f4d6d17945a815f5bc5812c3491d47ad034a1de7cf7c1827e37ad1ab492d6113",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/skorpionas/2026-12-17/v-821c6aea431c9883/",
+    "added_words": 59,
+    "sha256": "bd42f3498550acb3233923cb266fde22deed633ac18c5ef8f3c538a5e7162b04",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/skorpionas/2026-12-18/v-29db759ab1723177/",
+    "added_words": 59,
+    "sha256": "ee69a0ee635b0f5ea7eb4307130bfaae84c997698756edef951b678f045a6fbc",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/skorpionas/2026-12-19/v-ac0dce3457daf342/",
+    "added_words": 60,
+    "sha256": "9a28e92c3947a72aa90510458d1f1b866d8f10ef69e2b16a4fe5ed7fb11b24cc",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/skorpionas/2026-12-20/v-362178f92e660727/",
+    "added_words": 59,
+    "sha256": "61e2b4973d0e7f54af7d7f5baf83a5cb033ad6db385791405e30f1f35b3b4e1c",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/skorpionas/2026-12-21/v-49195ea5bb4851ce/",
+    "added_words": 59,
+    "sha256": "448e8d1de4d5effcae51bae8db16fa071be0aa2cf1e28d9f778918726a3a3db5",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/skorpionas/2026-12-22/v-886aa50d8556c48b/",
+    "added_words": 59,
+    "sha256": "091f00c7e82ebac8a8707f1fd716db5644b7764b9e3819678915b6865dccf650",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/skorpionas/2026-12-23/v-211a2c14fabcb5fb/",
+    "added_words": 59,
+    "sha256": "964cb385cf7adef3ab7bc8bbea206e2a39ad853baf35f60c33d47cc962925076",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/skorpionas/2026-12-24/v-7f760b2b859e8b98/",
+    "added_words": 59,
+    "sha256": "ebf1a5b07f60b354200cfc03ed322aac059563a8cc4b05d957f7bf4c423241a6",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/skorpionas/2026-12-25/v-7f15439a52131827/",
+    "added_words": 59,
+    "sha256": "801c4864c4f6a9d07ee04b41b78e29969c0501381ae1f96904ea4ce774e23ef3",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/skorpionas/2026-12-26/v-fa978c3eb69a5d46/",
+    "added_words": 60,
+    "sha256": "790f560f94122ebe17a0fa9f0a586e82e96c7851310bdc0fe35f7c50d06d2fb5",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/skorpionas/2026-12-27/v-9d8b23f5a7513529/",
+    "added_words": 59,
+    "sha256": "d81896818145a425ecc740fb4c248f0e4117e563267c1658c999cf1517c52ccf",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/skorpionas/2026-12-28/v-e0a9d0cf52633717/",
+    "added_words": 60,
+    "sha256": "a1cec498943d4fd2d822738ec01c357df4b76d56fc6ed75fb2f35167d77b8d28",
     "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
   },
   {
@@ -7134,6 +7710,78 @@
     "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
   },
   {
+    "route": "/horoskopai/svarstykles/2026-12-17/v-821c6aea431c9883/",
+    "added_words": 59,
+    "sha256": "76b3b2598144adf59d8815f40830ab492b114d5ac0bf50e71bae25fde75d084c",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/svarstykles/2026-12-18/v-29db759ab1723177/",
+    "added_words": 59,
+    "sha256": "1c4695840434ae889a3a65effdc1ee774f193d99c6a749349db7be45e452569b",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/svarstykles/2026-12-19/v-ac0dce3457daf342/",
+    "added_words": 60,
+    "sha256": "6a260e26f229a912aeed7f59876804d5d1c0adf5c73c17f24fbe32bd32a04e43",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/svarstykles/2026-12-20/v-362178f92e660727/",
+    "added_words": 59,
+    "sha256": "7fb7d9479ab128937a82ff6717f946cd934cdd5cd42aed353e43df86dae368a1",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/svarstykles/2026-12-21/v-49195ea5bb4851ce/",
+    "added_words": 59,
+    "sha256": "f0e453c8fb08dda6dbe33c8c1a2d588e3227f51ffcc0a4aa81f196c77fc9841f",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/svarstykles/2026-12-22/v-886aa50d8556c48b/",
+    "added_words": 59,
+    "sha256": "1a53961b66b8cf00627976257b7ae1afa35db9a06144961436bd74f523059b6e",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/svarstykles/2026-12-23/v-211a2c14fabcb5fb/",
+    "added_words": 59,
+    "sha256": "6b743e936bdf604dd5bd05edcc358ca83f5d2098e26c66adcde184940c7bc315",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/svarstykles/2026-12-24/v-7f760b2b859e8b98/",
+    "added_words": 59,
+    "sha256": "018d02b85b1b8a16a29fa964e7de41067921a8d77dc778e8d88b9883db8a3e1d",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/svarstykles/2026-12-25/v-7f15439a52131827/",
+    "added_words": 59,
+    "sha256": "56e25e042b869891745ef3bf19cdcd3f40d86d5dd4d20a904c90fa4c8ed65c1c",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/svarstykles/2026-12-26/v-fa978c3eb69a5d46/",
+    "added_words": 60,
+    "sha256": "c75d270b0f6556287a85c623c0c7404f5ef4ecc5ef8cf1da6074b1c60e6e95cb",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/svarstykles/2026-12-27/v-9d8b23f5a7513529/",
+    "added_words": 59,
+    "sha256": "737480163bceedd8b5a07ec2752e9608915434df2672dac131d006ed1cbac82c",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/svarstykles/2026-12-28/v-e0a9d0cf52633717/",
+    "added_words": 60,
+    "sha256": "2fe048ef1ec7f42f7c1ed876430dfd4dbcc3942598c4c575107345aad52a12fe",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
     "route": "/horoskopai/vandenis/2026-10-20/v-a7f7b518d5b98431/",
     "added_words": 60,
     "sha256": "e2e043a70200f251ab7c701e9663bc251fc8fc0025782bd4aac1f5b46d3704f7",
@@ -7473,6 +8121,78 @@
     "route": "/horoskopai/vandenis/2026-12-16/v-14b593642c457eef/",
     "added_words": 59,
     "sha256": "f6ca7bfb31480f7609a6d61b15db0758b92bdc70ce13bfb03732a42ceeb1ff12",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vandenis/2026-12-17/v-821c6aea431c9883/",
+    "added_words": 59,
+    "sha256": "cb3f6246418d190001f5a35a05666e1932525c80745dda667a1fa565321e5a66",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vandenis/2026-12-18/v-29db759ab1723177/",
+    "added_words": 59,
+    "sha256": "2aa3a5cb48b4ff0e69009b18a0901edbc05262609fd0c60d5ee8d21df7ca8832",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vandenis/2026-12-19/v-ac0dce3457daf342/",
+    "added_words": 60,
+    "sha256": "64a4b593f010fd490aef4cccd5d5f3a08b7dae0bd7884bbc0fedff7d0527466a",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vandenis/2026-12-20/v-362178f92e660727/",
+    "added_words": 59,
+    "sha256": "8e14c9e7ee3bc12731c0cca33f251f83bbd7ab8c9d036d8e9d63ecb96aa9f3be",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vandenis/2026-12-21/v-49195ea5bb4851ce/",
+    "added_words": 59,
+    "sha256": "957d43a672ac17e8c7ecd33125e757d986354a0af9f6b0e90348dcccbb70014d",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vandenis/2026-12-22/v-886aa50d8556c48b/",
+    "added_words": 59,
+    "sha256": "5b3d0d4cf7d66374b7cdd5d6ef6e73aff14dcbac23ee77629d2b1f6f89cdf5a3",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vandenis/2026-12-23/v-211a2c14fabcb5fb/",
+    "added_words": 59,
+    "sha256": "760c07be13897d9dbd4d6976ac41c9f2ec8023aa422ff1ed015832e1d4ec0508",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vandenis/2026-12-24/v-7f760b2b859e8b98/",
+    "added_words": 59,
+    "sha256": "e93d883d70270383a098d12e14603a5efebba6d598ef9a7c33b6a4908706307c",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vandenis/2026-12-25/v-7f15439a52131827/",
+    "added_words": 59,
+    "sha256": "0b376af66f868a24e71393ad87feb2981883adac2cc8690fabe9da756483662c",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vandenis/2026-12-26/v-fa978c3eb69a5d46/",
+    "added_words": 60,
+    "sha256": "eaa7e0d5bbb1c5f317899096ecbd9744d0425a05e5a89f4ea359cce54847cff1",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vandenis/2026-12-27/v-9d8b23f5a7513529/",
+    "added_words": 59,
+    "sha256": "3a476e4cb76e5ca7bc17b6f904b5c27129aadae9e360aa9c6d292f47342501b9",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vandenis/2026-12-28/v-e0a9d0cf52633717/",
+    "added_words": 60,
+    "sha256": "2c2f0e76979c91d5706d0a8a6b379a5284191b9c168de21176b23225c32d50de",
     "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
   },
   {
@@ -7818,6 +8538,78 @@
     "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
   },
   {
+    "route": "/horoskopai/vezys/2026-12-17/v-821c6aea431c9883/",
+    "added_words": 59,
+    "sha256": "ba8d5e39226bfabf51ee71b8d0ce38f9e4b0ddc1294f5ad0b1d2979122009d66",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vezys/2026-12-18/v-29db759ab1723177/",
+    "added_words": 59,
+    "sha256": "b9341fe1bc61dd27acbf05c498e1ae85a82ce676b98638c9c979cc19cd56d956",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vezys/2026-12-19/v-ac0dce3457daf342/",
+    "added_words": 60,
+    "sha256": "c098ecb7ad8bbd1921d7f9a4cca84730ef4d9a6f31a70b7227dbf42ac83895ae",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vezys/2026-12-20/v-362178f92e660727/",
+    "added_words": 59,
+    "sha256": "758908ef4bd358640e8e2e127b2aa499e9729ee825868a8a44f83ec0e297ce22",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vezys/2026-12-21/v-49195ea5bb4851ce/",
+    "added_words": 59,
+    "sha256": "d70e002a4fce6ba738e3f66ae899edba949d77993b4cd8990113580d0b8cc551",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vezys/2026-12-22/v-886aa50d8556c48b/",
+    "added_words": 59,
+    "sha256": "f73a56a4361767864f4c98ece148c11c8872e57641f8779398ca87297d149e3b",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vezys/2026-12-23/v-211a2c14fabcb5fb/",
+    "added_words": 59,
+    "sha256": "f3359868448d9a0bb922387c8ba3b6b5efff961764a23ed6663f0117600bf677",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vezys/2026-12-24/v-7f760b2b859e8b98/",
+    "added_words": 59,
+    "sha256": "4235fb11cf200481dfb127a3cf71f175b4217b1a82b55a5a065ed0077fb0595a",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vezys/2026-12-25/v-7f15439a52131827/",
+    "added_words": 59,
+    "sha256": "f9b7ca495cfc3a0a007db570d313340f2ea096d805d6b61924112d570da8b7de",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vezys/2026-12-26/v-fa978c3eb69a5d46/",
+    "added_words": 60,
+    "sha256": "90de26e2756383dc857dce7311c6f84e23bc87e66772c63b23b7f7bc1b3cfac0",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vezys/2026-12-27/v-9d8b23f5a7513529/",
+    "added_words": 59,
+    "sha256": "27576e5e0b4c0054475b21bc6ca7508614128296f78b890da4b06a904a504f03",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/vezys/2026-12-28/v-e0a9d0cf52633717/",
+    "added_words": 60,
+    "sha256": "44ddc235631543a8ab6b2ed24095691bf5db5abd3961339fc228c1772b5651c3",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
     "route": "/horoskopai/zuvys/2026-10-20/v-a7f7b518d5b98431/",
     "added_words": 60,
     "sha256": "57a09e3beb7bd29e40bdcef40ca2a84ec61b8659a47fd26870854ff1b5d6818f",
@@ -8157,6 +8949,78 @@
     "route": "/horoskopai/zuvys/2026-12-16/v-14b593642c457eef/",
     "added_words": 59,
     "sha256": "17949bc0d3b34874ec790cf2959aa72a85aaa04c1417646c4c69eac79811bdb3",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/zuvys/2026-12-17/v-821c6aea431c9883/",
+    "added_words": 59,
+    "sha256": "23b4f98d0e1cfa47764b89fc465acd08122cdf3fd6c064be9f58bb12c42bd6ae",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/zuvys/2026-12-18/v-29db759ab1723177/",
+    "added_words": 59,
+    "sha256": "5e3ede89f86bdb33d82d68f22af6190b7a8284fbd992c982acdbe1591bc6fae9",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/zuvys/2026-12-19/v-ac0dce3457daf342/",
+    "added_words": 60,
+    "sha256": "6069c3b02266543ea8d9d163a4e26a8fa160e8967fb4fe288bf3a7406c66288f",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/zuvys/2026-12-20/v-362178f92e660727/",
+    "added_words": 59,
+    "sha256": "267e85efed1857c0e8e2abdfed098a646fa46ce17953adda0dd96321aa9b08f0",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/zuvys/2026-12-21/v-49195ea5bb4851ce/",
+    "added_words": 59,
+    "sha256": "72724fe0dbed621f5d69e2e5195bbc407a342a9a2e8eefe6b12037b7b2a07210",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/zuvys/2026-12-22/v-886aa50d8556c48b/",
+    "added_words": 59,
+    "sha256": "0a73abac4512696107d0806911aa657e7cc325ccfad1510fe42a30e1222e6881",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/zuvys/2026-12-23/v-211a2c14fabcb5fb/",
+    "added_words": 59,
+    "sha256": "e7c80450e619f66df5e65e64ad7c504f38bb10f5d011c2997e1dfdf845cbd92a",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/zuvys/2026-12-24/v-7f760b2b859e8b98/",
+    "added_words": 59,
+    "sha256": "b82d6e8326db16df7da214b13dee4f6997a894aec17384fbeb6e2e05b6ca86ff",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/zuvys/2026-12-25/v-7f15439a52131827/",
+    "added_words": 59,
+    "sha256": "fd2243a10b3eb871446c1be49cdb8ca2d2c59a324b01319590a4f16a0e0bd449",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/zuvys/2026-12-26/v-fa978c3eb69a5d46/",
+    "added_words": 60,
+    "sha256": "52d2c4d5d52641377189a6f561275f8fb203e7751a01c1b27d506eb9a9ba6985",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/zuvys/2026-12-27/v-9d8b23f5a7513529/",
+    "added_words": 59,
+    "sha256": "ace3baf20b6c7ef6d4f079f8e361c4f46e318cf3b062fe25d287d76c84813a16",
+    "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
+  },
+  {
+    "route": "/horoskopai/zuvys/2026-12-28/v-e0a9d0cf52633717/",
+    "added_words": 60,
+    "sha256": "632e8095b11d22e3bd1e3b483c9c4eb4caffabaaa836fc39f1825cb3c4ebe9fd",
     "review": "AI-assisted source-bound calculation/example review; no independent human editor claimed"
   },
   {

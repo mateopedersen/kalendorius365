@@ -83,6 +83,50 @@ module NamedaysPages
       <noscript><p>Paieškai įjunkite JavaScript arba naudokite žemiau pateiktus mėnesių sąrašus – visi vardai pasiekiami ir be JavaScript.</p></noscript></section>
     HTML
   end
+  def greeting_card(month = nil)
+    key = month ? MONTHS.fetch(month - 1).first : 'metai'
+    presets = @postcard_text ||= begin
+      lines = File.readlines(File.join(ROOT, 'data/editorial/nameday-cards.psv'), chomp: true)
+      rows = lines.reject { |l| l.empty? || l.start_with?('#') }.map { |s| s.split('|') }
+      raise 'Missing monthly greeting' unless rows.map(&:first) == ['metai', *MONTHS.map(&:first)]
+      messages = rows.flat_map { |r| r.drop(1) }
+      raise 'Check the greeting texts' unless rows.all? { |r| r.size == 4 } && messages.uniq.size == 39 && messages.all? { |s| s.size.between?(20, 180) }
+      rows.to_h { |id, *texts| [id, texts] }
+    end
+    options = presets.fetch(key).each_with_index.map do |text, i|
+      label = ['Trumpai', 'Artimam žmogui', 'Oficialiau'][i]
+      %(<li><strong>#{label}</strong><p>#{esc(text)}</p></li>)
+    end.join
+    <<~HTML
+      <section class="nd-panel nd-card" id="sveikinimas" aria-labelledby="nd-card-title">
+        <p class="nd-eyebrow">#{month ? MONTHS[month-1][2] : 'Vardadienio'} atvirukas</p>
+        <h2 id="nd-card-title">Ką parašyti vardadienio proga?</h2>
+        <ul id="nd-examples">#{options}</ul>
+        <div class="nd-card-editor" hidden>
+          <div class="nd-card-copy">
+            <label for="nd-card-style">Linkėjimo pavyzdys</label>
+            <select id="nd-card-style"></select>
+            <label for="nd-card-hello">Kreipinys arba antraštė</label>
+            <input type="text" id="nd-card-hello" maxlength="44" value="Su vardadieniu!" autocomplete="off" aria-describedby="nd-card-hint">
+            <small id="nd-card-hint">Įrašykite, kaip kreipiatės, pavyzdžiui, „Su vardadieniu, Jonai!“</small>
+            <label for="nd-card-text">Jūsų žodžiai (iki 200 ženklų)</label>
+            <textarea autocomplete="off" maxlength="200" id="nd-card-text" rows="4"></textarea>
+            <label for="nd-card-sign">Parašas (nebūtina)</label>
+            <input type="text" id="nd-card-sign" maxlength="46" autocomplete="off">
+            <small>Pakeitimai lieka šiame puslapyje. Svetainėje jų nesaugome.</small>
+          </div>
+          <div class="nd-card-result">
+            <canvas aria-hidden="true" width="1200" height="840"></canvas>
+            <div class="nd-card-buttons"><button type="button" class="nd-button" id="nd-card-save">#{icon('download')} Atsisiųsti PNG</button>
+            <button type="button" class="nd-button nd-button--light" id="nd-card-copy">Kopijuoti tekstą</button></div>
+            <textarea id="nd-card-plain" rows="5" aria-label="Atviruko tekstas kopijuoti" readonly hidden></textarea>
+            <p role="status" id="nd-card-status"></p>
+          </div>
+        </div>
+      </section>
+    HTML
+  end
+
   def controls(month = nil)
     r = month_rows(month || 1).first
     date = "2027-#{r['date']}"
@@ -135,9 +179,10 @@ module NamedaysPages
       %(<details><summary>#{m[2]} vardadieniai · visas sąrašas</summary><ul>#{month_rows(i+1).map { |r| "<li><a href=\"/vardadieniai/#{m[0]}/#diena-#{r['date'][-2,2]}\">#{m[2]} #{r['date'][-2,2].to_i} d.</a> – #{esc(r['names'].join(', '))}</li>" }.join}</ul></details>)
     end.join
     body=<<~HTML
-      <header class="nd-hero nd-hero--greeting"><div><p class="nd-eyebrow">Lietuvos vardadienių kalendorius</p><h1>Vardadieniai: prisiminkite, ką pasveikinti</h1><p class="nd-hero__lead">Raskite savo ar artimo žmogaus vardą, patikrinkite visas jo datas ir vienu pasirinkimu įtraukite vardadienį į kalendorių.</p><div class="nd-hero__links"><a class="nd-button" href="#nd-search-title">#{icon('search')} Rasti vardadienį</a><a class="nd-button nd-button--light" href="#menesiai">Visi mėnesiai ↓</a>{% include sharing.html %}</div></div><div class="nd-greeting" aria-hidden="true"><div class="nd-greeting__envelope"></div><div class="nd-greeting__card"><span class="nd-greeting__flag"></span><span>Su vardadieniu!</span><img class="shell-art" src="/assets/visuals/shell/names.svg" alt="" aria-hidden="true" width="176" height="176" decoding="async"></div></div></header>
+      <header class="nd-hero nd-hero--greeting"><div><p class="nd-eyebrow">Lietuvos vardadienių kalendorius</p><h1>Vardadieniai: prisiminkite, ką pasveikinti</h1><p class="nd-hero__lead">Raskite savo ar artimo žmogaus vardą, patikrinkite visas jo datas ir vienu pasirinkimu įtraukite vardadienį į kalendorių.</p><div class="nd-hero__links"><a class="nd-button" href="#nd-search-title">#{icon('search')} Rasti vardadienį</a><a class="nd-button nd-button--light" href="#menesiai">Visi mėnesiai ↓</a><a class="nd-button nd-button--light" href="#sveikinimas">Sveikinimas</a>{% include sharing.html %}</div></div><div class="nd-greeting" aria-hidden="true"><div class="nd-greeting__envelope"></div><div class="nd-greeting__card"><span class="nd-greeting__flag"></span><span>Su vardadieniu!</span><img class="shell-art" src="/assets/visuals/shell/names.svg" alt="" aria-hidden="true" width="176" height="176" decoding="async"></div></div></header>
       <section class="nd-panel" id="siandien" aria-labelledby="nd-today-title"><div class="nd-toolbar"><div><p class="nd-eyebrow">Lietuvos laiku</p><h2 id="nd-today-title">Vardadieniai šiandien</h2></div><a href="#saltiniai">Duomenų šaltiniai</a></div><div id="nd-live-day"><p>Šiandienos ir rytojaus vardai parodomi pagal Lietuvos datą. Žemiau galite naršyti visą metų sąrašą.</p></div><nav id="nd-week" class="nd-week" aria-label="Artimiausių septynių dienų vardadieniai"></nav></section>
       <div class="nd-tools">#{search}#{controls}</div>
+      #{greeting_card}
       <section id="menesiai" aria-labelledby="nd-months-title"><p class="nd-eyebrow">Visų metų vardadienių kalendorius</p><h2 id="nd-months-title">Dvylika mėnesių pasveikinimams</h2>#{month_cards}</section>
       <section class="nd-context" aria-label="Kaip naudotis vardadienių kalendoriumi"><div><h2>Vienas vardas, kelios datos?</h2><p>Taip pasitaiko. Paieška parodo visus šio rinkinio pasikartojimus. Pasirinkite jūsų šeimoje ar aplinkoje minimą datą.</p></div><div><h2>Vardadienis nėra gimtadienis</h2><p>Vardadienis siejamas su vardui kalendoriuje priskirta diena. Jis nepriklauso nuo žmogaus gimimo metų.</p></div><div><h2>Jūsų kalendoriuje</h2><p>Atsisiųskite vienkartinį ar kasmetinį ICS įrašą arba pridėkite vardadienį į <a href="/">asmeninį kalendorių</a>. <a href="/sventes/">Šventes</a> planuokite atskirai.</p></div></section>
       <section class="nd-panel nd-fallback" aria-labelledby="nd-all-title"><h2 id="nd-all-title">Visi vardadieniai pagal datą</h2><p class="nd-muted">Visą sąrašą galima peržiūrėti ir be JavaScript. Konkretūs straipsniai bei redakcijos nurodyti mėnesių puslapiuose.</p>#{fallback}</section>
@@ -159,6 +204,7 @@ module NamedaysPages
           <div class="nd-hero__links">
             <a class="nd-button" href="#pasirinkta-data">#{icon('calendar')} Pasirinkti dieną</a>
             <a class="nd-button nd-button--light" href="#dienu-sarasas">Visos mėnesio dienos</a>
+            <a class="nd-button nd-button--light" href="#sveikinimas">Sveikinimas</a>
             {% include sharing.html %}
           </div>
         </div>
@@ -185,6 +231,7 @@ module NamedaysPages
         <nav class="nd-month-nav" aria-labelledby="nd-month-switcher-title">#{months}</nav>
       </section>
       <div class="nd-tools nd-tools--month">#{controls(month)}#{search}</div>
+      #{greeting_card(month)}
       <section class="nd-day-directory" id="dienu-sarasas" aria-labelledby="nd-days-title">
         <div class="nd-section-heading"><div><h2 id="nd-days-title">#{m[2]} vardadieniai pagal dieną</h2><p class="nd-muted">Vardų sąrašas nepriklauso nuo pasirinktų metų. Metai keičia savaitės dienas ir vasario 29-osios buvimą kalendoriuje.</p></div></div>
         #{static_days(month)}

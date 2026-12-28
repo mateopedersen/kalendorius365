@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+CALSCALE:GREGORIAN
+PRODID:-//Kalendorius365//Menulio stebejimai//LT
+BEGIN:VEVENT
+UID:menulio-pusvalandis-2030-12@kalendorius365.lt
+DTSTAMP:20261228T101014Z
+DTSTART:20301205T183000Z
+DTEND:20301205T190000Z
+TRANSP:TRANSPARENT
+SUMMARY:Mėnulio stebėjimas Vilniuje
+LOCATION:Vilnius\, Lietuva
+URL:https://kalendorius365.lt/menulio-kalendorius/2030/gruodis/#skaitytojui
+DESCRIPTION:Paskutinis pusvalandis Vilniuje. Kaip Mėnulis pasiekia pietus\
+ n\nGruodžio 5 d. 20.30 val. Mėnulį rasite kiek į rytus nuo pietų kryp
+ ties. Pasirinkite vieną šviesų langą arba stogo kraštą ties pietumis
+  ir užrašykite\, kurioje jo pusėje matyti diskas. 21 val. jo azimutas t
+ urėtų priartėti prie 180 laipsnių. Pabaigoje virš horizonto jis bus a
+ pie 49 laipsnius.\n\nMetų stebėjimų sąsiuvinyje dar palikite dvi vieta
+ s. Gruodžio fazių lentelėje priešpilnis įrašytas ir 2-ąją\, ir 31-
+ ąją. Pirmasis prasidės vos po vidurnakčio. UTC duomenyse jo ieškokite
+  gruodžio 1 d. vakare. Paskutinį metų priešpilnį jau rasite prie tos 
+ pačios datos abiejose lentelėse.\n\nOrų prognozė: https://kalendorius3
+ 65.lt/orai/vilnius/\n\nSavarankiško stebėjimo pasiūlymas. Reikės giedr
+ o dangaus ir atviro horizonto.
+END:VEVENT
+END:VCALENDAR

@@ -182,7 +182,7 @@
       "year": 2027,
       "summary": "Vilniuje vienai dienai pasirodymų vietomis tampa aikštės, skverai ir gatvės.",
       "context": "Renginyje galima sutikti skirtingų žanrų muzikantų. Vietos ir laikai nurodomi programoje, todėl patogiausia planuoti maršrutą pagal konkrečius pasirodymus.",
-      "visit": "Tą pačią dieną Vilniuje skelbiama Muziejų naktis. Dienos koncertus ir vakaro apsilankymus planuokite atskirai, ypač jei muziejus reikalauja registracijos.",
+      "visit": "Pasirinkite gatvės atkarpą, kurioje norite pradėti. Prieš renginį atsiverskite atlikėjų skelbiamus laikus. Gatvės muzikos diena vyks gegužės 15 d., o Europos muziejų naktis numatyta po savaitės, gegužės 22 d.",
       "image": {
         "src": "/assets/visuals/weather-city-vilnius-day.webp",
         "alt": "Vilniaus katedra ir jos varpinė dieną",
@@ -198,32 +198,32 @@
           "url": "https://www.govilnius.lt/aplankykite/rekomenduojame/vilniaus-renginiai"
         },
         {
-          "title": "Gatvės muzikos dienos organizatoriai",
-          "url": "https://gmd.lt/"
+          "title": "Gatvės muzikos diena Lietuvos pirmininkavimo ES Tarybai programoje",
+          "url": "https://lithuanian-presidency.consilium.europa.eu/lt/kulturiniai-renginiai/gatves-muzikos-diena-2027/"
         }
       ],
       "planning": {
-        "heading": "Dienos koncertai ir vakaro muziejai",
+        "heading": "Maršrutas nuo pirmo pasirodymo iki vakaro",
         "notes": [
-          "Gegužės 15 d. galima derinti dvi išvykas Vilniuje. Gatvės muzikos dienai iš anksto pasirinkite vieną ar du pasirodymus, o Muziejų nakčiai palikite atskirą laiką. Jei muziejuje suplanuotas konkretus įleidimas, koncertus dėliokite aplink jį.",
+          "Jei grupė groja kelis kartus, pasižymėkite vėlesnį laiką kaip atsarginį. Pradėkite nuo atlikėjų, kuriuos galima išgirsti tik kartą. Pereidami į kitą aikštę skirkite laiko ir tiems, kurių nepažįstate.",
           "Jei patys grosite, pagal rengėjų skelbiamą tvarką atskirai susiderinkite pasirodymo vietą ir trukmę. Lankytojams patogiau įsiminti sceną arba sankryžą nei atlikėjo vardą be adreso.",
           "Rinkdamiesi pasirodymus žiūrėkite į konkrečią aikštę arba gatvės atkarpą, nes viename rajone vienu metu gali skambėti keli žanrai. Jei domina mušamųjų eisena, jos pradžią ir judėjimo kryptį pasitikrinkite atskirai. Maršrute palikite laiko sustoti prie netikėtai patikusios grupės, o tiksliai suplanuokite tik tuos pasirodymus, kurių nenorite praleisti."
         ]
       },
-      "meta": "Gatvės muzikos diena Vilniuje vyks 2027 m. gegužės 15 d. Kaip išsirinkti pasirodymus ir tą patį šeštadienį dar spėti į Muziejų naktį?"
+      "meta": "Gatvės muzikos diena Vilniuje 2027 m. gegužės 15 d. Kur klausytis, kaip atsirinkti pasirodymus ir susitarti dėl susitikimo senamiestyje?"
     },
     {
       "slug": "muzieju-naktis",
       "title": "Muziejų naktis Vilniuje",
       "city": "Vilnius",
       "location": "Dalyvaujantys Vilniaus muziejai",
-      "date": "2027 m. gegužės 15 d.",
-      "start": "2027-05-15",
-      "end": "2027-05-15",
+      "date": "2027 m. gegužės 22 d.",
+      "start": "2027-05-22",
+      "end": "2027-05-22",
       "year": 2027,
       "summary": "Muziejų nakties vakarą dalyvaujantys Vilniaus muziejai kviečia į ekspozicijas, ekskursijas ir dirbtuves.",
-      "context": "Paskelbta Vilniaus renginio data. Kiekvienas muziejus nustato savo programą, o kai kurių edukacijų vietų skaičius ribotas. Kitų miestų tvarkaraščius skelbia jų muziejai.",
-      "visit": "Susidarykite dviejų arba trijų netolimų muziejų maršrutą. Atskirai patikrinkite registraciją ir paskutinį įleidimo laiką.",
+      "context": "Lietuvos pirmininkavimo ES Tarybai kultūros programoje Europos muziejų nakčiai skirta 2027 m. gegužės 22 d. Šią datą skelbia ir Prancūzijos kultūros ministerija. Konkrečias Vilniaus ekspozicijas ir lankymo valandas skelbia dalyvaujantys muziejai.",
+      "visit": "Patikslinta 2026 m. gruodžio 28 d. Jei jau perkėlėte mūsų ankstesnį įrašą į savo kalendorių, patikrinkite, ar Muziejų naktis pažymėta gegužės 22 d. Gegužės 15 d. vyks kitas renginys – Gatvės muzikos diena.",
       "image": {
         "src": "/assets/visuals/weather-city-vilnius-day.webp",
         "alt": "Vilniaus katedra ir jos varpinė dieną",
@@ -235,19 +235,28 @@
       },
       "sources": [
         {
-          "title": "„Go Vilnius“ renginių kalendorius",
-          "url": "https://www.govilnius.lt/aplankykite/rekomenduojame/vilniaus-renginiai"
+          "title": "Europos muziejų naktis Lietuvoje – Lietuvos pirmininkavimo ES Tarybai programa",
+          "url": "https://lithuanian-presidency.consilium.europa.eu/lt/kulturiniai-renginiai/europos-muzieju-naktis-lietuvoje/"
+        },
+        {
+          "title": "Europos muziejų naktis Prancūzijos kultūros ministerijos kalendoriuje",
+          "url": "https://www.culture.gouv.fr/evenements-nationaux"
         }
       ],
       "planning": {
         "heading": "Ką patikrinti muziejaus programoje?",
         "notes": [
           "Muziejų nakčiai rezervuokite laiką pagal pasirinktos įstaigos programą. Parodos lankymas, ekskursija ir dirbtuvės tame pačiame muziejuje gali turėti skirtingas įleidimo ar registracijos sąlygas. Jei norite patekti į konkrečią veiklą, pirmiausia pasirinkite ją.",
-          "Tą pačią gegužės 15-ąją Vilniuje numatyta Gatvės muzikos diena. Norėdami derinti renginius, iš pradžių pasirūpinkite ekskursijos registracija, tada pasižiūrėkite, kur pakeliui būtų patogu sustoti prie muzikantų.",
+          "Susirašykite ne tik muziejų pavadinimus, bet ir konkrečius padalinius. Viename pastate ekskursijos gali prasidėti nustatytomis valandomis, o kitame lankytojai gali būti įleidžiami be grupės. Patikrinkite, kam tiksliai galioja registracija.",
           "Į trumpą maršrutą verta įtraukti vieną nuolatinę ekspoziciją ir vieną tą vakarą siūlomą užsiėmimą. Bilietų ar vietų sąlygas tikrinkite kiekviename muziejuje atskirai. Jei eilė susidaro lauke, turėkite antrą artimą pasirinkimą, kuris dirba ilgiau. Paskutinio įleidimo valanda gali būti ankstesnė už muziejaus uždarymą."
         ]
       },
-      "meta": "Muziejų naktis Vilniuje 2027 m. gegužės 15 d. Kaip rasti dalyvaujantį muziejų ir patikrinti registraciją, įleidimo laiką bei dirbtuvių sąlygas?"
+      "meta": "Europos muziejų naktis Vilniuje 2027 m. gegužės 22 d. Kur ieškoti programos, ką žinoti apie ekskursijas, registraciją ir paskutinį įleidimą?",
+      "correction": {
+        "was": "2027-05-15",
+        "sequence": 1,
+        "updated": "2026-12-28T09:12:00Z"
+      }
     },
     {
       "slug": "saltibarsciu-festivalis",

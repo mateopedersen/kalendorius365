@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kalendorius365//LT//LT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:lt-muzieju-naktis-2027-05-15@kalendorius365.lt
+DTSTAMP:20261228T091200Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:Muziejų naktis Vilniuje
+DESCRIPTION:Muziejų nakties vakarą dalyvaujantys Vilniaus muziejai kvieč
+ ia į ekspozicijas\, ekskursijas ir dirbtuves.
+URL:https://kalendorius365.lt/renginiai/muzieju-naktis/
+TRANSP:TRANSPARENT
+SEQUENCE:1
+LAST-MODIFIED:20261228T091200Z
+LOCATION:Dalyvaujantys Vilniaus muziejai
+END:VEVENT
+END:VCALENDAR

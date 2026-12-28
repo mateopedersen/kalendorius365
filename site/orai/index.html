@@ -175,6 +175,42 @@ hero_share: true
       <a class="wx-action" id="wx-climate-link" hidden><span class="wx-action__label">Klimato apžvalga</span><span class="wx-action__end">{% include weather-action-icon.html key='down' %}</span></a>
       <a class="wx-action" href="#wx-days" id="wx-days-link" hidden><span class="wx-action__label">Kasdienė prognozė</span><span class="wx-action__end">{% include weather-action-icon.html key='down' %}</span></a>
     </div>
+    <details class="wx-pair" id="palyginti">
+      <summary>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19V7M7 19v-7M12 4v16M17 19V5m4.5 14v-9"/></svg>
+        Palyginti dviejų vietovių orus
+      </summary>
+      <div class="wx-pair-body">
+        <!--wx-pair--><!--/wx-pair-->
+        <div data-pair-tools hidden>
+          {% include weather-location-search.html id='wx-pair' name='Antros vietovės paieška' label='Su kuria vietove palyginti?' placeholder='Miestas, kaimas ar savivaldybė' %}
+          <p class="wx-message" role="status" data-pair-status></p>
+          <div data-pair-result hidden>
+            <div class="wx-pair-filters">
+            <label class="wx-pair-field">Laikotarpis
+              <select data-pair-period>
+                <option value="days">Iki 15 dienų</option>
+                <option value="hours">Artimiausios 12 val.</option>
+              </select>
+            </label>
+            <label class="wx-pair-field">Ką palyginti?
+              <select data-pair-metric>
+                <option value="temperature">Temperatūrą (°C)</option>
+                <option value="rain">Kritulių kiekį (mm)</option>
+                <option value="gust">Vėjo gūsius (m/s)</option>
+              </select>
+            </label>
+            </div>
+            <div data-pair-data></div>
+            <div class="wx-pair-foot">
+              <p class="wx-credits" data-pair-credits></p>
+              <a data-pair-other></a>
+            </div>
+          </div>
+        </div>
+        <noscript>Nuorodos atveria pasirinktos vietovės prognozę. Dviem prognozėms greta parodyti reikia „JavaScript“.</noscript>
+      </div>
+    </details>
     <p class="wx-message" id="wx-forecast-status" role="status">Įkeliama prognozė…</p>
     <div class="wx-forecast-days">
       <h3 id="wx-days-title" hidden>Pirmųjų 15 dienų prognozė</h3>

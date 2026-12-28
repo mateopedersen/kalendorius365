@@ -1163,3 +1163,115 @@
   letter-spacing:normal;
   overflow-wrap:anywhere;
 }
+
+/* The comparison stays in the daily forecast flow, on a small screen too. */
+.weather-atlas .wx-pair {
+  margin:1rem 0 .65rem;
+  border:1px solid #b7d1c2;
+  border-radius:.85rem;
+  background:#f5f9f4;
+  color:#183d33;
+  scroll-margin-top:7rem;
+  min-width:0;
+}
+.weather-atlas .wx-pair summary {
+  display:flex;
+  align-items:center;
+  gap:.7rem;
+  padding:.82rem 1rem;
+  list-style:none;
+  line-height:1.35;
+  font-size:1rem;
+  font-weight:800;
+  cursor:pointer;
+  color:#124736;
+}
+.wx-pair summary::-webkit-details-marker {display:none}
+.wx-pair summary svg {flex:none;color:#247859}
+.wx-pair summary::after {
+  content:"";
+  width:.52rem;
+  height:.52rem;
+  flex:none;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  margin-inline-start:auto;
+  margin-inline-end:.35rem;
+  transform:rotate(45deg) translateY(-.1rem)
+}
+.wx-pair[open] summary::after {transform:rotate(225deg) translate(-.12rem,-.12rem)}
+.wx-pair summary:hover {background:#e6f1e7;border-radius:inherit}
+.wx-pair-body {padding:0 1rem .9rem}
+.wx-pair-body p {margin:0;max-width:82ch;line-height:1.54}
+.wx-pair-links {display:flex;flex-wrap:wrap;gap:.54rem;margin:.75rem 0 .9rem}
+.weather-atlas .wx-pair-links a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:.4rem .88rem;
+  background:#fff;
+  border:1px solid #9cbcab;
+  border-radius:.58rem;
+  color:#13563d;
+  text-decoration:none;
+  line-height:1.32;
+  font-weight:750;
+}
+.weather-atlas .wx-pair-links a:is(:hover,:focus-visible,[aria-current]) {background:#174e3e;color:white;border-color:#174e3e}
+.weather-atlas .wx-pair .wx-search {width:100%;max-width:48rem;margin:0}
+.wx-pair .wx-search__results {position:static;box-shadow:none;margin-top:.4rem}
+.wx-pair-filters {display:flex;flex-wrap:wrap;column-gap:1.4rem}
+.weather-atlas .wx-pair-field {display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;color:#183d33;font-weight:700;margin-bottom:.7rem}
+.weather-atlas .wx-pair-field select {min-height:44px;max-width:100%;font-size:1rem;color:#13382d;background-color:white}
+.weather-atlas .wx-pair .wx-message:not(:empty){margin:.85rem 0}
+.weather-atlas .wx-pair table {
+  display:table;
+  width:100%;
+  table-layout:fixed;
+  border-collapse:collapse;
+  margin:0;
+  color:#143c30;
+  font-size:.96rem;
+  font-variant-numeric:tabular-nums;
+  line-height:1.35;
+  background:white;
+}
+.weather-atlas .wx-pair caption {margin:0;padding:.5rem 0;text-align:left;font-weight:700;color:#194133}
+.weather-atlas .wx-pair tr {display:table-row}
+.weather-atlas .wx-pair th,.weather-atlas .wx-pair td {
+  display:table-cell;
+  position:static;
+  padding:.56rem .72rem;
+  vertical-align:middle;
+  border:0;
+  border-block-end:1px solid #cbded2;
+  background:none;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  color:inherit;
+  text-align:center
+}
+.weather-atlas .wx-pair th {font-weight:750}
+.weather-atlas .wx-pair th:first-child {width:24%;text-align:start}
+.weather-atlas .wx-pair thead th {background:#1d5142;color:#fff}
+.weather-atlas .wx-pair tbody tr:nth-child(even) {background:#edf4ee}
+.weather-atlas .wx-pair-foot {display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin:.8rem 0 0}
+.wx-pair-foot a,.wx-pair .wx-message a {color:#0b513b;font-weight:740;text-underline-offset:.18em;overflow-wrap:anywhere}
+.wx-pair-foot a {display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:580px) {
+ .weather-atlas .wx-pair summary {padding:.74rem .7rem;gap:.55rem}
+ .wx-pair-body {padding:0 .6rem .7rem}
+ .weather-atlas .wx-pair table {font-size:.88rem}
+ .weather-atlas .wx-pair th,.weather-atlas .wx-pair td {padding:.58rem .3rem}
+ .weather-atlas .wx-pair th:first-child {width:23%}
+ .weather-atlas .wx-pair-field {display:grid;grid-template-columns:5.5rem minmax(0,1fr);width:100%;gap:.32rem}
+ .weather-atlas .wx-pair-field select {width:100%}
+ .weather-atlas .wx-pair thead th {hyphens:auto}
+ .weather-atlas .wx-pair-links a {font-size:.91rem;padding:.4rem .72rem}
+}
+@media(max-width:22.5rem) {
+  .weather-atlas .wx-pair-field {grid-template-columns:minmax(0, 1fr)}
+}
+@media print {
+  .wx-pair:not([open]),.wx-pair-field,.wx-pair-links,.wx-pair-foot a {display:none!important}
+}

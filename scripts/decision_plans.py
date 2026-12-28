@@ -352,6 +352,18 @@ def build():
     # Keep the explanatory notes on both rights pages without listing them in search.
     rights_notes = {key: pages.pop(key) for key in ('/nuotrauku-licencijos/', '/oru-saltiniai/')}
     (ROOT/'site/_data/rights_notes.json').write_text(compact(rights_notes)+'\n')
+    if __package__:
+        from .reader_notes import enrich, write_reading_index
+        from .observing import publish
+    else:
+        from reader_notes import enrich, write_reading_index
+        from observing import publish
+    enrich(pages)
+    missing_notes = sorted(path for path, page in pages.items() if not page.get('note'))
+    if missing_notes:
+        raise ValueError(f'Missing editorial notes for {missing_notes}')
+    publish(pages, sky['visits'], MONTHS)
+    write_reading_index(pages)
     (ROOT/'site/_data/decisions.json').write_text(compact(pages)+'\n')
     print(f'Local planning guides: {len(pages)}',Counter(p['kind'] for p in pages.values()))
 

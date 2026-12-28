@@ -7399,12 +7399,12 @@
     {
       "path": ".github/workflows/horoscope-automation.yml",
       "reason": "Reviewed cache release publishes the complete generated asset graph atomically and runs permanent regression gates",
-      "sha256": "62e40161afc5550c3f51d67d1344b3eb8037c40a84349ac6a86f4a2f300f2778"
+      "sha256": "25e9f611a206d6c4e3175ce447cafc8f23e2e19653380c928de66d5006f9a407"
     },
     {
       "path": ".github/workflows/site-release-qa.yml",
       "reason": "Reviewed cache release publishes the complete generated asset graph atomically and runs permanent regression gates",
-      "sha256": "f7aaaacec1426fbbb2ae04deccdfaaa30e9beb38c24f5e12829267033abfac57"
+      "sha256": "e569c0deaf0222d9a80bee878cb637b06e0a9999209220354b275e4b52dde71f"
     }
   ],
   "changed_baseline_assets": [],
@@ -7415,7 +7415,7 @@
     }
   },
   "failures": [],
-  "checked_at": "2026-12-16",
+  "checked_at": "2026-12-28",
   "limits": [
     "No independent native-human language or legal certification is claimed.",
     "Browser interaction, rendered geometry, contrast and live HTTP are a separate gate."

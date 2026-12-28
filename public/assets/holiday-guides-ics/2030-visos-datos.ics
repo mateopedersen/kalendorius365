@@ -1,0 +1,1754 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kalendorius365//2030 Lietuvos datos//LT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2030 m. Visi metų įrašai
+BEGIN:VEVENT
+UID:2030-stat-new-year@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300101
+DTEND;VALUE=DATE:20300102
+SUMMARY:Naujųjų metų diena
+DESCRIPTION:Šventinė diena · DK 123 str. Sausio 1-oji žymi naujų kalen
+ dorinių metų pradžią pagal šiandien Lietuvoje naudojamą Grigaliaus k
+ alendorių.
+URL:https://kalendorius365.lt/sventes/2030/sausis/#ivykis-stat-new-year
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-001@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300101
+DTEND;VALUE=DATE:20300102
+SUMMARY:Lietuvos vėliavos diena
+DESCRIPTION:Atmintina diena · įstatymas. Valstybės vėliavai skirta atmi
+ ntina diena sutampa su Naujųjų metų švente.
+URL:https://kalendorius365.lt/sventes/2030/sausis/#ivykis-comm-001
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-002@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300104
+DTEND;VALUE=DATE:20300105
+SUMMARY:Pasaulinė Brailio rašto diena
+DESCRIPTION:Atmintina diena · įstatymas. Išryškina rašto prieinamumo i
+ r žmonių\, naudojančių Brailio raštą\, poreikius.
+URL:https://kalendorius365.lt/sventes/2030/sausis/#ivykis-comm-002
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-three-kings@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300106
+DTEND;VALUE=DATE:20300107
+SUMMARY:Trys Karaliai
+DESCRIPTION:Kultūrinė ar religinė tradicija. Tradicinis kalėdinio tarpu
+ švenčio užbaigimas\; tai nėra papildoma nedarbo diena.
+URL:https://kalendorius365.lt/sventes/2030/sausis/#ivykis-three-kings
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-003@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300113
+DTEND;VALUE=DATE:20300114
+SUMMARY:Laisvės gynėjų diena
+DESCRIPTION:Atmintina diena · įstatymas. Skirta Lietuvos laisvės gynėja
+ ms atminti\; papildoma nedarbo diena nesuteikiama.
+URL:https://kalendorius365.lt/sventes/2030/sausis/#ivykis-comm-003
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-004@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300115
+DTEND;VALUE=DATE:20300116
+SUMMARY:Klaipėdos krašto diena
+DESCRIPTION:Atmintina diena · įstatymas. Klaipėdos kraštui skirtas isto
+ rinio atminimo įrašas Lietuvos kalendoriuje.
+URL:https://kalendorius365.lt/sventes/2030/sausis/#ivykis-comm-004
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-005@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300122
+DTEND;VALUE=DATE:20300123
+SUMMARY:1863–1864 m. sukilimo prieš okupacinę Rusijos imperijos valdži
+ ą pradžios diena
+DESCRIPTION:Atmintina diena · įstatymas. Primena 1863–1864 m. sukilimo 
+ pradžią ir pasipriešinimo istoriją.
+URL:https://kalendorius365.lt/sventes/2030/sausis/#ivykis-comm-005
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-006@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300125
+DTEND;VALUE=DATE:20300126
+SUMMARY:Vilniaus pagarsinimo diena\, Lietuvos samariečių bendrijos diena
+DESCRIPTION:Atmintina diena · įstatymas. Tą pačią datą įstatymas ski
+ ria Vilniaus pagarsinimui ir samariečių bendrijai.
+URL:https://kalendorius365.lt/sventes/2030/sausis/#ivykis-comm-006
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-pusiauziemis@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300125
+DTEND;VALUE=DATE:20300126
+SUMMARY:Pusiaužiemis
+DESCRIPTION:Kultūrinė ar religinė tradicija. Sausio 25-ąją tradiciniam
+ e Lietuvos kalendoriuje žymimas Pusiaužiemis\, dar vadintas Kirmėlių d
+ iena.
+URL:https://kalendorius365.lt/sventes/2030/sausis/#ivykis-folk-pusiauziemis
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-grabnycios@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300202
+DTEND;VALUE=DATE:20300203
+SUMMARY:Grabnyčios (Žvakių diena)
+DESCRIPTION:Kultūrinė ar religinė tradicija. Vasario 2-ąją minimos Gra
+ bnyčios. Katalikų kalendoriuje tai Kristaus Paaukojimo šventė.
+URL:https://kalendorius365.lt/sventes/2030/vasaris/#ivykis-folk-grabnycios
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-sv-blaziejaus-diena@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300203
+DTEND;VALUE=DATE:20300204
+SUMMARY:Šv. Blažiejaus diena
+DESCRIPTION:Kultūrinė ar religinė tradicija. Vasario 3-ioji skirta šv. 
+ Blažiejui. Tradicinių kalendorinių švenčių sąraše ji siejama ir su
+  linų globėjo Vaižganto vardu.
+URL:https://kalendorius365.lt/sventes/2030/vasaris/#ivykis-folk-sv-blazieja
+ us-diena
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-sv-agotos-diena@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300205
+DTEND;VALUE=DATE:20300206
+SUMMARY:Šv. Agotos ir duonos diena
+DESCRIPTION:Kultūrinė ar religinė tradicija. Vasario 5-ąją minimos šv
+ . Agota\, duona ir namų židinio tradicijos.
+URL:https://kalendorius365.lt/sventes/2030/vasaris/#ivykis-folk-sv-agotos-d
+ iena
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-007@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300209
+DTEND;VALUE=DATE:20300210
+SUMMARY:Baltijos šalių energetinės nepriklausomybės diena
+DESCRIPTION:Atmintina diena · įstatymas. Baltijos šalių energetinei nep
+ riklausomybei skirtas įstatymo įrašas.
+URL:https://kalendorius365.lt/sventes/2030/vasaris/#ivykis-comm-007
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-008@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300211
+DTEND;VALUE=DATE:20300212
+SUMMARY:Pasaulinė ligonių diena\, Bausmių vykdymo sistemos pareigūnų d
+ iena
+DESCRIPTION:Atmintina diena · įstatymas. Įstatyme ši diena skirta ligon
+ iams ir bausmių vykdymo sistemos pareigūnams.
+URL:https://kalendorius365.lt/sventes/2030/vasaris/#ivykis-comm-008
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-restoration@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300216
+DTEND;VALUE=DATE:20300217
+SUMMARY:Lietuvos valstybės atkūrimo diena
+DESCRIPTION:Šventinė diena · DK 123 str. Vasario 16-ąją minima Lietuvo
+ s valstybės atkūrimo diena ir 1918 m. Lietuvos Tarybos paskelbtas neprik
+ lausomos valstybės atkūrimo aktas.
+URL:https://kalendorius365.lt/sventes/2030/vasaris/#ivykis-stat-restoration
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-009@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300217
+DTEND;VALUE=DATE:20300218
+SUMMARY:Nacionalinė emancipacijos diena
+DESCRIPTION:Atmintina diena · įstatymas. Emancipacijai ir lygiateisiškum
+ ui skirtas Lietuvos kalendoriaus įrašas.
+URL:https://kalendorius365.lt/sventes/2030/vasaris/#ivykis-comm-009
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-mother-language@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300221
+DTEND;VALUE=DATE:20300222
+SUMMARY:Tarptautinė gimtosios kalbos diena
+DESCRIPTION:Tarptautinė diena. UNESCO kalendorinė data skirta kalbų įva
+ irovei ir daugiakalbystei.
+URL:https://kalendorius365.lt/sventes/2030/vasaris/#ivykis-mother-language
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-vieversio-diena@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300224
+DTEND;VALUE=DATE:20300225
+SUMMARY:Vieversio diena
+DESCRIPTION:Kultūrinė ar religinė tradicija. Vasario 24-oji lietuvių ka
+ lendoriuje vadinta Vieversio diena. Ji siejama su šv. Motiejaus vardu.
+URL:https://kalendorius365.lt/sventes/2030/vasaris/#ivykis-folk-vieversio-d
+ iena
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-010@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300227
+DTEND;VALUE=DATE:20300228
+SUMMARY:Pasaulinė nevyriausybinių organizacijų diena
+DESCRIPTION:Atmintina diena · įstatymas. Nevyriausybinių organizacijų v
+ aidmeniui visuomenėje skirta diena.
+URL:https://kalendorius365.lt/sventes/2030/vasaris/#ivykis-comm-010
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-011@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300301
+DTEND;VALUE=DATE:20300302
+SUMMARY:Tarptautinė žmonių su negalia vežimėlio diena
+DESCRIPTION:Atmintina diena · įstatymas. Atkreipia dėmesį į žmonių\,
+  naudojančių vežimėlį\, teises ir prieinamumą.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-comm-011
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-012@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300304
+DTEND;VALUE=DATE:20300305
+SUMMARY:Lietuvos globėjo šv. Kazimiero diena
+DESCRIPTION:Atmintina diena · įstatymas. Šv. Kazimierui skirta data\; ko
+ nkrečios Kaziuko mugės programos čia nenustatome.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-comm-012
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-uzgavenes@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300305
+DTEND;VALUE=DATE:20300306
+SUMMARY:Užgavėnės
+DESCRIPTION:Kultūrinė ar religinė tradicija. Žiemos palydų tradicija\;
+  data skaičiuojama likus 47 dienoms iki vakarietiškųjų Velykų.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-uzgavenes
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-pelenai@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300306
+DTEND;VALUE=DATE:20300307
+SUMMARY:Pelenų trečiadienis
+DESCRIPTION:Kultūrinė ar religinė tradicija. Pelenų trečiadienis yra k
+ ita diena po Užgavėnių ir katalikų gavėnios pradžia.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-folk-pelenai
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-013@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300308
+DTEND;VALUE=DATE:20300309
+SUMMARY:Tarptautinė moterų solidarumo diena
+DESCRIPTION:Atmintina diena · įstatymas. Moterų solidarumui skirta įsta
+ tyme nustatyta atmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-comm-013
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-014@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300309
+DTEND;VALUE=DATE:20300310
+SUMMARY:Lietuvos vardo diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos vardo paminėjimui skir
+ ta data\, atskira nuo Kovo 11-osios šventės.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-comm-014
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-keturiasdesimties-pauksciu-diena@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300310
+DTEND;VALUE=DATE:20300311
+SUMMARY:40 paukščių diena
+DESCRIPTION:Kultūrinė ar religinė tradicija. Kovo 10-oji vadinama 40 pau
+ kščių diena. Liaudies kalendoriuje ji ženklino sugrįžtančių giesmi
+ ninkų metą.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-folk-keturiasdesim
+ ties-pauksciu-diena
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-independence@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300311
+DTEND;VALUE=DATE:20300312
+SUMMARY:Lietuvos nepriklausomybės atkūrimo diena
+DESCRIPTION:Šventinė diena · DK 123 str. Kovo 11-ąją minima 1990 m. Li
+ etuvos Respublikos Aukščiausiosios Tarybos priimto nepriklausomybės atk
+ ūrimo akto sukaktis.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-stat-independence
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-015@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300312
+DTEND;VALUE=DATE:20300313
+SUMMARY:Europos kovos su smurtu prieš gydytojus ir asmens sveikatos priež
+ iūros specialistus diena
+DESCRIPTION:Atmintina diena · įstatymas. Skirta smurto prieš gydytojus i
+ r kitus sveikatos priežiūros specialistus prevencijai.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-comm-015
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-016@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300315
+DTEND;VALUE=DATE:20300316
+SUMMARY:Lietuvos žydų gelbėtojų diena\, Pasaulinė vartotojų teisių d
+ iena
+DESCRIPTION:Atmintina diena · įstatymas. Įstatymas šią datą skiria ž
+ ydų gelbėtojams ir vartotojų teisėms.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-comm-016
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-book-carriers@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300316
+DTEND;VALUE=DATE:20300317
+SUMMARY:Knygnešio diena
+DESCRIPTION:Kultūrinė ar religinė tradicija. Lietuvoje minima knygnešys
+ tės atminimo diena\; jos nelaikome įstatymo nustatyta nedarbo diena.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-book-carriers
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-pempes-diena@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300319
+DTEND;VALUE=DATE:20300320
+SUMMARY:Pempės diena (Pempinės)
+DESCRIPTION:Kultūrinė ar religinė tradicija. Kovo 19-ąją tradicinis ka
+ lendorius sieja šv. Juozapo minėjimą ir pavasarį girdimos pempės vard
+ ą.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-folk-pempes-diena
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-017@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300320
+DTEND;VALUE=DATE:20300321
+SUMMARY:Žemės diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos atmintinų dienų sąra
+ šo Žemės diena\; balandžio 22-oji yra kita tarptautinė data.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-comm-017
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-018@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300323
+DTEND;VALUE=DATE:20300324
+SUMMARY:Socialinio draudimo diena
+DESCRIPTION:Atmintina diena · įstatymas. Socialiniam draudimui skirta atm
+ intina diena\, įtraukta į 2026 m. redakciją.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-comm-018
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-gandrines@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300325
+DTEND;VALUE=DATE:20300326
+SUMMARY:Gandrinės (Blovieščiai)
+DESCRIPTION:Kultūrinė ar religinė tradicija. Kovo 25-oji žinoma kaip Ga
+ ndrinės arba Blovieščiai. Katalikų tradicijoje tą laiką žymi Aprei
+ škimo Marijai iškilmė.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-folk-gandrines
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-019@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300327
+DTEND;VALUE=DATE:20300328
+SUMMARY:Tarptautinė teatro diena
+DESCRIPTION:Atmintina diena · įstatymas. Teatrui ir jo kūrėjams skirta 
+ atmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-comm-019
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-020@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300329
+DTEND;VALUE=DATE:20300330
+SUMMARY:Lietuvos įstojimo į NATO diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos narystei NATO skirta da
+ ta\; ji gali sutapti su Velykų pirmadieniu.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-comm-020
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-021@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300330
+DTEND;VALUE=DATE:20300331
+SUMMARY:Prokuratūros diena
+DESCRIPTION:Atmintina diena · įstatymas. Prokuratūrai skirta profesinė 
+ atmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/kovas/#ivykis-comm-021
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-022@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300402
+DTEND;VALUE=DATE:20300403
+SUMMARY:Pasaulinė autizmo supratimo diena
+DESCRIPTION:Atmintina diena · įstatymas. Atkreipia dėmesį į autizmo su
+ pratimą ir įtraukią visuomenę.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-comm-022
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-023@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300406
+DTEND;VALUE=DATE:20300407
+SUMMARY:Saugaus eismo diena
+DESCRIPTION:Atmintina diena · įstatymas. Saugiam eismui skirta Lietuvos a
+ tmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-comm-023
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-024@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300407
+DTEND;VALUE=DATE:20300408
+SUMMARY:Pasaulinė sveikatos diena
+DESCRIPTION:Atmintina diena · įstatymas. Sveikatai skirta atmintina diena
+ \, nesuteikianti papildomos poilsio dienos.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-comm-024
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-palms@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300414
+DTEND;VALUE=DATE:20300415
+SUMMARY:Verbų sekmadienis
+DESCRIPTION:Kultūrinė ar religinė tradicija. Sekmadienis likus savaitei 
+ iki vakarietiškųjų Velykų\; verbų papročiai įvairuoja pagal region
+ ą.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-palms
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-025@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300415
+DTEND;VALUE=DATE:20300416
+SUMMARY:Pasaulinė meno diena
+DESCRIPTION:Atmintina diena · įstatymas. Pasaulinė meno diena pagal gali
+ ojantį įstatymo pavadinimą.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-comm-025
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-026@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300417
+DTEND;VALUE=DATE:20300418
+SUMMARY:Lietuvos energetikų diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos energetikų profesinei 
+ veiklai skirta diena.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-comm-026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-didysis-ketvirtadienis@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300418
+DTEND;VALUE=DATE:20300419
+SUMMARY:Didysis ketvirtadienis
+DESCRIPTION:Kultūrinė ar religinė tradicija. Didysis ketvirtadienis mini
+ mas likus trims dienoms iki Velykų sekmadienio.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-folk-didysis-ke
+ tvirtadienis
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-didysis-penktadienis@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300419
+DTEND;VALUE=DATE:20300420
+SUMMARY:Didysis penktadienis
+DESCRIPTION:Kultūrinė ar religinė tradicija. Didysis penktadienis yra pe
+ nktadienis prieš Velykas\, skirtas Kristaus kančios ir mirties atminimui
+ .
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-folk-didysis-pe
+ nktadienis
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-didysis-sestadienis@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300420
+DTEND;VALUE=DATE:20300421
+SUMMARY:Didysis šeštadienis
+DESCRIPTION:Kultūrinė ar religinė tradicija. Didysis šeštadienis yra V
+ elykų išvakarės\, kai po sutemų švenčiama Velyknakčio vigilija.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-folk-didysis-se
+ stadienis
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-easter@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300421
+DTEND;VALUE=DATE:20300422
+SUMMARY:Velykos
+DESCRIPTION:Šventinė diena · DK 123 str. Velykų sekmadienis ir pirmadie
+ nis pagal vakarietiškąją krikščionišką tradiciją kasmet nustatomi 
+ pagal Grigaliaus kalendorių.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-stat-easter
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-easter-monday@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300422
+DTEND;VALUE=DATE:20300423
+SUMMARY:Antroji Velykų diena
+DESCRIPTION:Šventinė diena · DK 123 str. Velykų sekmadienis ir pirmadie
+ nis pagal vakarietiškąją krikščionišką tradiciją kasmet nustatomi 
+ pagal Grigaliaus kalendorių.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-stat-easter-mon
+ day
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-earth@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300422
+DTEND;VALUE=DATE:20300423
+SUMMARY:Tarptautinė Motinos Žemės diena
+DESCRIPTION:Tarptautinė diena. Jungtinių Tautų nustatyta balandžio data
+ \; jos nepainiojame su kovo 20-osios Žemės diena.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-earth
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-basketball@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300423
+DTEND;VALUE=DATE:20300424
+SUMMARY:Krepšinio diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos krepšinio istorijai sk
+ irta atmintina diena\, įstatyme įrašyta nuo 2027 m.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-comm-basketball
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-jurgines@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300423
+DTEND;VALUE=DATE:20300424
+SUMMARY:Jurginės (Jorė)
+DESCRIPTION:Kultūrinė ar religinė tradicija. Balandžio 23-ąją tradici
+ niame kalendoriuje minimos Jurginės\, dar vadinamos Jore arba Pergrubriju
+ mi.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-folk-jurgines
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-world-book@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300423
+DTEND;VALUE=DATE:20300424
+SUMMARY:Pasaulinė knygos ir autorių teisių diena
+DESCRIPTION:Tarptautinė diena. UNESCO diena\, skirta skaitymui\, knygoms i
+ r autorių teisėms.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-world-book
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-027@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300426
+DTEND;VALUE=DATE:20300427
+SUMMARY:Pasaulinė intelektinės nuosavybės diena
+DESCRIPTION:Atmintina diena · įstatymas. Intelektinei nuosavybei ir kūr
+ ėjų teisėms skirta atmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-comm-027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-028@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300427
+DTEND;VALUE=DATE:20300428
+SUMMARY:Medicinos darbuotojų diena
+DESCRIPTION:Atmintina diena · įstatymas. Medicinos darbuotojams skirtas p
+ rofesinis kalendoriaus įrašas.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-comm-028
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-030@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300427
+DTEND;VALUE=DATE:20300428
+SUMMARY:Tarptautinė veterinarijos diena
+DESCRIPTION:Atmintina diena · įstatymas. Kilnojamoji data: paskutinis bal
+ andžio šeštadienis.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-comm-030
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-atvelykis@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300428
+DTEND;VALUE=DATE:20300429
+SUMMARY:Atvelykis (Vaikų Velykėlės)
+DESCRIPTION:Kultūrinė ar religinė tradicija. Pirmasis sekmadienis po Vel
+ ykų\; vaikų žaidimai su margučiais pratęsia Velykų papročius.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-atvelykis
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-029@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300428
+DTEND;VALUE=DATE:20300429
+SUMMARY:Pasaulinė darbuotojų saugos ir sveikatos diena
+DESCRIPTION:Atmintina diena · įstatymas. Darbuotojų saugai ir sveikatai 
+ skirta atmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-comm-029
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-031@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300428
+DTEND;VALUE=DATE:20300429
+SUMMARY:Pasaulinė gyvybės diena\, Geologų diena
+DESCRIPTION:Atmintina diena · įstatymas. Dviem temoms skirta kilnojamoji 
+ data – paskutinis balandžio sekmadienis.
+URL:https://kalendorius365.lt/sventes/2030/balandis/#ivykis-comm-031
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-labour@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300501
+DTEND;VALUE=DATE:20300502
+SUMMARY:Tarptautinė darbo diena
+DESCRIPTION:Šventinė diena · DK 123 str. Gegužės 1-ąją minima Tarpta
+ utinė darbo diena\; Lietuvoje ji įrašyta į Darbo kodekso švenčių di
+ enų sąrašą.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-stat-labour
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-032@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300501
+DTEND;VALUE=DATE:20300502
+SUMMARY:Lietuvos įstojimo į Europos Sąjungą diena
+DESCRIPTION:Atmintina diena · įstatymas. Narystei Europos Sąjungoje skir
+ ta data sutampa su Tarptautine darbo diena.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-032
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-033@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300501
+DTEND;VALUE=DATE:20300502
+SUMMARY:Pasaulinė mamų psichikos sveikatos diena
+DESCRIPTION:Atmintina diena · įstatymas. Kilnojamoji data\, nustatoma pir
+ mąjį gegužės trečiadienį.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-033
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-034@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300503
+DTEND;VALUE=DATE:20300504
+SUMMARY:1791 m. pirmosios rašytinės Konstitucijos Europoje diena
+DESCRIPTION:Atmintina diena · įstatymas. Įstatyme įvardyta 1791 m. Kons
+ titucijai skirta istorinė atmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-034
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-035@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300504
+DTEND;VALUE=DATE:20300505
+SUMMARY:Ugniagesių globėjo šv. Florijono diena
+DESCRIPTION:Atmintina diena · įstatymas. Ugniagesiams ir jų globėjui š
+ v. Florijonui skirta diena.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-035
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-mothers@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300505
+DTEND;VALUE=DATE:20300506
+SUMMARY:Motinos diena
+DESCRIPTION:Šventinė diena · DK 123 str. Motinos diena Lietuvoje minima 
+ pirmąjį gegužės sekmadienį\; konkreti data priklauso nuo metų.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-stat-mothers
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-036@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300505
+DTEND;VALUE=DATE:20300506
+SUMMARY:Europos žmonių su negalia savarankiško gyvenimo diena
+DESCRIPTION:Atmintina diena · įstatymas. Žmonių su negalia savarankišk
+ am gyvenimui skirta atmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-036
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-037@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300507
+DTEND;VALUE=DATE:20300508
+SUMMARY:Spaudos atgavimo\, kalbos ir knygos diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuviškai spaudai\, kalbai ir
+  knygai skirta diena.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-037
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-038@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300508
+DTEND;VALUE=DATE:20300509
+SUMMARY:Antrojo pasaulinio karo aukų atminimo diena
+DESCRIPTION:Atmintina diena · įstatymas. Antrojo pasaulinio karo aukoms s
+ kirtas atminimo įrašas.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-038
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-039@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300509
+DTEND;VALUE=DATE:20300510
+SUMMARY:Europos diena
+DESCRIPTION:Atmintina diena · įstatymas. Europos diena yra atmintina\, o 
+ ne papildoma DK 123 straipsnio šventinė diena.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-039
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-040@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300511
+DTEND;VALUE=DATE:20300512
+SUMMARY:Pagarbos mokesčių mokėtojams diena
+DESCRIPTION:Atmintina diena · įstatymas. Skirta mokesčių mokėtojų vai
+ dmeniui pažymėti.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-040
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-041@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300514
+DTEND;VALUE=DATE:20300515
+SUMMARY:Pilietinio pasipriešinimo diena\, Jaunimo darbuotojų diena
+DESCRIPTION:Atmintina diena · įstatymas. Įstatyme kartu įvardyti piliet
+ inis pasipriešinimas ir jaunimo darbuotojai.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-041
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-042@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300515
+DTEND;VALUE=DATE:20300516
+SUMMARY:Steigiamojo Seimo susirinkimo diena\, Respublikos diena\, Tarptauti
+ nė šeimos diena
+DESCRIPTION:Atmintina diena · įstatymas. Vieną datą dalijasi Steigiamoj
+ o Seimo\, Respublikos ir šeimos dienų temos.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-042
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-043@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300517
+DTEND;VALUE=DATE:20300518
+SUMMARY:Pasaulinė informacinės visuomenės diena
+DESCRIPTION:Atmintina diena · įstatymas. Informacinei visuomenei skirta a
+ tmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-043
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-045@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300517
+DTEND;VALUE=DATE:20300518
+SUMMARY:Vaiko diena
+DESCRIPTION:Atmintina diena · įstatymas. Trečiasis gegužės penktadieni
+ s\; 2027 m. ši data sutampa su Tautinių bendrijų diena.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-045
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-046@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300519
+DTEND;VALUE=DATE:20300520
+SUMMARY:Partizanų pagerbimo\, kariuomenės ir visuomenės vienybės diena
+DESCRIPTION:Atmintina diena · įstatymas. Partizanų pagerbimui ir kariuom
+ enės bei visuomenės vienybei skirtas trečiasis gegužės sekmadienis.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-046
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-044@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300521
+DTEND;VALUE=DATE:20300522
+SUMMARY:Lietuvos tautinių bendrijų diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos tautinių bendrijų įv
+ airovei ir gyvenimui skirta diena.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-044
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-047@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300525
+DTEND;VALUE=DATE:20300526
+SUMMARY:Tarptautinė dingusių vaikų diena
+DESCRIPTION:Atmintina diena · įstatymas. Dingusiems vaikams ir jų paieš
+ kai skirta atmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/geguze/#ivykis-comm-047
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-fathers@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300602
+DTEND;VALUE=DATE:20300603
+SUMMARY:Tėvo diena
+DESCRIPTION:Šventinė diena · DK 123 str. Tėvo diena Lietuvoje minima pi
+ rmąjį birželio sekmadienį\, todėl tiksli data kasmet keičiasi.
+URL:https://kalendorius365.lt/sventes/2030/birzelis/#ivykis-stat-fathers
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-sestines@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300602
+DTEND;VALUE=DATE:20300603
+SUMMARY:Šeštinės
+DESCRIPTION:Kultūrinė ar religinė tradicija. Šeštinės yra Kristaus Ž
+ engimo į dangų iškilmė. Lietuvos katalikų kalendoriuje ji švenčiama
+  šeštą sekmadienį po Velykų.
+URL:https://kalendorius365.lt/sventes/2030/birzelis/#ivykis-folk-sestines
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-048@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300603
+DTEND;VALUE=DATE:20300604
+SUMMARY:Sąjūdžio diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos Sąjūdžiui skirtas is
+ torinio atminimo įrašas.
+URL:https://kalendorius365.lt/sventes/2030/birzelis/#ivykis-comm-048
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-environment@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300605
+DTEND;VALUE=DATE:20300606
+SUMMARY:Pasaulinė aplinkos apsaugos diena
+DESCRIPTION:Tarptautinė diena. Jungtinių Tautų kalendoriaus aplinkosaugo
+ s data\; Lietuvoje papildomos nedarbo dienos nesuteikia.
+URL:https://kalendorius365.lt/sventes/2030/birzelis/#ivykis-environment
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-sekmines@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300609
+DTEND;VALUE=DATE:20300610
+SUMMARY:Sekminės
+DESCRIPTION:Kultūrinė ar religinė tradicija. Sekminės švenčiamos sept
+ intą sekmadienį po Velykų ir katalikų tradicijoje mini Šventosios Dva
+ sios atsiuntimą.
+URL:https://kalendorius365.lt/sventes/2030/birzelis/#ivykis-folk-sekmines
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-049@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300611
+DTEND;VALUE=DATE:20300612
+SUMMARY:Lietuvos oreivių diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos oreiviams skirta atmint
+ ina diena.
+URL:https://kalendorius365.lt/sventes/2030/birzelis/#ivykis-comm-049
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-sv-antano-diena@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300613
+DTEND;VALUE=DATE:20300614
+SUMMARY:Šv. Antano diena
+DESCRIPTION:Kultūrinė ar religinė tradicija. Birželio 13-ąją Katalik
+ ų Bažnyčia mini šv. Antaną Paduvietį. Šią datą mini ir lietuvišk
+ ų tradicinių kalendorinių švenčių sąrašas.
+URL:https://kalendorius365.lt/sventes/2030/birzelis/#ivykis-folk-sv-antano-
+ diena
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-050@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300614
+DTEND;VALUE=DATE:20300615
+SUMMARY:Gedulo ir vilties diena\, Palaimintojo arkivyskupo Teofiliaus Matul
+ ionio diena\, Pasaulinė kraujo donorų diena
+DESCRIPTION:Atmintina diena · įstatymas. Vieną datą dalijasi istorinio 
+ atminimo\, religinio minėjimo ir kraujo donorystės temos.
+URL:https://kalendorius365.lt/sventes/2030/birzelis/#ivykis-comm-050
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-051@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300615
+DTEND;VALUE=DATE:20300616
+SUMMARY:Okupacijos ir genocido diena
+DESCRIPTION:Atmintina diena · įstatymas. Okupacijos ir genocido aukų atm
+ inimui skirta diena.
+URL:https://kalendorius365.lt/sventes/2030/birzelis/#ivykis-comm-051
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-052@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300623
+DTEND;VALUE=DATE:20300624
+SUMMARY:Birželio sukilimo diena\, Tarptautinė valstybės tarnautojų dien
+ a
+DESCRIPTION:Atmintina diena · įstatymas. Tą pačią datą minimas Birže
+ lio sukilimas ir valstybės tarnautojų veikla.
+URL:https://kalendorius365.lt/sventes/2030/birzelis/#ivykis-comm-052
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-devintines@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300623
+DTEND;VALUE=DATE:20300624
+SUMMARY:Devintinės
+DESCRIPTION:Kultūrinė ar religinė tradicija. Devintinės yra Kristaus K
+ ūno ir Kraujo iškilmė. Lietuvoje ji švenčiama antrą sekmadienį po S
+ ekminių.
+URL:https://kalendorius365.lt/sventes/2030/birzelis/#ivykis-folk-devintines
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-jonines@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300624
+DTEND;VALUE=DATE:20300625
+SUMMARY:Rasos ir Joninių diena
+DESCRIPTION:Šventinė diena · DK 123 str. Birželio 24-ąją minima Rasos
+  ir Joninių diena. Su šia vasaros švente siejami Rasų\, Kupolinių ir 
+ Joninių pavadinimai bei skirtingi papročiai.
+URL:https://kalendorius365.lt/sventes/2030/birzelis/#ivykis-stat-jonines
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-petrines@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300629
+DTEND;VALUE=DATE:20300630
+SUMMARY:Petrinės
+DESCRIPTION:Kultūrinė ar religinė tradicija. Birželio 29 d. Petrinės m
+ ini apaštalus Petrą ir Paulių. Lietuvoje tai viena iš vasarvidžio kal
+ endoriaus datų.
+URL:https://kalendorius365.lt/sventes/2030/birzelis/#ivykis-folk-petrines
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-statehood@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300706
+DTEND;VALUE=DATE:20300707
+SUMMARY:Valstybės (Lietuvos karaliaus Mindaugo karūnavimo) ir Tautiškos 
+ giesmės diena
+DESCRIPTION:Šventinė diena · DK 123 str. Liepos 6-oji – Valstybės (Li
+ etuvos karaliaus Mindaugo karūnavimo) ir Tautiškos giesmės diena.
+URL:https://kalendorius365.lt/sventes/2030/liepa/#ivykis-stat-statehood
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-053@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300706
+DTEND;VALUE=DATE:20300707
+SUMMARY:Giminių diena
+DESCRIPTION:Atmintina diena · įstatymas. Giminystės ryšiams skirta kiln
+ ojamoji data – pirmasis liepos šeštadienis.
+URL:https://kalendorius365.lt/sventes/2030/liepa/#ivykis-comm-053
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-054@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300707
+DTEND;VALUE=DATE:20300708
+SUMMARY:Globėjų diena
+DESCRIPTION:Atmintina diena · įstatymas. Globėjams skirta kilnojamoji da
+ ta – pirmasis liepos sekmadienis.
+URL:https://kalendorius365.lt/sventes/2030/liepa/#ivykis-comm-054
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-055@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300713
+DTEND;VALUE=DATE:20300714
+SUMMARY:Durbės mūšio diena
+DESCRIPTION:Atmintina diena · įstatymas. Durbės mūšiui skirtas istorin
+ io atminimo įrašas.
+URL:https://kalendorius365.lt/sventes/2030/liepa/#ivykis-comm-055
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-056@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300715
+DTEND;VALUE=DATE:20300716
+SUMMARY:Žalgirio mūšio diena
+DESCRIPTION:Atmintina diena · įstatymas. Žalgirio mūšiui skirta Lietuv
+ os atmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/liepa/#ivykis-comm-056
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-057@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300716
+DTEND;VALUE=DATE:20300717
+SUMMARY:Agronomų diena
+DESCRIPTION:Atmintina diena · įstatymas. Agronomų profesinei veiklai ski
+ rta diena.
+URL:https://kalendorius365.lt/sventes/2030/liepa/#ivykis-comm-057
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-058@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300717
+DTEND;VALUE=DATE:20300718
+SUMMARY:Pasaulio lietuvių vienybės diena
+DESCRIPTION:Atmintina diena · įstatymas. Pasaulio lietuvių ryšiams ir v
+ ienybei skirta data.
+URL:https://kalendorius365.lt/sventes/2030/liepa/#ivykis-comm-058
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-onines@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300726
+DTEND;VALUE=DATE:20300727
+SUMMARY:Oninės (Šv. Onos diena)
+DESCRIPTION:Kultūrinė ar religinė tradicija. Oninės minimos liepos 26-
+ ąją\, šv. Onos dieną\, tradiciniame kalendoriuje siejamą su javapjūt
+ ės laikotarpiu.
+URL:https://kalendorius365.lt/sventes/2030/liepa/#ivykis-folk-onines
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-059@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300728
+DTEND;VALUE=DATE:20300729
+SUMMARY:Jūros diena\, Žvejų diena
+DESCRIPTION:Atmintina diena · įstatymas. Jūros ir žvejų temos įstatym
+ e siejamos su paskutiniu liepos sekmadieniu.
+URL:https://kalendorius365.lt/sventes/2030/liepa/#ivykis-comm-059
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-060@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300731
+DTEND;VALUE=DATE:20300801
+SUMMARY:Medininkų žudynių diena
+DESCRIPTION:Atmintina diena · įstatymas. Medininkų žudynių aukų atmin
+ imui skirta diena.
+URL:https://kalendorius365.lt/sventes/2030/liepa/#ivykis-comm-060
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-061@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300802
+DTEND;VALUE=DATE:20300803
+SUMMARY:Romų genocido atminimo diena
+DESCRIPTION:Atmintina diena · įstatymas. Romų genocido aukoms skirtas at
+ minimo įrašas.
+URL:https://kalendorius365.lt/sventes/2030/rugpjutis/#ivykis-comm-061
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-062@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300803
+DTEND;VALUE=DATE:20300804
+SUMMARY:Bitininkų diena
+DESCRIPTION:Atmintina diena · įstatymas. Bitininkams skirta kilnojamoji d
+ ata – pirmasis rugpjūčio šeštadienis.
+URL:https://kalendorius365.lt/sventes/2030/rugpjutis/#ivykis-comm-062
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-063@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300810
+DTEND;VALUE=DATE:20300811
+SUMMARY:Lituanistinės mokyklos diena
+DESCRIPTION:Atmintina diena · įstatymas. Lituanistinei mokyklai skirta Li
+ etuvos atmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/rugpjutis/#ivykis-comm-063
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-064@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300812
+DTEND;VALUE=DATE:20300813
+SUMMARY:Tarptautinė jaunimo diena
+DESCRIPTION:Atmintina diena · įstatymas. Jaunimui skirta įstatyme įvard
+ yta atmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/rugpjutis/#ivykis-comm-064
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-assumption@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300815
+DTEND;VALUE=DATE:20300816
+SUMMARY:Žolinė (Švč. Mergelės Marijos ėmimo į dangų diena)
+DESCRIPTION:Šventinė diena · DK 123 str. Rugpjūčio 15-oji kalendoriuje
+  yra Žolinė\; teisėje ji įvardijama ir katalikišku Švč. Mergelės M
+ arijos ėmimo į dangų dienos pavadinimu.
+URL:https://kalendorius365.lt/sventes/2030/rugpjutis/#ivykis-stat-assumptio
+ n
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-065@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300823
+DTEND;VALUE=DATE:20300824
+SUMMARY:Europos diena stalinizmo ir nacizmo aukoms atminti\, Baltijos kelio
+  diena
+DESCRIPTION:Atmintina diena · įstatymas. Totalitarinių režimų aukų at
+ minimą ši data sieja su Baltijos kelio diena.
+URL:https://kalendorius365.lt/sventes/2030/rugpjutis/#ivykis-comm-065
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-baltramiejaus-diena@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300824
+DTEND;VALUE=DATE:20300825
+SUMMARY:Šv. Baltramiejaus diena (Gandrų išskridimas)
+DESCRIPTION:Kultūrinė ar religinė tradicija. Rugpjūčio 24-oji žinoma 
+ kaip šv. Baltramiejaus ir gandrų išskridimo diena.
+URL:https://kalendorius365.lt/sventes/2030/rugpjutis/#ivykis-folk-baltramie
+ jaus-diena
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-066@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300831
+DTEND;VALUE=DATE:20300901
+SUMMARY:Laisvės diena
+DESCRIPTION:Atmintina diena · įstatymas. Laisvei skirta atmintina diena\,
+  atskira nuo šventinių nedarbo dienų sąrašo.
+URL:https://kalendorius365.lt/sventes/2030/rugpjutis/#ivykis-comm-066
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-067@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300901
+DTEND;VALUE=DATE:20300902
+SUMMARY:Mokslo ir žinių diena
+DESCRIPTION:Atmintina diena · įstatymas. Mokslo ir žinių diena savaime 
+ nėra visiems darbuotojams laisva diena.
+URL:https://kalendorius365.lt/sventes/2030/rugsejis/#ivykis-comm-067
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-068@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300901
+DTEND;VALUE=DATE:20300902
+SUMMARY:Senelių diena
+DESCRIPTION:Atmintina diena · įstatymas. Seneliams skirta kilnojamoji dat
+ a – pirmasis rugsėjo sekmadienis.
+URL:https://kalendorius365.lt/sventes/2030/rugsejis/#ivykis-comm-068
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-069@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300908
+DTEND;VALUE=DATE:20300909
+SUMMARY:Šilinė (Švč. Mergelės Marijos gimimo diena)\, Vytauto Didžioj
+ o karūnavimo diena\, Padėkos už Lietuvos nepriklausomybės ir laisvės 
+ apgynimą diena
+DESCRIPTION:Atmintina diena · įstatymas. Tą pačią dieną įstatyme min
+ imi religiniai ir valstybingumo atminimo įvykiai.
+URL:https://kalendorius365.lt/sventes/2030/rugsejis/#ivykis-comm-069
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-070@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300914
+DTEND;VALUE=DATE:20300915
+SUMMARY:Vilko vaikų atminimo diena
+DESCRIPTION:Atmintina diena · įstatymas. Vilko vaikams skirta istorinės 
+ atminties diena.
+URL:https://kalendorius365.lt/sventes/2030/rugsejis/#ivykis-comm-070
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-071@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300914
+DTEND;VALUE=DATE:20300915
+SUMMARY:Statybininkų diena
+DESCRIPTION:Atmintina diena · įstatymas. Statybininkams skirtas antrasis 
+ rugsėjo šeštadienis.
+URL:https://kalendorius365.lt/sventes/2030/rugsejis/#ivykis-comm-071
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-un-membership@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300917
+DTEND;VALUE=DATE:20300918
+SUMMARY:Lietuvos įstojimo į Jungtines Tautas diena
+DESCRIPTION:Atmintina diena · įstatymas. Primena Lietuvos priėmimą į J
+ ungtines Tautas 1991 m. rugsėjo 17 d.
+URL:https://kalendorius365.lt/sventes/2030/rugsejis/#ivykis-comm-un-members
+ hip
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-072@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300921
+DTEND;VALUE=DATE:20300922
+SUMMARY:Miškininkų diena
+DESCRIPTION:Atmintina diena · įstatymas. Miškininkams skirtas trečiasis
+  rugsėjo šeštadienis.
+URL:https://kalendorius365.lt/sventes/2030/rugsejis/#ivykis-comm-072
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-073@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300922
+DTEND;VALUE=DATE:20300923
+SUMMARY:Baltų vienybės diena\, Kultūros diena
+DESCRIPTION:Atmintina diena · įstatymas. Galiojančioje redakcijoje tą p
+ ačią dieną minima baltų vienybė ir kultūra.
+URL:https://kalendorius365.lt/sventes/2030/rugsejis/#ivykis-comm-073
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-074@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300923
+DTEND;VALUE=DATE:20300924
+SUMMARY:Lietuvos žydų genocido atminimo diena\, Tarptautinė gestų kalb
+ ų diena\, Ekologijos diena
+DESCRIPTION:Atmintina diena · įstatymas. Šiai dienai įstatymas priskiri
+ a genocido aukų atminimą\, gestų kalbas ir ekologiją.
+URL:https://kalendorius365.lt/sventes/2030/rugsejis/#ivykis-comm-074
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-075@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300927
+DTEND;VALUE=DATE:20300928
+SUMMARY:Lietuvos socialinių darbuotojų diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos socialiniams darbuotoja
+ ms skirta diena.
+URL:https://kalendorius365.lt/sventes/2030/rugsejis/#ivykis-comm-075
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-076@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300928
+DTEND;VALUE=DATE:20300929
+SUMMARY:Tuskulėnų aukų atminimo diena
+DESCRIPTION:Atmintina diena · įstatymas. Tuskulėnų aukoms skirtas atmin
+ ties įrašas.
+URL:https://kalendorius365.lt/sventes/2030/rugsejis/#ivykis-comm-076
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-dagotuves@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20300929
+DTEND;VALUE=DATE:20300930
+SUMMARY:Dagotuvės (Šv. Mykolo diena)
+DESCRIPTION:Kultūrinė ar religinė tradicija. Rugsėjo 29 d. tradicinis k
+ alendorius žymi Dagotuves\, siejamas su derliumi ir šv. Mykolo diena.
+URL:https://kalendorius365.lt/sventes/2030/rugsejis/#ivykis-folk-dagotuves
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-077@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301001
+DTEND;VALUE=DATE:20301002
+SUMMARY:Tarptautinė pagyvenusių žmonių diena\, Besimokančių senjorų 
+ diena
+DESCRIPTION:Atmintina diena · įstatymas. Įstatymas išskiria vyresnius 
+ žmones ir besimokančius senjorus.
+URL:https://kalendorius365.lt/sventes/2030/spalis/#ivykis-comm-077
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-078@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301004
+DTEND;VALUE=DATE:20301005
+SUMMARY:Pasaulinė gyvūnijos diena\, Šv. Pranciškaus Asyžiečio\, gyvū
+ nų globėjo\, diena
+DESCRIPTION:Atmintina diena · įstatymas. Gyvūnijai ir jos globėjo šv. 
+ Pranciškaus Asyžiečio minėjimui skirta data.
+URL:https://kalendorius365.lt/sventes/2030/spalis/#ivykis-comm-078
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-079@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301005
+DTEND;VALUE=DATE:20301006
+SUMMARY:Kūno kultūros ir sporto diena
+DESCRIPTION:Atmintina diena · įstatymas. Kūno kultūrai ir sportui skirt
+ as pirmasis spalio šeštadienis.
+URL:https://kalendorius365.lt/sventes/2030/spalis/#ivykis-comm-079
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-080@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301005
+DTEND;VALUE=DATE:20301006
+SUMMARY:Tarptautinė mokytojų diena
+DESCRIPTION:Atmintina diena · įstatymas. Mokytojų darbui skirta atmintin
+ a diena.
+URL:https://kalendorius365.lt/sventes/2030/spalis/#ivykis-comm-080
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-081@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301010
+DTEND;VALUE=DATE:20301011
+SUMMARY:Vietos savivaldos diena\, Pasaulinė psichikos sveikatos diena
+DESCRIPTION:Atmintina diena · įstatymas. Įstatyme ši data skirta vietos
+  savivaldai ir psichikos sveikatai.
+URL:https://kalendorius365.lt/sventes/2030/spalis/#ivykis-comm-081
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-082@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301012
+DTEND;VALUE=DATE:20301013
+SUMMARY:Derliaus diena
+DESCRIPTION:Atmintina diena · įstatymas. Derliui skirta kilnojamoji data 
+ – antrasis spalio šeštadienis.
+URL:https://kalendorius365.lt/sventes/2030/spalis/#ivykis-comm-082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-083@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301015
+DTEND;VALUE=DATE:20301016
+SUMMARY:Pasaulinė baltosios lazdelės diena
+DESCRIPTION:Atmintina diena · įstatymas. Atkreipia dėmesį į baltosios 
+ lazdelės naudojimą ir regos negalią turinčių žmonių poreikius.
+URL:https://kalendorius365.lt/sventes/2030/spalis/#ivykis-comm-083
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-084@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301016
+DTEND;VALUE=DATE:20301017
+SUMMARY:Mažosios Lietuvos gyventojų genocido diena
+DESCRIPTION:Atmintina diena · įstatymas. Mažosios Lietuvos gyventojų ge
+ nocido atminimui skirta diena.
+URL:https://kalendorius365.lt/sventes/2030/spalis/#ivykis-comm-084
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-085@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301020
+DTEND;VALUE=DATE:20301021
+SUMMARY:1791 m. Abiejų Tautų (Lietuvos ir Lenkijos) tarpusavio įžado pa
+ skelbimo diena
+DESCRIPTION:Atmintina diena · įstatymas. 1791 m. Abiejų Tautų tarpusavi
+ o įžadui skirta istorinė data.
+URL:https://kalendorius365.lt/sventes/2030/spalis/#ivykis-comm-085
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-086@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301025
+DTEND;VALUE=DATE:20301026
+SUMMARY:Konstitucijos diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos Konstitucijai skirta di
+ ena\; ji nėra papildoma nedarbo diena.
+URL:https://kalendorius365.lt/sventes/2030/spalis/#ivykis-comm-086
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-087@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301029
+DTEND;VALUE=DATE:20301030
+SUMMARY:Teismo ekspertų diena
+DESCRIPTION:Atmintina diena · įstatymas. Teismo ekspertų profesinei veik
+ lai skirta diena.
+URL:https://kalendorius365.lt/sventes/2030/spalis/#ivykis-comm-087
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-088@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301031
+DTEND;VALUE=DATE:20301101
+SUMMARY:Reformacijos diena
+DESCRIPTION:Atmintina diena · įstatymas. Reformacijai skirta atmintina di
+ ena.
+URL:https://kalendorius365.lt/sventes/2030/spalis/#ivykis-comm-088
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-all-saints@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301101
+DTEND;VALUE=DATE:20301102
+SUMMARY:Visų Šventųjų diena
+DESCRIPTION:Šventinė diena · DK 123 str. Lapkričio 1-oji – Visų Šve
+ ntųjų diena. Ji skirta šventiesiems\; lapkričio 2-oji yra atskira Miru
+ siųjų atminimo (Vėlinių) diena.
+URL:https://kalendorius365.lt/sventes/2030/lapkritis/#ivykis-stat-all-saint
+ s
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-all-souls@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301102
+DTEND;VALUE=DATE:20301103
+SUMMARY:Mirusiųjų atminimo (Vėlinių) diena
+DESCRIPTION:Šventinė diena · DK 123 str. Vėlinės – lapkričio 2 d. m
+ inima Mirusiųjų atminimo diena\; ji atskira nuo lapkričio 1-osios Visų
+  Šventųjų dienos.
+URL:https://kalendorius365.lt/sventes/2030/lapkritis/#ivykis-stat-all-souls
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-089@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301103
+DTEND;VALUE=DATE:20301104
+SUMMARY:Šv. Huberto\, medžiotojų globėjo\, diena
+DESCRIPTION:Atmintina diena · įstatymas. Šv. Hubertui ir medžiotojams s
+ kirtas įstatymo įrašas.
+URL:https://kalendorius365.lt/sventes/2030/lapkritis/#ivykis-comm-089
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-sv-martyno-diena@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301111
+DTEND;VALUE=DATE:20301112
+SUMMARY:Šv. Martyno diena
+DESCRIPTION:Kultūrinė ar religinė tradicija. Lapkričio 11-oji minima ka
+ ip šv. Martyno diena. Lietuvoje ypač žinomos Mažosios Lietuvos tradici
+ jos.
+URL:https://kalendorius365.lt/sventes/2030/lapkritis/#ivykis-folk-sv-martyn
+ o-diena
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-090@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301112
+DTEND;VALUE=DATE:20301113
+SUMMARY:Karjeros specialistų diena
+DESCRIPTION:Atmintina diena · įstatymas. Karjeros specialistų veiklai sk
+ irta diena.
+URL:https://kalendorius365.lt/sventes/2030/lapkritis/#ivykis-comm-090
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-ozio-diena@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301112
+DTEND;VALUE=DATE:20301113
+SUMMARY:Ožio diena
+DESCRIPTION:Kultūrinė ar religinė tradicija. Lapkričio 12-oji vadinama 
+ Ožio diena. Ji siejosi su piemenų atsisveikinimu su ganymo sezonu.
+URL:https://kalendorius365.lt/sventes/2030/lapkritis/#ivykis-folk-ozio-dien
+ a
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-091@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301114
+DTEND;VALUE=DATE:20301115
+SUMMARY:Pasaulinė diabeto diena
+DESCRIPTION:Atmintina diena · įstatymas. Diabetui ir visuomenės informav
+ imui apie jį skirta diena.
+URL:https://kalendorius365.lt/sventes/2030/lapkritis/#ivykis-comm-091
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-092@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301115
+DTEND;VALUE=DATE:20301116
+SUMMARY:Mecenatystės diena
+DESCRIPTION:Atmintina diena · įstatymas. Mecenatystei ir kultūros rėmim
+ ui skirta atmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/lapkritis/#ivykis-comm-092
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-093@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301116
+DTEND;VALUE=DATE:20301117
+SUMMARY:Tarptautinė tolerancijos diena\, Lietuvių polifoninių dainų –
+  sutartinių diena
+DESCRIPTION:Atmintina diena · įstatymas. Šiai dienai įstatymas priskiri
+ a tolerancijos ir lietuvių sutartinių minėjimus.
+URL:https://kalendorius365.lt/sventes/2030/lapkritis/#ivykis-comm-093
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-094@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301120
+DTEND;VALUE=DATE:20301121
+SUMMARY:Pasaulinė vaiko teisių diena
+DESCRIPTION:Atmintina diena · įstatymas. Vaiko teisėms skirta atmintina 
+ diena\, atskira nuo gegužės Vaiko dienos.
+URL:https://kalendorius365.lt/sventes/2030/lapkritis/#ivykis-comm-094
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-095@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301123
+DTEND;VALUE=DATE:20301124
+SUMMARY:Lietuvos kariuomenės diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos kariuomenei skirta atmi
+ ntina diena.
+URL:https://kalendorius365.lt/sventes/2030/lapkritis/#ivykis-comm-095
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-096@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301130
+DTEND;VALUE=DATE:20301201
+SUMMARY:Mažosios Lietuvos prisijungimo prie Didžiosios Lietuvos akto dien
+ a
+DESCRIPTION:Atmintina diena · įstatymas. Mažosios Lietuvos ir Didžiosio
+ s Lietuvos jungimosi aktui skirtas atminimo įrašas.
+URL:https://kalendorius365.lt/sventes/2030/lapkritis/#ivykis-comm-096
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-sv-andriejaus-diena@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301130
+DTEND;VALUE=DATE:20301201
+SUMMARY:Šv. Andriejaus diena
+DESCRIPTION:Kultūrinė ar religinė tradicija. Lapkričio 30 d. minima šv
+ . Andriejaus diena\, lietuvių papročiuose siejama su advento pradžia. J
+ i gali būti ir prieš pirmąjį advento sekmadienį\, ir po jo.
+URL:https://kalendorius365.lt/sventes/2030/lapkritis/#ivykis-folk-sv-andrie
+ jaus-diena
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-folk-adventas@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301201
+DTEND;VALUE=DATE:20301202
+SUMMARY:Advento pradžia
+DESCRIPTION:Kultūrinė ar religinė tradicija. Adventas prasideda pirmąj
+ į iš keturių sekmadienių prieš Kalėdas. Data patenka tarp lapkričio
+  27 ir gruodžio 3 d.
+URL:https://kalendorius365.lt/sventes/2030/gruodis/#ivykis-folk-adventas
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-097@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301203
+DTEND;VALUE=DATE:20301204
+SUMMARY:Lietuvos advokatūros diena\, Tarptautinė žmonių su negalia dien
+ a
+DESCRIPTION:Atmintina diena · įstatymas. Įstatyme ši data skirta Lietuv
+ os advokatūrai ir žmonėms su negalia.
+URL:https://kalendorius365.lt/sventes/2030/gruodis/#ivykis-comm-097
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-098@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301205
+DTEND;VALUE=DATE:20301206
+SUMMARY:Padėkos savanoriams diena
+DESCRIPTION:Atmintina diena · įstatymas. Padėkai savanoriams ir jų ind
+ ėliui skirta diena.
+URL:https://kalendorius365.lt/sventes/2030/gruodis/#ivykis-comm-098
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-099@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301207
+DTEND;VALUE=DATE:20301208
+SUMMARY:Nacionalinė vyno kultūros diena
+DESCRIPTION:Atmintina diena · įstatymas. Vyno kultūrai skirtas įstatymo
+  įrašas\; nedarbo dienos statuso nesuteikia.
+URL:https://kalendorius365.lt/sventes/2030/gruodis/#ivykis-comm-099
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-100@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301210
+DTEND;VALUE=DATE:20301211
+SUMMARY:Tarptautinė žmogaus teisių diena
+DESCRIPTION:Atmintina diena · įstatymas. Žmogaus teisėms skirta atminti
+ na diena.
+URL:https://kalendorius365.lt/sventes/2030/gruodis/#ivykis-comm-100
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-comm-101@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301215
+DTEND;VALUE=DATE:20301216
+SUMMARY:Lietuvos teismų diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos teismams skirta profesi
+ nė atmintina diena.
+URL:https://kalendorius365.lt/sventes/2030/gruodis/#ivykis-comm-101
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-christmas-eve@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301224
+DTEND;VALUE=DATE:20301225
+SUMMARY:Kūčių diena
+DESCRIPTION:Šventinė diena · DK 123 str. Kūčios – gruodžio 24-osios
+  vakaro šeimos susibūrimas\, kurio kalendorinė diena Lietuvoje įtraukt
+ a į DK švenčių sąrašą.
+URL:https://kalendorius365.lt/sventes/2030/gruodis/#ivykis-stat-christmas-e
+ ve
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-christmas@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301225
+DTEND;VALUE=DATE:20301226
+SUMMARY:Kalėdos
+DESCRIPTION:Šventinė diena · DK 123 str. Pirmoji ir antroji Kalėdų die
+ nos Lietuvoje yra gruodžio 25 ir 26 d.\; abi išvardytos Darbo kodekse.
+URL:https://kalendorius365.lt/sventes/2030/gruodis/#ivykis-stat-christmas
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2030-stat-christmas-second@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20301226
+DTEND;VALUE=DATE:20301227
+SUMMARY:Antroji Kalėdų diena
+DESCRIPTION:Šventinė diena · DK 123 str. Pirmoji ir antroji Kalėdų die
+ nos Lietuvoje yra gruodžio 25 ir 26 d.\; abi išvardytos Darbo kodekse.
+URL:https://kalendorius365.lt/sventes/2030/gruodis/#ivykis-stat-christmas-s
+ econd
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

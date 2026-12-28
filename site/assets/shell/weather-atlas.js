@@ -1,4 +1,5 @@
 import { journeyDefaults, journeyPlan, rainWindow, waterAmount } from "../data/local-outlook.js";
+import { setupComparison } from "./weather-pair.js";
 import { solarFor } from "../phase-5-6-8-core.js";
 import { daylightMarkup, withLocalSun } from "../data/daylight-outlook.js";
 import { airTimeoutMs, briefContents, condition, currentReading, dayAt, dayBrief, label, rainBrief, readingLight, readingSource, roadBrief, roadStationLabel } from "../data/weather-brief.js";
@@ -7,7 +8,7 @@ const atlas = document.querySelector(".weather-atlas[data-weather-place]");
 if (atlas) setup(atlas);
 const hub = document.querySelector(".weather-atlas[data-weather-hub]");
 if (hub) {
-  hub.querySelectorAll(".wx-search").forEach(enableSearch);
+  hub.querySelectorAll(".wx-search").forEach(form => enableSearch(form));
   enableCounties(hub);
 }
 
@@ -93,7 +94,7 @@ function setup(root) {
   }
 
   const currentDate = () => localDay.format(new Date());
-  const requestKey = (endpoint, segment = "") => `${endpoint}/${segment}/${currentDate()}`;
+  const requestKey = (endpoint, segment = "", target = slug) => `${endpoint}/${segment}/${currentDate()}/${target}`;
 
   // A public model run can arrive with the page. Do not restart its TTL,
   // reuse a different town's data or carry the forecast across midnight.
@@ -118,11 +119,11 @@ function setup(root) {
     seed.remove();
   }
 
-  function request(endpoint, segment, retry = false) {
-    const key = requestKey(endpoint, segment);
+  function request(endpoint, segment, retry = false, target = slug) {
+    const key = requestKey(endpoint, segment, target);
     const cached = requestCache.get(key);
     if (cached && (cached.expires === Infinity || (!retry && cached.expires > Date.now()))) return cached.promise;
-    const query = new URLSearchParams({ vieta: slug });
+    const query = new URLSearchParams({ vieta: target });
     if (segment) query.set("dalis", segment);
     const entry = { expires: Infinity };
     const timeout = segment === "aplinka" ? airTimeoutMs.browser :
@@ -131,7 +132,7 @@ function setup(root) {
       // The open forecast already contains the hourly rain at this point.
       // Older releases and alternative providers may still need a separate request.
       if (endpoint === "oru-prognoze" && segment === "krituliai" && !retry) {
-        const base = requestCache.get(requestKey(endpoint));
+        const base = requestCache.get(requestKey(endpoint, "", target));
         if (base?.expires > Date.now()) {
           const combined = await base.promise.catch(() => null);
           if (combined?.rain?.slots?.length && base.expires > Date.now()) {
@@ -952,7 +953,15 @@ function setup(root) {
   }
   root.querySelector('[data-wx-retry="forecast"]').addEventListener("click", () => { void loadForecast(false, true); });
   root.querySelector('[data-wx-retry="roads"]').addEventListener("click", () => { void loadRoads(false, true); });
-  enableSearch(root.querySelector(".wx-search"));
+  enableSearch(root.querySelector("#wx-search-input")?.form);
+  const refreshComparison = setupComparison(root, {
+    enableSearch, currentDate, formatDay, slug, wind, measure,
+    load(target) {
+      const key = requestKey("oru-prognoze", "", target);
+      if (retryAfter.get(key) > Date.now()) return Promise.reject(Error("Wait for retry"));
+      return request("oru-prognoze", "", false, target);
+    },
+  });
   setForecastPeriod();
   renderWeekend();
   void loadForecast();
@@ -983,6 +992,7 @@ function setup(root) {
     if (environmentActive && refreshDue("oru-prognoze", "aplinka")) void loadEnvironment();
     else if (environmentData && environmentHour !== Math.floor(Date.now() / hourMs) * hourMs) renderEnvironment();
     if (roadsActive && refreshDue("keliu-orai")) void loadRoads(true);
+    refreshComparison();
   }
   setInterval(refreshReadings, 30_000);
   document.addEventListener("visibilitychange", refreshReadings);
@@ -1081,7 +1091,8 @@ function setupTrip(atlas, currentRain) {
   return refresh;
 }
 
-function enableSearch(form) {
+function enableSearch(form, choose) {
+  if (!form) return;
   const input = form.querySelector("input");
   const list = form.querySelector("ul");
   const state = form.querySelector("[role=status]");
@@ -1153,6 +1164,14 @@ function enableSearch(form) {
         const a = document.createElement("a");
         const caption = document.createElement("small");
         a.href = "/orai/" + place.slug + "/";
+        if (choose) a.addEventListener("click", event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          list.hidden = true;
+          input.value = place.name;
+          input.focus({ preventScroll: true });
+          choose(place);
+        });
         a.append(document.createTextNode(place.name));
         caption.textContent = place.district;
         a.append(caption);
@@ -1172,16 +1191,17 @@ function enableSearch(form) {
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const existing = list.querySelectorAll("a");
-    if (!list.hidden && existing.length === 1) location.assign(existing[0].href);
+    if (!list.hidden && existing.length === 1) existing[0].click();
     else if (!list.hidden && existing.length > 1) existing[selected].focus();
     else {
       const results = await search();
-      if (results.length === 1) location.assign("/orai/" + results[0].slug + "/");
+      if (results.length === 1) list.querySelector("a")?.click();
       else list.querySelector("a")?.focus();
     }
   });
   form.addEventListener("keydown", event => {
     if (event.key === "Escape") {
+      generation++;
       list.hidden = true;
       input.focus();
     }
@@ -1195,7 +1215,7 @@ function enableSearch(form) {
     links[selected].focus();
   });
   document.addEventListener("pointerdown", event => {
-    if (!form.contains(event.target)) list.hidden = true;
+    if (!form.contains(event.target)) { generation++; list.hidden = true; }
   });
   const initial = new URL(location.href).searchParams.get("vieta");
   if (initial && input.id === "wx-search-input") {

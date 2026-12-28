@@ -304,3 +304,34 @@
 .nd-occurrences legend {padding:0 .4rem;font-weight:800}
 .nd-occurrences .nd-check {min-height:44px;margin:0;cursor:pointer}
 .nd-occurrences .nd-check input {flex-shrink:0}
+
+/* Printable name-day messages */
+.nd-card-editor {
+  display:grid;
+  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  gap:clamp(16px,3vw,42px);
+  align-items:center;
+}
+.nd-card-copy,.nd-card-result {min-width:0}
+.nd-card-copy label:not(:first-child) {margin-top:12px}
+.nd-card-copy small {display:block;color:var(--nd-muted);margin-top:5px}
+.nd-card textarea,.nd-card input[type="text"] {
+  display:block;min-width:0;width:100%;min-height:44px;
+  border:1px solid #71907e;border-radius:9px;background:#fff;
+  font:400 max(1rem,16px)/1.45 var(--shell-font);
+  color:var(--nd-ink);padding:8px 11px;color-scheme:light
+}
+.nd-card textarea {resize:vertical}
+.nd-card textarea:focus-visible {outline:2px solid #867023;outline-offset:3px}
+.nd-card-result canvas {
+  width:100%;height:auto;display:block;border-radius:4px;
+  box-shadow:0 1px 3px #28473521,0 10px 22px #1537280d
+}
+.nd-card-buttons {display:flex;gap:10px;flex-wrap:wrap;margin-block:15px 6px}
+.nd-card-result [role=status] {font-size:.92rem;color:var(--nd-forest)}
+.nd-card #nd-examples {padding-inline-start:1.25rem}
+.nd-card #nd-examples li+li {margin-top:12px}
+@media(max-width:780px) {
+  .nd-card-editor {grid-template-columns:minmax(0,1fr)}
+  .nd-card-buttons button {flex:1 1 12rem}
+}

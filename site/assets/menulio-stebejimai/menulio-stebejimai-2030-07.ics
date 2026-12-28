@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+CALSCALE:GREGORIAN
+PRODID:-//Kalendorius365//Menulio stebejimai//LT
+BEGIN:VEVENT
+UID:menulio-pusvalandis-2030-07@kalendorius365.lt
+DTSTAMP:20261228T101014Z
+DTSTART:20300723T003000Z
+DTEND:20300723T010000Z
+TRANSP:TRANSPARENT
+SUMMARY:Mėnulio stebėjimas Pasvalyje
+LOCATION:Pasvalys\, Lietuva
+URL:https://kalendorius365.lt/menulio-kalendorius/2030/liepa/#skaitytojui
+DESCRIPTION:Pasvalyje tarp dviejų liepos jaunačių\n\nLiepos 1 d. vos po 
+ vidurnakčio prasidės jaunatis\, o 30 d. popietę – kita. Liepos 23-ios
+ ios rytinis stebėjimas patenka į paskutinę šio ciklo dalį. 03.30 val.
+  virš rytų ir pietryčių horizonto matysis mažiau nei pusė apšviesto
+  disko. Delčios akimirka praėjo išvakarėse prieš pietus.\n\nPirmąjį
+  liepos kalendoriaus langelį pažymėkite mažu juodu skrituliu. Tą pat
+ į padarykite priešpaskutiniame langelyje. Tarp jų įterpkite šio ryto 
+ eskizą ir iš observatorijos duomenų perkelkite likusias fazes. Įsidėm
+ ėkite laiko juostą. Pirmajai jaunačiai UTC lentelėje teks dar paskutin
+ is birželio vakaras.\n\nOrų prognozė: https://kalendorius365.lt/orai/pa
+ svalys/\n\nSavarankiško stebėjimo pasiūlymas. Reikės giedro dangaus ir
+  atviro horizonto.
+END:VEVENT
+END:VCALENDAR

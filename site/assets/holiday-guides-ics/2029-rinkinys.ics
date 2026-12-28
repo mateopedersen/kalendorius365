@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kalendorius365//2029 Lietuvos datos//LT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2029 m. Baltijos kelias ir laisvės liudijimai
+BEGIN:VEVENT
+UID:2029-comm-003@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290113
+DTEND;VALUE=DATE:20290114
+SUMMARY:Laisvės gynėjų diena
+DESCRIPTION:Atmintina diena · įstatymas. Skirta Lietuvos laisvės gynėja
+ ms atminti\; papildoma nedarbo diena nesuteikiama.
+URL:https://kalendorius365.lt/sventes/2029/sausis/#ivykis-comm-003
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-comm-048@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290603
+DTEND;VALUE=DATE:20290604
+SUMMARY:Sąjūdžio diena
+DESCRIPTION:Atmintina diena · įstatymas. Lietuvos Sąjūdžiui skirtas is
+ torinio atminimo įrašas.
+URL:https://kalendorius365.lt/sventes/2029/birzelis/#ivykis-comm-048
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-comm-050@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290614
+DTEND;VALUE=DATE:20290615
+SUMMARY:Gedulo ir vilties diena\, Palaimintojo arkivyskupo Teofiliaus Matul
+ ionio diena\, Pasaulinė kraujo donorų diena
+DESCRIPTION:Atmintina diena · įstatymas. Vieną datą dalijasi istorinio 
+ atminimo\, religinio minėjimo ir kraujo donorystės temos.
+URL:https://kalendorius365.lt/sventes/2029/birzelis/#ivykis-comm-050
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-comm-065@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290823
+DTEND;VALUE=DATE:20290824
+SUMMARY:Europos diena stalinizmo ir nacizmo aukoms atminti\, Baltijos kelio
+  diena
+DESCRIPTION:Atmintina diena · įstatymas. Totalitarinių režimų aukų at
+ minimą ši data sieja su Baltijos kelio diena.
+URL:https://kalendorius365.lt/sventes/2029/rugpjutis/#ivykis-comm-065
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-comm-073@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290922
+DTEND;VALUE=DATE:20290923
+SUMMARY:Baltų vienybės diena\, Kultūros diena
+DESCRIPTION:Atmintina diena · įstatymas. Galiojančioje redakcijoje tą p
+ ačią dieną minima baltų vienybė ir kultūra.
+URL:https://kalendorius365.lt/sventes/2029/rugsejis/#ivykis-comm-073
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

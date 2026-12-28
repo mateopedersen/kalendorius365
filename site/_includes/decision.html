@@ -1,4 +1,12 @@
 {% if decision %}
+{% if decision.note %}
+<section class="reading-leaf" id="skaitytojui" aria-labelledby="skaitytojui-title">
+  <h2 id="skaitytojui-title">{{ decision.note.title | escape }}</h2>
+  {% for paragraph in decision.note.text %}<p>{{ paragraph }}</p>{% endfor %}
+  {% if decision.visit or decision.visits or decision.visits_years %}{% include moon-visits.html %}{% endif %}
+  {% unless page.weather_atlas %}{% include reading-actions.html %}{% endunless %}
+</section>
+{% endif %}
 <section class="lt-plan{% if decision.dataset %} lt-plan--tool{% endif %}" id="praktinis-planas" data-purpose="{{ decision.kind }}" aria-labelledby="lt-plan-title"{% if decision.dataset %} data-plan="{{ decision.dataset | escape }}"{% endif %}>
   <div class="lt-plan__copy">
     <p class="lt-plan__kicker">{{ decision.kicker | escape }}</p>

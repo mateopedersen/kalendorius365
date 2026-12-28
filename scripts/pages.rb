@@ -760,13 +760,14 @@ search_page=<<~HTML
     <label for="site-search-page-query">Ko ieškote?</label>
     <div class="search-page__controls">
      <input id="site-search-page-query" name="q" type="search" placeholder="Pvz., orai Kaune, nedarbo dienos…" autocomplete="off">
-     <label class="search-page__category">Skiltis<select id="site-search-category" name="skiltis"><option value="all">Visa svetainė</option><option value="weather">Orai</option><option value="calendar">Kalendoriai</option><option value="holiday">Šventės</option><option value="planning">Planavimas ir darbo laikas</option><option value="school">Mokykla</option><option value="astronomy">Astronomija</option><option value="horoscope">Horoskopai</option><option value="tools">Įrankiai</option><option value="privacy">Svetainės informacija</option><option value="home">Pagrindinis puslapis</option></select></label>
+     <label class="search-page__category">Skiltis<select id="site-search-category" name="skiltis"><option value="all">Visa svetainė</option><option value="readings">Skaitinių tekstai</option><option value="weather">Orai</option><option value="calendar">Kalendoriai</option><option value="holiday">Šventės</option><option value="planning">Planavimas ir darbo laikas</option><option value="school">Mokykla</option><option value="astronomy">Astronomija</option><option value="horoscope">Horoskopai</option><option value="tools">Įrankiai</option><option value="privacy">Svetainės informacija</option><option value="home">Pagrindinis puslapis</option></select></label>
      <button class="primary" type="submit">Ieškoti</button>
      <button id="site-search-clear" type="button">Išvalyti</button>
     </div>
    </form>
    <nav class="search-page__quick" aria-label="Populiarios paieškos temos">
-    <span>Greita paieška:</span>
+    <span>Greita paieška</span>
+    <button type="button" data-search-query="" data-search-category="readings">Naršyti skaitinius</button>
     <button type="button" data-search-query="Nedarbo Dienos">Nedarbo Dienos</button>
     <button type="button" data-search-query="Orai Vilniuje">Orai Vilniuje</button>
     <button type="button" data-search-query="Lietuvos šventės">Lietuvos šventės</button>
@@ -777,6 +778,7 @@ search_page=<<~HTML
     <button type="button" data-search-query="horoskopai">Horoskopai</button>
    </nav>
   </div>
+  {% include reading-list.html %}
   <section class="search-page__results panel" aria-labelledby="site-search-page-heading">
    <div class="search-page__results-head"><div><span class="eyebrow">Svetainės katalogas</span><h2 id="site-search-page-heading">Visi svetainės puslapiai</h2></div><p id="site-search-page-status" role="status" aria-live="polite" aria-atomic="true">Įveskite paieškos žodį arba naršykite puslapius pagal skiltį.</p></div>
    <ul id="site-search-page-results" class="search-page__list" tabindex="-1"></ul>
@@ -787,7 +789,7 @@ search_page=<<~HTML
 HTML
 Pages.page('paieska','Paieška – orai, kalendoriai ir nedarbo dienos','Raskite Lietuvos miestų, miestelių ir kaimų orus, 2027–2030 m. nedarbo dienas, kalendorius, horoskopus ir planavimo įrankius.',search_page)
 search_aliases={
- '/vardadieniai/'=>'vardadienis varduvės vardai vardas šiandien rytoj vardų kalendorius name day nameday isim günü',
+ '/vardadieniai/'=>'vardadienis varduvės vardai vardas šiandien rytoj vardų kalendorius sveikinimai vardadienio atvirukas linkėjimai png su vardadieniu name day nameday isim günü',
  '/zodiakas/'=>'zodiako ženklas pagal gimimo dieną stichijos ženklų palyginimas burc hesapla zodiac sign finder aries taurus gemini cancer leo virgo libra scorpio sagittarius capricorn aquarius pisces',
  '/'=>'šiandien asmeninis kalendorius įvykiai užrašai pastabos užduotys laikas laikrodis orai paieška dienos planai weather calendar events takvim',
  '/paieska/'=>'paieška paieska rasti puslapis puslapiai rezultatai search find all pages',
@@ -881,6 +883,10 @@ next if front['share_archive'] || front['robots'].to_s.split(/[^a-z]+/i).include
   sections = entry.fetch('sections')
   headings = [entry.fetch('title'), *sections.map(&:first)].join(' ')
   body = [entry.fetch('intro'), *entry.fetch('facts').flatten, *entry.fetch('steps').flatten, *sections.flatten].join(' ')
+  if (transition = entry['transition'])
+   headings += ' ' + transition['title']
+   body += ' ' + transition.values.flatten.join(' ')
+  end
  end
  # Search only needs each page's searchable vocabulary, not repeated copies of
  # its full prose. The client turns this field into a Set of words for ranking,

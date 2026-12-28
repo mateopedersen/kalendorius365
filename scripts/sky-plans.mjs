@@ -1,6 +1,7 @@
 // All dates in local civil time. Use the same astronomy implementations that
 // drive the public tools. No API keys, forecast data or server clock required.
 import { readFileSync } from "node:fs";
+import { appointments } from "./observing.mjs";
 import { weatherPlaces } from '../lib/weather-places.mjs';
 import { solarFor } from "../site/assets/phase-5-6-8-core.js";
 import { Astronomy } from "../site/assets/lunar/astronomy-engine.js";
@@ -51,4 +52,5 @@ for (let year=1900; year<=2031; year++) {
   }
   ingress[year]=limits;
 }
-process.stdout.write(JSON.stringify({nights,registry,ingress}));
+const visits = appointments(registry, places, clock, dateString);
+process.stdout.write(JSON.stringify({nights,registry,ingress,visits}));

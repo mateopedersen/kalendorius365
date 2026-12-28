@@ -76,8 +76,12 @@ def day_calendar(m,events,engine,year,festivals):
 def event_card(e, year):
     guide_links = e['links']
     primary = guide_href(guide_links[0][1], year)
+    heading = link(primary, E(e['title']) + icon('arrow'), 'mh-event-title')
     extra = ''
     if len(guide_links) > 1:
+        # A law entry can name several independent observances. Its heading
+        # cannot truthfully point to only the first of the individual guides.
+        heading = E(e['title'])
         extra = '<ul class="mh-event-links">' + ''.join(
             f'<li>{link(guide_href(href, year), E(title) + icon("arrow"))}</li>'
             for title, href in guide_links
@@ -85,7 +89,7 @@ def event_card(e, year):
     cite = ' · '.join(source_link(s) for s in e['sources'])
     law_note = f" Įstatymo 1 str. 2 d. {e['law_point']} p." if e.get("law_point") else ""
     return f'''<article class="mh-event" id="ivykis-{E(e['id'])}" data-event="{E(e['id'])}" data-date="{e['date']}" data-category="{e['category']}" data-statutory="{str(e['statutory_nonworking']).lower()}">
-<div>{badge(e['category'])}<h4>{link(primary, E(e['title']) + icon('arrow'), 'mh-event-title')}</h4>
+<div>{badge(e['category'])}<h4>{heading}</h4>
 <p>{E(e['summary'])}</p>{extra}<details class="mh-event-source"><summary>Šaltinis ir datos pagrindas</summary><p>{cite}</p><p>{E(rule_text(e))}{law_note}</p></details></div></article>'''
 
 def guide_href(href, year):
@@ -98,11 +102,49 @@ def fold_ics(line):
         if len((cur+c).encode())>limit:out.append(cur);cur=' '+c
         else:cur+=c
     return '\r\n'.join(out+[cur])
-def write_ics(m,events,year):
-    lines=['BEGIN:VCALENDAR','VERSION:2.0',f'PRODID:-//Kalendorius365//{year} Lietuvos datos//LT','CALSCALE:GREGORIAN','METHOD:PUBLISH',f'X-WR-CALNAME:{year} m. {MONTHS[m-1][2]} datos']
+def write_calendar(year,slug,title,events):
+    lines=['BEGIN:VCALENDAR','VERSION:2.0',f'PRODID:-//Kalendorius365//{year} Lietuvos datos//LT','CALSCALE:GREGORIAN','METHOD:PUBLISH',f'X-WR-CALNAME:{year} m. {ics_escape(title)}']
     for e in events:
+        m=date.fromisoformat(e['date']).month
         d=date.fromisoformat(e['date']);lines+=['BEGIN:VEVENT',f'UID:{year}-{e["id"]}@kalendorius365.lt','DTSTAMP:20261017T100000Z','DTSTART;VALUE=DATE:'+d.strftime('%Y%m%d'),'DTEND;VALUE=DATE:'+(d+timedelta(days=1)).strftime('%Y%m%d'),'SUMMARY:'+ics_escape(e['title']),'DESCRIPTION:'+ics_escape(CATS[e['category']][1].rstrip('.')+'. '+e['summary']),'URL:https://kalendorius365.lt'+url(m, year)+'#ivykis-'+e['id'],'TRANSP:TRANSPARENT','END:VEVENT']
-    lines.append('END:VCALENDAR');p=ROOT/f'site/assets/holiday-guides-ics/{year}-{MONTHS[m-1][0]}.ics';p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(('\r\n'.join(fold_ics(s) for s in lines)+'\r\n').encode())
+    lines.append('END:VCALENDAR')
+    href=f'/assets/holiday-guides-ics/{year}-{slug}.ics'
+    p=ROOT/'site'/href.lstrip('/')
+    p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_bytes(('\r\n'.join(fold_ics(s) for s in lines)+'\r\n').encode())
+    return href
+
+
+def annual_collection(year, entries):
+    # Use the exact month records, including all-day dates, stable UIDs and source anchors.
+    source = (ROOT/'data/editorial/holiday-collections.psv').read_text().splitlines()
+    rows = [s.split('|')[1:] for s in source if s.startswith(str(year)+'|')]
+    title, lead = rows[0]
+    notes = dict(rows[1:])
+    picked = [e for e in entries if e['id'] in notes]
+    if len(picked) != 5 or len(notes) != 5 or len(rows) != 6:
+        raise ValueError(f'Annual reading selection needs review: {year}')
+    dates = []
+    for entry in picked:
+        day = entry['date']
+        target = guide_href(entry['links'][0][1],year)
+        dates.append(f'<li><time datetime="{day}">{E(readable(day))}</time>'
+                     f'<div>{link(target,E(entry["title"]))}<p>{E(notes[entry["id"]])}</p></div></li>')
+    groups = [
+        ('rinkinys','Penkios gido datos',picked),
+        ('sventines-dienos','Šventinės dienos',[e for e in entries if e['statutory_nonworking']]),
+        ('atmintinos-dienos','Atmintinos dienos',[e for e in entries if e['category']=='legally_commemorative']),
+        ('visos-datos','Visi metų įrašai',entries)
+    ]
+    downloads = []
+    for slug, name, events in groups:
+        href = write_calendar(year,slug,title if slug=='rinkinys' else name,events)
+        downloads.append(link(href,icon('calendar')+E(name)+f' ({len(events)}) · ICS','button'))
+    return (f'<section class="mh-collection" id="metu-rinkinys" aria-labelledby="mh-collection-title">'
+            f'<p class="eyebrow">{year} m. skaitymo gidas</p><h2 id="mh-collection-title">{E(title)}</h2>'
+            f'<p>{E(lead)}</p><ol>{"".join(dates)}</ol><h3>Įrašai jūsų kalendoriui</h3>'
+            '<p>Pasirinkite vieną failą. Visų metų rinkinyje jau yra šventės, atmintinos dienos ir į šį kalendorių įtrauktos tradicijos bei tarptautinės dienos. Tą pačią dieną gali būti keli įrašai.</p>'
+            f'<div class="mh-actions">{"".join(downloads)}</div></section>')
 
 def month_example(year, month, day_groups, statutory, summary):
     # Prefer a date where a visitor has to distinguish a commemoration
@@ -249,11 +291,11 @@ def render_year(year, engine, links, festivals):
         html+='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False).replace('</','<\\/')+'</script>'
         meta={'title':title,'description':META_DESCRIPTIONS[m-1] if year == 2027 else intro,'monthly_holidays':True,'breadcrumb_month':name,'holiday_year':year,'og_image':media['src'].replace('-hero.svg','-og.png'),'og_image_alt':f'{year} m. {gen} švenčių gidas. '+media['alt']}
         p=ROOT/f'site/sventes/{year}/{slug}/index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text('---\n'+'\n'.join(k+': '+json.dumps(v,ensure_ascii=False) for k,v in meta.items())+'\n---\n'+html+'\n')
-        write_ics(m,events,year)
+        write_calendar(year,slug,f'{gen} datos',events)
     hub = ROOT / f'site/sventes/{year}/index.html'
     original = hub.read_text()
     marker = '<!-- MONTHLY-HOLIDAYS -->'
-    block = marker + f'<div class="mh mh-hub">{month_selector(year)}</div><!-- /MONTHLY-HOLIDAYS -->'
+    block = marker + f'<div class="mh mh-hub">{month_selector(year)}{annual_collection(year,entries)}</div><!-- /MONTHLY-HOLIDAYS -->'
     original = re.sub(r'<!-- MONTHLY-HOLIDAYS(?:-2027)? -->.*?<!-- /MONTHLY-HOLIDAYS(?:-2027)? -->', '', original, flags=re.S)
     at = original.find('<section')
     at = at if at >= 0 else len(original)

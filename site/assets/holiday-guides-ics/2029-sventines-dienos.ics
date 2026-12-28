@@ -1,0 +1,200 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kalendorius365//2029 Lietuvos datos//LT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2029 m. Šventinės dienos
+BEGIN:VEVENT
+UID:2029-stat-new-year@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290101
+DTEND;VALUE=DATE:20290102
+SUMMARY:Naujųjų metų diena
+DESCRIPTION:Šventinė diena · DK 123 str. Sausio 1-oji žymi naujų kalen
+ dorinių metų pradžią pagal šiandien Lietuvoje naudojamą Grigaliaus k
+ alendorių.
+URL:https://kalendorius365.lt/sventes/2029/sausis/#ivykis-stat-new-year
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-restoration@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290216
+DTEND;VALUE=DATE:20290217
+SUMMARY:Lietuvos valstybės atkūrimo diena
+DESCRIPTION:Šventinė diena · DK 123 str. Vasario 16-ąją minima Lietuvo
+ s valstybės atkūrimo diena ir 1918 m. Lietuvos Tarybos paskelbtas neprik
+ lausomos valstybės atkūrimo aktas.
+URL:https://kalendorius365.lt/sventes/2029/vasaris/#ivykis-stat-restoration
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-independence@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290311
+DTEND;VALUE=DATE:20290312
+SUMMARY:Lietuvos nepriklausomybės atkūrimo diena
+DESCRIPTION:Šventinė diena · DK 123 str. Kovo 11-ąją minima 1990 m. Li
+ etuvos Respublikos Aukščiausiosios Tarybos priimto nepriklausomybės atk
+ ūrimo akto sukaktis.
+URL:https://kalendorius365.lt/sventes/2029/kovas/#ivykis-stat-independence
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-easter@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290401
+DTEND;VALUE=DATE:20290402
+SUMMARY:Velykos
+DESCRIPTION:Šventinė diena · DK 123 str. Velykų sekmadienis ir pirmadie
+ nis pagal vakarietiškąją krikščionišką tradiciją kasmet nustatomi 
+ pagal Grigaliaus kalendorių.
+URL:https://kalendorius365.lt/sventes/2029/balandis/#ivykis-stat-easter
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-easter-monday@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290402
+DTEND;VALUE=DATE:20290403
+SUMMARY:Antroji Velykų diena
+DESCRIPTION:Šventinė diena · DK 123 str. Velykų sekmadienis ir pirmadie
+ nis pagal vakarietiškąją krikščionišką tradiciją kasmet nustatomi 
+ pagal Grigaliaus kalendorių.
+URL:https://kalendorius365.lt/sventes/2029/balandis/#ivykis-stat-easter-mon
+ day
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-labour@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290501
+DTEND;VALUE=DATE:20290502
+SUMMARY:Tarptautinė darbo diena
+DESCRIPTION:Šventinė diena · DK 123 str. Gegužės 1-ąją minima Tarpta
+ utinė darbo diena\; Lietuvoje ji įrašyta į Darbo kodekso švenčių di
+ enų sąrašą.
+URL:https://kalendorius365.lt/sventes/2029/geguze/#ivykis-stat-labour
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-mothers@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290506
+DTEND;VALUE=DATE:20290507
+SUMMARY:Motinos diena
+DESCRIPTION:Šventinė diena · DK 123 str. Motinos diena Lietuvoje minima 
+ pirmąjį gegužės sekmadienį\; konkreti data priklauso nuo metų.
+URL:https://kalendorius365.lt/sventes/2029/geguze/#ivykis-stat-mothers
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-fathers@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290603
+DTEND;VALUE=DATE:20290604
+SUMMARY:Tėvo diena
+DESCRIPTION:Šventinė diena · DK 123 str. Tėvo diena Lietuvoje minima pi
+ rmąjį birželio sekmadienį\, todėl tiksli data kasmet keičiasi.
+URL:https://kalendorius365.lt/sventes/2029/birzelis/#ivykis-stat-fathers
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-jonines@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290624
+DTEND;VALUE=DATE:20290625
+SUMMARY:Rasos ir Joninių diena
+DESCRIPTION:Šventinė diena · DK 123 str. Birželio 24-ąją minima Rasos
+  ir Joninių diena. Su šia vasaros švente siejami Rasų\, Kupolinių ir 
+ Joninių pavadinimai bei skirtingi papročiai.
+URL:https://kalendorius365.lt/sventes/2029/birzelis/#ivykis-stat-jonines
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-statehood@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290706
+DTEND;VALUE=DATE:20290707
+SUMMARY:Valstybės (Lietuvos karaliaus Mindaugo karūnavimo) ir Tautiškos 
+ giesmės diena
+DESCRIPTION:Šventinė diena · DK 123 str. Liepos 6-oji – Valstybės (Li
+ etuvos karaliaus Mindaugo karūnavimo) ir Tautiškos giesmės diena.
+URL:https://kalendorius365.lt/sventes/2029/liepa/#ivykis-stat-statehood
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-assumption@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20290815
+DTEND;VALUE=DATE:20290816
+SUMMARY:Žolinė (Švč. Mergelės Marijos ėmimo į dangų diena)
+DESCRIPTION:Šventinė diena · DK 123 str. Rugpjūčio 15-oji kalendoriuje
+  yra Žolinė\; teisėje ji įvardijama ir katalikišku Švč. Mergelės M
+ arijos ėmimo į dangų dienos pavadinimu.
+URL:https://kalendorius365.lt/sventes/2029/rugpjutis/#ivykis-stat-assumptio
+ n
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-all-saints@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20291101
+DTEND;VALUE=DATE:20291102
+SUMMARY:Visų Šventųjų diena
+DESCRIPTION:Šventinė diena · DK 123 str. Lapkričio 1-oji – Visų Šve
+ ntųjų diena. Ji skirta šventiesiems\; lapkričio 2-oji yra atskira Miru
+ siųjų atminimo (Vėlinių) diena.
+URL:https://kalendorius365.lt/sventes/2029/lapkritis/#ivykis-stat-all-saint
+ s
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-all-souls@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20291102
+DTEND;VALUE=DATE:20291103
+SUMMARY:Mirusiųjų atminimo (Vėlinių) diena
+DESCRIPTION:Šventinė diena · DK 123 str. Vėlinės – lapkričio 2 d. m
+ inima Mirusiųjų atminimo diena\; ji atskira nuo lapkričio 1-osios Visų
+  Šventųjų dienos.
+URL:https://kalendorius365.lt/sventes/2029/lapkritis/#ivykis-stat-all-souls
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-christmas-eve@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20291224
+DTEND;VALUE=DATE:20291225
+SUMMARY:Kūčių diena
+DESCRIPTION:Šventinė diena · DK 123 str. Kūčios – gruodžio 24-osios
+  vakaro šeimos susibūrimas\, kurio kalendorinė diena Lietuvoje įtraukt
+ a į DK švenčių sąrašą.
+URL:https://kalendorius365.lt/sventes/2029/gruodis/#ivykis-stat-christmas-e
+ ve
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-christmas@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20291225
+DTEND;VALUE=DATE:20291226
+SUMMARY:Kalėdos
+DESCRIPTION:Šventinė diena · DK 123 str. Pirmoji ir antroji Kalėdų die
+ nos Lietuvoje yra gruodžio 25 ir 26 d.\; abi išvardytos Darbo kodekse.
+URL:https://kalendorius365.lt/sventes/2029/gruodis/#ivykis-stat-christmas
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2029-stat-christmas-second@kalendorius365.lt
+DTSTAMP:20261017T100000Z
+DTSTART;VALUE=DATE:20291226
+DTEND;VALUE=DATE:20291227
+SUMMARY:Antroji Kalėdų diena
+DESCRIPTION:Šventinė diena · DK 123 str. Pirmoji ir antroji Kalėdų die
+ nos Lietuvoje yra gruodžio 25 ir 26 d.\; abi išvardytos Darbo kodekse.
+URL:https://kalendorius365.lt/sventes/2029/gruodis/#ivykis-stat-christmas-s
+ econd
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -9,6 +9,25 @@
   margin-inline: auto;
 }
 .civic-page [hidden] { display: none !important; }
+.civic-page .civic-transition {display:grid;gap:.85rem}
+.civic-page .civic-transition p {max-width:86ch}
+.civic-transition table {
+  width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;
+  text-align:start;color:#173d33;font-size:clamp(.94rem,.85rem + .32vw,1.05rem);
+}
+.civic-transition caption {text-align:start;font-weight:700;padding-block:.25rem .65rem}
+.civic-transition :is(th,td) {
+  position:static;padding:.8rem 1rem;text-align:start;white-space:normal;
+  overflow-wrap:anywhere;line-height:1.5;vertical-align:top;border-block-end:1px solid #ccddd4;
+}
+.civic-transition th:first-child {width:33%}
+.civic-transition thead th {color:white;background:#164f41}
+.civic-transition tbody th {color:#183e33;background:#f3f7f3}
+.civic-transition td {background:white}
+@media(max-width:600px){
+  .civic-transition :is(th,td) {padding:.63rem .42rem;hyphens:auto}
+  .civic-transition th:first-child {width:38%}
+}
 .civic-page :is(h1,h2,h3,p,ol,ul,dl,dd) { margin: 0; }
 .civic-page :is(h2,h3) { color: var(--shell-forest); line-height: 1.22; }
 .civic-page h2 { font-size: clamp(1.42rem, 2.3vw, 2.16rem); letter-spacing: -.033em; }

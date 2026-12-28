@@ -1,3 +1,5 @@
+import { setupSelection } from './holiday-selection.js';
+
 export function normalizeText(value) {
   return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('lt-LT').replace(/\s+/g, ' ').trim();
 }
@@ -29,6 +31,7 @@ if (typeof document !== 'undefined') {
     const query = root.querySelector('#mh-search');
     const status = root.querySelector('.mh-results');
     const dayInfo = root.querySelector('#mh-day-info');
+    const refreshPicks=setupSelection(root,records);
     const empty = root.querySelector('.mh-empty');
     let category = 'all';
     let selected = null;
@@ -57,6 +60,7 @@ if (typeof document !== 'undefined') {
       const visibleCount = records.filter(r=>!r.el.hidden).length;
       status.textContent = `Rodoma įrašų: ${visibleCount} iš ${records.length}.`;
       empty.hidden = visibleCount > 0;
+      refreshPicks();
       if (selected) describeDate(selected);
       refreshNext();
     }

@@ -175,14 +175,23 @@ const calculate = {
   },
   childcare(get, rules) {
     const amount = get('income').valueAsNumber;
+    if (get('familyPeriod').value === 'july2027') {
+      const {base, part1, part2} = rules.insurance.familyJuly2027;
+      return result('495 dienų variantas (78 % KU)', money(amount * base),
+        [['675 d. · neperleidžiama dalis (78 %)', money(amount * base)],
+         ['675 d. · 248 perleidžiamos dienos (60 %)', money(amount * part1)],
+         ['675 d. · 303 perleidžiamos dienos (45 %)', money(amount * part2)]],
+         'Palyginimui rodoma mėnesio KU dalis. Konkretaus mėnesio suma priklauso nuo apmokamų dienų, taikomų ribų ir mokesčių.');
+    }
     const [reserved, eighteen, first, second] = rules.insurance.childcare.map(rate => money(amount * rate));
     return result('Neperleidžiamų mėnesių tarifas (78 %)', reserved, [['18 mėn. variantas (60 %)', eighteen],
       ['24 mėn. variantas iki 12 mėn. (45 %)', first], ['24 mėn. variantas nuo 12 mėn. (30 %)', second]],
       'Tai tarifų palyginimas prieš mokesčius ir be ketvirčio ribų.');
   },
   parents(get, rules) {
-    return result('Vienos apmokamos dienos tarifo įvertis',
-      money(get('income').valueAsNumber * rules.insurance.parent));
+    const rate = get('familyPeriod').value === 'july2027' ? rules.insurance.familyJuly2027.base : rules.insurance.parent;
+    return result('Vienos apmokamos dienos įvertis (' + number.format(rate * 100) + ' % KU)',
+      money(get('income').valueAsNumber * rate));
   },
   nanny(get, rules) {
     return result('Įvertis už visą mėnesį', money(get('children').valueAsNumber * rules.child.nanny),

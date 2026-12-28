@@ -228,7 +228,12 @@
       "parent": 0.7758,
       "illness": 0.6206,
       "illnessGpm": 0.15,
-      "illnessPsd": 0.06
+      "illnessPsd": 0.06,
+      "familyJuly2027": {
+        "base": 0.78,
+        "part1": 0.6,
+        "part2": 0.45
+      }
     },
     "periods": {
       "2026": {
@@ -537,6 +542,22 @@
     "childTax27": [
       "VMI apie papildomą metinį NPD tėvams",
       "https://www.vmi.lt/evmi/nuo-2027-m.-lengvatos-vaikus-auginantiems-tevams"
+    ],
+    "soc2027": [
+      "SADM apie išmokų pokyčius nuo 2027 m. sausio ir liepos",
+      "https://socmin.lrv.lt/lt/naujienos-1/kaip-gyvensime-2027-metais-dides-dirbanciuju-pajamos-pensijos-ir-socialines-ismokos-stipres-parama-seimoms-YAY/"
+    ],
+    "care2027": [
+      "Išmoka vaiko priežiūrai neturint teisės į draudimo išmoką",
+      "https://socmin.lrv.lt/lt/naujienos/dideja-parama-ir-dirbantiems-ir-dar-nesukaupusiems-stazo-tevams-nuo-2027-m-liepos-valstybes-mokama-ismoka-vaiko-prieziurai-sieks-546-eurus-pE2/"
+    ],
+    "law2027": [
+      "Ligos ir motinystės socialinio draudimo pakeitimai ir taikymo datos, Nr. XV-1330",
+      "https://www.e-tar.lt/portal/lt/legalAct/d03e4502fdf611f1a6d0a204664f1209"
+    ],
+    "child2027": [
+      "Išmokų vaikams įstatymo 9 straipsnio pakeitimas, Nr. XV-1372",
+      "https://e-seimas.lrs.lt/rs/legalact/TAD/4a6c2f52fab311f18945f85c0859be65/"
     ]
   },
   "pages": {
@@ -558,6 +579,8 @@
         ]
       ],
       "sources": [
+        "soc2027",
+        "care2027",
         "amounts27",
         "family",
         "support",
@@ -588,6 +611,10 @@
         [
           "Kada naudoti naujus dydžius?",
           "Nuo 2027 m. sausio bazinė socialinė išmoka (BSI) didėja nuo 74 iki 78 Eur, o valstybės remiamos pajamos (VRP) nuo 233 iki 245 Eur. Vertindami mėnesinę išmoką pažiūrėkite, už kurį mėnesį ji mokama. Gruodžio išmoka, į sąskaitą patekusi sausį, dėl to netampa sausio išmoka."
+        ],
+        [
+          "Kas šeimoms keičiasi 2027 m. liepą?",
+          "Vaikams, gimusiems ar įvaikintiems 2027 m. antrąjį pusmetį, vaiko priežiūros išmokos laikotarpis pasirenkamas dienomis. Savivaldybės skiriama išmoka vaiko priežiūrai neturintiems teisės į draudimo išmoką nuo liepos sieks 546 Eur per mėnesį. Tai dvi skirtingos paramos rūšys."
         ],
         [
           "Ar visos išmokos mokamos tą pačią dieną?",
@@ -980,22 +1007,26 @@
     },
     "childcare": {
       "route": "/ismokos/vaiko-prieziuros-ismoka/",
-      "title": "Vaiko priežiūros išmoka 18 ar 24 mėnesiams",
+      "title": "Vaiko priežiūros išmoka ir jos pokyčiai 2027 metais",
       "label": "Vaiko priežiūros išmoka",
-      "intro": "Palyginkite „Sodros“ 18 ir 24 mėnesių išmokos tarifus, neperleidžiamus mėnesius ir savivaldybės išmoką neturint teisės į draudimo išmoką.",
+      "intro": "Kada rinktis 18 ar 24 mėnesius, o kada jau 495 ar 675 dienas? Patikrinkite, kuri tvarka taikoma jūsų šeimai ir kada kreiptis į savivaldybę.",
       "group": "Šeima ir vaikai",
       "art": "civic-care",
       "facts": [
         [
-          "18 / 24",
-          "Išmokos laikotarpio pasirinkimas"
+          "18 / 24 mėn.",
+          "Vaikas gimė ar įvaikintas iki 2027 m. birželio 30 d."
         ],
         [
-          "78 %",
-          "Neperleidžiamų mėnesių tarifas"
+          "495 / 675 d.",
+          "Vaikas gimė ar įvaikintas 2027 m. antrąjį pusmetį"
         ]
       ],
       "sources": [
+        "soc2027",
+        "care2027",
+        "law2027",
+        "child2027",
         "amounts27",
         "childcare",
         "childcareCalc",
@@ -1012,21 +1043,25 @@
         ],
         [
           "Susitarkite dėl atostogų",
-          "Jei dirbate pagal darbo sutartį, atostogų laikotarpį derinkite su darbdaviu. Susiplanuokite abiejų tėvų neperleidžiamus mėnesius."
+          "Jei dirbate pagal darbo sutartį, su darbdaviu suderinkite atostogų laiką. Atskirai pasižymėkite kiekvienam iš tėvų skiriamą neperleidžiamą dalį."
         ],
         [
           "Pasirinkite laikotarpį „Sodroje“",
-          "Prašyme pasirinkite 18 arba 24 mėnesių variantą. Jeigu teisės į draudimo išmoką neturite, dėl savivaldybės išmokos kreipkitės per SPIS."
+          "Pagal vaiko gimimo arba įvaikinimo datą pasirinkite taikomą išmokos trukmę. Jeigu neturite teisės į draudimo išmoką, per SPIS kreipkitės į savivaldybę dėl valstybės mokamos išmokos vaiko priežiūrai."
         ]
       ],
       "sections": [
         [
-          "Kaip skiriasi 18 ir 24 mėnesių variantai?",
-          "18 mėnesių variante perleidžiamu laikotarpiu taikoma 60 % KU. 24 mėnesių variante iki vaikui sukanka 12 mėnesių taikoma 45 %, vėliau iki 24 mėnesių – 30 %. Neperleidžiamiems mėnesiams taikoma 78 %. Galutinį dydį veikia išmokos ribos, gautos pajamos ir dienų skaičius."
+          "Kada dar taikomi 18 ir 24 mėnesių variantai?",
+          "Vaikams, gimusiems ar įvaikintiems nuo 2023 m. sausio 1 d. iki 2027 m. birželio 30 d., galioja ankstesnės taisyklės. 18 mėnesių variante perleidžiamu laikotarpiu taikoma 60 % KU. 24 mėnesių variante iki vaikui sukanka 12 mėnesių taikoma 45 %, vėliau iki 24 mėnesių – 30 %. Neperleidžiamiems mėnesiams taikoma 78 %. Galutinį dydį veikia išmokos ribos, gautos pajamos ir dienų skaičius."
+        ],
+        [
+          "Ar 675 dienos reiškia, kad mokės iki trečiojo gimtadienio?",
+          "Trečiasis gimtadienis žymi ribą, iki kurios įprastu atveju galima paskirstyti dienas. Pasirinkus ilgesnį laikotarpį iš viso skiriamos 675 kalendorinės dienos. Į šį skaičių jau įtrauktos abiem tėvams skirtos neperleidžiamos dienos. Iki trejų metų nepertraukiamai mokama nebus."
         ],
         [
           "O jeigu „Sodros“ išmoka nepriklauso?",
-          "Neturint teisės į „Sodros“ vaiko priežiūros išmoką, nuo 2026 m. birželio 1 d. pagal atskiras sąlygas skiriama 6 BSI išmoka iki vaikui sukanka dveji. 2026 m. tai 444 Eur, 2027 m. pagal naują bazę 468 Eur per mėnesį. Dėl jos kreipiamasi į savivaldybę."
+          "Savivaldybės skiriama išmoka vaiko priežiūrai turi atskiras sąlygas. Įgijus teisę, ji mokama iki vaikui sukanka dveji metai. 2027 m. sausį–birželį jos mėnesio dydis yra 468 Eur, nuo liepos – 546 Eur. Jeigu iki birželio pabaigos paskirtos išmokos mokėjimo laikotarpis dar nesibaigė, nuo liepos toliau mokama padidinta suma."
         ],
         [
           "Kada pervedama?",
@@ -1059,19 +1094,44 @@
           "source": "childcareSpis",
           "label": "Skaityti savivaldybės išmokos sąlygas"
         }
-      ]
+      ],
+      "transition": {
+        "title": "Kuri tvarka taikoma jūsų šeimai?",
+        "caption": "„Sodros“ išmoka pagal vaiko gimimo ar įvaikinimo datą",
+        "lead": "Jeigu vaikas gimė 2027 m. birželį, o atostogas pradėsite rugsėjį, vis tiek taikoma ankstesnė tvarka. Vien prašymo pateikimo data šio pasirinkimo nepakeičia.",
+        "labels": [
+          "Vaiko gimimo ar įvaikinimo data",
+          "Laikotarpis ir kompensuojamojo uždarbio (KU) dalis"
+        ],
+        "rows": [
+          [
+            "Nuo 2023 m. pradžios iki 2027 m. birželio 30 d.",
+            "Iki vaikui sukaks 18 arba 24 mėnesiai. Perleidžiamu laiku trumpesniam variantui taikoma 60 %, ilgesniam – 45 % ir 30 % pagal vaiko amžių."
+          ],
+          [
+            "2027 m. liepos 1 d. – gruodžio 31 d. · 495 dienos",
+            "Visam laikui taikoma 78 % KU. Iš viso 371 diena yra perleidžiama, dar po 62 dienas skirta kiekvienam iš tėvų."
+          ],
+          [
+            "2027 m. liepos 1 d. – gruodžio 31 d. · 675 dienos",
+            "Iš 551 perleidžiamos dienos už 248 dienas taikoma 60 % KU, už 303 dienas – 45 %. Kiekvieno iš tėvų 62 neperleidžiamoms dienoms taikoma 78 %."
+          ]
+        ],
+        "foot": "Tai įprasti draudimo išmokos tarifai prieš mokesčius. Atskirai tikrinkite globos, įvaikinimo ar vieno vaiką auginančio tėvo sąlygas. Savivaldybės mokamos išmokos dydžiai ir jų pasikeitimas aprašyti atsakymuose žemiau.",
+        "source": "law2027"
+      }
     },
     "parents": {
       "route": "/ismokos/motinystes-ir-tevystes-ismokos/",
       "title": "Motinystės ir tėvystės išmokos Lietuvoje",
       "label": "Motinystės ir tėvystės išmokos",
-      "intro": "Sužinokite, kuo skiriasi nėštumo ir gimdymo, tėvystės ir vaiko priežiūros išmokos. Palyginkite tarifą prieš mokesčius ir pasitikrinkite prašymo žingsnius.",
+      "intro": "Motinystės ir tėvystės išmokoms 2027 m. liepą keisis tarifas. Kurio laikotarpio taisykles rinktis, priklauso nuo skirtingų šeimos datų.",
       "group": "Šeima ir vaikai",
       "art": "civic-parents",
       "facts": [
         [
-          "77,58 %",
-          "KU tarifas abiem išmokoms"
+          "77,58 % / 78 %",
+          "KU dalis pagal taikomą laikotarpį"
         ],
         [
           "30 d.",
@@ -1079,6 +1139,8 @@
         ]
       ],
       "sources": [
+        "law2027",
+        "soc2027",
         "mother",
         "father",
         "childcare",
@@ -1101,7 +1163,7 @@
       ],
       "sections": [
         [
-          "Ar 77,58 % skaičiuojama nuo paskutinės algos?",
+          "Ar išmoka priklauso nuo paskutinio atlyginimo?",
           "Tarifas taikomas kompensuojamajam uždarbiui (KU). „Sodra“ jį nustato iš draudžiamųjų pajamų per nustatytą laikotarpį. Galutinė suma priklauso nuo išmokos trukmės, taikomų dydžių ribų ir mokesčių."
         ],
         [
@@ -1139,7 +1201,28 @@
           "source": "father",
           "label": "Skaityti tėvystės išmokos sąlygas"
         }
-      ]
+      ],
+      "transition": {
+        "title": "Kuri data lemia išmokos tarifą?",
+        "caption": "Motinystė ir tėvystė 2027 metais",
+        "lead": "Pavyzdžiui, teisė į motinystės išmoką atsiranda gegužę, o kūdikis gimsta liepą. Mamai lieka ankstesnis tarifas. Tėvystės išmokai už šį vaiką jau taikomas naujas.",
+        "labels": [
+          "Išmoka",
+          "Data, kurią reikia pasitikrinti"
+        ],
+        "rows": [
+          [
+            "Motinystės",
+            "Svarbi teisės į išmoką atsiradimo diena. Iki birželio 30 d. taikoma 77,58 % KU, nuo liepos 1 d. – 78 % KU."
+          ],
+          [
+            "Tėvystės",
+            "Svarbi vaiko gimimo arba įvaikinimo data. Iki birželio 30 d. taikoma 77,58 % KU, nuo liepos 1 d. – 78 % KU."
+          ]
+        ],
+        "foot": "KU yra kompensuojamasis uždarbis. Prašymo pateikimo diena, sprendimo priėmimas ar pinigų gavimas į sąskaitą savaime tarifo nekeičia.",
+        "source": "law2027"
+      }
     },
     "nanny": {
       "route": "/ismokos/aukles-kompensacija/",
@@ -1318,6 +1401,8 @@
         ]
       ],
       "sources": [
+        "law2027",
+        "soc2027",
         "sick",
         "care",
         "december",
@@ -1348,7 +1433,7 @@
         ],
         [
           "Ar slaugos tvarka tokia pati?",
-          "Slaugant šeimos narį, „Sodros“ mokėjimo pradžia, tarifas ir trukmė nustatomi pagal atskiras taisykles. Patikrinkite oficialų puslapį apie šeimos nario slaugą."
+          "Susirgus pačiam ir slaugant sergantį vaiką taikomi skirtingi tarifai. Jei dėl sergančio vaiko slaugos nedarbingumas prasidėjo iki 2027 m. birželio 30 d., galioja ankstesnės nuostatos. Nuo 2027 m. liepos 1 d. prasidėjusiai tokiai slaugai tarifas didėja nuo 65,94 % iki 78 % KU. Dėl kitų šeimos narių slaugos žiūrėkite „Sodros“ paaiškinimą."
         ]
       ],
       "related": [

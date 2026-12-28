@@ -167,9 +167,17 @@ test('child, care, illness and household estimates react to the supplied inputs'
   await expect(value).toContainText('1560,00');
   await expect(page.locator('[data-result-rows]')).toContainText('900,00');
   await expect(page.locator('[data-result-rows]')).toContainText('600,00');
+  await expect(page.locator('#pakeitimai table')).toContainText('495');
+  await page.locator('[name="familyPeriod"]').selectOption('july2027');
+  await expect(value).toContainText('1560,00');
+  await expect(page.locator('[data-result-rows]')).toContainText('1200,00');
+  await expect(page.locator('[data-result-rows]')).toContainText('900,00');
+  await expect(page.locator('[data-result-rows]')).not.toContainText('600,00');
 
   await page.goto(hub + 'motinystes-ir-tevystes-ismokos/');
   await expect(value).toContainText('65,94');
+  await page.locator('[name="familyPeriod"]').selectOption('july2027');
+  await expect(value).toContainText('66,30');
   await page.goto(hub + 'aukles-kompensacija/');
   await page.locator('[name="edition"]').selectOption('2026');
   await page.locator('[name="children"]').fill('2');

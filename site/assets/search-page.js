@@ -23,6 +23,7 @@ retryButton.addEventListener("click", () => renderWhenReady());
 status.after(retryButton);
 
 const categoryLabels = {
+  readings: "Skaitiniai",
   calendar: "Kalendoriai",
   holiday: "Šventės",
   horoscope: "Horoskopai",
@@ -96,20 +97,33 @@ function render({ historyMode = "replace", focusResults = false, preserveUrl = f
   const start = (currentPage - 1) * pageSize;
   const visible = allResults.slice(start, start + pageSize);
   resultList.replaceChildren();
-  resultHeading.textContent = query ? `„${query}“ paieškos rezultatai` : "Visi svetainės puslapiai";
-  status.textContent = allResults.length
+  resultHeading.textContent = query ? `„${query}“ paieškos rezultatai` :
+    category.value === "readings" ? "Skaitiniai ir praktiniai patarimai" : "Visi svetainės puslapiai";
+  status.textContent = allResults.length === 1 ? "Rastas vienas rezultatas." : allResults.length
     ? `Rasta ${allResults.length} ${resultCountLabel(allResults.length)}. Rodoma ${start + 1}–${start + visible.length}.`
     : "Rezultatų nerasta. Pabandykite trumpesnį žodį, kitą rašybą arba pasirinkite kitą skiltį.";
   if (catalogue.weatherUnavailable) status.append(" Vietovių paieška laikinai nepasiekiama.");
+  if (!allResults.length && category.value !== "readings" && query) {
+    const deeper = document.createElement("button");
+    deeper.type = "button";
+    deeper.textContent = "Ieškoti skaitinių tekste";
+    deeper.addEventListener("click", () => {
+      category.value = "readings";
+      currentPage = 1;
+      renderWhenReady({ historyMode:"push", focusResults:true });
+    });
+    status.append(" ",deeper);
+  }
   retryButton.hidden = !catalogue.weatherUnavailable;
   for (const item of visible) {
     const li = document.createElement("li"); li.className = "search-page-result";
     const link = document.createElement("a"); link.href = item.url;
     const label = document.createElement("span"); label.className = "search-page-result__category";
-    label.textContent = categoryLabels[item.category] || "Svetainės skiltis";
+    label.textContent = item.parent || categoryLabels[item.category] || "Svetainės skiltis";
     const title = document.createElement("h3"); title.textContent = item.title;
     const description = document.createElement("p"); description.textContent = item.description || item.headings || "Atverti svetainės puslapį.";
-    const url = document.createElement("span"); url.className = "search-page-result__url"; url.textContent = item.url;
+    const url = document.createElement("span"); url.className = "search-page-result__url";
+    url.textContent = item.category === "readings" ? "Skaityti visą ištrauką" : item.url;
     link.append(label, title, description, url); li.append(link); resultList.append(li);
   }
   renderPagination(totalPages);
@@ -119,7 +133,7 @@ function render({ historyMode = "replace", focusResults = false, preserveUrl = f
 async function renderWhenReady(options = {}) {
   const request = ++renderRequest;
   const selected = category.value;
-  if (!catalogue || (selected === "weather" && !catalogue.weather)) {
+  if (!catalogue || selected === "readings" || (selected === "weather" && !catalogue.weather)) {
     retryButton.hidden = true;
     status.textContent = "Įkeliama paieškos rodyklė…";
     resultList.setAttribute("aria-busy", "true");
@@ -160,7 +174,7 @@ clearButton.addEventListener("click", () => {
 document.querySelectorAll("[data-search-query]").forEach(button => {
   button.addEventListener("click", () => {
     clearTimeout(pendingRender); input.value = (button.dataset.searchQuery || "").slice(0, 256);
-    category.value = "all"; currentPage = 1; input.focus(); renderWhenReady({ historyMode: "push" });
+    category.value = button.dataset.searchCategory || "all"; currentPage = 1; input.focus(); renderWhenReady({ historyMode: "push" });
   });
 });
 window.addEventListener("popstate", () => {

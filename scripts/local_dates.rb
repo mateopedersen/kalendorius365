@@ -20,7 +20,11 @@ end
 def write_event(root, folder, entry, start_date, last_date, visit: false)
   slug = entry.fetch('slug')
   key = visit ? "#{slug}-visit-#{start_date}" : "#{slug}-#{start_date}"
-  uid = "lt-#{key}@kalendorius365.lt"
+  # A corrected all-day event retains its original identity for calendars
+  # that already imported the first published file.
+  correction = entry['correction'] unless visit
+  original_key = correction ? "#{slug}-#{Date.iso8601(correction.fetch('was'))}" : key
+  uid = "lt-#{original_key}@kalendorius365.lt"
   end_date = last_date + 1
   lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kalendorius365//LT//LT',
@@ -30,6 +34,13 @@ def write_event(root, folder, entry, start_date, last_date, visit: false)
     "DESCRIPTION:#{escape_ics(entry.fetch('summary'))}",
     "URL:https://kalendorius365.lt/#{folder}/#{slug}/", 'TRANSP:TRANSPARENT'
   ]
+  if correction
+    revision = Integer(correction.fetch('sequence'))
+    raise 'Missing date correction revision' unless revision.positive?
+    stamp = DateTime.iso8601(correction.fetch('updated')).new_offset(0).strftime('%Y%m%dT%H%M%SZ')
+    lines[lines.index { |line| line.start_with?('DTSTAMP:') }] = "DTSTAMP:#{stamp}"
+    lines.push("SEQUENCE:#{revision}", "LAST-MODIFIED:#{stamp}")
+  end
   lines << "LOCATION:#{escape_ics(entry['location'])}" if entry['location']
   lines.concat(%w[END:VEVENT END:VCALENDAR])
   folded = lines.flat_map do |line|
@@ -43,7 +54,10 @@ def write_event(root, folder, entry, start_date, last_date, visit: false)
   destination = "assets/local-date-ics/#{key}.ics"
   path = File.join(root, 'site', destination)
   FileUtils.mkdir_p(File.dirname(path))
-  File.binwrite(path, folded.join("\r\n") + "\r\n")
+  bytes = folded.join("\r\n") + "\r\n"
+  File.binwrite(path, bytes)
+  # Bookmarks to the earlier file must also deliver the corrected date.
+  File.binwrite(File.join(File.dirname(path), "#{original_key}.ics"), bytes) if correction
   { 'start' => start_date.iso8601, 'end_exclusive' => end_date.iso8601, 'ics' => "/#{destination}" }
 end
 

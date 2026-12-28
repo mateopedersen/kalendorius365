@@ -108,8 +108,8 @@
     },
     {
       "path": "/assets/common.js",
-      "source_bytes": 17022,
-      "generated_bytes": 9965
+      "source_bytes": 17164,
+      "generated_bytes": 10055
     },
     {
       "path": "/assets/contact.js",
@@ -187,6 +187,11 @@
       "generated_bytes": 1445
     },
     {
+      "path": "/assets/holiday-selection.js",
+      "source_bytes": 4825,
+      "generated_bytes": 3468
+    },
+    {
       "path": "/assets/icons.js",
       "source_bytes": 442,
       "generated_bytes": 455
@@ -238,8 +243,13 @@
     },
     {
       "path": "/assets/monthly-holidays.js",
-      "source_bytes": 6709,
-      "generated_bytes": 4774
+      "source_bytes": 6857,
+      "generated_bytes": 4858
+    },
+    {
+      "path": "/assets/nameday-card.js",
+      "source_bytes": 6800,
+      "generated_bytes": 4935
     },
     {
       "path": "/assets/namedays-engine.js",
@@ -248,8 +258,8 @@
     },
     {
       "path": "/assets/namedays.js",
-      "source_bytes": 18401,
-      "generated_bytes": 13678
+      "source_bytes": 18498,
+      "generated_bytes": 13759
     },
     {
       "path": "/assets/notice.js",
@@ -278,8 +288,8 @@
     },
     {
       "path": "/assets/search-catalogue.js",
-      "source_bytes": 2838,
-      "generated_bytes": 1743
+      "source_bytes": 5126,
+      "generated_bytes": 3111
     },
     {
       "path": "/assets/search-engine.js",
@@ -288,8 +298,8 @@
     },
     {
       "path": "/assets/search-page.js",
-      "source_bytes": 8011,
-      "generated_bytes": 5148
+      "source_bytes": 8726,
+      "generated_bytes": 5625
     },
     {
       "path": "/assets/seasons-core.js",
@@ -348,8 +358,8 @@
     },
     {
       "path": "/assets/shell/civic.js",
-      "source_bytes": 21574,
-      "generated_bytes": 14329
+      "source_bytes": 22287,
+      "generated_bytes": 14868
     },
     {
       "path": "/assets/shell/date-guides.js",
@@ -417,6 +427,11 @@
       "generated_bytes": 3197
     },
     {
+      "path": "/assets/shell/reading-list.js",
+      "source_bytes": 6831,
+      "generated_bytes": 4554
+    },
+    {
       "path": "/assets/shell/site-shell.js",
       "source_bytes": 4589,
       "generated_bytes": 2939
@@ -428,8 +443,13 @@
     },
     {
       "path": "/assets/shell/weather-atlas.js",
-      "source_bytes": 61581,
-      "generated_bytes": 37088
+      "source_bytes": 62484,
+      "generated_bytes": 37555
+    },
+    {
+      "path": "/assets/shell/weather-pair.js",
+      "source_bytes": 8853,
+      "generated_bytes": 5742
     },
     {
       "path": "/assets/shopping/guide-d245d9bcf38b.js",

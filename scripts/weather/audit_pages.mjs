@@ -33,7 +33,9 @@ try {
       assert(image?.startsWith(weatherSite) && images.includes(`<image:loc>${image}</image:loc>`), "OG image missing from sitemap");
       const place = weatherPlaces.get(route);
       const row = { url, image, family: !place ? "directory" : place.municipality ? "municipality" : place.solar ? "city" : "settlement" };
+      assert(html.includes("data-reading-save"), "Reading list control missing");
       if (place) {
+        assert(html.includes('id="palyginti"') && html.includes("data-pair-base") && html.includes("data-pair-target"), "Weather comparison missing");
         assert(html.includes(`data-latitude="${place.latitude}" data-longitude="${place.longitude}"`), "Coordinates differ");
         const panel = html.match(/id="klimato-normos"[\s\S]*?<\/section>/)?.[0];
         assert(panel, "Climate normals missing in the HTML without live feeds");
