@@ -26,6 +26,13 @@ test("every page in the main sitemap publishes the passage included in reading s
   assert.ok(routes.length > 0);
   assert.deepEqual(docs.map(([path]) => path).sort(), routes.sort());
   const entities = {"&lt;":"<","&gt;":">","&quot;":'"',"&#x27;":"'","&amp;":"&"};
+  // Read only the text, emphasis and anchors that this template emits. Fail on unexpected markup.
+  const passageText = (fragment, route) => fragment.split(/(<a href="[^"<>]+">|<\/a>|<\/?strong>)/g)
+    .filter((part, i) => {
+      if (i % 2) return false;
+      assert.ok(!part.includes("<"), route);
+      return true;
+    }).join("");
   for (const [route, , title, ...text] of docs) {
     const html = readFileSync('public'+route+'index.html',"utf8");
     const parts = html.split('id="skaitytojui"');
@@ -37,7 +44,7 @@ test("every page in the main sitemap publishes the passage included in reading s
     // The lunar itinerary and save controls follow the two indexed paragraphs.
     const copy = note.split("<div")[0];
     const rendered = [...copy.matchAll(/<(h2|p)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(m =>
-      m[2].replace(/<[^>]+>/g,"").replace(/&(?:lt|gt|quot|#x27|amp);/g, key=>entities[key]));
+      passageText(m[2], route).replace(/&(?:lt|gt|quot|#x27|amp);/g, key=>entities[key]));
     assert.deepEqual(rendered,[title,...text],route);
   }
 });
