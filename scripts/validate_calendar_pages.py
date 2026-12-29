@@ -196,7 +196,7 @@ expected_redirects["/assets/shopping/"] = "/juodasis-penktadienis/#sg-dates"
 assert 'id="sg-dates"' in (ROOT / "public/juodasis-penktadienis/index.html").read_text()
 assert len(expected_redirects) == 1586
 legacy_pdfs = (ROOT / "data/legacy-pdf-encoding-paths.txt").read_text().splitlines()
-assert len(legacy_pdfs) == len(set(legacy_pdfs)) == 54
+assert len(legacy_pdfs) == len(set(legacy_pdfs)) == 62
 assert {"/downloads/2028-balandis-03.pdf", "/downloads/2029-kovas-02.pdf", "/downloads/2027-liepa-09.pdf"} <= set(legacy_pdfs)
 for legacy in legacy_pdfs + [name.removesuffix(".pdf") + ".webp" for name in legacy_pdfs]:
     target = expected_redirects[legacy]
@@ -207,7 +207,7 @@ for legacy in legacy_pdfs + [name.removesuffix(".pdf") + ".webp" for name in leg
     assert (ROOT / "public" / original.lstrip("/")).is_file()
     expected_redirects[misread] = target
 old_assets = (ROOT / "data/legacy-browser-assets.txt").read_text().splitlines()
-assert len(set(old_assets)) == len(old_assets) == 23
+assert len(set(old_assets)) == len(old_assets) == 26
 for source in old_assets:
     target = "/assets/" + source.split("/", 4)[-1]
     assert not (ROOT / "public" / source[1:]).exists()

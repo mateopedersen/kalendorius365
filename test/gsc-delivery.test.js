@@ -21,7 +21,7 @@ test('misread PDF and preview paths resolve once to the corresponding canonical 
   const redirects = read('public/_redirects').trim().split('\n');
   const bySource = new Map(redirects.map(line => line.split(' ')));
   const targets = new Set(legacy.flatMap(key => [bySource.get(key), bySource.get(key.replace(/\.pdf$/, ".webp"))]));
-  assert.equal(targets.size, 108);
+  assert.equal(targets.size, 124);
   assert.ok(redirects.length <= 2000);
   for (const line of redirects) assert.ok(Buffer.byteLength(line) <= 1000);
   const aliases = redirects.filter(rule => /^\/downloads\/\S*%/.test(rule));
@@ -71,7 +71,13 @@ test('HTML dataset download remains durable while runtime JSON retains its immut
 test('superseded releases redirect only the known files without changing module names', () => {
   const redirects = read('public/_redirects').trim().split('\n');
   const retired = read('data/legacy-browser-assets.txt').trim().split('\n');
-  assert.equal(retired.length, 23);
+  assert.equal(retired.length, 26);
+  const fonts = retired.filter(name => name.endsWith('.woff2'));
+  assert.equal(fonts.length, 3);
+  for (const key of fonts) {
+    const font = fs.readFileSync(path.join(root, 'public/assets/fonts', path.basename(key)));
+    assert.equal(font.toString('ascii', 0, 4), 'wOF2');
+  }
   assert.equal(new Set(retired).size, retired.length);
   for (const key of retired) {
     const target = key.replace(/^\/assets\/releases\/[0-9a-f]{20}\//, '/assets/');

@@ -469,8 +469,13 @@ def run():
    continue
   if path=='functions/api/weather.js' and p.is_file() and sha=='0982831746dc85dc65a2f47609a0109addd30d52a31ef2e8ff4edc1f167b8588':
    current_hash=hashlib.sha256(p.read_bytes()).hexdigest()
-   if current_hash=='b0146fe880d227b4ba7111d4ff45c67042e883fdbf0585208b2c66c397c4c0b9':
-    intentional_updates.append({'path':path,'reason':'Return usable LHMT readings when a second source stalls; validate city identifiers and retain source attribution','before_sha256':sha,'sha256':current_hash})
+   cache_path='lib/weather-city-cache.mjs'
+   cache_hash=hashlib.sha256((ROOT/cache_path).read_bytes()).hexdigest()
+   if (current_hash=='1db714678f020a91ea9874ec723f805da9c7783c3f430b8982c20c3b766cc78b' and
+       cache_hash=='9c3820cc45b9d72d91e72152512c783b4afc506b449318374bd58adfcc561a19'):
+    intentional_updates.append({'path':path,'reason':'Validate LHMT readings and keep a time-limited same-city fallback with the original timestamp and source',
+     'before_sha256':sha,'previous_sha256':'b0146fe880d227b4ba7111d4ff45c67042e883fdbf0585208b2c66c397c4c0b9',
+     'sha256':current_hash,'cache_module':cache_path,'cache_sha256':cache_hash})
     continue
   if path=='site/assets/app.js':
    current=p.read_bytes();updated=b'fetch("/assets/data/home-holiday-data.json?v=2")';previous=b'fetch("/assets/data/home-holiday-data.json")'

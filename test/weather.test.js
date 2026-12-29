@@ -72,7 +72,8 @@ test("a quick forecast is served before a stalled observation", async () => {
     globalThis.fetch = original;
   }
 });
-test("unexpected cache failures also return non-cacheable errors", async () => {
+test("an outage of both cache and provider returns a non-cacheable error", async t => {
+  t.mock.method(globalThis, "fetch", async () => { throw new TypeError("offline"); });
   const originalCaches = globalThis.caches;
   globalThis.caches = {
     default: { match: async () => { throw Error("cache unavailable"); } },
@@ -86,4 +87,70 @@ test("unexpected cache failures also return non-cacheable errors", async () => {
     if (originalCaches === undefined) delete globalThis.caches;
     else globalThis.caches = originalCaches;
   }
+});
+
+test("failed cache reads and writes cannot discard a healthy Meteo LT response", async t => {
+  const original = globalThis.caches;
+  t.after(() => { if (original) globalThis.caches = original; else delete globalThis.caches; });
+  const failed = async () => { throw Error("cache unavailable"); };
+  globalThis.caches = {default: {match: failed, put: failed}};
+  t.mock.method(globalThis, "fetch", async () => Response.json({
+    forecastTimestamps: [{airTemperature: 0, forecastTimeUtc: "2026-12-29 11:00:00"}],
+  }));
+  const result = await onRequestGet(request("jonava"));
+  assert.equal(result.status, 200);
+  assert.equal((await result.json()).forecast.forecastTimestamps[0].airTemperature, 0);
+});
+
+test("only a recent matching LHMT record bridges a brief outage and retains its original timestamp", async t => {
+  const original = globalThis.caches;
+  t.after(() => { if (original) globalThis.caches = original; else delete globalThis.caches; });
+  const store = new Map();
+  globalThis.caches = {default: {
+    async match(k) { return store.get(k.url)?.clone(); },
+    async put(k,v) { store.set(k.url, v); },
+  }};
+  const now = Date.parse("2026-12-29T11:02Z");
+  t.mock.timers.enable({apis:["Date"],now});
+  let live = true;
+  t.mock.method(globalThis, "fetch", async (u) => {
+    if (!live) return new Response(null, {status:503});
+    if (u.includes("stations/")) return Response.json({
+      station:{code:"vilniaus-ams"},
+      observations:[{airTemperature:0, observationTimeUtc:"2026-12-29 11:00:00"}],
+    });
+    return Response.json({
+      place: {code:"vilnius",countryCode:"LT",name:"Vilnius"},
+      forecastTimestamps:[{airTemperature:-1,forecastTimeUtc:"2026-12-29 11:00:00"}],
+    });
+  });
+  const first = await (await onRequestGet(request("vilnius"))).json();
+  live = false;
+  t.mock.timers.tick(60000);
+  const fresh = await onRequestGet(request("vilnius"));
+  assert.equal(fresh.headers.get("Cache-Control"),"public, max-age=1140");
+  assert.equal(fresh.headers.has("X-LHMT-Fresh-Until"),false);
+  assert.equal(fresh.headers.get("content-type"), "application/json");
+  assert.deepEqual(await fresh.json(), first);
+  t.mock.timers.tick(20*60000);
+  const stale = await onRequestGet(request("vilnius"));
+  assert.equal(stale.headers.get("Cache-Control"),"no-store");
+  const data = await stale.json();
+  assert.equal(data.stale,true);
+  assert.equal(data.fetchedAt, first.fetchedAt);
+  assert.equal(data.observation.observations[0].airTemperature,0);
+  assert.equal((await onRequestGet(request("kaunas"))).status,503);
+  t.mock.timers.tick(39*60000);
+  assert.equal((await onRequestGet(request("vilnius"))).status,503);
+});
+
+test("a 200 response from another city or an empty provider payload is never shown or cached", async t => {
+  t.mock.method(globalThis, "fetch", async url => Response.json(url.includes("/stations/")
+    ? {station:{code:"vilniaus-ams"}, observations:[]}
+    : {place:{code:"kaunas", name:"Kaunas", countryCode:"LT"},
+       forecastTimestamps:[{airTemperature:1,forecastTimeUtc:"2026-12-29 11:00:00"}]}));
+  const r = await onRequestGet(request("vilnius"));
+  assert.equal(r.status,503);
+  assert.equal(r.headers.get("Retry-After"), "60");
+  assert.equal(r.headers.get("Cache-Control"), "no-store");
 });

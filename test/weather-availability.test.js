@@ -492,3 +492,25 @@ test("stalled MET headers release the connection and leave time for same-point c
   assert.equal(calls[1].url.href, calls[0].url.href.replace("/complete?", "/compact?"));
   assert.equal((await result.json()).source, "MET Norway");
 });
+
+test("a matching current city-widget forecast survives provider failure without crossing hours or cities", async t => {
+  const {onRequestGet: widget} = await import("../functions/api/weather.js");
+  const app = service(t);
+  app.handler = () => Response.json({
+    place:{code:"vilnius",name:"Vilnius",countryCode:"LT"},
+    forecastTimestamps:[{airTemperature:0,forecastTimeUtc:"2026-12-14 12:00:00"}],
+  });
+  assert.equal((await widget({request:new Request("https://kalendorius365.lt/api/weather?city=vilnius")})).status,200);
+  app.handler = () => new Response(null, {status:503});
+  const cached = await request("forecast","vilnius");
+  assert.equal(cached.status,200);
+  assert.equal(cached.headers.get("cache-control"),"no-store");
+  const data = await cached.json();
+  assert.equal(data.stale,true);
+  assert.equal(data.fetchedAt,new Date(at).toISOString());
+  assert.equal(data.days[0].hours[0].temp,0);
+  assert.equal((await request("forecast","kaunas")).status,503);
+  assert.equal((await request("krituliai","vilnius")).status,503);
+  t.mock.timers.tick(55*60000);
+  assert.equal((await request("forecast","vilnius")).status,503);
+});

@@ -60,7 +60,7 @@ module PagesRoutes
       end
     end
     RETIRED_ASSETS.each do |source|
-      match = %r{\A/assets/releases/[0-9a-f]{20}/((?:[a-z0-9-]+/)*[a-z0-9-]+\.(?:js|json))\z}.match(source)
+      match = %r{\A/assets/releases/[0-9a-f]{20}/((?:[a-z0-9-]+/)*[a-z0-9-]+\.(?:js|json)|fonts/Lato-(?:Regular|Bold)-latin-lt\.woff2)\z}.match(source)
       raise "Invalid historical asset: #{source}" unless match
       next if output.join(source.delete_prefix('/')).file?
 

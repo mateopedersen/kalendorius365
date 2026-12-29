@@ -2,7 +2,9 @@ import { rememberSupplement } from "../../lib/weather-page-cache.mjs";
 import { weatherPlaces } from "../../lib/weather-places.mjs";
 import { getPrecipitationOutlook } from "../../lib/precipitation-outlook.mjs";
 import { airCell, airQualityLayers, getAirConditions } from "../../lib/air-conditions.mjs";
-import { getOpenForecast, localHour, weatherDate } from "../../lib/weather-forecast.mjs";
+import { WEATHER_CITY_BY_ID } from "../../shared/weather-cities.js";
+import { lookupCity, recentCity } from "../../lib/weather-city-cache.mjs";
+import { getOpenForecast, localHour, weatherDate, cityForecast } from "../../lib/weather-forecast.mjs";
 
 const inFlight = new Map();
 const outlooks = { krituliai: getPrecipitationOutlook, aplinka: getAirConditions };
@@ -149,6 +151,21 @@ async function forecastResult(context, forPage) {
     const now = new Date();
     const previous = await recover(cached, segment, now).catch(() => null);
     if (previous) return previous;
+    // A visitor may have loaded the home widget first. Only an exact LHMT
+    // match for this town, day and forecast hour can fill a brief outage.
+    if (segment === "forecast" && cache && WEATHER_CITY_BY_ID.has(place.solar)) {
+      const city = WEATHER_CITY_BY_ID.get(place.solar);
+      const entry = await lookupCity(cache, url, city);
+      const saved = await recentCity(entry, city, +now).catch(() => null);
+      if (saved?.forecast && weatherDate(new Date(saved.fetchedAt)) === weatherDate(now)) {
+        try {
+          const backup = cityForecast(place, weatherDate(now), saved.forecast, saved.fetchedAt);
+          const epoch = Math.floor(+now / hour) * 3600;
+          if (backup.days[0].hours.some(slot => slot.datetimeEpoch === epoch && Number.isFinite(slot.temp)))
+            return Response.json({ ...backup, stale: true, cacheSeconds: 60 }, { headers: responseHeaders(0) });
+        } catch { /* An unrelated or incomplete widget record is not a forecast. */ }
+      }
+    }
     if (segment === "krituliai" && cache) {
       // The combined public forecast may have current hourly rain, even if
       // this location has never been requested through the rain-only route.
