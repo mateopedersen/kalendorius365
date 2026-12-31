@@ -196,7 +196,7 @@ expected_redirects["/assets/shopping/"] = "/juodasis-penktadienis/#sg-dates"
 assert 'id="sg-dates"' in (ROOT / "public/juodasis-penktadienis/index.html").read_text()
 assert len(expected_redirects) == 1586
 legacy_pdfs = (ROOT / "data/legacy-pdf-encoding-paths.txt").read_text().splitlines()
-assert len(legacy_pdfs) == len(set(legacy_pdfs)) == 62
+assert len(legacy_pdfs) == len(set(legacy_pdfs)) == 67
 assert {"/downloads/2028-balandis-03.pdf", "/downloads/2029-kovas-02.pdf", "/downloads/2027-liepa-09.pdf"} <= set(legacy_pdfs)
 for legacy in legacy_pdfs + [name.removesuffix(".pdf") + ".webp" for name in legacy_pdfs]:
     target = expected_redirects[legacy]
@@ -207,7 +207,7 @@ for legacy in legacy_pdfs + [name.removesuffix(".pdf") + ".webp" for name in leg
     assert (ROOT / "public" / original.lstrip("/")).is_file()
     expected_redirects[misread] = target
 old_assets = (ROOT / "data/legacy-browser-assets.txt").read_text().splitlines()
-assert len(set(old_assets)) == len(old_assets) == 26
+assert len(set(old_assets)) == len(old_assets) == 27
 for source in old_assets:
     target = "/assets/" + source.split("/", 4)[-1]
     assert not (ROOT / "public" / source[1:]).exists()
@@ -221,11 +221,13 @@ for stem in ["2028-met", "nemokamas-2028-met"]:
 expected_redirects["/assets/data/manifest.json"] = "/assets/data/print-catalog.json"
 assert not (ROOT / "public/assets/data/manifest.json").exists()
 assert (ROOT / "public/assets/data/print-catalog.json").is_file()
+expected_redirects["/sitemaps/main.xml"] = "/sitemap.xml"
+expected_redirects["/orai/sitemap.xml"] = "/sitemap-orai.xml"
 assert redirect_map == expected_redirects
-assert len(redirect_map) == 1586 + 2 * len(legacy_pdfs) + len(old_assets) + 4 <= 2000
+assert len(redirect_map) == 1586 + 2 * len(legacy_pdfs) + len(old_assets) + 6 <= 2000
 
 tree = ET.parse(ROOT / "public/sitemap.xml")
 image_locations = [element.text for element in tree.iter() if element.tag.endswith("}loc") and element.text and "/downloads/" in element.text]
 assert len(image_locations) == len(assets) == 520
 assert set(image_locations) == {"https://kalendorius365.lt" + asset["webp"] for asset in assets}
-print(f"PASS: all 48 monthly and 4 annual pages expose ten A3 designs, localized downloads, responsive alt-text previews, working filters, 1,560 calendar redirects, {len(legacy_pdfs)} PDF and WebP encoding pairs, two about-page redirects, 40 historical route recoveries, and 520 sitemap images.")
+print(f"PASS: all 48 monthly and 4 annual pages expose ten A3 designs, localized downloads, responsive alt-text previews, working filters, 1,560 calendar redirects, {len(legacy_pdfs)} PDF and WebP encoding pairs, two about-page redirects, {len(old_assets) + 17} historical route recoveries, and 520 sitemap images.")

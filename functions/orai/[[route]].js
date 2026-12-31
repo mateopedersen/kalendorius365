@@ -29,15 +29,32 @@ async function shellText(response, origin) {
   return source;
 }
 
+// A temporary Pages asset failure must not take down every locality.
+// Retry just the read-only shell request once, never the forecast providers.
+async function loadShell(assets, url) {
+  const home = new URL("/orai/", url);
+  try {
+    const first = await assets.fetch(home);
+    if (first.status < 500 || first.headers.has("Retry-After")) return first;
+    first.body?.cancel().catch(() => {});
+  } catch (error) {
+    if (error.name === "AbortError") throw error;
+  }
+  return assets.fetch(home);
+}
+
 async function weatherPage(context, includeReadings) {
   const url = new URL(context.request.url);
+  if (url.pathname === "/orai/sitemap.xml") {
+    return new Response(null, { status: 301, headers: { Location: "/sitemap-orai.xml" } });
+  }
   const route = url.pathname.slice("/orai/".length).replace(/\/$/, "");
   if (!hasWeatherRoute(route)) return context.next();
   if (!url.pathname.endsWith("/")) {
     return new Response(null, { status: 308, headers: { Location: url.pathname + "/" + url.search } });
   }
   try {
-    const shell = await context.env.ASSETS.fetch(new URL("/orai/", url));
+    const shell = await loadShell(context.env.ASSETS, url);
     if (!shell.ok) return unavailable();
     const place = weatherPlaces.get(route);
     const now = new Date();

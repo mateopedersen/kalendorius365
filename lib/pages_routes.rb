@@ -71,6 +71,9 @@ module PagesRoutes
     if output.join('assets/data/print-catalog.json').file? && !output.join('assets/data/manifest.json').exist?
       register.call('/assets/data/manifest.json', '/assets/data/print-catalog.json')
     end
+    # Old crawler bookmarks for the two independent sitemap files.
+    register.call('/sitemaps/main.xml', '/sitemap.xml') if output.join('sitemap.xml').file?
+    register.call('/orai/sitemap.xml', '/sitemap-orai.xml') if output.join('sitemap-orai.xml').file?
     PARTIAL_PATHS.each do |source, target|
       register.call(source, target) if output.join(target.split('#').first.delete_prefix('/'), 'index.html').file?
     end

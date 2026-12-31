@@ -138,6 +138,24 @@ test("weather HTTP routes preserve the canonical URL, preview robots and tempora
   assert.equal(await head.text(), "");
   assert.match(await page.text(), /rel="canonical" href="https:\/\/kalendorius365\.lt\/orai\/kaunas\/"/);
 
+  const map = await onRequestHead(context("sitemap.xml", neverFetch));
+  assert.equal(map.status, 301);
+  assert.equal(map.headers.get("location"), "/sitemap-orai.xml");
+  for (const failure of [() => new Response(null, { status: 503 }), () => { throw new Error("connection lost"); }]) {
+    let attempts = 0;
+    const recovered = await onRequestHead(context("kaunas/", () => ++attempts === 1 ? failure() : asset()));
+    assert.equal(recovered.status, 200);
+    assert.equal(attempts, 2);
+  }
+  for (const [status, headers, limit] of [[503, {}, 2], [503, {"Retry-After":"60"}, 1], [404, {}, 1]]) {
+    let attempts = 0;
+    const failed = await onRequestHead(context("kaunas/", () => {
+      attempts++;
+      return new Response(null, { status, headers });
+    }));
+    assert.equal(failed.status, 503);
+    assert.equal(attempts, limit);
+  }
   const temporary = await onRequestGet(context("kaunas/", () => new Response(null, { status: 404 })));
   assert.equal(temporary.status, 503);
   assert.equal(temporary.headers.get("cache-control"), "no-store");
