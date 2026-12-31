@@ -74,7 +74,8 @@ jobs:
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # Allow the build, up to 60 minutes for Pages, then 20 for IndexNow.
+    timeout-minutes: 105
     permissions:
       contents: write
     steps:
@@ -147,7 +148,7 @@ jobs:
       - name: Verify all 13 live Cloudflare Pages routes and their current indexable date
         if: steps.target.outputs.needs_publish == 'false' || steps.publish_commit.outputs.changed == 'true'
         env:
-          HOROSCOPE_VERIFY_WAIT: ${{ steps.publish_commit.outputs.changed == 'true' && '1200' || '60' }}
+          HOROSCOPE_VERIFY_WAIT: ${{ steps.publish_commit.outputs.changed == 'true' && '3600' || '60' }}
         run: python3 scripts/horoscopes/verify_live.py --date "${{ steps.target.outputs.target_date }}" --max-wait-seconds "$HOROSCOPE_VERIFY_WAIT"
       - name: Notify IndexNow after the daily Pages release is live
         if: steps.publish_commit.outputs.changed == 'true'
